@@ -1,0 +1,40 @@
+{
+  "name": "big-screen-astra-pro",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/clean-build.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "format": "prettier --no-error-on-unmatched-pattern --write \"src/**/*.{js,vue,css}\" \"scripts/**/*.mjs\" \"tests/**/*.js\"",
+    "format:check": "prettier --no-error-on-unmatched-pattern --check \"src/**/*.{js,vue,css}\" \"scripts/**/*.mjs\" \"tests/**/*.js\"",
+    "type-check": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test": "node scripts/verify-workbench.mjs && node scripts/verify-agent-continuity.mjs && node scripts/verify-agent-sequence.mjs && node scripts/verify-code.mjs && node scripts/verify-sector-scenes.mjs && node scripts/verify-scene-editor.mjs && node scripts/verify-numeric-input.mjs && node scripts/verify-studio.mjs && node scripts/verify-header-bridge.mjs && node scripts/verify-trimming.mjs && node scripts/verify-new-templates.mjs && node scripts/verify-scene-appearance.mjs && node scripts/verify-scene-environments.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "preview:pages": "vite preview --outDir dist/pages --host 127.0.0.1"
+  },
+  "dependencies": {
+    "acorn": "^8.19.0",
+    "echarts": "^6.0.0",
+    "leaflet": "^1.9.4",
+    "lucide-vue-next": "^0.468.0",
+    "mapbox-gl": "^3.16.0",
+    "ses": "^2.3.0",
+    "three": "^0.180.0",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "vite": "^7.1.5",
+    "vitest": "^3.1.1"
+  },
+  "description": "Pure-frontend visual 3D dashboard studio with Vue 3, Three.js, ECharts and an SVG header editor",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

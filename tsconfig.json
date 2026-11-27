@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "types": []
+  },
+  "include": [
+    "src/types/**/*.d.ts",
+    "src/workbench/history.js",
+    "src/workbench/schema.js",
+    "src/workbench/catalog.js",
+    "src/workbench/layout.js",
+    "src/workbench/storage.js",
+    "src/workbench/useWorkbench.js"
+  ]
+}

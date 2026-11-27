@@ -1,0 +1,510 @@
+// @ts-check
+/**
+ * @fileoverview 大屏设计工作台核心状态组合式函数 `useWorkbench`。
+ * @description 统一管理当前大屏项目状态、选区、资产 URL 生命周期、IndexedDB 自动保存与恢复，
+ * 以及基于 `createHistoryManager` 的事务型 O(1) 撤销/重做能力。
+ */
+
+import { ref, computed, watch, onBeforeUnmount, toRaw } from 'vue';
+import { createNode, id } from './catalog.js';
+import { makeProject } from './templates.js';
+import { validateProject } from './schema.js';
+import {
+  storeGet,
+  storePut,
+  storeAll,
+  resolveAssets,
+  uploadAsset,
+  storeDelete,
+} from './storage.js';
+import { bounds, alignNodes, distributeNodes } from './layout.js';
+import { createHistoryManager } from './history.js';
+
+/** @typedef {import('../types/astra.d.ts').AstraProject} AstraProject */
+/** @typedef {import('../types/astra.d.ts').AstraNode} AstraNode */
+
+/**
+ * 创建工作台全局响应式状态与操作句柄。
+ */
+export function useWorkbench() {
+  const project = ref(/** @type {AstraProject} */ (makeProject())),
+    selectedIds = ref(/** @type {string[]} */ ([])),
+    ready = ref(false),
+    playing = ref(true),
+    preview = ref(false),
+    assetUrls = ref(/** @type {Record<string, string>} */ ({})),
+    libraryAssets = ref(/** @type {any[]} */ ([])),
+    projects = ref(/** @type {any[]} */ ([])),
+    snapshots = ref(/** @type {any[]} */ ([])),
+    saveStatus = ref('正在恢复项目'),
+    toast = ref(''),
+    revision = ref(0),
+    /** 历史版本自增触发器，用于驱动 Vue computed 对非响应式 historyManager 状态保持同步 */
+    historyVersion = ref(0);
+
+  /** 事务型历史栈管理器实例 */
+  const historyManager = createHistoryManager();
+
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let saveTimer;
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  let toastTimer;
+  let disposed = false,
+    assetsGeneration = 0;
+
+  /**
+   * 规范化外部传入的历史操作标签（防御模板事件对象误传）。
+   * @param {unknown} label
+   * @param {string} [fallback='更新画布']
+   * @returns {string}
+   */
+  const normalizeLabel = (label, fallback = '更新画布') =>
+    typeof label === 'string' && label.trim() ? label : fallback;
+
+  /**
+   * 调度防抖本地保存（650ms）。
+   */
+  function scheduleSave() {
+    if (!ready.value) return;
+    saveStatus.value = '正在保存…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 650);
+  }
+
+  /**
+   * 返回去除 Vue 响应式代理后的纯净项目 JSON 副本。
+   * @returns {AstraProject}
+   */
+  const raw = () => JSON.parse(JSON.stringify(toRaw(project.value)));
+  const selected = computed(() =>
+      project.value.nodes.filter((n) => selectedIds.value.includes(n.id))
+    ),
+    selection = computed(() => (selected.value.length === 1 ? selected.value[0] : null)),
+    selectionBounds = computed(() => bounds(selected.value));
+
+  /**
+   * 弹出工作台底部轻提示。
+   * @param {string} text
+   */
+  function notify(text) {
+    toast.value = text;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast.value = ''), 3200);
+  }
+
+  /**
+   * 记录当前项目状态到撤销历史栈；处于拖拽/缩放事务中时将被合并到事务结束。
+   * @param {string} [label='更新画布'] 本次变更描述
+   * @returns {boolean} 是否实际新增了历史快照
+   */
+  function record(label = '更新画布') {
+    const changed = historyManager.record(project.value, normalizeLabel(label));
+    if (changed) {
+      historyVersion.value += 1;
+    }
+    return changed;
+  }
+
+  /**
+   * 开启交互事务（例如拖拽或缩放开始），期间屏蔽中间态历史快照与频繁自动保存。
+   * @param {string} [label='批量操作']
+   * @returns {void}
+   */
+  function beginTransaction(label = '批量操作') {
+    historyManager.beginTransaction(normalizeLabel(label, '批量操作'));
+    historyVersion.value += 1;
+  }
+
+  /**
+   * 提交交互事务并落栈单条有效快照；若状态未发生实际变化则自动去重。
+   * @param {string} [label]
+   * @returns {boolean}
+   */
+  function commitTransaction(label) {
+    const txLabel = typeof label === 'string' && label.trim() ? label : undefined;
+    const changed = historyManager.commitTransaction(project.value, txLabel);
+    historyVersion.value += 1;
+    if (changed) {
+      scheduleSave();
+    }
+    return changed;
+  }
+
+  /**
+   * 强制取消当前活跃事务，不提交中间状态。
+   * @returns {void}
+   */
+  function cancelTransaction() {
+    historyManager.cancelTransaction();
+    historyVersion.value += 1;
+  }
+
+  /**
+   * 撤销到上一个历史快照；若资源列表发生变化则同步刷新 Object URL。
+   */
+  function undo() {
+    const next = historyManager.undo();
+    if (!next) return;
+    historyVersion.value += 1;
+    const previousAssets = JSON.stringify(project.value.assets);
+    project.value = next;
+    if (previousAssets !== JSON.stringify(project.value.assets))
+      refreshAssets().catch(() => notify('素材恢复失败，请重新打开项目'));
+    selectedIds.value = selectedIds.value.filter((id) =>
+      project.value.nodes.some((n) => n.id === id)
+    );
+  }
+
+  /**
+   * 重做到下一个历史快照；若资源列表发生变化则同步刷新 Object URL。
+   */
+  function redo() {
+    const next = historyManager.redo();
+    if (!next) return;
+    historyVersion.value += 1;
+    const previousAssets = JSON.stringify(project.value.assets);
+    project.value = next;
+    if (previousAssets !== JSON.stringify(project.value.assets))
+      refreshAssets().catch(() => notify('素材恢复失败，请重新打开项目'));
+    selectedIds.value = selectedIds.value.filter((id) =>
+      project.value.nodes.some((n) => n.id === id)
+    );
+  }
+  async function hydrate() {
+    try {
+      const setting = await storeGet('settings', 'active'),
+        saved = setting && (await storeGet('projects', setting.value));
+      if (saved) project.value = validateProject(saved);
+      libraryAssets.value = await storeAll('assets');
+      await refreshAssets();
+      projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
+      snapshots.value = (await storeAll('snapshots'))
+        .filter((s) => s.projectId === project.value.id)
+        .sort((a, b) => b.createdAt - a.createdAt);
+      saveStatus.value = saved ? '已恢复上次设计' : '所有修改自动保存';
+    } catch (e) {
+      notify('本机存储不可用，请及时导出配置');
+      saveStatus.value = '存储不可用';
+    }
+    ready.value = true;
+    record();
+  }
+  async function refreshAssets() {
+    const generation = ++assetsGeneration,
+      next = await resolveAssets(project.value.assets);
+    if (disposed || generation !== assetsGeneration) {
+      Object.values(next).forEach(URL.revokeObjectURL);
+      return;
+    }
+    const previous = assetUrls.value;
+    assetUrls.value = next;
+    Object.values(previous).forEach(URL.revokeObjectURL);
+  }
+  async function save() {
+    if (!ready.value) return;
+    try {
+      await storePut('projects', { ...raw(), updatedAt: Date.now() });
+      await storePut('settings', { id: 'active', value: project.value.id });
+      saveStatus.value = '已保存到本机';
+    } catch {
+      saveStatus.value = '保存失败，请导出备份';
+    }
+  }
+  watch(
+    project,
+    () => {
+      revision.value++;
+      // 事务进行中（如拖拽/缩放期间）不频繁重建自动保存定时器，交由 commitTransaction 统一保存
+      if (!ready.value || historyManager.inTransaction()) return;
+      scheduleSave();
+    },
+    { deep: true }
+  );
+  function select(node, extend = false) {
+    if (node.locked) return;
+    const ids = node.group
+      ? project.value.nodes.filter((n) => n.group === node.group && !n.locked).map((n) => n.id)
+      : [node.id];
+    if (extend) {
+      const all = ids.every((id) => selectedIds.value.includes(id));
+      selectedIds.value = all
+        ? selectedIds.value.filter((id) => !ids.includes(id))
+        : [...new Set([...selectedIds.value, ...ids])];
+    } else if (!selectedIds.value.includes(node.id)) selectedIds.value = ids;
+  }
+  function add(type, position) {
+    const node = createNode(type, {
+      x: position?.x ?? Math.round((project.value.width - 400) / 2),
+      y: position?.y ?? Math.round((project.value.height - 300) / 2),
+    });
+    if (type === 'header') {
+      node.x = 0;
+      node.y = 0;
+      node.w = project.value.width;
+    }
+    project.value.nodes.push(node);
+    selectedIds.value = [node.id];
+    record();
+    notify('已添加' + node.name);
+    return node;
+  }
+  function remove() {
+    const ids = selectedIds.value.filter(
+      (id) => !project.value.nodes.find((n) => n.id === id)?.locked
+    );
+    project.value.nodes = project.value.nodes.filter((n) => !ids.includes(n.id));
+    selectedIds.value = [];
+    record();
+  }
+  function duplicate() {
+    if (!selected.value.length) return;
+    const groups = new Map();
+    const copied = selected.value.map((n) => {
+      const c = JSON.parse(JSON.stringify(n));
+      c.id = id();
+      c.x += 24;
+      c.y += 24;
+      c.name += ' 副本';
+      if (c.group) {
+        if (!groups.has(c.group)) groups.set(c.group, id());
+        c.group = groups.get(c.group);
+      }
+      return c;
+    });
+    project.value.nodes.push(...copied);
+    selectedIds.value = copied.map((n) => n.id);
+    record();
+  }
+  function group() {
+    if (selected.value.length < 2) {
+      notify('选择两个或更多组件后可组合');
+      return;
+    }
+    const groupId = id();
+    selected.value.forEach((n) => (n.group = groupId));
+    record();
+    notify('已组合，双击组件可单独选择');
+  }
+  function ungroup() {
+    selected.value.forEach((n) => (n.group = null));
+    record();
+  }
+  function reorder(mode) {
+    const ids = new Set(selectedIds.value),
+      nodes = project.value.nodes;
+    if (mode === 'front')
+      project.value.nodes = [
+        ...nodes.filter((n) => !ids.has(n.id)),
+        ...nodes.filter((n) => ids.has(n.id)),
+      ];
+    else if (mode === 'back')
+      project.value.nodes = [
+        ...nodes.filter((n) => ids.has(n.id)),
+        ...nodes.filter((n) => !ids.has(n.id)),
+      ];
+    else {
+      const indexes = nodes.map((n, i) => (ids.has(n.id) ? i : -1)).filter((i) => i >= 0);
+      if (mode === 'up') indexes.reverse();
+      for (const i of indexes) {
+        const j = mode === 'up' ? i + 1 : i - 1;
+        if (j >= 0 && j < nodes.length && !ids.has(nodes[j].id))
+          [nodes[i], nodes[j]] = [nodes[j], nodes[i]];
+      }
+    }
+    record();
+  }
+  function align(mode) {
+    alignNodes(
+      selected.value.filter((n) => !n.locked),
+      mode,
+      project.value
+    );
+    record();
+  }
+  function distribute(axis) {
+    if (selected.value.length < 3) {
+      notify('等间距排列需要选择至少三个组件');
+      return;
+    }
+    distributeNodes(
+      selected.value.filter((n) => !n.locked),
+      axis
+    );
+    record();
+  }
+  async function commitAgentDraft(value, baseRevision) {
+    if (baseRevision !== revision.value) throw Error('原稿已经更新，请基于最新画布重新生成');
+    const next = validateProject(JSON.parse(JSON.stringify(value))),
+      nextUrls = await resolveAssets(next.assets);
+    await save();
+    if (disposed || baseRevision !== revision.value) {
+      Object.values(nextUrls).forEach(URL.revokeObjectURL);
+      throw Error('准备应用期间原稿已更新，请保留手动修改后重试');
+    }
+    record();
+    assetsGeneration++;
+    const previous = assetUrls.value;
+    project.value = next;
+    assetUrls.value = nextUrls;
+    selectedIds.value = [];
+    record();
+    Object.values(previous).forEach(URL.revokeObjectURL);
+    await save();
+    if (saveStatus.value === '保存失败，请导出备份') notify('已应用，本机保存失败，请导出项目备份');
+    return next;
+  }
+
+  async function setProject(p) {
+    await save();
+    project.value = validateProject(p);
+    selectedIds.value = [];
+    historyManager.reset(project.value, '切换项目');
+    historyVersion.value += 1;
+    await refreshAssets();
+    snapshots.value = (await storeAll('snapshots'))
+      .filter((s) => s.projectId === p.id)
+      .sort((a, b) => b.createdAt - a.createdAt);
+    await save();
+    projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
+  }
+  async function applyTemplate(t) {
+    await setProject(makeProject(t));
+    notify('模板已创建，原项目已保存');
+  }
+  async function snapshot(label) {
+    const s = {
+      id: id(),
+      projectId: project.value.id,
+      name:
+        label ||
+        '设计快照 ' +
+          new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }),
+      createdAt: Date.now(),
+      project: raw(),
+    };
+    await storePut('snapshots', s);
+    snapshots.value.unshift(s);
+    notify('快照已保存到本机');
+    return s;
+  }
+  async function restoreSnapshot(s) {
+    project.value = validateProject(s.project);
+    selectedIds.value = [];
+    record();
+    await refreshAssets();
+    notify('已恢复快照，可撤销');
+  }
+  async function addAssets(files) {
+    const added = [];
+    for (const file of files) {
+      const a = await uploadAsset(file);
+      libraryAssets.value.unshift(a);
+      added.push(a);
+      const { blob, ...meta } = a;
+      project.value.assets.push(meta);
+    }
+    await refreshAssets();
+    record();
+    notify('素材已加入本机素材库');
+    return added;
+  }
+  async function includeAsset(asset) {
+    if (!project.value.assets.some((a) => a.id === asset.id)) {
+      const { blob, ...meta } = asset;
+      project.value.assets.push(meta);
+      await refreshAssets();
+    }
+  }
+  function useAsset(asset) {
+    if (!project.value.assets.some((a) => a.id === asset.id)) {
+      const { blob, ...meta } = asset;
+      project.value.assets.push(meta);
+      refreshAssets();
+    }
+    const node = add(
+      asset.type === 'model'
+        ? 'model'
+        : asset.type === 'video'
+          ? 'video'
+          : asset.type === 'svg'
+            ? 'svg'
+            : 'image'
+    );
+    node.props.assetId = asset.id;
+    node.name = asset.name;
+    record();
+  }
+  async function deleteAsset(a) {
+    if (
+      project.value.nodes.some(
+        (n) => n.props.assetId === a.id || n.props.sceneObjects?.some((o) => o.assetId === a.id)
+      ) ||
+      project.value.background.assetId === a.id
+    ) {
+      notify('素材正在当前大屏中使用，请先解除引用');
+      return;
+    }
+    await storeDelete('assets', a.id);
+    libraryAssets.value = libraryAssets.value.filter((v) => v.id !== a.id);
+    project.value.assets = project.value.assets.filter((v) => v.id !== a.id);
+    await refreshAssets();
+    record();
+  }
+  onBeforeUnmount(() => {
+    disposed = true;
+    clearTimeout(saveTimer);
+    clearTimeout(toastTimer);
+    Object.values(assetUrls.value).forEach(URL.revokeObjectURL);
+  });
+  hydrate();
+  return {
+    project,
+    revision,
+    commitAgentDraft,
+    selectedIds,
+    selected,
+    selection,
+    selectionBounds,
+    ready,
+    playing,
+    preview,
+    assetUrls,
+    libraryAssets,
+    projects,
+    snapshots,
+    saveStatus,
+    toast,
+    notify,
+    record,
+    beginTransaction,
+    commitTransaction,
+    cancelTransaction,
+    inTransaction: computed(() => (historyVersion.value, historyManager.inTransaction())),
+    undo,
+    redo,
+    canUndo: computed(() => (historyVersion.value, historyManager.canUndo())),
+    canRedo: computed(() => (historyVersion.value, historyManager.canRedo())),
+    historySize: computed(() => (historyVersion.value, historyManager.size())),
+    historyBytes: computed(() => (historyVersion.value, historyManager.totalBytes())),
+    historyLabel: computed(() => (historyVersion.value, historyManager.currentLabel())),
+    select,
+    add,
+    remove,
+    duplicate,
+    group,
+    ungroup,
+    reorder,
+    align,
+    distribute,
+    applyTemplate,
+    setProject,
+    snapshot,
+    restoreSnapshot,
+    addAssets,
+    includeAsset,
+    useAsset,
+    deleteAsset,
+    save,
+    raw,
+  };
+}
