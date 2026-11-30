@@ -27,7 +27,7 @@ import {
   Copy,
   Download,
 } from 'lucide-vue-next';
-import { isStaticHosting } from '../../paths.js';
+import { isStaticHosting, isBackendEnabled } from '../../paths.js';
 import { providers, providerById, DEFAULT_MODEL } from '../agent/providers.js';
 import { runDesignAgent, agentRequest, inspectRuntime, waitForCode } from '../agent/runtime.js';
 import { agentTools } from '../agent/contracts.js';
@@ -179,7 +179,11 @@ function sizeInput(e) {
   el.style.height = Math.min(150, Math.max(54, el.scrollHeight)) + 'px';
 }
 async function loadSettings() {
-  if (isStaticHosting) return;
+  if (isStaticHosting || !isBackendEnabled) {
+    settings.value = null;
+    settingsError.value = '';
+    return;
+  }
   loadingSettings.value = true;
   settingsError.value = '';
   try {
@@ -209,7 +213,7 @@ async function selectProfile() {
     '';
   models.value = [];
   connection.value = null;
-  if (!isStaticHosting && profileId.value)
+  if (isBackendEnabled && !isStaticHosting && profileId.value)
     try {
       await agentRequest('settings', { activeProfile: profileId.value });
     } catch (e) {
@@ -369,6 +373,12 @@ async function run(options = {}) {
   if (busy.value || applying.value || loadingSettings.value || !text) return;
   if (isStaticHosting) {
     await bridge();
+    return;
+  }
+  if (!isBackendEnabled) {
+    tab.value = 'settings';
+    notice.value =
+      '纯前端本地模式下暂不可调用服务端 AI 智能体，请在 .env.local 启用独立后端后使用。';
     return;
   }
   if (!profileId.value || !model.value) {
@@ -868,6 +878,14 @@ onBeforeUnmount(() => {
           <button class="aa-primary" :disabled="bridging" @click="bridge">
             {{ bridging ? '正在传递项目…' : '携带项目打开智能创作' }}<ArrowUpRight :size="13" />
           </button>
+        </div>
+        <div v-else-if="!isBackendEnabled" class="aa-service-note">
+          <ShieldCheck :size="19" /><strong>纯前端本地独立模式</strong>
+          <p>
+            大模型 API Key 校验、AES 加密存储与流式工具执行依赖独立后端
+            <code>big-screen-astra-pro-server</code>。如需使用智能创作，请启动后端并在前端
+            <code>.env.local</code> 中设置 <code>VITE_ENABLE_BACKEND=true</code>。
+          </p>
         </div>
         <div v-else-if="settings?.signInRequired" class="aa-service-note">
           <KeyRound :size="19" /><strong>登录后连接你的模型</strong>

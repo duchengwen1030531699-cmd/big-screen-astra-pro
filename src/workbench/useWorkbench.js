@@ -313,6 +313,26 @@ export function useWorkbench() {
     }
     record();
   }
+
+  /**
+   * 通过拖拽方式将图层 `sourceId` 调整到 `targetId` 的层级位置。
+   * 注意：图层列表呈逆序显示（上方为更高层级），底层 `project.nodes` 末尾为最顶层。
+   * @param {string} sourceId 被拖动的组件 ID
+   * @param {string} targetId 目标位置的组件 ID
+   * @returns {void}
+   */
+  function moveLayer(sourceId, targetId) {
+    if (!sourceId || !targetId || sourceId === targetId) return;
+    const nodes = [...project.value.nodes];
+    const fromIndex = nodes.findIndex((n) => n.id === sourceId);
+    const toIndex = nodes.findIndex((n) => n.id === targetId);
+    if (fromIndex < 0 || toIndex < 0) return;
+    const [moved] = nodes.splice(fromIndex, 1);
+    nodes.splice(toIndex, 0, moved);
+    project.value.nodes = nodes;
+    record('调整图层顺序');
+  }
+
   function align(mode) {
     alignNodes(
       selected.value.filter((n) => !n.locked),
@@ -371,12 +391,63 @@ export function useWorkbench() {
     await setProject(makeProject(t));
     notify('模板已创建，原项目已保存');
   }
+  /**
+   * 复制指定本地项目为新副本并立即切换到该副本。
+   * @param {AstraProject} targetProject 要复制的项目对象
+   * @returns {Promise<void>}
+   */
+  async function duplicateProject(targetProject) {
+    const cloned = validateProject(JSON.parse(JSON.stringify(targetProject)));
+    cloned.id = id();
+    cloned.name = String((cloned.name || '未命名大屏') + ' 副本').slice(0, 80);
+    cloned.updatedAt = Date.now();
+    await storePut('projects', cloned);
+    await setProject(cloned);
+    notify('已复制项目「' + cloned.name + '」');
+  }
+
+  /**
+   * 从本机 IndexedDB 中删除指定项目及其关联快照；若删除的是当前活动项目，自动切换至下一个项目或空白项目。
+   * @param {string} targetId 待删除的项目 ID
+   * @returns {Promise<void>}
+   */
+  async function deleteProject(targetId) {
+    if (!targetId) return;
+    await storeDelete('projects', targetId);
+    const allSnapshots = await storeAll('snapshots');
+    for (const s of allSnapshots) {
+      if (s.projectId === targetId) {
+        await storeDelete('snapshots', s.id);
+      }
+    }
+    const remaining = (await storeAll('projects'))
+      .filter((p) => p.id !== targetId)
+      .sort((a, b) => b.updatedAt - a.updatedAt);
+    if (project.value.id === targetId) {
+      const next = validateProject(remaining.length ? remaining[0] : makeProject('blank'));
+      project.value = next;
+      selectedIds.value = [];
+      historyManager.reset(project.value, '切换项目');
+      historyVersion.value += 1;
+      await refreshAssets();
+      snapshots.value = (await storeAll('snapshots'))
+        .filter((s) => s.projectId === project.value.id)
+        .sort((a, b) => b.createdAt - a.createdAt);
+      await save();
+      projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
+    } else {
+      projects.value = remaining;
+    }
+    notify('已删除本地项目');
+  }
+
   async function snapshot(label) {
+    const cleanLabel = typeof label === 'string' ? label.trim().slice(0, 60) : '';
     const s = {
       id: id(),
       projectId: project.value.id,
       name:
-        label ||
+        cleanLabel ||
         '设计快照 ' +
           new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }),
       createdAt: Date.now(),
@@ -387,6 +458,69 @@ export function useWorkbench() {
     notify('快照已保存到本机');
     return s;
   }
+
+  /**
+   * 重命名指定本地设计快照并持久化到 IndexedDB。
+   * @param {string} snapshotId 快照 ID
+   * @param {string} nextName 新名称
+   * @returns {Promise<void>}
+   */
+  async function renameSnapshot(snapshotId, nextName) {
+    const cleanName = String(nextName || '')
+      .trim()
+      .slice(0, 60);
+    if (!cleanName) {
+      notify('快照名称不能为空');
+      return;
+    }
+    const target = snapshots.value.find((s) => s.id === snapshotId);
+    if (!target) return;
+    const updated = { ...JSON.parse(JSON.stringify(toRaw(target))), name: cleanName };
+    await storePut('snapshots', updated);
+    target.name = cleanName;
+    notify('快照已重命名');
+  }
+
+  /**
+   * 删除指定本地设计快照。
+   * @param {string} snapshotId 快照 ID
+   * @returns {Promise<void>}
+   */
+  async function deleteSnapshot(snapshotId) {
+    await storeDelete('snapshots', snapshotId);
+    snapshots.value = snapshots.value.filter((s) => s.id !== snapshotId);
+    notify('快照已删除');
+  }
+
+  /**
+   * 将素材库中的图片或 SVG 设为当前大屏背景（保留完整的 Undo 历史栈，不清空撤销记录）。
+   * @param {any} asset 素材对象
+   * @returns {Promise<void>}
+   */
+  async function setBackgroundAsset(asset) {
+    if (!asset?.id) return;
+    if (!project.value.assets.some((a) => a.id === asset.id)) {
+      const { blob, ...meta } = asset;
+      project.value.assets.push(meta);
+    }
+    project.value.background.assetId = asset.id;
+    await refreshAssets();
+    record('设置画布背景');
+    notify('已设为画布背景，支持撤销');
+  }
+
+  /**
+   * 清除当前大屏的背景图片引用。
+   * @returns {void}
+   */
+  function clearBackgroundImage() {
+    if (!project.value.background.assetId && !project.value.background.image) return;
+    project.value.background.assetId = '';
+    project.value.background.image = '';
+    record('清除画布背景');
+    notify('已清除画布背景图');
+  }
+
   async function restoreSnapshot(s) {
     project.value = validateProject(s.project);
     selectedIds.value = [];
@@ -494,11 +628,18 @@ export function useWorkbench() {
     group,
     ungroup,
     reorder,
+    moveLayer,
     align,
     distribute,
     applyTemplate,
     setProject,
+    duplicateProject,
+    deleteProject,
     snapshot,
+    renameSnapshot,
+    deleteSnapshot,
+    setBackgroundAsset,
+    clearBackgroundImage,
     restoreSnapshot,
     addAssets,
     includeAsset,

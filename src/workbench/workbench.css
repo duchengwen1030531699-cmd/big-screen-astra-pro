@@ -3539,7 +3539,7 @@ details.aw-inspector-section[open] > summary:after {
 }
 .aw-document-bar > div:first-child {
   flex: 1;
-  overflow: hidden;
+  overflow: visible;
 }
 .aw-document-bar > div:last-child {
   flex-shrink: 0;
@@ -3548,6 +3548,8 @@ details.aw-inspector-section[open] > summary:after {
 .aw-document-bar input {
   width: 100%;
   max-width: 194px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .aw-library-heading > button + button {
   margin-left: 0;
@@ -3661,4 +3663,279 @@ details.aw-inspector-section[open] > summary:after {
   .aw-document-bar > div:first-child > svg {
     display: none;
   }
+}
+
+/* ====== M2 补全：旋转手柄、右键菜单、文档下拉与管理操作 ====== */
+.aw-rotate-handle {
+  position: absolute;
+  left: 50%;
+  top: calc(-22px * var(--handle-scale));
+  width: calc(9px * var(--handle-scale));
+  height: calc(9px * var(--handle-scale));
+  border-radius: 999px;
+  border: calc(1.5px * var(--handle-scale)) solid #5fba9a !important;
+  background: #fff !important;
+  padding: 0 !important;
+  pointer-events: auto;
+  cursor: grab;
+  transform: translate(-50%, -50%);
+}
+.aw-rotate-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: calc(1px * var(--handle-scale));
+  height: calc(13px * var(--handle-scale));
+  background: #5fba9a;
+  transform: translateX(-50%);
+}
+.aw-rotate-handle:active {
+  cursor: grabbing;
+  background: #5fba9a !important;
+}
+
+.aw-doc-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.aw-document-bar .aw-document-tag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #466156;
+  background: #eff5f2;
+  border: 1px solid #d9e5df;
+  cursor: pointer;
+}
+.aw-document-bar .aw-document-tag-btn:hover {
+  background: #e2eee8;
+  color: #1c342b;
+}
+.aw-doc-wrap .aw-popup-menu {
+  left: 0;
+  right: auto;
+  top: calc(100% + 6px);
+}
+.aw-document-bar .aw-popup-menu > button,
+.aw-document-bar .aw-popup-menu > a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  gap: 10px;
+  padding: 9px 10px !important;
+  font-size: 11px;
+  color: #5b6d64;
+  text-align: left;
+  white-space: nowrap;
+}
+.aw-edit-toolbar .aw-popup-menu.align-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.aw-edit-toolbar .aw-popup-menu.align-menu > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5px 8px;
+  border-bottom: 1px solid #edf1ee;
+  margin-bottom: 4px;
+}
+.aw-edit-toolbar .aw-popup-menu.align-menu > div > button {
+  width: 30px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.aw-edit-toolbar .aw-popup-menu.align-menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  gap: 8px;
+  padding: 8px 10px !important;
+  font-size: 11px;
+  color: #5b6d64;
+  text-align: left;
+  white-space: nowrap;
+}
+.aw-edit-toolbar .aw-popup-menu.align-menu > button:hover:not(:disabled) {
+  background: #f2f7f3;
+  color: #2f6c58;
+}
+
+.aw-layer-row.is-drag-over {
+  outline: 1px dashed #3ea887;
+  background: #eaf7f2;
+}
+.aw-layer-rename-input {
+  width: 100%;
+  padding: 2px 6px;
+  border: 1px solid #3ea887;
+  border-radius: 4px;
+  font-size: 12px;
+  background: #fff;
+  color: #16241d;
+}
+
+.aw-project-row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.aw-project-row-wrap > button:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.aw-item-actions {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.aw-item-actions button,
+.aw-snapshot-actions button {
+  padding: 4px 5px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #6a7d75;
+  cursor: pointer;
+}
+.aw-item-actions button:hover,
+.aw-snapshot-actions button:hover {
+  background: #edf3f0;
+  color: #1b2d26;
+}
+.aw-item-actions button.danger:hover,
+.aw-snapshot-actions button.danger:hover {
+  background: #feeceb;
+  color: #b93829;
+}
+
+.aw-snapshot-create {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aw-snapshot-input {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1px solid #d6e1dc;
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff;
+  color: #1a2822;
+}
+.aw-snapshot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.aw-var-row {
+  display: grid;
+  grid-template-columns: 84px 1fr 24px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.aw-var-key {
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  color: #2f6c58;
+  background: #ecf5f1;
+  padding: 4px 6px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw-var-row input,
+.aw-var-add input {
+  min-width: 0;
+  padding: 4px 7px;
+  border: 1px solid #d6e1dc;
+  border-radius: 5px;
+  font-size: 12px;
+  background: #fff;
+  color: #1a2822;
+}
+.aw-var-row button {
+  padding: 4px;
+  border-radius: 4px;
+  background: transparent;
+  color: #778881;
+  cursor: pointer;
+}
+.aw-var-row button:hover {
+  color: #b93829;
+  background: #feeceb;
+}
+.aw-var-add {
+  display: grid;
+  grid-template-columns: 1fr 1fr 28px;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.aw-context-menu {
+  position: fixed;
+  z-index: 1200;
+  min-width: 168px;
+  padding: 5px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid #d8e2de;
+  box-shadow: 0 12px 32px #10241b24;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.aw-context-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: #1a2a23;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.aw-context-menu button:hover:not(:disabled) {
+  background: #eef6f3;
+  color: #145e47;
+}
+.aw-context-menu button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.aw-context-menu button.danger:hover:not(:disabled) {
+  background: #fef0ee;
+  color: #b93829;
+}
+.aw-context-menu i {
+  height: 1px;
+  background: #e5ece9;
+  margin: 3px 4px;
 }

@@ -671,9 +671,22 @@ onBeforeUnmount(() => {
               <span>平均响应</span><strong>3.2<small>min</small></strong>
             </div>
           </div>
-          <div class="safety-note">
+          <button
+            type="button"
+            class="safety-note"
+            @click="
+              modal = {
+                landmark: true,
+                name: '公共安全运行总览',
+                location: '上海市应急联动指挥中心',
+                detail:
+                  '城市已连续安全运行 365 天，今日处置事件 128 起，事件办结率 99.3%，平均响应 3.2 分钟，全市安全态势平稳可控。',
+                status: '运行正常',
+              }
+            "
+          >
             <ShieldCheck :size="13" />全市安全态势平稳可控<ChevronRight :size="13" />
-          </div>
+          </button>
         </section>
       </aside>
     </main>

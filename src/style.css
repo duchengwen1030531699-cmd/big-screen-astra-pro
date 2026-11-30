@@ -1488,14 +1488,22 @@ button .lucide {
   margin-left: 4px;
 }
 .safety-note {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #173949;
   display: flex;
   align-items: center;
   gap: 6px;
   margin-top: 13px;
-  padding-top: 9px;
-  border-top: 1px solid #173949;
+  padding: 9px 0 0;
   font-size: 9px;
   color: #6496a6;
+  text-align: left;
+  cursor: pointer;
+}
+.safety-note:hover {
+  color: #9ed7e6;
 }
 .safety-note > .lucide:last-child {
   margin-left: auto;

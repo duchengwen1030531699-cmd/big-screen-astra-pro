@@ -36,6 +36,54 @@ export function interpolate(value, variables) {
     encodeURIComponent(String(variables[key] ?? ''))
   );
 }
+
+/**
+ * 校验并测试 WebSocket 实时数据源连通性（在握手成功后立即关闭测试连接）。
+ * @param {string} url 经变量插值后的 WebSocket 地址
+ * @param {number} [timeoutMs=4000] 连接超时时间（毫秒）
+ * @returns {Promise<{ ok: boolean, message: string }>}
+ */
+export function testWebSocket(url, timeoutMs = 4000) {
+  if (!/^wss?:\/\//i.test(String(url || ''))) {
+    return Promise.reject(Error('请输入有效的 ws:// 或 wss:// 地址'));
+  }
+  if (typeof WebSocket === 'undefined') {
+    return Promise.reject(Error('当前运行环境不支持 WebSocket'));
+  }
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    let socket;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      try {
+        socket?.close();
+      } catch {}
+      reject(Error('WebSocket 连接超时'));
+    }, timeoutMs);
+    const finish = (fn, arg) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        socket?.close();
+      } catch {}
+      fn(arg);
+    };
+    try {
+      socket = new WebSocket(url);
+      socket.onopen = () => finish(resolve, { ok: true, message: 'WebSocket 握手成功' });
+      socket.onerror = () => finish(reject, Error('WebSocket 连接失败，请检查地址与服务端状态'));
+      socket.onclose = (ev) => {
+        if (!settled && ev && ev.code !== 1000) {
+          finish(reject, Error(`WebSocket 连接已关闭（${ev.code}）`));
+        }
+      };
+    } catch (e) {
+      finish(reject, e instanceof Error ? e : Error(String(e)));
+    }
+  });
+}
 export async function fetchRows(node, variables = {}, signal, publicSlug) {
   const d = node.data;
   let response;
@@ -244,14 +292,23 @@ export function useDataRuntime(project, playing, options = {}) {
   document.addEventListener('visibilitychange', visibility);
   function handle(node, on, row = {}) {
     for (const e of node.events.filter((e) => e.on === on)) {
-      const targets =
-        e.target === '*'
-          ? project.value.nodes
-          : project.value.nodes.filter((n) => n.id === e.target);
       const value =
         typeof e.value === 'string' && e.value.startsWith('$')
           ? pickPath(row, e.value.slice(1))
           : e.value;
+      // 「打开链接」只打开一次外部标签页，避免目标组件为 `*` 时循环触发多次弹窗
+      if (e.action === 'link') {
+        try {
+          const url = new URL(String(value || e.url || ''), location.origin);
+          if (['http:', 'https:'].includes(url.protocol))
+            window.open(url.href, '_blank', 'noopener,noreferrer');
+        } catch {}
+        continue;
+      }
+      const targets =
+        e.target === '*'
+          ? project.value.nodes
+          : project.value.nodes.filter((n) => n.id === e.target);
       for (const target of targets) {
         if (e.action === 'filter') {
           filters[target.id] = { key: e.key || 'name', value };
@@ -263,13 +320,6 @@ export function useDataRuntime(project, playing, options = {}) {
           const children = pickPath(row, e.key || 'children');
           if (Array.isArray(children))
             drill[target.id] = { rows: normalizeRows(children), name: row.name || '下钻数据' };
-        }
-        if (e.action === 'link') {
-          try {
-            const url = new URL(String(value || e.url || ''), location.origin);
-            if (['http:', 'https:'].includes(url.protocol))
-              window.open(url.href, '_blank', 'noopener,noreferrer');
-          } catch {}
         }
       }
     }

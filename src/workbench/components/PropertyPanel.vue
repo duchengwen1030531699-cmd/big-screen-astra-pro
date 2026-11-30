@@ -1,6 +1,6 @@
 <script setup>
 import { loadRegions, provinceNames } from '../scene/geography.js';
-import { sitePath, apiUrl } from '../../paths.js';
+import { sitePath, apiUrl, isBackendEnabled } from '../../paths.js';
 
 import { ref, watch, computed } from 'vue';
 import {
@@ -25,8 +25,13 @@ import {
 import Control from './Control.vue';
 import { themes, borderStyles, backgroundStyles, chartTypes, id } from '../catalog.js';
 import HeaderSettings from './HeaderSettings.vue';
-import { fetchRows } from '../runtime/data.js';
-const props = defineProps({ project: Object, node: Object, count: Number });
+import { fetchRows, interpolate, testWebSocket } from '../runtime/data.js';
+const props = defineProps({
+  project: Object,
+  node: Object,
+  count: Number,
+  selected: { type: Array, default: () => [] },
+});
 const emit = defineEmits([
   'record',
   'notify',
@@ -35,6 +40,7 @@ const emit = defineEmits([
   'scene-edit',
   'header-edit',
   'code-edit',
+  'clear-bg',
 ]);
 const tab = ref('style'),
   jsonDraft = ref(''),
@@ -42,7 +48,79 @@ const tab = ref('style'),
   testing = ref(false),
   syncing = ref(false),
   testResult = ref(null),
-  poiDraft = ref('');
+  poiDraft = ref(''),
+  newVarKey = ref(''),
+  newVarVal = ref(''),
+  batchBorder = ref(''),
+  batchOpacity = ref(1),
+  batchBgOpacity = ref(65),
+  batchRadius = ref(10),
+  batchFontSize = ref(14),
+  batchColor = ref(''),
+  batchAccent = ref(''),
+  batchWidth = ref(400),
+  batchHeight = ref(300);
+
+watch(
+  () => props.selected?.map((n) => n.id).join(','),
+  () => {
+    const first = props.selected?.[0];
+    if (!first) return;
+    batchBorder.value = first.style?.border ?? 'glass';
+    batchOpacity.value = first.style?.opacity ?? 1;
+    batchBgOpacity.value = first.style?.bgOpacity ?? 65;
+    batchRadius.value = first.style?.radius ?? 10;
+    batchFontSize.value = first.style?.fontSize ?? 14;
+    batchColor.value = first.style?.color || '';
+    batchAccent.value = first.style?.accent || '';
+    batchWidth.value = Math.round(first.w || 400);
+    batchHeight.value = Math.round(first.h || 300);
+  },
+  { immediate: true }
+);
+
+/** 批量修改当前多选（且未锁定）组件的样式属性 */
+function applyBatchStyle(key, value) {
+  const targets = (props.selected || []).filter((n) => !n.locked);
+  if (!targets.length) return;
+  for (const item of targets) {
+    item.style[key] = value;
+  }
+  emit('record');
+}
+
+/** 批量统一多选组件的宽度或高度 */
+function applyBatchSize(key, value) {
+  const size = Math.max(20, Math.round(Number(value) || 0));
+  const targets = (props.selected || []).filter((n) => !n.locked);
+  if (!targets.length) return;
+  for (const item of targets) {
+    item[key] = size;
+  }
+  emit('record');
+}
+
+/** 新增全局变量（用于数据源 URL/参数中的 `{{变量名}}` 插值） */
+function addVariable() {
+  const key = newVarKey.value.trim();
+  if (!/^[a-zA-Z0-9_-]+$/.test(key)) {
+    emit('notify', '变量名仅支持字母、数字、下划线或短横线');
+    return;
+  }
+  props.project.variables ||= {};
+  props.project.variables[key] = newVarVal.value;
+  newVarKey.value = '';
+  newVarVal.value = '';
+  emit('record');
+  emit('notify', `已添加变量 {{${key}}}`);
+}
+
+/** 删除指定全局变量 */
+function removeVariable(key) {
+  if (!props.project.variables) return;
+  delete props.project.variables[key];
+  emit('record');
+}
 const geoChoices = ref([{ id: 'all', name: '全国行政区' }]),
   geoError = ref('');
 const geoRegionValue = computed(
@@ -96,6 +174,19 @@ watch(
 );
 function demoSource() {
   const d = props.node.data;
+  if (!isBackendEnabled) {
+    if (d.kind === 'websocket') {
+      emit('notify', '纯前端本地模式下示例 WebSocket 不可用，请填写外部 ws:// 地址或启用后端');
+      return;
+    }
+    d.url = location.origin + sitePath('/assets/scene/sources.json');
+    d.path = '';
+    d.headers = '{}';
+    d.method = 'GET';
+    emit('record');
+    emit('notify', '已填入本地静态 JSON 示例地址');
+    return;
+  }
   d.url =
     location.origin.replace(/^http/, d.kind === 'websocket' ? 'ws' : 'http') +
     (d.kind === 'websocket' ? '/api/examples/ws' : '/api/examples/metrics');
@@ -122,6 +213,12 @@ async function test() {
   testing.value = true;
   testResult.value = null;
   try {
+    if (props.node.data.kind === 'websocket') {
+      const targetUrl = interpolate(props.node.data.url, props.project.variables);
+      const res = await testWebSocket(targetUrl);
+      testResult.value = { ok: true, message: res.message };
+      return;
+    }
     const data = await fetchRows(
       props.node,
       { ...props.project.variables, projectId: props.project.id },
@@ -1075,7 +1172,11 @@ function resetMatrix() {
               <p v-if="jsonError" class="aw-form-error">{{ jsonError }}</p>
               <button class="aw-primary wide" @click="applyJson">应用数据</button></template
             ><template v-else-if="node.data.kind === 'sql'"
-              ><p class="aw-field-note">
+              ><p v-if="!isBackendEnabled" class="aw-form-error">
+                SQL 数据查询与写入功能依赖独立后端（请在 .env.local 启用 VITE_ENABLE_BACKEND=true
+                并启动 big-screen-astra-pro-server）。
+              </p>
+              <p class="aw-field-note">
                 通过服务端安全查询你自己的 screen_metrics 数据表，支持
                 SELECT、筛选、聚合与排序。外部数据库可经 HTTP SQL 网关接入。
               </p>
@@ -1092,8 +1193,18 @@ function resetMatrix() {
                 label="查询参数 JSON"
                 type="text"
                 @commit="emit('record')"
-              /><button class="aw-secondary wide" :disabled="syncing" @click="syncSql">
-                {{ syncing ? '正在写入 SQL 数据…' : '将当前静态数据写入 SQL 表' }}
+              /><button
+                class="aw-secondary wide"
+                :disabled="syncing || !isBackendEnabled"
+                @click="syncSql"
+              >
+                {{
+                  !isBackendEnabled
+                    ? '未连接后端（仅云端/联调模式可用）'
+                    : syncing
+                      ? '正在写入 SQL 数据…'
+                      : '将当前静态数据写入 SQL 表'
+                }}
               </button></template
             ><template v-else
               ><Control
@@ -1137,13 +1248,14 @@ function resetMatrix() {
                 :max="86400"
                 unit="s"
                 @commit="emit('record')"
-              /><button
-                v-if="node.data.kind !== 'websocket'"
-                class="aw-primary wide"
-                :disabled="testing || syncing"
-                @click="test"
-              >
-                <Play :size="13" />{{ testing ? '正在测试…' : '测试连接' }}
+              /><button class="aw-primary wide" :disabled="testing || syncing" @click="test">
+                <Play :size="13" />{{
+                  testing
+                    ? '正在测试…'
+                    : node.data.kind === 'websocket'
+                      ? '测试 WebSocket 握手'
+                      : '测试连接'
+                }}
               </button>
               <div v-if="testResult" class="aw-test-result" :class="{ error: !testResult.ok }">
                 <component :is="testResult.ok ? CheckCircle2 : AlertCircle" :size="13" />{{
@@ -1219,6 +1331,7 @@ function resetMatrix() {
                 ]"
                 @commit="emit('record')"
               /><Control
+                v-if="event.action !== 'link'"
                 v-model="event.target"
                 label="目标组件"
                 type="select"
@@ -1253,9 +1366,87 @@ function resetMatrix() {
         <span>{{ count > 1 ? 'MULTIPLE SELECTION' : 'CANVAS SETTINGS' }}</span>
         <h2>{{ count > 1 ? '已选择 ' + count + ' 个组件' : '让画面，自成一格。' }}</h2>
         <p>
-          {{ count > 1 ? '使用上方工具对齐、排列或组合。' : '从主题开始，每一处细节都可调整。' }}
+          {{
+            count > 1
+              ? '支持批量统一外观与尺寸，或使用工具栏对齐排列。'
+              : '从主题开始，每一处细节都可调整。'
+          }}
         </p>
       </div>
+      <section v-if="count > 1 && selected.length > 1" class="aw-inspector-section">
+        <h3>
+          批量样式与尺寸 <span>BATCH · {{ selected.length }}</span>
+        </h3>
+        <Control
+          v-model="batchBorder"
+          label="统一边框"
+          type="select"
+          :options="borderStyles"
+          @update:model-value="applyBatchStyle('border', $event)"
+        />
+        <div class="aw-control-grid">
+          <Control
+            v-model="batchWidth"
+            label="统一宽度"
+            :min="20"
+            :max="project.width * 3"
+            @commit="applyBatchSize('w', batchWidth)"
+          /><Control
+            v-model="batchHeight"
+            label="统一高度"
+            :min="20"
+            :max="project.height * 3"
+            @commit="applyBatchSize('h', batchHeight)"
+          />
+        </div>
+        <Control
+          v-model="batchOpacity"
+          label="不透明度"
+          type="range"
+          :min="0"
+          :max="1"
+          :step="0.05"
+          @commit="applyBatchStyle('opacity', batchOpacity)"
+        /><Control
+          v-model="batchBgOpacity"
+          label="背景浓度"
+          type="range"
+          :min="0"
+          :max="100"
+          unit="%"
+          @commit="applyBatchStyle('bgOpacity', batchBgOpacity)"
+        /><Control
+          v-model="batchRadius"
+          label="圆角"
+          type="range"
+          :min="0"
+          :max="80"
+          unit="px"
+          @commit="applyBatchStyle('radius', batchRadius)"
+        /><Control
+          v-model="batchFontSize"
+          label="文字字号"
+          :min="8"
+          :max="160"
+          unit="px"
+          @commit="applyBatchStyle('fontSize', batchFontSize)"
+        />
+        <div class="aw-control-grid">
+          <Control
+            :model-value="batchColor || themes.find((t) => t.id === project.theme)?.text"
+            label="统一文字色"
+            type="color"
+            @update:model-value="batchColor = $event"
+            @commit="applyBatchStyle('color', batchColor)"
+          /><Control
+            :model-value="batchAccent || themes.find((t) => t.id === project.theme)?.accent"
+            label="统一强调色"
+            type="color"
+            @update:model-value="batchAccent = $event"
+            @commit="applyBatchStyle('accent', batchAccent)"
+          />
+        </div>
+      </section>
       <section class="aw-inspector-section">
         <h3>画布尺寸 <span>PX</span></h3>
         <div class="aw-control-grid">
@@ -1367,6 +1558,38 @@ function resetMatrix() {
           type="text"
           @commit="emit('record')"
         /><button class="aw-secondary wide" @click="emit('assets')">打开素材库</button>
+        <button
+          v-if="project.background.assetId || project.background.image"
+          class="aw-secondary wide"
+          @click="emit('clear-bg')"
+        >
+          清除背景图
+        </button>
+      </section>
+      <section class="aw-inspector-section">
+        <h3>全局变量 <span>VARIABLES</span></h3>
+        <p class="aw-field-note">
+          供动态接口使用，如 &#123;&#123;region&#125;&#125;、&#123;&#123;period&#125;&#125;。
+        </p>
+        <div v-for="key in Object.keys(project.variables || {})" :key="key" class="aw-var-row">
+          <span class="aw-var-key" :title="key">{{ key }}</span>
+          <input
+            v-model="project.variables[key]"
+            :aria-label="'变量值 ' + key"
+            maxlength="120"
+            @change="emit('record')"
+          />
+          <button :aria-label="'删除变量 ' + key" @click="removeVariable(key)">
+            <Trash2 :size="12" />
+          </button>
+        </div>
+        <div class="aw-var-add">
+          <input v-model="newVarKey" aria-label="新增变量名" placeholder="变量名 (如 region)" />
+          <input v-model="newVarVal" aria-label="新增变量值" placeholder="默认值 (如 shanghai)" />
+          <button class="aw-secondary" aria-label="添加变量" @click="addVariable">
+            <Plus :size="13" />
+          </button>
+        </div>
       </section>
       <section class="aw-inspector-section">
         <h3>画面滤镜 <span>CINEMATIC</span></h3>

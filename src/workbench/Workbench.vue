@@ -46,8 +46,11 @@ import {
   AlignStartVertical,
   AlignEndVertical,
   AlignVerticalJustifyCenter,
+  ArrowUp,
+  ArrowDown,
   ArrowUpToLine,
   ArrowDownToLine,
+  Pencil,
   Copy,
   Trash2,
   Lock,
@@ -346,6 +349,15 @@ const nav = ref(
   modal = ref(null),
   showAlign = ref(false),
   showMore = ref(false),
+  showDocMenu = ref(false),
+  contextMenu = ref(null),
+  snapshotName = ref(''),
+  draggingLayerId = ref(''),
+  dragOverLayerId = ref(''),
+  renamingLayerId = ref(''),
+  renamingLayerName = ref(''),
+  renamingSnapshotId = ref(''),
+  renamingSnapshotName = ref(''),
   session = ref(null),
   cloudVersions = ref([]),
   cloudProjects = ref([]),
@@ -356,7 +368,8 @@ const nav = ref(
   publishError = ref(''),
   shortHelp = ref(false);
 let clipboard = null,
-  lastFocus = null;
+  lastFocus = null,
+  nudgeTimer = null;
 const libraryUrls = new Map();
 const navItems = [
   { id: 'components', name: '组件', icon: Blocks },
@@ -372,6 +385,9 @@ const filtered = computed(() =>
       (category.value === '全部' || c.category === category.value) &&
       (c.name + c.description).includes(query.value)
   )
+);
+const dynamicDataCount = computed(
+  () => project.value.nodes.filter((n) => n.data?.kind && n.data.kind !== 'static').length
 );
 const currentTemplate = computed(() => templates.find((t) => t.id === project.value.templateId));
 const currentTheme = computed(() => themeById(project.value.theme));
@@ -513,7 +529,77 @@ async function exportPackage() {
   }
 }
 async function localSnapshot() {
-  await w.snapshot();
+  await w.snapshot(snapshotName.value);
+  snapshotName.value = '';
+}
+function flushNudge() {
+  if (nudgeTimer) {
+    clearTimeout(nudgeTimer);
+    nudgeTimer = null;
+    w.record('微调组件位置');
+  }
+}
+function closePopups() {
+  showAlign.value = false;
+  showMore.value = false;
+  showDocMenu.value = false;
+  contextMenu.value = null;
+}
+function handleGlobalPointerDown(e) {
+  const target = e.target;
+  if (!target?.closest?.('.aw-more-wrap')) showMore.value = false;
+  if (!target?.closest?.('.aw-align-wrap')) showAlign.value = false;
+  if (!target?.closest?.('.aw-doc-wrap')) showDocMenu.value = false;
+  if (!target?.closest?.('.aw-context-menu')) contextMenu.value = null;
+}
+function openContextMenu(payload) {
+  closePopups();
+  const maxX = Math.max(12, window.innerWidth - 190);
+  const maxY = Math.max(12, window.innerHeight - 280);
+  contextMenu.value = {
+    x: Math.min(payload.x, maxX),
+    y: Math.min(payload.y, maxY),
+  };
+}
+async function openStandalonePlayer() {
+  await w.save();
+  window.open(
+    sitePath('/player?local=' + encodeURIComponent(project.value.id)),
+    '_blank',
+    'noopener'
+  );
+}
+function startLayerRename(n) {
+  renamingLayerId.value = n.id;
+  renamingLayerName.value = n.name;
+}
+function commitLayerRename(n) {
+  if (renamingLayerId.value !== n.id) return;
+  const next = renamingLayerName.value.trim().slice(0, 60);
+  renamingLayerId.value = '';
+  if (next && next !== n.name) {
+    n.name = next;
+    w.record('重命名组件');
+  }
+}
+function onLayerDrop(targetNode) {
+  if (draggingLayerId.value && draggingLayerId.value !== targetNode.id) {
+    w.moveLayer(draggingLayerId.value, targetNode.id);
+  }
+  draggingLayerId.value = '';
+  dragOverLayerId.value = '';
+}
+function startSnapshotRename(s) {
+  renamingSnapshotId.value = s.id;
+  renamingSnapshotName.value = s.name;
+}
+async function commitSnapshotRename(s) {
+  if (renamingSnapshotId.value !== s.id) return;
+  const next = renamingSnapshotName.value.trim();
+  renamingSnapshotId.value = '';
+  if (next && next !== s.name) {
+    await w.renameSnapshot(s.id, next);
+  }
 }
 async function cloudSnapshot() {
   if (!cloudReady.value) {
@@ -617,8 +703,9 @@ function keydown(e) {
   }
   if (e.key === 'Escape') {
     modal.value = null;
-    showAlign.value = false;
-    showMore.value = false;
+    closePopups();
+    renamingLayerId.value = '';
+    renamingSnapshotId.value = '';
     return;
   }
   if (modal.value) {
@@ -644,7 +731,12 @@ function keydown(e) {
     k = e.key.toLowerCase();
   if (meta && k === 'z') {
     e.preventDefault();
+    flushNudge();
     e.shiftKey ? w.redo() : w.undo();
+  } else if (meta && k === 'y') {
+    e.preventDefault();
+    flushNudge();
+    w.redo();
   } else if (meta && k === 'a') {
     e.preventDefault();
     selectedIds.value = project.value.nodes.filter((n) => !n.locked && n.visible).map((n) => n.id);
@@ -691,7 +783,12 @@ function keydown(e) {
         if (e.key === 'ArrowUp') n.y -= step;
         if (e.key === 'ArrowDown') n.y += step;
       });
-    w.record();
+    // 连续方向键微调防抖合并为一条历史快照，避免按十次生成十条撤销步骤
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(() => {
+      nudgeTimer = null;
+      w.record('微调组件位置');
+    }, 450);
   } else if (k === 'v' && editor.value) editor.value.hand = false;
   else if (k === 'h' && editor.value) editor.value.hand = !editor.value.hand;
   else if (k === '?') modal.value = 'help';
@@ -736,6 +833,7 @@ watch(ready, async (value) => {
 });
 onMounted(() => {
   document.addEventListener('keydown', keydown);
+  window.addEventListener('pointerdown', handleGlobalPointerDown);
   loadSession();
   stopBridge = receiveAgentProject(async (project) => {
     while (!ready.value) await new Promise((r) => setTimeout(r, 40));
@@ -745,8 +843,10 @@ onMounted(() => {
   }, w.notify);
 });
 onBeforeUnmount(() => {
+  clearTimeout(nudgeTimer);
   stopBridge();
   document.removeEventListener('keydown', keydown);
+  window.removeEventListener('pointerdown', handleGlobalPointerDown);
   document.body.style.overflow = '';
   for (const url of libraryUrls.values()) URL.revokeObjectURL(url);
 });
@@ -792,8 +892,12 @@ onBeforeUnmount(() => {
           <Share2 :size="14" />发布大屏</button
         ><button
           class="aw-avatar"
-          :title="session?.user?.name || '登录以同步云端项目'"
-          @click="modal = 'publish'"
+          :title="
+            isBackendEnabled
+              ? session?.user?.name || '登录以同步云端项目'
+              : '本地独立工作空间 · 打开项目管理'
+          "
+          @click="isBackendEnabled ? (modal = 'publish') : openNav('projects')"
         >
           {{ session?.user?.name?.slice(0, 1) || 'A' }}
         </button>
@@ -965,15 +1069,32 @@ onBeforeUnmount(() => {
           <div class="aw-library-footer">切换模板时，当前项目会自动保存。</div></template
         >
         <template v-else-if="nav === 'layers'"
-          ><p class="aw-library-subtitle">上方组件位于更高图层。双击可单选。</p>
+          ><p class="aw-library-subtitle">上方组件位于更高图层；支持拖拽调序，双击重命名。</p>
           <div class="aw-layer-list">
             <div
-              v-for="(n, i) in [...project.nodes].reverse()"
+              v-for="n in [...project.nodes].reverse()"
               :key="n.id"
+              draggable="true"
               class="aw-layer-row"
-              :class="{ active: selectedIds.includes(n.id), hidden: !n.visible }"
+              :class="{
+                active: selectedIds.includes(n.id),
+                hidden: !n.visible,
+                'is-drag-over': dragOverLayerId === n.id && draggingLayerId !== n.id,
+              }"
+              @dragstart="draggingLayerId = n.id"
+              @dragend="
+                draggingLayerId = '';
+                dragOverLayerId = '';
+              "
+              @dragover.prevent="dragOverLayerId = n.id"
+              @dragleave="dragOverLayerId === n.id && (dragOverLayerId = '')"
+              @drop.prevent="onLayerDrop(n)"
             >
-              <button class="aw-layer-select" @click="w.select(n, $event.shiftKey)">
+              <button
+                class="aw-layer-select"
+                @click="w.select(n, $event.shiftKey)"
+                @dblclick.stop="startLayerRename(n)"
+              >
                 <component
                   :is="
                     ['scene', 'globe', 'model', 'map'].includes(n.type)
@@ -986,7 +1107,18 @@ onBeforeUnmount(() => {
                   "
                   :size="14"
                 /><span
-                  ><strong>{{ n.name }}</strong
+                  ><input
+                    v-if="renamingLayerId === n.id"
+                    v-model="renamingLayerName"
+                    class="aw-layer-rename-input"
+                    aria-label="重命名图层"
+                    maxlength="60"
+                    autofocus
+                    @click.stop
+                    @keydown.enter.prevent="commitLayerRename(n)"
+                    @keydown.esc.stop="renamingLayerId = ''"
+                    @blur="commitLayerRename(n)"
+                  /><strong v-else>{{ n.name }}</strong
                   ><small
                     >{{ n.group ? '组合 · ' : '' }}{{ Math.round(n.w) }} ×
                     {{ Math.round(n.h) }}</small
@@ -1005,7 +1137,7 @@ onBeforeUnmount(() => {
               画布还是空的<br />从组件库添加第一个组件吧。
             </div>
           </div>
-          <div class="aw-library-footer">Shift 点击多选 · ⌘G 组合</div></template
+          <div class="aw-library-footer">拖拽调整层级 · 双击改名 · ⌘G 组合</div></template
         >
         <template v-else-if="nav === 'assets'"
           ><p class="aw-library-subtitle">把你的品牌、场景和想象带进来。</p>
@@ -1046,16 +1178,12 @@ onBeforeUnmount(() => {
                 class="aw-asset-bg"
                 v-if="['image', 'svg'].includes(asset.type)"
                 @click="
-                  project.background.assetId = asset.id;
-                  if (!project.assets.some((a) => a.id === asset.id)) {
-                    const { blob, ...meta } = asset;
-                    project.assets.push(meta);
-                  }
-                  w.setProject(w.raw());
-                  w.record();
+                  project.background.assetId === asset.id
+                    ? w.clearBackgroundImage()
+                    : w.setBackgroundAsset(asset)
                 "
               >
-                设为画布背景
+                {{ project.background.assetId === asset.id ? '清除画布背景' : '设为画布背景' }}
               </button>
             </article>
             <button class="aw-model-sample" @click="add('model')">
@@ -1070,20 +1198,34 @@ onBeforeUnmount(() => {
             <Plus :size="15" />新建空白大屏
           </button>
           <div class="aw-project-list">
-            <button
-              v-for="p in projects"
-              :key="p.id"
-              :class="{ active: p.id === project.id }"
-              @click="w.setProject(p)"
-            >
-              <span><Monitor :size="19" /></span>
-              <div>
-                <strong>{{ p.name }}</strong><small
-                  >{{ p.width }} × {{ p.height }} · {{ p.nodes.length }} 个组件</small
-                ><time>{{ new Date(p.updatedAt).toLocaleDateString('zh-CN') }}</time>
+            <div v-for="p in projects" :key="p.id" class="aw-project-row-wrap">
+              <button :class="{ active: p.id === project.id }" @click="w.setProject(p)">
+                <span><Monitor :size="19" /></span>
+                <div>
+                  <strong>{{ p.name }}</strong><small
+                    >{{ p.width }} × {{ p.height }} · {{ p.nodes.length }} 个组件</small
+                  ><time>{{ new Date(p.updatedAt).toLocaleDateString('zh-CN') }}</time>
+                </div>
+                <Check v-if="p.id === project.id" :size="13" />
+              </button>
+              <div class="aw-item-actions">
+                <button
+                  :aria-label="'复制项目 ' + p.name"
+                  title="复制项目"
+                  @click.stop="w.duplicateProject(p)"
+                >
+                  <Copy :size="12" />
+                </button>
+                <button
+                  class="danger"
+                  :aria-label="'删除项目 ' + p.name"
+                  title="删除项目"
+                  @click.stop="w.deleteProject(p.id)"
+                >
+                  <Trash2 :size="12" />
+                </button>
               </div>
-              <Check v-if="p.id === project.id" :size="13" />
-            </button>
+            </div>
           </div>
           <div
             v-if="cloudProjects.some((p) => !projects.some((local) => local.id === p.id))"
@@ -1109,17 +1251,46 @@ onBeforeUnmount(() => {
         <template v-else-if="nav === 'history'"
           ><p class="aw-library-subtitle">每一次尝试，都有回到原点的自由。</p>
           <div class="aw-history-actions">
-            <button class="aw-primary wide" @click="localSnapshot">
-              <Plus :size="13" />保存设计快照</button
-            ><button class="aw-secondary wide" :disabled="busy" @click="cloudSnapshot">
-              <CloudUpload :size="13" />保存云端版本
+            <div class="aw-snapshot-create">
+              <input
+                v-model="snapshotName"
+                class="aw-snapshot-input"
+                aria-label="快照备注名称"
+                placeholder="快照备注名（可选）"
+                maxlength="60"
+                @keydown.enter.prevent="localSnapshot"
+              />
+              <button class="aw-primary wide" @click="localSnapshot">
+                <Plus :size="13" />保存设计快照
+              </button>
+            </div>
+            <button
+              class="aw-secondary wide"
+              :disabled="busy || !isBackendEnabled"
+              :title="isBackendEnabled ? '保存云端版本' : '纯前端本地模式未连接云端后端'"
+              @click="cloudSnapshot"
+            >
+              <CloudUpload :size="13" />{{
+                isBackendEnabled ? '保存云端版本' : '保存云端版本（需后端）'
+              }}
             </button>
           </div>
           <div class="aw-version-list">
             <div v-for="s in [...snapshots, ...cloudVersions]" :key="s.id">
               <span class="aw-version-dot"></span>
               <div>
-                <strong>{{ s.name }}</strong><small
+                <input
+                  v-if="s.project && renamingSnapshotId === s.id"
+                  v-model="renamingSnapshotName"
+                  class="aw-layer-rename-input"
+                  aria-label="重命名快照"
+                  maxlength="60"
+                  autofocus
+                  @keydown.enter.prevent="commitSnapshotRename(s)"
+                  @keydown.esc.stop="renamingSnapshotId = ''"
+                  @blur="commitSnapshotRename(s)"
+                />
+                <strong v-else>{{ s.name }}</strong><small
                   >{{ s.project ? '本机快照' : '云端版本' }} ·
                   {{
                     new Date(s.createdAt || s.created_at).toLocaleString('zh-CN', {
@@ -1129,9 +1300,29 @@ onBeforeUnmount(() => {
                       minute: '2-digit',
                     })
                   }}</small
-                ><button @click="s.project ? w.restoreSnapshot(s) : restoreCloud(s)">
-                  恢复此版本 <History :size="11" />
-                </button>
+                >
+                <div class="aw-snapshot-actions">
+                  <button @click="s.project ? w.restoreSnapshot(s) : restoreCloud(s)">
+                    恢复此版本 <History :size="11" />
+                  </button>
+                  <button
+                    v-if="s.project"
+                    :aria-label="'重命名快照 ' + s.name"
+                    title="重命名快照"
+                    @click="startSnapshotRename(s)"
+                  >
+                    <Pencil :size="11" />
+                  </button>
+                  <button
+                    v-if="s.project"
+                    class="danger"
+                    :aria-label="'删除快照 ' + s.name"
+                    title="删除快照"
+                    @click="w.deleteSnapshot(s.id)"
+                  >
+                    <Trash2 :size="11" />
+                  </button>
+                </div>
               </div>
             </div>
             <div v-if="!snapshots.length && !cloudVersions.length" class="aw-empty-state">
@@ -1149,7 +1340,61 @@ onBeforeUnmount(() => {
               aria-label="大屏名称"
               maxlength="80"
               @change="w.record()"
-            /><span class="aw-document-tag">大屏</span><ChevronDown :size="12" />
+            />
+            <div class="aw-doc-wrap">
+              <button
+                class="aw-document-tag-btn"
+                aria-label="大屏文档菜单"
+                aria-haspopup="menu"
+                :aria-expanded="showDocMenu"
+                @click.stop="showDocMenu = !showDocMenu"
+              >
+                大屏 <ChevronDown :size="12" />
+              </button>
+              <div v-if="showDocMenu" class="aw-popup-menu">
+                <button
+                  @click="
+                    w.duplicateProject(project);
+                    showDocMenu = false;
+                  "
+                >
+                  <Copy :size="13" />复制当前大屏
+                </button>
+                <button
+                  @click="
+                    localSnapshot();
+                    showDocMenu = false;
+                  "
+                >
+                  <Save :size="13" />保存设计快照
+                </button>
+                <button
+                  @click="
+                    openStandalonePlayer();
+                    showDocMenu = false;
+                  "
+                >
+                  <ExternalLink :size="13" />新窗口全屏运行
+                </button>
+                <button
+                  @click="
+                    exportConfig();
+                    showDocMenu = false;
+                  "
+                >
+                  <FileJson :size="13" />导出 JSON 配置
+                </button>
+                <button
+                  :disabled="busy"
+                  @click="
+                    exportPackage();
+                    showDocMenu = false;
+                  "
+                >
+                  <Download :size="13" />打包项目与素材
+                </button>
+              </div>
+            </div>
           </div>
           <div>
             <div class="aw-panel-tools" role="group" aria-label="面板布局">
@@ -1247,6 +1492,8 @@ onBeforeUnmount(() => {
               <button
                 :disabled="!selected.length"
                 aria-label="对齐与排列"
+                aria-haspopup="menu"
+                :aria-expanded="showAlign"
                 @click="showAlign = !showAlign"
               >
                 <AlignLeft :size="16" /><ChevronDown :size="10" />
@@ -1266,13 +1513,29 @@ onBeforeUnmount(() => {
                     :key="mode"
                     :aria-label="name"
                     :title="name"
-                    @click="w.align(mode)"
+                    @click="
+                      w.align(mode);
+                      showAlign = false;
+                    "
                   >
                     <component :is="icon" :size="16" />
                   </button>
                 </div>
-                <button @click="w.distribute('x')"><MoveHorizontal :size="14" />水平等间距</button
-                ><button @click="w.distribute('y')"><MoveVertical :size="14" />垂直等间距</button>
+                <button
+                  @click="
+                    w.distribute('x');
+                    showAlign = false;
+                  "
+                >
+                  <MoveHorizontal :size="14" />水平等间距</button
+                ><button
+                  @click="
+                    w.distribute('y');
+                    showAlign = false;
+                  "
+                >
+                  <MoveVertical :size="14" />垂直等间距
+                </button>
               </div>
             </div>
             <button
@@ -1290,6 +1553,20 @@ onBeforeUnmount(() => {
             >
               <Ungroup :size="16" /></button
             ><i></i
+            ><button
+              :disabled="!selected.length"
+              title="上移一层"
+              aria-label="上移一层"
+              @click="w.reorder('up')"
+            >
+              <ArrowUp :size="15" /></button
+            ><button
+              :disabled="!selected.length"
+              title="下移一层"
+              aria-label="下移一层"
+              @click="w.reorder('down')"
+            >
+              <ArrowDown :size="15" /></button
             ><button
               :disabled="!selected.length"
               title="置顶"
@@ -1372,6 +1649,7 @@ onBeforeUnmount(() => {
           @transaction-start="w.beginTransaction"
           @transaction-end="w.commitTransaction"
           @transaction-cancel="w.cancelTransaction"
+          @context-menu="openContextMenu"
           @add="add"
         />
         <div v-else class="aw-workbench-loading">
@@ -1400,7 +1678,11 @@ onBeforeUnmount(() => {
           ></i>
         </button>
         <footer class="aw-statusbar">
-          <span><i></i>编辑模式 <b>本地演示数据</b></span
+          <span
+            ><i></i>{{ isBackendEnabled ? '云端联调模式' : '纯前端本地模式' }}
+            <b>{{
+              dynamicDataCount > 0 ? '已接入 ' + dynamicDataCount + ' 个动态数据源' : '本地演示数据'
+            }}</b></span
           ><span
             >WebGL / SVG / ECharts
             <button @click="modal = 'help'"><Keyboard :size="12" />快捷键</button></span
@@ -1411,12 +1693,14 @@ onBeforeUnmount(() => {
         @code-edit="editCode(selection)"
         @header-edit="editHeader(selection)"
         @scene-edit="editScene(selection)"
+        @clear-bg="w.clearBackgroundImage"
         v-if="inspectorLoaded"
         v-show="inspectorOpen"
         id="aw-property-panel"
         aria-label="配置面板"
         :project="project"
         :node="selection"
+        :selected="selected"
         :count="selected.length"
         @record="w.record"
         @notify="w.notify"
@@ -1520,6 +1804,12 @@ onBeforeUnmount(() => {
               <option value="cover">全屏铺满</option>
               <option value="width">宽度适应</option>
               <option value="stretch">拉伸填满</option></select
+            ><button
+              title="在新标签页全屏独立运行"
+              aria-label="新窗口独立运行"
+              @click="openStandalonePlayer"
+            >
+              <ExternalLink :size="15" /></button
             ><button
               aria-label="预览全屏"
               @click="$event.currentTarget.closest('section').requestFullscreen?.()"
@@ -1680,11 +1970,12 @@ onBeforeUnmount(() => {
                 ['临时平移画布', 'Space + 拖动'],
                 ['多选组件', 'Shift + 点击 / 框选'],
                 ['单独选择组合内组件', '双击'],
-                ['撤销 / 重做', '⌘ Z / ⌘ ⇧ Z'],
+                ['撤销 / 重做', '⌘ Z / ⌘ ⇧ Z / Ctrl Y'],
                 ['复制组件', '⌘ D'],
                 ['复制 / 粘贴', '⌘ C / ⌘ V'],
                 ['组合 / 解组', '⌘ G / ⌘ ⇧ G'],
                 ['精细移动 / 快速移动', '方向键 / Shift + 方向键'],
+                ['旋转组件', '拖动顶部旋转手柄（Shift 15°）'],
                 ['等比缩放 / 关闭吸附', 'Shift / Alt + 拖动'],
                 ['画布缩放', '⌘ + 滚轮'],
                 ['保存 / 删除', '⌘ S / Delete'],
@@ -1704,6 +1995,119 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </section>
+    </div>
+    <div
+      v-if="contextMenu"
+      class="aw-context-menu"
+      role="menu"
+      aria-label="画布快捷菜单"
+      :style="{ left: contextMenu.x + 'px', top: contextMenu.y + 'px' }"
+    >
+      <template v-if="selected.length">
+        <button
+          @click="
+            w.duplicate();
+            contextMenu = null;
+          "
+        >
+          <span>复制组件</span><small>⌘D</small>
+        </button>
+        <button
+          @click="
+            w.reorder('up');
+            contextMenu = null;
+          "
+        >
+          <span>上移一层</span>
+        </button>
+        <button
+          @click="
+            w.reorder('down');
+            contextMenu = null;
+          "
+        >
+          <span>下移一层</span>
+        </button>
+        <button
+          @click="
+            w.reorder('front');
+            contextMenu = null;
+          "
+        >
+          <span>置于顶层</span>
+        </button>
+        <button
+          @click="
+            w.reorder('back');
+            contextMenu = null;
+          "
+        >
+          <span>置于底层</span>
+        </button>
+        <i></i>
+        <button
+          v-if="selected.length >= 2"
+          @click="
+            w.group();
+            contextMenu = null;
+          "
+        >
+          <span>组合组件</span><small>⌘G</small>
+        </button>
+        <button
+          v-if="selected.some((n) => n.group)"
+          @click="
+            w.ungroup();
+            contextMenu = null;
+          "
+        >
+          <span>取消组合</span><small>⌘⇧G</small>
+        </button>
+        <button
+          v-if="selection"
+          @click="
+            toggleLock(selection);
+            contextMenu = null;
+          "
+        >
+          <span>{{ selection.locked ? '解锁组件' : '锁定组件' }}</span>
+        </button>
+        <button
+          class="danger"
+          @click="
+            w.remove();
+            contextMenu = null;
+          "
+        >
+          <span>删除组件</span><small>Del</small>
+        </button>
+      </template>
+      <template v-else>
+        <button
+          @click="
+            openStandalonePlayer();
+            contextMenu = null;
+          "
+        >
+          <span>新窗口全屏运行</span>
+        </button>
+        <button
+          @click="
+            localSnapshot();
+            contextMenu = null;
+          "
+        >
+          <span>保存设计快照</span>
+        </button>
+        <button
+          @click="
+            selectedIds = project.nodes.filter((n) => !n.locked && n.visible).map((n) => n.id);
+            contextMenu = null;
+          "
+        >
+          <span>全选可用组件</span><small>⌘A</small>
+        </button>
+      </template>
     </div>
   </div>
 </template>

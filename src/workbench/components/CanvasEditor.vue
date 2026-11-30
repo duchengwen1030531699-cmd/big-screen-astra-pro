@@ -17,6 +17,7 @@ const emit = defineEmits([
   'transaction-start',
   'transaction-end',
   'transaction-cancel',
+  'context-menu',
 ]);
 const viewport = ref(),
   stage = ref(),
@@ -148,6 +149,42 @@ function resizeDown(e, handle) {
   startDragTransaction('缩放组件');
   viewport.value.setPointerCapture(e.pointerId);
 }
+
+/** 开始拖动单选组件上方旋转手柄，进入可撤销旋转事务 */
+function rotateDown(e) {
+  if (props.readonly || selected.value.length !== 1) return;
+  const node = selected.value[0];
+  if (node.locked) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const cx = node.x + node.w / 2;
+  const cy = node.y + node.h / 2;
+  const p = at(e);
+  drag = {
+    kind: 'rotate',
+    nodeId: node.id,
+    cx,
+    cy,
+    startAngle: Math.atan2(p.y - cy, p.x - cx),
+    initialRotation: Number(node.rotation || 0),
+  };
+  startDragTransaction('旋转组件');
+  viewport.value.setPointerCapture(e.pointerId);
+}
+
+/** 响应画布或组件上的右键菜单事件，未选中目标组件时先自动单选 */
+function stageContextMenu(e) {
+  if (props.readonly) return;
+  const widget = e.target.closest?.('[data-node-id]');
+  if (widget) {
+    const id = widget.getAttribute('data-node-id');
+    const node = props.project.nodes.find((n) => n.id === id);
+    if (node && !props.selectedIds.includes(id) && !node.locked) {
+      emit('selection', [id]);
+    }
+  }
+  emit('context-menu', { x: e.clientX, y: e.clientY, hasTarget: !!widget });
+}
 function applyMove(e) {
   if (!drag) return;
   if (drag.kind === 'pan') {
@@ -156,8 +193,19 @@ function applyMove(e) {
     return;
   }
   const p = at(e),
-    dx = p.x - drag.point.x,
-    dy = p.y - drag.point.y;
+    dx = p.x - (drag.point?.x ?? 0),
+    dy = p.y - (drag.point?.y ?? 0);
+  if (drag.kind === 'rotate') {
+    const target = props.project.nodes.find((n) => n.id === drag.nodeId);
+    if (!target) return;
+    const deltaDeg = ((Math.atan2(p.y - drag.cy, p.x - drag.cx) - drag.startAngle) * 180) / Math.PI;
+    let nextDeg = drag.initialRotation + deltaDeg;
+    nextDeg = e.shiftKey ? Math.round(nextDeg / 15) * 15 : Math.round(nextDeg);
+    while (nextDeg > 180) nextDeg -= 360;
+    while (nextDeg < -180) nextDeg += 360;
+    target.rotation = nextDeg;
+    return;
+  }
   if (drag.kind === 'marquee') {
     marquee.value = {
       x: Math.min(p.x, drag.point.x),
@@ -365,6 +413,7 @@ defineExpose({
             top: originY + 'px',
             transform: `scale(${scale})`,
           }"
+          @contextmenu.prevent="stageContextMenu"
         >
           <ScreenCanvas
             :project="project"
@@ -406,6 +455,13 @@ defineExpose({
               <span class="aw-selection-label"
                 >{{ selected.length > 1 ? selected.length + ' 个组件' : selected[0]?.name }}
                 <i>{{ Math.round(box.w) }} × {{ Math.round(box.h) }}</i></span
+              ><button
+                v-if="selected.length === 1 && !selected[0]?.locked"
+                class="aw-rotate-handle"
+                aria-label="旋转组件"
+                title="拖动旋转（按住 Shift 按 15° 步进）"
+                @pointerdown="rotateDown($event)"
+              ></button
               ><button
                 v-for="handle in ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w']"
                 :key="handle"
