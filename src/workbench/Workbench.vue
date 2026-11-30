@@ -1429,7 +1429,11 @@ onBeforeUnmount(() => {
               <Redo2 :size="15" /></button
             ><i></i>
             <div class="aw-more-wrap">
-              <button @click="showMore = !showMore" aria-label="导入导出菜单">
+              <button
+                title="导入导出与更多操作"
+                aria-label="导入导出菜单"
+                @click="showMore = !showMore"
+              >
                 <MoreHorizontal :size="18" />
               </button>
               <div v-if="showMore" class="aw-popup-menu">
@@ -1470,6 +1474,7 @@ onBeforeUnmount(() => {
             ><button
               :class="{ active: project.grid }"
               :aria-pressed="project.grid"
+              :title="project.grid ? '隐藏智能网格' : '显示智能网格'"
               aria-label="显示智能网格"
               @click="
                 project.grid = !project.grid;
@@ -1480,6 +1485,7 @@ onBeforeUnmount(() => {
             ><button
               :class="{ active: project.snap }"
               :aria-pressed="project.snap"
+              :title="project.snap ? '关闭自动吸附对齐' : '开启自动吸附对齐'"
               aria-label="自动吸附对齐"
               @click="
                 project.snap = !project.snap;
@@ -1491,6 +1497,7 @@ onBeforeUnmount(() => {
             <div class="aw-align-wrap">
               <button
                 :disabled="!selected.length"
+                title="对齐与排列"
                 aria-label="对齐与排列"
                 aria-haspopup="menu"
                 :aria-expanded="showAlign"
@@ -1623,9 +1630,14 @@ onBeforeUnmount(() => {
             ><span>{{
               selected.length ? selected.length + ' 个已选' : objectCount + ' 个组件'
             }}</span
-            ><button :aria-label="playing ? '暂停动效' : '播放动效'" @click="playing = !playing">
+            ><button
+              :title="playing ? '暂停动效' : '播放动效'"
+              :aria-label="playing ? '暂停动效' : '播放动效'"
+              @click="playing = !playing"
+            >
               <component :is="playing ? Pause : Play" :size="14" /></button
             ><button
+              :title="inspectorOpen ? '收起配置面板' : '展开配置面板'"
               aria-label="切换配置面板"
               :aria-expanded="inspectorOpen"
               aria-controls="aw-property-panel"

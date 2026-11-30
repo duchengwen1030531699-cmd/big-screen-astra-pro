@@ -1141,8 +1141,28 @@ textarea:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(#91b7ad 0.6px, transparent 0.8px);
-  opacity: 0.07;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(93, 186, 156, 0.36) var(--grid-major-w, 1px),
+      transparent var(--grid-major-w, 1px)
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(93, 186, 156, 0.36) var(--grid-major-w, 1px),
+      transparent var(--grid-major-w, 1px)
+    ),
+    linear-gradient(
+      to right,
+      rgba(93, 186, 156, 0.14) var(--grid-minor-w, 1px),
+      transparent var(--grid-minor-w, 1px)
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(93, 186, 156, 0.14) var(--grid-minor-w, 1px),
+      transparent var(--grid-minor-w, 1px)
+    );
+  opacity: 1;
   z-index: 350;
 }
 .aw-screen-widget.selected:after {

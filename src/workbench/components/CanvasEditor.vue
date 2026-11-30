@@ -71,6 +71,15 @@ const originX = computed(() =>
   originY = computed(() =>
     Math.max(48, (viewportSize.value.height - props.project.height * scale.value) / 2)
   );
+const gridStyle = computed(() => {
+  const inv = 1 / Math.max(0.06, scale.value);
+  const minorStep = scale.value < 0.35 ? 50 : 20;
+  return {
+    '--grid-major-w': Math.max(1, +(1.25 * inv).toFixed(2)) + 'px',
+    '--grid-minor-w': Math.max(1, +(0.9 * inv).toFixed(2)) + 'px',
+    backgroundSize: `100px 100px, 100px 100px, ${minorStep}px ${minorStep}px, ${minorStep}px ${minorStep}px`,
+  };
+});
 function fit() {
   if (!viewport.value) return;
   const r = viewport.value.getBoundingClientRect();
@@ -429,11 +438,7 @@ defineExpose({
               }
             "
           >
-            <div
-              v-if="project.grid"
-              class="aw-editor-grid"
-              :style="{ backgroundSize: '20px 20px' }"
-            ></div>
+            <div v-if="project.grid" class="aw-editor-grid" :style="gridStyle"></div>
             <div
               v-for="(g, i) in guides"
               :key="i"
