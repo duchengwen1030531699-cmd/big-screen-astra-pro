@@ -1,58 +1,58 @@
-import { ref as S, computed as K, watch as Ue, onBeforeUnmount as Vn, toRaw as Hn, onMounted as sl, openBlock as r, createElementBlock as u, createElementVNode as n, Fragment as U, renderList as J, normalizeStyle as ge, toDisplayString as h, withModifiers as fe, normalizeClass as ae, createVNode as d, withCtx as yn, createCommentVNode as k, createTextVNode as V, nextTick as Ct, unref as a, createBlock as G, resolveDynamicComponent as xe, withDirectives as pe, vModelText as Ce, defineAsyncComponent as At, shallowRef as Nl, renderSlot as nn, withKeys as xt, vShow as Rn, Transition as Ol, vModelSelect as Hl, defineComponent as Rl, h as Bl } from "vue";
+import { ref as S, computed as K, watch as Ue, onBeforeUnmount as Vn, toRaw as Hn, onMounted as sl, openBlock as r, createElementBlock as u, createElementVNode as l, Fragment as L, renderList as F, normalizeStyle as be, toDisplayString as h, withModifiers as ge, normalizeClass as ae, createVNode as d, withCtx as yn, createCommentVNode as k, createTextVNode as $, nextTick as Ct, unref as a, createBlock as X, resolveDynamicComponent as xe, withDirectives as pe, vModelText as Ce, defineAsyncComponent as At, shallowRef as Nl, renderSlot as nn, withKeys as xt, vShow as Rn, Transition as Ol, vModelSelect as Hl, defineComponent as Rl, h as Bl } from "vue";
 import { _ as ql, b as rl, r as dl, H as Jl, d as Ht, h as Fl, i as Gl, e as Kl, f as Wl, a as Bn } from "./ScreenPlayer-CaRWHXIJ.js";
 import { K as ul, L as Ne, f as cn, y as yt, P as ct, n as Xl, b as Yl, k as fn, aj as Zl, af as ml, E as je, F as Ql, G as _l, B as eo, H as $n, $ as ln, _ as qn, Y as pl, h as Mn, e as on, I as st, ah as $e, d as to, a2 as Xe, ae as gn, v as bn, w as no, D as lo, a as oo, q as ao, ag as Jn } from "./context-DoCWroS7.js";
 import { m as Rt, c as io, r as an, l as so, u as sn, t as Tt, s as ro } from "./ui-themes-IJz7m062.js";
-import { c as I, a as rn, l as uo, X as Bt, A as We } from "./geography-BWtv032C.js";
+import { c as E, a as rn, l as uo, X as Bt, A as We } from "./geography-BWtv032C.js";
 import { l as mo, p as po } from "./component-loader-C-cNuCPO.js";
-const vo = I("AlignCenterIcon", [
+const vo = E("AlignCenterIcon", [
   ["path", { d: "M17 12H7", key: "16if0g" }],
   ["path", { d: "M19 18H5", key: "18s9l3" }],
   ["path", { d: "M21 6H3", key: "1jwq7v" }]
 ]);
-const yo = I("AlignEndVerticalIcon", [
+const yo = E("AlignEndVerticalIcon", [
   ["rect", { width: "16", height: "6", x: "2", y: "4", rx: "2", key: "10wcwx" }],
   ["rect", { width: "9", height: "6", x: "9", y: "14", rx: "2", key: "4p5bwg" }],
   ["path", { d: "M22 22V2", key: "12ipfv" }]
 ]);
-const Fn = I("AlignLeftIcon", [
+const Fn = E("AlignLeftIcon", [
   ["path", { d: "M15 12H3", key: "6jk70r" }],
   ["path", { d: "M17 18H3", key: "1amg6g" }],
   ["path", { d: "M21 6H3", key: "1jwq7v" }]
 ]);
-const co = I("AlignRightIcon", [
+const co = E("AlignRightIcon", [
   ["path", { d: "M21 12H9", key: "dn1m92" }],
   ["path", { d: "M21 18H7", key: "1ygte8" }],
   ["path", { d: "M21 6H3", key: "1jwq7v" }]
 ]);
-const fo = I("AlignStartVerticalIcon", [
+const fo = E("AlignStartVerticalIcon", [
   ["rect", { width: "9", height: "6", x: "6", y: "14", rx: "2", key: "lpm2y7" }],
   ["rect", { width: "16", height: "6", x: "6", y: "4", rx: "2", key: "rdj6ps" }],
   ["path", { d: "M2 2v20", key: "1ivd8o" }]
 ]);
-const go = I("AlignVerticalJustifyCenterIcon", [
+const go = E("AlignVerticalJustifyCenterIcon", [
   ["rect", { width: "14", height: "6", x: "5", y: "16", rx: "2", key: "1i8z2d" }],
   ["rect", { width: "10", height: "6", x: "7", y: "2", rx: "2", key: "ypihtt" }],
   ["path", { d: "M2 12h20", key: "9i4pu4" }]
 ]);
-const bo = I("ArrowDownToLineIcon", [
+const bo = E("ArrowDownToLineIcon", [
   ["path", { d: "M12 17V3", key: "1cwfxf" }],
   ["path", { d: "m6 11 6 6 6-6", key: "12ii2o" }],
   ["path", { d: "M19 21H5", key: "150jfl" }]
 ]);
-const wo = I("ArrowDownIcon", [
+const wo = E("ArrowDownIcon", [
   ["path", { d: "M12 5v14", key: "s699le" }],
   ["path", { d: "m19 12-7 7-7-7", key: "1idqje" }]
 ]);
-const ko = I("ArrowUpToLineIcon", [
+const ko = E("ArrowUpToLineIcon", [
   ["path", { d: "M5 3h14", key: "7usisc" }],
   ["path", { d: "m18 13-6-6-6 6", key: "1kf1n9" }],
   ["path", { d: "M12 7v14", key: "1akyts" }]
 ]);
-const ho = I("ArrowUpIcon", [
+const ho = E("ArrowUpIcon", [
   ["path", { d: "m5 12 7-7 7 7", key: "hav0vg" }],
   ["path", { d: "M12 19V5", key: "x0mq9r" }]
 ]);
-const dn = I("BlocksIcon", [
+const dn = E("BlocksIcon", [
   ["rect", { width: "7", height: "7", x: "14", y: "3", rx: "1", key: "6d4xhi" }],
   [
     "path",
@@ -62,7 +62,7 @@ const dn = I("BlocksIcon", [
     }
   ]
 ]);
-const Dt = I("BoxIcon", [
+const Dt = E("BoxIcon", [
   [
     "path",
     {
@@ -73,62 +73,62 @@ const Dt = I("BoxIcon", [
   ["path", { d: "m3.3 7 8.7 5 8.7-5", key: "g66t2b" }],
   ["path", { d: "M12 22V12", key: "d0xqtd" }]
 ]);
-const xo = I("CheckCheckIcon", [
+const xo = E("CheckCheckIcon", [
   ["path", { d: "M18 6 7 17l-5-5", key: "116fxf" }],
   ["path", { d: "m22 10-7.5 7.5L13 16", key: "ke71qq" }]
 ]);
-const qt = I("CheckIcon", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
-const un = I("ChevronDownIcon", [
+const qt = E("CheckIcon", [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]]);
+const un = E("ChevronDownIcon", [
   ["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]
 ]);
-const Gn = I("ChevronLeftIcon", [
+const Gn = E("ChevronLeftIcon", [
   ["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]
 ]);
-const $t = I("ChevronRightIcon", [
+const $t = E("ChevronRightIcon", [
   ["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]
 ]);
-const Co = I("CircleAlertIcon", [
+const Co = E("CircleAlertIcon", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
   ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
 ]);
-const vl = I("CircleCheckIcon", [
+const vl = E("CircleCheckIcon", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
 ]);
-const Vo = I("CircleHelpIcon", [
+const Vo = E("CircleHelpIcon", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3", key: "1u773s" }],
   ["path", { d: "M12 17h.01", key: "p32p05" }]
 ]);
-const $o = I("CloudUploadIcon", [
+const $o = E("CloudUploadIcon", [
   ["path", { d: "M12 13v8", key: "1l5pq0" }],
   ["path", { d: "M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242", key: "1pljnt" }],
   ["path", { d: "m8 17 4-4 4 4", key: "1quai1" }]
 ]);
-const Mo = I("CloudIcon", [
+const Mo = E("CloudIcon", [
   ["path", { d: "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z", key: "p7xjir" }]
 ]);
-const So = I("CodeXmlIcon", [
+const So = E("CodeXmlIcon", [
   ["path", { d: "m18 16 4-4-4-4", key: "1inbqp" }],
   ["path", { d: "m6 8-4 4 4 4", key: "15zrgr" }],
   ["path", { d: "m14.5 4-5 16", key: "e7oirm" }]
 ]);
-const Nt = I("CopyIcon", [
+const Nt = E("CopyIcon", [
   ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
   ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
 ]);
-const wn = I("DatabaseIcon", [
+const wn = E("DatabaseIcon", [
   ["ellipse", { cx: "12", cy: "5", rx: "9", ry: "3", key: "msslwz" }],
   ["path", { d: "M3 5V19A9 3 0 0 0 21 19V5", key: "1wlel7" }],
   ["path", { d: "M3 12A9 3 0 0 0 21 12", key: "mv7ke4" }]
 ]);
-const kn = I("DownloadIcon", [
+const kn = E("DownloadIcon", [
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
   ["polyline", { points: "7 10 12 15 17 10", key: "2ggqvy" }],
   ["line", { x1: "12", x2: "12", y1: "15", y2: "3", key: "1vk2je" }]
 ]);
-const jo = I("EarthIcon", [
+const jo = E("EarthIcon", [
   ["path", { d: "M21.54 15H17a2 2 0 0 0-2 2v4.54", key: "1djwo0" }],
   [
     "path",
@@ -140,17 +140,17 @@ const jo = I("EarthIcon", [
   ["path", { d: "M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05", key: "14pb5j" }],
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]
 ]);
-const Uo = I("EllipsisIcon", [
+const Uo = E("EllipsisIcon", [
   ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
   ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
   ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
 ]);
-const mn = I("ExternalLinkIcon", [
+const mn = E("ExternalLinkIcon", [
   ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
   ["path", { d: "M10 14 21 3", key: "gplh6r" }],
   ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
 ]);
-const Lo = I("EyeOffIcon", [
+const Lo = E("EyeOffIcon", [
   [
     "path",
     {
@@ -168,7 +168,7 @@ const Lo = I("EyeOffIcon", [
   ],
   ["path", { d: "m2 2 20 20", key: "1ooewy" }]
 ]);
-const Kn = I("EyeIcon", [
+const Kn = E("EyeIcon", [
   [
     "path",
     {
@@ -178,7 +178,7 @@ const Kn = I("EyeIcon", [
   ],
   ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
 ]);
-const Wn = I("FileJsonIcon", [
+const Wn = E("FileJsonIcon", [
   ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
   ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
   [
@@ -190,7 +190,7 @@ const Wn = I("FileJsonIcon", [
     { d: "M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1", key: "mpwhp6" }
   ]
 ]);
-const Xn = I("FolderOpenIcon", [
+const Xn = E("FolderOpenIcon", [
   [
     "path",
     {
@@ -199,12 +199,12 @@ const Xn = I("FolderOpenIcon", [
     }
   ]
 ]);
-const zo = I("Grid2x2Icon", [
+const zo = E("Grid2x2Icon", [
   ["path", { d: "M12 3v18", key: "108xh3" }],
   ["path", { d: "M3 12h18", key: "1i2n21" }],
   ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "2", key: "h1oib" }]
 ]);
-const Io = I("GroupIcon", [
+const Io = E("GroupIcon", [
   ["path", { d: "M3 7V5c0-1.1.9-2 2-2h2", key: "adw53z" }],
   ["path", { d: "M17 3h2c1.1 0 2 .9 2 2v2", key: "an4l38" }],
   ["path", { d: "M21 17v2c0 1.1-.9 2-2 2h-2", key: "144t0e" }],
@@ -212,7 +212,7 @@ const Io = I("GroupIcon", [
   ["rect", { width: "7", height: "5", x: "7", y: "7", rx: "1", key: "1eyiv7" }],
   ["rect", { width: "7", height: "5", x: "10", y: "12", rx: "1", key: "1qlmkx" }]
 ]);
-const Eo = I("HandIcon", [
+const Eo = E("HandIcon", [
   ["path", { d: "M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2", key: "1fvzgz" }],
   ["path", { d: "M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2", key: "1kc0my" }],
   ["path", { d: "M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8", key: "10h0bg" }],
@@ -224,22 +224,22 @@ const Eo = I("HandIcon", [
     }
   ]
 ]);
-const pn = I("HistoryIcon", [
+const pn = E("HistoryIcon", [
   ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
   ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
   ["path", { d: "M12 7v5l4 2", key: "1fdv2h" }]
 ]);
-const Po = I("ImageIcon", [
+const Po = E("ImageIcon", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2", key: "1m3agn" }],
   ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
   ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
 ]);
-const Ao = I("InfoIcon", [
+const Ao = E("InfoIcon", [
   ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
   ["path", { d: "M12 16v-4", key: "1dtifu" }],
   ["path", { d: "M12 8h.01", key: "e9boi3" }]
 ]);
-const Yn = I("KeyboardIcon", [
+const Yn = E("KeyboardIcon", [
   ["path", { d: "M10 8h.01", key: "1r9ogq" }],
   ["path", { d: "M12 12h.01", key: "1mp3jc" }],
   ["path", { d: "M14 8h.01", key: "1primd" }],
@@ -250,7 +250,7 @@ const Yn = I("KeyboardIcon", [
   ["path", { d: "M8 12h.01", key: "czm47f" }],
   ["rect", { width: "20", height: "16", x: "2", y: "4", rx: "2", key: "18n3k1" }]
 ]);
-const To = I("LayersIcon", [
+const To = E("LayersIcon", [
   [
     "path",
     {
@@ -273,28 +273,28 @@ const To = I("LayersIcon", [
     }
   ]
 ]);
-const Zn = I("LayoutTemplateIcon", [
+const Zn = E("LayoutTemplateIcon", [
   ["rect", { width: "18", height: "7", x: "3", y: "3", rx: "1", key: "f1a2em" }],
   ["rect", { width: "9", height: "7", x: "3", y: "14", rx: "1", key: "jqznyg" }],
   ["rect", { width: "5", height: "7", x: "16", y: "14", rx: "1", key: "q5h2i8" }]
 ]);
-const Qn = I("LoaderCircleIcon", [
+const Qn = E("LoaderCircleIcon", [
   ["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]
 ]);
-const Do = I("LockOpenIcon", [
+const Do = E("LockOpenIcon", [
   ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
   ["path", { d: "M7 11V7a5 5 0 0 1 9.9-1", key: "1mm8w8" }]
 ]);
-const _n = I("LockIcon", [
+const _n = E("LockIcon", [
   ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
   ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
 ]);
-const No = I("LogInIcon", [
+const No = E("LogInIcon", [
   ["path", { d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4", key: "u53s6r" }],
   ["polyline", { points: "10 17 15 12 10 7", key: "1ail0h" }],
   ["line", { x1: "15", x2: "3", y1: "12", y2: "12", key: "v6grx8" }]
 ]);
-const Oo = I("MagnetIcon", [
+const Oo = E("MagnetIcon", [
   [
     "path",
     {
@@ -305,24 +305,24 @@ const Oo = I("MagnetIcon", [
   ["path", { d: "m5 8 4 4", key: "j6kj7e" }],
   ["path", { d: "m12 15 4 4", key: "lnac28" }]
 ]);
-const el = I("Maximize2Icon", [
+const el = E("Maximize2Icon", [
   ["polyline", { points: "15 3 21 3 21 9", key: "mznyad" }],
   ["polyline", { points: "9 21 3 21 3 15", key: "1avn1i" }],
   ["line", { x1: "21", x2: "14", y1: "3", y2: "10", key: "ota7mn" }],
   ["line", { x1: "3", x2: "10", y1: "21", y2: "14", key: "1atl0r" }]
 ]);
-const Ho = I("Minimize2Icon", [
+const Ho = E("Minimize2Icon", [
   ["polyline", { points: "4 14 10 14 10 20", key: "11kfnr" }],
   ["polyline", { points: "20 10 14 10 14 4", key: "rlmsce" }],
   ["line", { x1: "14", x2: "21", y1: "10", y2: "3", key: "o5lafz" }],
   ["line", { x1: "3", x2: "10", y1: "21", y2: "14", key: "1atl0r" }]
 ]);
-const tl = I("MonitorIcon", [
+const tl = E("MonitorIcon", [
   ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2", key: "48i651" }],
   ["line", { x1: "8", x2: "16", y1: "21", y2: "21", key: "1svkeh" }],
   ["line", { x1: "12", x2: "12", y1: "17", y2: "21", key: "vw1qmm" }]
 ]);
-const Ro = I("MousePointer2Icon", [
+const Ro = E("MousePointer2Icon", [
   [
     "path",
     {
@@ -331,17 +331,17 @@ const Ro = I("MousePointer2Icon", [
     }
   ]
 ]);
-const Bo = I("MoveHorizontalIcon", [
+const Bo = E("MoveHorizontalIcon", [
   ["path", { d: "m18 8 4 4-4 4", key: "1ak13k" }],
   ["path", { d: "M2 12h20", key: "9i4pu4" }],
   ["path", { d: "m6 8-4 4 4 4", key: "15zrgr" }]
 ]);
-const qo = I("MoveVerticalIcon", [
+const qo = E("MoveVerticalIcon", [
   ["path", { d: "M12 2v20", key: "t6zp3m" }],
   ["path", { d: "m8 18 4 4 4-4", key: "bh5tu3" }],
   ["path", { d: "m8 6 4-4 4 4", key: "ybng9g" }]
 ]);
-const Jo = I("PaintbrushIcon", [
+const Jo = E("PaintbrushIcon", [
   ["path", { d: "m14.622 17.897-10.68-2.913", key: "vj2p1u" }],
   [
     "path",
@@ -358,7 +358,7 @@ const Jo = I("PaintbrushIcon", [
     }
   ]
 ]);
-const Fo = I("PaletteIcon", [
+const Fo = E("PaletteIcon", [
   ["circle", { cx: "13.5", cy: "6.5", r: ".5", fill: "currentColor", key: "1okk4w" }],
   ["circle", { cx: "17.5", cy: "10.5", r: ".5", fill: "currentColor", key: "f64h9f" }],
   ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor", key: "fotxhn" }],
@@ -371,23 +371,23 @@ const Fo = I("PaletteIcon", [
     }
   ]
 ]);
-const nl = I("PanelLeftIcon", [
+const nl = E("PanelLeftIcon", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M9 3v18", key: "fh3hqa" }]
 ]);
-const Go = I("PanelRightIcon", [
+const Go = E("PanelRightIcon", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M15 3v18", key: "14nvp0" }]
 ]);
-const hn = I("PanelTopIcon", [
+const hn = E("PanelTopIcon", [
   ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
   ["path", { d: "M3 9h18", key: "1pudct" }]
 ]);
-const ll = I("PauseIcon", [
+const ll = E("PauseIcon", [
   ["rect", { x: "14", y: "4", width: "4", height: "16", rx: "1", key: "zuxfzm" }],
   ["rect", { x: "6", y: "4", width: "4", height: "16", rx: "1", key: "1okwgv" }]
 ]);
-const Ko = I("PencilIcon", [
+const Ko = E("PencilIcon", [
   [
     "path",
     {
@@ -397,22 +397,22 @@ const Ko = I("PencilIcon", [
   ],
   ["path", { d: "m15 5 4 4", key: "1mk7zo" }]
 ]);
-const Jt = I("PlayIcon", [
+const Jt = E("PlayIcon", [
   ["polygon", { points: "6 3 20 12 6 21 6 3", key: "1oa8hb" }]
 ]);
-const Ye = I("PlusIcon", [
+const Ye = E("PlusIcon", [
   ["path", { d: "M5 12h14", key: "1ays0h" }],
   ["path", { d: "M12 5v14", key: "s699le" }]
 ]);
-const Wo = I("Redo2Icon", [
+const Wo = E("Redo2Icon", [
   ["path", { d: "m15 14 5-5-5-5", key: "12vg1m" }],
   ["path", { d: "M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13", key: "6uklza" }]
 ]);
-const Xo = I("RotateCcwIcon", [
+const Xo = E("RotateCcwIcon", [
   ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
   ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
 ]);
-const Yo = I("SaveIcon", [
+const Yo = E("SaveIcon", [
   [
     "path",
     {
@@ -423,17 +423,17 @@ const Yo = I("SaveIcon", [
   ["path", { d: "M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7", key: "1ydtos" }],
   ["path", { d: "M7 3v4a1 1 0 0 0 1 1h7", key: "t51u73" }]
 ]);
-const Zo = I("SearchIcon", [
+const Zo = E("SearchIcon", [
   ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }],
   ["path", { d: "m21 21-4.3-4.3", key: "1qie3q" }]
 ]);
-const Qo = I("Settings2Icon", [
+const Qo = E("Settings2Icon", [
   ["path", { d: "M20 7h-9", key: "3s1dr2" }],
   ["path", { d: "M14 17H5", key: "gfn3mx" }],
   ["circle", { cx: "17", cy: "17", r: "3", key: "18b49y" }],
   ["circle", { cx: "7", cy: "7", r: "3", key: "dfmy0x" }]
 ]);
-const _o = I("ShapesIcon", [
+const _o = E("ShapesIcon", [
   [
     "path",
     {
@@ -444,14 +444,14 @@ const _o = I("ShapesIcon", [
   ["rect", { x: "3", y: "14", width: "7", height: "7", rx: "1", key: "1bkyp8" }],
   ["circle", { cx: "17.5", cy: "17.5", r: "3.5", key: "w3z12y" }]
 ]);
-const vn = I("Share2Icon", [
+const vn = E("Share2Icon", [
   ["circle", { cx: "18", cy: "5", r: "3", key: "gq8acd" }],
   ["circle", { cx: "6", cy: "12", r: "3", key: "w7nqdw" }],
   ["circle", { cx: "18", cy: "19", r: "3", key: "1xt0gg" }],
   ["line", { x1: "8.59", x2: "15.42", y1: "13.51", y2: "17.49", key: "47mynk" }],
   ["line", { x1: "15.41", x2: "8.59", y1: "6.51", y2: "10.49", key: "1n3mei" }]
 ]);
-const ea = I("ShieldCheckIcon", [
+const ea = E("ShieldCheckIcon", [
   [
     "path",
     {
@@ -461,7 +461,7 @@ const ea = I("ShieldCheckIcon", [
   ],
   ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
 ]);
-const ta = I("SlidersHorizontalIcon", [
+const ta = E("SlidersHorizontalIcon", [
   ["line", { x1: "21", x2: "14", y1: "4", y2: "4", key: "obuewd" }],
   ["line", { x1: "10", x2: "3", y1: "4", y2: "4", key: "1q6298" }],
   ["line", { x1: "21", x2: "12", y1: "12", y2: "12", key: "1iu8h1" }],
@@ -472,7 +472,7 @@ const ta = I("SlidersHorizontalIcon", [
   ["line", { x1: "8", x2: "8", y1: "10", y2: "14", key: "1i6ji0" }],
   ["line", { x1: "16", x2: "16", y1: "18", y2: "22", key: "1lctlv" }]
 ]);
-const ol = I("SparklesIcon", [
+const ol = E("SparklesIcon", [
   [
     "path",
     {
@@ -485,27 +485,27 @@ const ol = I("SparklesIcon", [
   ["path", { d: "M4 17v2", key: "vumght" }],
   ["path", { d: "M5 18H3", key: "zchphs" }]
 ]);
-const ft = I("Trash2Icon", [
+const ft = E("Trash2Icon", [
   ["path", { d: "M3 6h18", key: "d0wm0j" }],
   ["path", { d: "M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6", key: "4alrt4" }],
   ["path", { d: "M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2", key: "v07s0e" }],
   ["line", { x1: "10", x2: "10", y1: "11", y2: "17", key: "1uufr5" }],
   ["line", { x1: "14", x2: "14", y1: "11", y2: "17", key: "xtxkd" }]
 ]);
-const na = I("Undo2Icon", [
+const na = E("Undo2Icon", [
   ["path", { d: "M9 14 4 9l5-5", key: "102s5s" }],
   ["path", { d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11", key: "f3b9sd" }]
 ]);
-const la = I("UngroupIcon", [
+const la = E("UngroupIcon", [
   ["rect", { width: "8", height: "6", x: "5", y: "4", rx: "1", key: "nzclkv" }],
   ["rect", { width: "8", height: "6", x: "11", y: "14", rx: "1", key: "4tytwb" }]
 ]);
-const Mt = I("UploadIcon", [
+const Mt = E("UploadIcon", [
   ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
   ["polyline", { points: "17 8 12 3 7 8", key: "t8dd8p" }],
   ["line", { x1: "12", x2: "12", y1: "3", y2: "15", key: "widbto" }]
 ]);
-const oa = I("VideoIcon", [
+const oa = E("VideoIcon", [
   [
     "path",
     {
@@ -515,31 +515,31 @@ const oa = I("VideoIcon", [
   ],
   ["rect", { x: "2", y: "6", width: "14", height: "12", rx: "2", key: "158x01" }]
 ]);
-const al = I("WorkflowIcon", [
+const al = E("WorkflowIcon", [
   ["rect", { width: "8", height: "8", x: "3", y: "3", rx: "2", key: "by2w9f" }],
   ["path", { d: "M7 11v4a2 2 0 0 0 2 2h4", key: "xkn7yn" }],
   ["rect", { width: "8", height: "8", x: "13", y: "13", rx: "2", key: "1cgmvn" }]
 ]);
-function aa(l = {}) {
-  const T = ul({ storage: l.storage, registry: l.registry }), v = T.storage, i = T.registry, c = S(
+function aa(n = {}) {
+  const D = ul({ storage: n.storage, registry: n.registry }), p = D.storage, i = D.registry, c = S(
     /** @type {AstraProject} */
-    l.initialProject ? Ne(JSON.parse(JSON.stringify(l.initialProject)), { registry: i }) : Rt()
+    n.initialProject ? Ne(JSON.parse(JSON.stringify(n.initialProject)), { registry: i }) : Rt()
   ), b = S(
     /** @type {string[]} */
     []
-  ), O = S(!1), z = S(!0), y = S(!1), x = S(
+  ), O = S(!1), I = S(!0), y = S(!1), x = S(
     /** @type {Record<string, string>} */
     {}
   ), H = S(
     /** @type {any[]} */
     []
-  ), B = S(
+  ), R = S(
     /** @type {any[]} */
     []
-  ), P = S(
+  ), A = S(
     /** @type {any[]} */
     []
-  ), C = S("正在恢复项目"), E = S(""), F = S(0), q = S(0), A = io();
+  ), C = S("正在恢复项目"), P = S(""), G = S(0), B = S(0), T = io();
   let se, de, re = !1, we = 0;
   const Le = (w, j = "更新画布") => typeof w == "string" && w.trim() ? w : j;
   function Me() {
@@ -549,76 +549,76 @@ function aa(l = {}) {
     () => c.value.nodes.filter((w) => b.value.includes(w.id))
   ), Ve = K(() => Z.value.length === 1 ? Z.value[0] : null), Ee = K(() => cn(Z.value));
   function ee(w) {
-    E.value = w, clearTimeout(de), de = setTimeout(() => E.value = "", 3200);
+    P.value = w, clearTimeout(de), de = setTimeout(() => P.value = "", 3200);
   }
   function te(w = "更新画布") {
-    const j = A.record(c.value, Le(w));
-    return j && (q.value += 1), j;
+    const j = T.record(c.value, Le(w));
+    return j && (B.value += 1), j;
   }
   function Oe(w = "批量操作") {
-    A.beginTransaction(Le(w, "批量操作")), q.value += 1;
+    T.beginTransaction(Le(w, "批量操作")), B.value += 1;
   }
   function ve(w) {
-    const j = typeof w == "string" && w.trim() ? w : void 0, L = A.commitTransaction(c.value, j);
-    return q.value += 1, L && (l.onChange?.(_()), Me()), L;
+    const j = typeof w == "string" && w.trim() ? w : void 0, z = T.commitTransaction(c.value, j);
+    return B.value += 1, z && (n.onChange?.(_()), Me()), z;
   }
   function ze() {
-    A.cancelTransaction(), q.value += 1;
+    T.cancelTransaction(), B.value += 1;
   }
   function Ze() {
-    const w = A.undo();
+    const w = T.undo();
     if (!w) return;
-    q.value += 1;
+    B.value += 1;
     const j = JSON.stringify(c.value.assets);
-    c.value = w, j !== JSON.stringify(c.value.assets) && be().catch(() => ee("素材恢复失败，请重新打开项目")), b.value = b.value.filter(
-      (L) => c.value.nodes.some((D) => D.id === L)
+    c.value = w, j !== JSON.stringify(c.value.assets) && ye().catch(() => ee("素材恢复失败，请重新打开项目")), b.value = b.value.filter(
+      (z) => c.value.nodes.some((N) => N.id === z)
     );
   }
-  function lt() {
-    const w = A.redo();
+  function nt() {
+    const w = T.redo();
     if (!w) return;
-    q.value += 1;
+    B.value += 1;
     const j = JSON.stringify(c.value.assets);
-    c.value = w, j !== JSON.stringify(c.value.assets) && be().catch(() => ee("素材恢复失败，请重新打开项目")), b.value = b.value.filter(
-      (L) => c.value.nodes.some((D) => D.id === L)
+    c.value = w, j !== JSON.stringify(c.value.assets) && ye().catch(() => ee("素材恢复失败，请重新打开项目")), b.value = b.value.filter(
+      (z) => c.value.nodes.some((N) => N.id === z)
     );
   }
-  async function Qe() {
+  async function lt() {
     let w = !1;
     try {
-      if (l.initialProject)
-        c.value = Ne(JSON.parse(JSON.stringify(l.initialProject)), {
+      if (n.initialProject)
+        c.value = Ne(JSON.parse(JSON.stringify(n.initialProject)), {
           registry: i
         }), w = !0;
-      else if (l.autoHydrate !== !1) {
-        const X = await v.getActiveProjectId?.(), le = X ? await v.getProject(X) : null;
+      else if (n.autoHydrate !== !1) {
+        const Y = await p.getActiveProjectId?.(), le = Y ? await p.getProject(Y) : null;
         le && (c.value = Ne(le, { registry: i }), w = !0);
       }
-      const [j, L, D] = await Promise.all([
-        v.listAssets().catch(() => []),
-        v.listProjects().catch(() => []),
-        v.listSnapshots(c.value.id).catch(() => [])
+      const [j, z, N] = await Promise.all([
+        p.listAssets().catch(() => []),
+        p.listProjects().catch(() => []),
+        p.listSnapshots(c.value.id).catch(() => [])
       ]);
-      H.value = j, await be(), B.value = [...L].sort((X, le) => (le.updatedAt || 0) - (X.updatedAt || 0)), P.value = D.filter((X) => X.projectId === c.value.id).sort((X, le) => (le.createdAt || 0) - (X.createdAt || 0)), C.value = w ? "已恢复上次设计" : "所有修改自动保存";
+      H.value = j, await ye(), R.value = [...z].sort((Y, le) => (le.updatedAt || 0) - (Y.updatedAt || 0)), A.value = N.filter((Y) => Y.projectId === c.value.id).sort((Y, le) => (le.createdAt || 0) - (Y.createdAt || 0)), C.value = w ? "已恢复上次设计" : "所有修改自动保存";
     } catch {
       ee("本机存储不可用，请及时导出配置"), C.value = "存储不可用";
     }
     O.value = !0, te();
   }
-  async function be() {
-    const w = ++we, j = await v.resolveAssets(c.value.assets);
+  async function ye() {
+    const w = ++we, j = await p.resolveAssets(c.value.assets);
     if (re || w !== we) {
       yt(j);
       return;
     }
-    const L = x.value;
-    x.value = j, yt(L);
+    const z = x.value;
+    x.value = j, yt(z);
   }
   async function Se() {
     if (O.value)
       try {
         const w = { ..._(), updatedAt: Date.now() };
-        await v.saveProject(w), await v.setActiveProjectId?.(c.value.id), await l.onSave?.(w), C.value = "已保存到本机";
+        await p.saveProject(w), await p.setActiveProjectId?.(c.value.id), await n.onSave?.(w), C.value = "已保存到本机";
       } catch {
         C.value = "保存失败，请导出备份";
       }
@@ -626,20 +626,20 @@ function aa(l = {}) {
   Ue(
     c,
     () => {
-      F.value++, !(!O.value || A.inTransaction()) && (l.onChange?.(_()), Me());
+      G.value++, !(!O.value || T.inTransaction()) && (n.onChange?.(_()), Me());
     },
     { deep: !0 }
   );
   function qe(w, j = !1) {
     if (w.locked) return;
-    const L = w.group ? c.value.nodes.filter((D) => D.group === w.group && !D.locked).map((D) => D.id) : [w.id];
+    const z = w.group ? c.value.nodes.filter((N) => N.group === w.group && !N.locked).map((N) => N.id) : [w.id];
     if (j) {
-      const D = L.every((X) => b.value.includes(X));
-      b.value = D ? b.value.filter((X) => !L.includes(X)) : [.../* @__PURE__ */ new Set([...b.value, ...L])];
-    } else b.value.includes(w.id) || (b.value = L);
+      const N = z.every((Y) => b.value.includes(Y));
+      b.value = N ? b.value.filter((Y) => !z.includes(Y)) : [.../* @__PURE__ */ new Set([...b.value, ...z])];
+    } else b.value.includes(w.id) || (b.value = z);
   }
   function Pe(w, j) {
-    const L = fn(
+    const z = fn(
       w,
       {
         x: j?.x ?? Math.round((c.value.width - 400) / 2),
@@ -647,21 +647,21 @@ function aa(l = {}) {
       },
       i
     );
-    return w === "header" && (L.x = 0, L.y = 0, L.w = c.value.width), c.value.nodes.push(L), b.value = [L.id], te(), ee("已添加" + L.name), L;
+    return w === "header" && (z.x = 0, z.y = 0, z.w = c.value.width), c.value.nodes.push(z), b.value = [z.id], te(), ee("已添加" + z.name), z;
   }
   function He() {
     const w = b.value.filter(
-      (j) => !c.value.nodes.find((L) => L.id === j)?.locked
+      (j) => !c.value.nodes.find((z) => z.id === j)?.locked
     );
     c.value.nodes = c.value.nodes.filter((j) => !w.includes(j.id)), b.value = [], te();
   }
-  function _e() {
+  function Qe() {
     if (!Z.value.length) return;
-    const w = /* @__PURE__ */ new Map(), j = Z.value.map((L) => {
-      const D = JSON.parse(JSON.stringify(L));
-      return D.id = ct(), D.x += 24, D.y += 24, D.name += " 副本", D.group && (w.has(D.group) || w.set(D.group, ct()), D.group = w.get(D.group)), D;
+    const w = /* @__PURE__ */ new Map(), j = Z.value.map((z) => {
+      const N = JSON.parse(JSON.stringify(z));
+      return N.id = ct(), N.x += 24, N.y += 24, N.name += " 副本", N.group && (w.has(N.group) || w.set(N.group, ct()), N.group = w.get(N.group)), N;
     });
-    c.value.nodes.push(...j), b.value = j.map((L) => L.id), te();
+    c.value.nodes.push(...j), b.value = j.map((z) => z.id), te();
   }
   function Je() {
     if (Z.value.length < 2) {
@@ -675,42 +675,42 @@ function aa(l = {}) {
     Z.value.forEach((w) => w.group = null), te();
   }
   function Fe(w) {
-    const j = new Set(b.value), L = c.value.nodes;
+    const j = new Set(b.value), z = c.value.nodes;
     if (w === "front")
       c.value.nodes = [
-        ...L.filter((D) => !j.has(D.id)),
-        ...L.filter((D) => j.has(D.id))
+        ...z.filter((N) => !j.has(N.id)),
+        ...z.filter((N) => j.has(N.id))
       ];
     else if (w === "back")
       c.value.nodes = [
-        ...L.filter((D) => j.has(D.id)),
-        ...L.filter((D) => !j.has(D.id))
+        ...z.filter((N) => j.has(N.id)),
+        ...z.filter((N) => !j.has(N.id))
       ];
     else {
-      const D = L.map((X, le) => j.has(X.id) ? le : -1).filter((X) => X >= 0);
-      w === "up" && D.reverse();
-      for (const X of D) {
-        const le = w === "up" ? X + 1 : X - 1;
-        le >= 0 && le < L.length && !j.has(L[le].id) && ([L[X], L[le]] = [L[le], L[X]]);
+      const N = z.map((Y, le) => j.has(Y.id) ? le : -1).filter((Y) => Y >= 0);
+      w === "up" && N.reverse();
+      for (const Y of N) {
+        const le = w === "up" ? Y + 1 : Y - 1;
+        le >= 0 && le < z.length && !j.has(z[le].id) && ([z[Y], z[le]] = [z[le], z[Y]]);
       }
     }
     te();
   }
   function Re(w, j) {
     if (!w || !j || w === j) return;
-    const L = [...c.value.nodes], D = L.findIndex((gt) => gt.id === w), X = L.findIndex((gt) => gt.id === j);
-    if (D < 0 || X < 0) return;
-    const [le] = L.splice(D, 1);
-    L.splice(X, 0, le), c.value.nodes = L, te("调整图层顺序");
+    const z = [...c.value.nodes], N = z.findIndex((gt) => gt.id === w), Y = z.findIndex((gt) => gt.id === j);
+    if (N < 0 || Y < 0) return;
+    const [le] = z.splice(N, 1);
+    z.splice(Y, 0, le), c.value.nodes = z, te("调整图层顺序");
   }
-  function f(w) {
+  function U(w) {
     Yl(
       Z.value.filter((j) => !j.locked),
       w,
       c.value
     ), te();
   }
-  function e(w) {
+  function f(w) {
     if (Z.value.length < 3) {
       ee("等间距排列需要选择至少三个组件");
       return;
@@ -720,104 +720,104 @@ function aa(l = {}) {
       w
     ), te();
   }
-  async function t(w, j) {
-    if (j !== F.value) throw Error("原稿已经更新，请基于最新画布重新生成");
-    const L = Ne(JSON.parse(JSON.stringify(w)), { registry: i }), D = await v.resolveAssets(L.assets);
-    if (await Se(), re || j !== F.value)
-      throw yt(D), Error("准备应用期间原稿已更新，请保留手动修改后重试");
+  async function e(w, j) {
+    if (j !== G.value) throw Error("原稿已经更新，请基于最新画布重新生成");
+    const z = Ne(JSON.parse(JSON.stringify(w)), { registry: i }), N = await p.resolveAssets(z.assets);
+    if (await Se(), re || j !== G.value)
+      throw yt(N), Error("准备应用期间原稿已更新，请保留手动修改后重试");
     te(), we++;
-    const X = x.value;
-    return c.value = L, x.value = D, b.value = [], te(), yt(X), await Se(), C.value === "保存失败，请导出备份" && ee("已应用，本机保存失败，请导出项目备份"), L;
+    const Y = x.value;
+    return c.value = z, x.value = N, b.value = [], te(), yt(Y), await Se(), C.value === "保存失败，请导出备份" && ee("已应用，本机保存失败，请导出项目备份"), z;
   }
-  async function M(w, { savePrevious: j = !0 } = {}) {
-    j && await Se(), c.value = Ne(w, { registry: i }), b.value = [], A.reset(c.value, "切换项目"), q.value += 1, await be(), P.value = (await v.listSnapshots(c.value.id).catch(() => [])).filter((L) => L.projectId === c.value.id).sort((L, D) => (D.createdAt || 0) - (L.createdAt || 0)), j && await Se(), B.value = (await v.listProjects().catch(() => [])).sort(
-      (L, D) => (D.updatedAt || 0) - (L.updatedAt || 0)
+  async function t(w, { savePrevious: j = !0 } = {}) {
+    j && await Se(), c.value = Ne(w, { registry: i }), b.value = [], T.reset(c.value, "切换项目"), B.value += 1, await ye(), A.value = (await p.listSnapshots(c.value.id).catch(() => [])).filter((z) => z.projectId === c.value.id).sort((z, N) => (N.createdAt || 0) - (z.createdAt || 0)), j && await Se(), R.value = (await p.listProjects().catch(() => [])).sort(
+      (z, N) => (N.updatedAt || 0) - (z.updatedAt || 0)
     );
   }
   async function m(w) {
-    await M(Rt(w)), ee("模板已创建，原项目已保存");
+    await t(Rt(w)), ee("模板已创建，原项目已保存");
   }
-  async function N(w) {
+  async function V(w) {
     const j = Ne(JSON.parse(JSON.stringify(w)), { registry: i });
-    j.id = ct(), j.name = ((j.name || "未命名大屏") + " 副本").slice(0, 80), j.updatedAt = Date.now(), await v.saveProject(j), await M(j), ee("已复制项目「" + j.name + "」");
+    j.id = ct(), j.name = ((j.name || "未命名大屏") + " 副本").slice(0, 80), j.updatedAt = Date.now(), await p.saveProject(j), await t(j), ee("已复制项目「" + j.name + "」");
   }
-  async function R(w) {
+  async function q(w) {
     if (!w) return;
-    await v.deleteProject(w);
-    const j = await v.listSnapshots(w).catch(() => []);
-    for (const D of j)
-      D.projectId === w && await v.deleteSnapshot(D.id);
-    const L = (await v.listProjects().catch(() => [])).filter((D) => D.id !== w).sort((D, X) => (X.updatedAt || 0) - (D.updatedAt || 0));
+    await p.deleteProject(w);
+    const j = await p.listSnapshots(w).catch(() => []);
+    for (const N of j)
+      N.projectId === w && await p.deleteSnapshot(N.id);
+    const z = (await p.listProjects().catch(() => [])).filter((N) => N.id !== w).sort((N, Y) => (Y.updatedAt || 0) - (N.updatedAt || 0));
     if (c.value.id === w) {
-      const D = Ne(L.length ? L[0] : Rt("blank"), {
+      const N = Ne(z.length ? z[0] : Rt("blank"), {
         registry: i
       });
-      c.value = D, b.value = [], A.reset(c.value, "切换项目"), q.value += 1, await be(), P.value = (await v.listSnapshots(c.value.id).catch(() => [])).filter((X) => X.projectId === c.value.id).sort((X, le) => (le.createdAt || 0) - (X.createdAt || 0)), await Se(), B.value = (await v.listProjects().catch(() => [])).sort(
-        (X, le) => (le.updatedAt || 0) - (X.updatedAt || 0)
+      c.value = N, b.value = [], T.reset(c.value, "切换项目"), B.value += 1, await ye(), A.value = (await p.listSnapshots(c.value.id).catch(() => [])).filter((Y) => Y.projectId === c.value.id).sort((Y, le) => (le.createdAt || 0) - (Y.createdAt || 0)), await Se(), R.value = (await p.listProjects().catch(() => [])).sort(
+        (Y, le) => (le.updatedAt || 0) - (Y.updatedAt || 0)
       );
     } else
-      B.value = L;
+      R.value = z;
     ee("已删除本地项目");
   }
-  async function Y(w) {
-    const j = typeof w == "string" ? w.trim().slice(0, 60) : "", L = {
+  async function W(w) {
+    const j = typeof w == "string" ? w.trim().slice(0, 60) : "", z = {
       id: ct(),
       projectId: c.value.id,
       name: j || "设计快照 " + (/* @__PURE__ */ new Date()).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" }),
       createdAt: Date.now(),
       project: _()
     };
-    return await v.saveSnapshot(L), P.value.unshift(L), ee("快照已保存到本机"), L;
+    return await p.saveSnapshot(z), A.value.unshift(z), ee("快照已保存到本机"), z;
   }
-  async function W(w, j) {
-    const L = String(j || "").trim().slice(0, 60);
-    if (!L) {
+  async function J(w, j) {
+    const z = String(j || "").trim().slice(0, 60);
+    if (!z) {
       ee("快照名称不能为空");
       return;
     }
-    const D = P.value.find((le) => le.id === w);
-    if (!D) return;
-    const X = { ...JSON.parse(JSON.stringify(Hn(D))), name: L };
-    await v.saveSnapshot(X), D.name = L, ee("快照已重命名");
+    const N = A.value.find((le) => le.id === w);
+    if (!N) return;
+    const Y = { ...JSON.parse(JSON.stringify(Hn(N))), name: z };
+    await p.saveSnapshot(Y), N.name = z, ee("快照已重命名");
   }
-  async function ye(w) {
-    await v.deleteSnapshot(w), P.value = P.value.filter((j) => j.id !== w), ee("快照已删除");
+  async function ce(w) {
+    await p.deleteSnapshot(w), A.value = A.value.filter((j) => j.id !== w), ee("快照已删除");
   }
   async function ne(w) {
     if (w?.id) {
       if (!c.value.assets.some((j) => j.id === w.id)) {
-        const { blob: j, ...L } = w;
-        c.value.assets.push(L);
+        const { blob: j, ...z } = w;
+        c.value.assets.push(z);
       }
-      c.value.background.assetId = w.id, await be(), te("设置画布背景"), ee("已设为画布背景，支持撤销");
+      c.value.background.assetId = w.id, await ye(), te("设置画布背景"), ee("已设为画布背景，支持撤销");
     }
   }
   function ue() {
     !c.value.background.assetId && !c.value.background.image || (c.value.background.assetId = "", c.value.background.image = "", te("清除画布背景"), ee("已清除画布背景图"));
   }
   async function Be(w) {
-    c.value = Ne(w.project, { registry: i }), b.value = [], te(), await be(), ee("已恢复快照，可撤销");
+    c.value = Ne(w.project, { registry: i }), b.value = [], te(), await ye(), ee("已恢复快照，可撤销");
   }
   async function ke(w) {
     const j = [];
-    for (const L of w) {
-      const D = await v.uploadAsset(L);
-      H.value.unshift(D), j.push(D);
-      const { blob: X, ...le } = D;
+    for (const z of w) {
+      const N = await p.uploadAsset(z);
+      H.value.unshift(N), j.push(N);
+      const { blob: Y, ...le } = N;
       c.value.assets.push(le);
     }
-    return await be(), te(), ee("素材已加入本机素材库"), j;
+    return await ye(), te(), ee("素材已加入本机素材库"), j;
   }
   async function he(w) {
     if (!c.value.assets.some((j) => j.id === w.id)) {
-      const { blob: j, ...L } = w;
-      c.value.assets.push(L), await be();
+      const { blob: j, ...z } = w;
+      c.value.assets.push(z), await ye();
     }
   }
-  function et(w) {
-    if (!c.value.assets.some((L) => L.id === w.id)) {
-      const { blob: L, ...D } = w;
-      c.value.assets.push(D), be();
+  function _e(w) {
+    if (!c.value.assets.some((z) => z.id === w.id)) {
+      const { blob: z, ...N } = w;
+      c.value.assets.push(N), ye();
     }
     const j = Pe(
       w.type === "model" ? "model" : w.type === "video" ? "video" : w.type === "svg" ? "svg" : "image"
@@ -826,91 +826,91 @@ function aa(l = {}) {
   }
   async function rt(w) {
     if (c.value.nodes.some(
-      (j) => j.props.assetId === w.id || j.props.sceneObjects?.some((L) => L.assetId === w.id)
+      (j) => j.props.assetId === w.id || j.props.sceneObjects?.some((z) => z.assetId === w.id)
     ) || c.value.background.assetId === w.id) {
       ee("素材正在当前大屏中使用，请先解除引用");
       return;
     }
-    await v.deleteAsset(w.id), H.value = H.value.filter((j) => j.id !== w.id), c.value.assets = c.value.assets.filter((j) => j.id !== w.id), await be(), te();
+    await p.deleteAsset(w.id), H.value = H.value.filter((j) => j.id !== w.id), c.value.assets = c.value.assets.filter((j) => j.id !== w.id), await ye(), te();
   }
   return Vn(() => {
     re = !0, clearTimeout(se), clearTimeout(de), yt(x.value);
-  }), Qe(), {
+  }), lt(), {
     project: c,
-    revision: F,
-    commitAgentDraft: t,
+    revision: G,
+    commitAgentDraft: e,
     selectedIds: b,
     selected: Z,
     selection: Ve,
     selectionBounds: Ee,
     ready: O,
-    playing: z,
+    playing: I,
     preview: y,
     assetUrls: x,
     libraryAssets: H,
-    projects: B,
-    snapshots: P,
+    projects: R,
+    snapshots: A,
     saveStatus: C,
-    toast: E,
+    toast: P,
     notify: ee,
     record: te,
     beginTransaction: Oe,
     commitTransaction: ve,
     cancelTransaction: ze,
-    inTransaction: K(() => (q.value, A.inTransaction())),
+    inTransaction: K(() => (B.value, T.inTransaction())),
     undo: Ze,
-    redo: lt,
-    canUndo: K(() => (q.value, A.canUndo())),
-    canRedo: K(() => (q.value, A.canRedo())),
-    historySize: K(() => (q.value, A.size())),
-    historyBytes: K(() => (q.value, A.totalBytes())),
-    historyLabel: K(() => (q.value, A.currentLabel())),
+    redo: nt,
+    canUndo: K(() => (B.value, T.canUndo())),
+    canRedo: K(() => (B.value, T.canRedo())),
+    historySize: K(() => (B.value, T.size())),
+    historyBytes: K(() => (B.value, T.totalBytes())),
+    historyLabel: K(() => (B.value, T.currentLabel())),
     select: qe,
     add: Pe,
     remove: He,
-    duplicate: _e,
+    duplicate: Qe,
     group: Je,
     ungroup: Ae,
     reorder: Fe,
     moveLayer: Re,
-    align: f,
-    distribute: e,
+    align: U,
+    distribute: f,
     applyTemplate: m,
-    setProject: M,
-    duplicateProject: N,
-    deleteProject: R,
-    snapshot: Y,
-    renameSnapshot: W,
-    deleteSnapshot: ye,
+    setProject: t,
+    duplicateProject: V,
+    deleteProject: q,
+    snapshot: W,
+    renameSnapshot: J,
+    deleteSnapshot: ce,
     setBackgroundAsset: ne,
     clearBackgroundImage: ue,
     restoreSnapshot: Be,
     addAssets: ke,
     includeAsset: he,
-    useAsset: et,
+    useAsset: _e,
     deleteAsset: rt,
     save: Se,
     raw: _
   };
 }
-async function ia(l) {
-  const T = new Uint8Array(await l.arrayBuffer()), v = new DataView(T.buffer), i = new TextDecoder(), c = /* @__PURE__ */ new Map();
-  if (T.length > 160 * 1024 * 1024) throw Error("项目包最大 160 MB");
+async function ia(n) {
+  const D = new Uint8Array(await n.arrayBuffer()), p = new DataView(D.buffer), i = new TextDecoder(), c = /* @__PURE__ */ new Map();
+  if (D.length > 160 * 1024 * 1024) throw Error("项目包最大 160 MB");
   let b = 0;
-  for (; b + 30 <= T.length && v.getUint32(b, !0) === 67324752; ) {
-    const z = v.getUint16(b + 8, !0), y = v.getUint32(b + 18, !0), x = v.getUint16(b + 26, !0), H = v.getUint16(b + 28, !0), B = i.decode(T.slice(b + 30, b + 30 + x)), P = b + 30 + x + H;
-    if (z !== 0) throw Error("请使用 Astra Studio 导出的原始项目包");
-    if (y > 50 * 1024 * 1024 || P + y > T.length || c.size > 501)
+  for (; b + 30 <= D.length && p.getUint32(b, !0) === 67324752; ) {
+    const I = p.getUint16(b + 8, !0), y = p.getUint32(b + 18, !0), x = p.getUint16(b + 26, !0), H = p.getUint16(b + 28, !0), R = i.decode(D.slice(b + 30, b + 30 + x)), A = b + 30 + x + H;
+    if (I !== 0) throw Error("请使用 Astra Studio 导出的原始项目包");
+    if (y > 50 * 1024 * 1024 || A + y > D.length || c.size > 501)
       throw Error("项目包数据不完整或过大");
-    c.set(B, T.slice(P, P + y)), b = P + y;
+    c.set(R, D.slice(A, A + y)), b = A + y;
   }
   if (!c.has("screen.astra.json")) throw Error("项目包内缺少 screen.astra.json");
   const O = Ne(JSON.parse(i.decode(c.get("screen.astra.json"))));
-  for (const z of O.assets) {
-    const y = [...c.entries()].find(([x]) => x.startsWith("assets/" + z.id + "-"));
+  for (const I of O.assets) {
+    const y = [...c.entries()].find(([x]) => x.startsWith("assets/" + I.id + "-"));
     if (y) {
-      let x = new Blob([y[1]], { type: z.mime });
-      z.type === "svg" && (x = new Blob([Zl(await x.text())], { type: "image/svg+xml" })), await ml("assets", { ...z, cloud: !1, url: "", blob: x }), z.cloud = !1, z.url = "";
+      let x = new Blob([y[1]], { type: I.mime });
+      I.type === "svg" && (x = new Blob([Zl(await x.text())], { type: "image/svg+xml" })), await ml("assets", { ...I, cloud: !1, url: "", blob: x }), I.cloud = !1, I.url = "";
     }
   }
   return O;
@@ -1843,11 +1843,11 @@ export function lineRadius(line) {
   );
 }
 `;
-function yl(l, T = null) {
-  const v = JSON.stringify(l, null, 2).replaceAll("<", "\\u003c"), i = `<script>
-${T ? `import headerBackground from './${T}';
-` : ""}const defaultConfig = ${v};
-${T ? `defaultConfig.background.url = headerBackground;
+function yl(n, D = null) {
+  const p = JSON.stringify(n, null, 2).replaceAll("<", "\\u003c"), i = `<script>
+${D ? `import headerBackground from './${D}';
+` : ""}const defaultConfig = ${p};
+${D ? `defaultConfig.background.url = headerBackground;
 ` : ""}<\/script>
 `, c = (O) => O.replace(/^export\s+/gm, ""), b = c(
     da.replace(
@@ -1869,60 +1869,60 @@ ${T ? `defaultConfig.background.url = headerBackground;
     "config: { type: Object, default: () => defaultConfig }"
   );
 }
-function xn(l, T) {
-  const v = URL.createObjectURL(l), i = document.createElement("a");
-  i.href = v, i.download = T, i.click(), setTimeout(() => URL.revokeObjectURL(v), 3e4);
+function xn(n, D) {
+  const p = URL.createObjectURL(n), i = document.createElement("a");
+  i.href = p, i.download = D, i.click(), setTimeout(() => URL.revokeObjectURL(p), 3e4);
 }
 const il = new TextEncoder();
-function ma(l) {
-  let T = 4294967295;
-  for (const v of l) {
-    T ^= v;
-    for (let i = 0; i < 8; i++) T = T >>> 1 ^ (T & 1 ? 3988292384 : 0);
+function ma(n) {
+  let D = 4294967295;
+  for (const p of n) {
+    D ^= p;
+    for (let i = 0; i < 8; i++) D = D >>> 1 ^ (D & 1 ? 3988292384 : 0);
   }
-  return (T ^ 4294967295) >>> 0;
+  return (D ^ 4294967295) >>> 0;
 }
-function cl(l) {
-  const T = [], v = [];
+function cl(n) {
+  const D = [], p = [];
   let i = 0, c = 0;
-  for (const z of l) {
-    const y = il.encode(z.name), x = typeof z.content == "string" ? il.encode(z.content) : z.content, H = ma(x), B = new Uint8Array(30 + y.length), P = new DataView(B.buffer);
-    P.setUint32(0, 67324752, !0), P.setUint16(4, 20, !0), P.setUint16(6, 2048, !0), P.setUint32(14, H, !0), P.setUint32(18, x.length, !0), P.setUint32(22, x.length, !0), P.setUint16(26, y.length, !0), B.set(y, 30), T.push(B, x);
-    const C = new Uint8Array(46 + y.length), E = new DataView(C.buffer);
-    E.setUint32(0, 33639248, !0), E.setUint16(4, 20, !0), E.setUint16(6, 20, !0), E.setUint16(8, 2048, !0), E.setUint32(16, H, !0), E.setUint32(20, x.length, !0), E.setUint32(24, x.length, !0), E.setUint16(28, y.length, !0), E.setUint32(42, i, !0), C.set(y, 46), v.push(C), c += C.length, i += B.length + x.length;
+  for (const I of n) {
+    const y = il.encode(I.name), x = typeof I.content == "string" ? il.encode(I.content) : I.content, H = ma(x), R = new Uint8Array(30 + y.length), A = new DataView(R.buffer);
+    A.setUint32(0, 67324752, !0), A.setUint16(4, 20, !0), A.setUint16(6, 2048, !0), A.setUint32(14, H, !0), A.setUint32(18, x.length, !0), A.setUint32(22, x.length, !0), A.setUint16(26, y.length, !0), R.set(y, 30), D.push(R, x);
+    const C = new Uint8Array(46 + y.length), P = new DataView(C.buffer);
+    P.setUint32(0, 33639248, !0), P.setUint16(4, 20, !0), P.setUint16(6, 20, !0), P.setUint16(8, 2048, !0), P.setUint32(16, H, !0), P.setUint32(20, x.length, !0), P.setUint32(24, x.length, !0), P.setUint16(28, y.length, !0), P.setUint32(42, i, !0), C.set(y, 46), p.push(C), c += C.length, i += R.length + x.length;
   }
   const b = new Uint8Array(22), O = new DataView(b.buffer);
-  return O.setUint32(0, 101010256, !0), O.setUint16(8, l.length, !0), O.setUint16(10, l.length, !0), O.setUint32(12, c, !0), O.setUint32(16, i, !0), new Blob([...T, ...v, b], { type: "application/zip" });
+  return O.setUint32(0, 101010256, !0), O.setUint16(8, n.length, !0), O.setUint16(10, n.length, !0), O.setUint32(12, c, !0), O.setUint32(16, i, !0), new Blob([...D, ...p, b], { type: "application/zip" });
 }
-async function fl(l) {
-  const T = await fetch(je(l.background.url));
-  if (!T.ok) throw Error("背景素材未能加载，请检查网络后重试");
-  const v = await T.blob(), i = new Uint8Array(await v.arrayBuffer()), c = v.type === "image/jpeg" ? "jpg" : v.type === "image/webp" ? "webp" : "png";
-  return { bytes: i, ext: c, blob: v };
+async function fl(n) {
+  const D = await fetch(je(n.background.url));
+  if (!D.ok) throw Error("背景素材未能加载，请检查网络后重试");
+  const p = await D.blob(), i = new Uint8Array(await p.arrayBuffer()), c = p.type === "image/jpeg" ? "jpg" : p.type === "image/webp" ? "webp" : "png";
+  return { bytes: i, ext: c, blob: p };
 }
-async function Qu(l) {
-  const T = await fl(l), v = "header-background." + T.ext;
+async function Qu(n) {
+  const D = await fl(n), p = "header-background." + D.ext;
   return cl([
     {
       name: "DashboardHeader.vue",
       content: yl(
-        { ...l, background: { ...l.background, url: v } },
-        v
+        { ...n, background: { ...n.background, url: p } },
+        p
       )
     },
-    { name: v, content: T.bytes },
-    { name: "header.config.json", content: JSON.stringify(l, null, 2) },
+    { name: p, content: D.bytes },
+    { name: "header.config.json", content: JSON.stringify(n, null, 2) },
     {
       name: "README.md",
       content: `# Dashboard Header
 
-Vue 3.5+。将 DashboardHeader.vue 和 header-background.` + T.ext + ` 放到同一目录。
+Vue 3.5+。将 DashboardHeader.vue 和 header-background.` + D.ext + ` 放到同一目录。
 
 \`\`\`vue
 <script setup>
 import DashboardHeader from "./DashboardHeader.vue";
 <\/script>
-<template><div style="width:100%;height:` + l.height + `px"><DashboardHeader /></div></template>
+<template><div style="width:100%;height:` + n.height + `px"><DashboardHeader /></div></template>
 \`\`\`
 
 组件只依赖 Vue，自带 SVG 动画、交点自动裁剪和响应式 viewBox。裁剪不改变原始节点，更新 config 后自动重算。通过 :playing="false" 暂停；可通过 config prop 覆盖完整配置。
@@ -1931,12 +1931,12 @@ header.config.json 可重新导入 Header Studio 继续编辑。
     }
   ]);
 }
-async function _u(l) {
-  const { blob: T } = await fl(l), v = await new Promise((i, c) => {
+async function _u(n) {
+  const { blob: D } = await fl(n), p = await new Promise((i, c) => {
     const b = new FileReader();
-    b.onload = () => i(b.result), b.onerror = c, b.readAsDataURL(T);
+    b.onload = () => i(b.result), b.onerror = c, b.readAsDataURL(D);
   });
-  return yl({ ...l, background: { ...l.background, url: v } });
+  return yl({ ...n, background: { ...n.background, url: p } });
 }
 const pa = { class: "aw-editor-region" }, va = { class: "aw-ruler-h" }, ya = { class: "aw-ruler-v" }, ca = { class: "aw-selection-label" }, fa = ["aria-label", "onPointerdown"], ga = { class: "aw-canvas-floating" }, ba = {
   __name: "CanvasEditor",
@@ -1957,11 +1957,11 @@ const pa = { class: "aw-editor-region" }, va = { class: "aw-ruler-h" }, ya = { c
     "transaction-cancel",
     "context-menu"
   ],
-  setup(l, { expose: T, emit: v }) {
-    const i = l, c = v, b = S(), O = S(), z = S({ width: 0, height: 0 }), y = S(0.4), x = S(1), H = S([]), B = S([]), P = S(null), C = S(!1), E = S(!1), F = S(!1);
-    let q, A = null, se, de, re = !1;
-    function we(f) {
-      re || (re = !0, c("transaction-start", f));
+  setup(n, { expose: D, emit: p }) {
+    const i = n, c = p, b = S(), O = S(), I = S({ width: 0, height: 0 }), y = S(0.4), x = S(1), H = S([]), R = S([]), A = S(null), C = S(!1), P = S(!1), G = S(!1);
+    let B, T = null, se, de, re = !1;
+    function we(U) {
+      re || (re = !0, c("transaction-start", U));
     }
     function Le() {
       return re ? (re = !1, c("transaction-end"), !0) : !1;
@@ -1970,167 +1970,167 @@ const pa = { class: "aw-editor-region" }, va = { class: "aw-ruler-h" }, ya = { c
       re && (re = !1, c("transaction-cancel"));
     }
     const _ = K(
-      () => i.project.nodes.filter((f) => i.selectedIds.includes(f.id) && f.visible)
+      () => i.project.nodes.filter((U) => i.selectedIds.includes(U.id) && U.visible)
     ), Z = K(() => cn(_.value)), Ve = K(
-      () => Array.from({ length: Math.ceil(i.project.width / 100) + 1 }, (f, e) => e * 100)
+      () => Array.from({ length: Math.ceil(i.project.width / 100) + 1 }, (U, f) => f * 100)
     ), Ee = K(
-      () => Array.from({ length: Math.ceil(i.project.height / 100) + 1 }, (f, e) => e * 100)
+      () => Array.from({ length: Math.ceil(i.project.height / 100) + 1 }, (U, f) => f * 100)
     ), ee = K(
-      () => Math.max(44, (z.value.width - i.project.width * y.value) / 2)
+      () => Math.max(44, (I.value.width - i.project.width * y.value) / 2)
     ), te = K(
-      () => Math.max(48, (z.value.height - i.project.height * y.value) / 2)
+      () => Math.max(48, (I.value.height - i.project.height * y.value) / 2)
     ), Oe = K(() => {
-      const f = 1 / Math.max(0.06, y.value), e = y.value < 0.35 ? 50 : 20;
+      const U = 1 / Math.max(0.06, y.value), f = y.value < 0.35 ? 50 : 20;
       return {
-        "--grid-major-w": Math.max(1, +(1.25 * f).toFixed(2)) + "px",
-        "--grid-minor-w": Math.max(1, +(0.9 * f).toFixed(2)) + "px",
-        backgroundSize: `100px 100px, 100px 100px, ${e}px ${e}px, ${e}px ${e}px`
+        "--grid-major-w": Math.max(1, +(1.25 * U).toFixed(2)) + "px",
+        "--grid-minor-w": Math.max(1, +(0.9 * U).toFixed(2)) + "px",
+        backgroundSize: `100px 100px, 100px 100px, ${f}px ${f}px, ${f}px ${f}px`
       };
     });
     function ve() {
       if (!b.value) return;
-      const f = b.value.getBoundingClientRect();
-      z.value = { width: b.value.clientWidth, height: b.value.clientHeight }, y.value = Math.max(
+      const U = b.value.getBoundingClientRect();
+      I.value = { width: b.value.clientWidth, height: b.value.clientHeight }, y.value = Math.max(
         0.06,
-        Math.min((f.width - 88) / i.project.width, (f.height - 100) / i.project.height)
+        Math.min((U.width - 88) / i.project.width, (U.height - 100) / i.project.height)
       ) * x.value;
     }
-    function ze(f) {
-      const e = O.value.getBoundingClientRect();
-      return { x: (f.clientX - e.left) / y.value, y: (f.clientY - e.top) / y.value };
+    function ze(U) {
+      const f = O.value.getBoundingClientRect();
+      return { x: (U.clientX - f.left) / y.value, y: (U.clientY - f.top) / y.value };
     }
-    function Ze(f) {
-      return f.button === 1 || C.value || E.value ? (f.preventDefault(), A = {
+    function Ze(U) {
+      return U.button === 1 || C.value || P.value ? (U.preventDefault(), T = {
         kind: "pan",
-        x: f.clientX,
-        y: f.clientY,
+        x: U.clientX,
+        y: U.clientY,
         left: b.value.scrollLeft,
         top: b.value.scrollTop
-      }, F.value = !0, b.value.setPointerCapture(f.pointerId), !0) : !1;
+      }, G.value = !0, b.value.setPointerCapture(U.pointerId), !0) : !1;
     }
-    function lt(f, e) {
-      Ze(e) || e.button !== 0 || i.readonly || (e.stopPropagation(), !f.locked && (c("select", f, e.shiftKey || e.metaKey || e.ctrlKey), Ct(() => {
-        const t = i.project.nodes.filter((m) => i.selectedIds.includes(m.id) && !m.locked), M = cn(t);
-        M && (A = {
+    function nt(U, f) {
+      Ze(f) || f.button !== 0 || i.readonly || (f.stopPropagation(), !U.locked && (c("select", U, f.shiftKey || f.metaKey || f.ctrlKey), Ct(() => {
+        const e = i.project.nodes.filter((m) => i.selectedIds.includes(m.id) && !m.locked), t = cn(e);
+        t && (T = {
           kind: "move",
-          point: ze(e),
-          box: { ...M },
-          original: t.map((m) => ({ id: m.id, x: m.x, y: m.y, w: m.w, h: m.h }))
-        }, we("移动组件"), b.value.setPointerCapture(e.pointerId));
+          point: ze(f),
+          box: { ...t },
+          original: e.map((m) => ({ id: m.id, x: m.x, y: m.y, w: m.w, h: m.h }))
+        }, we("移动组件"), b.value.setPointerCapture(f.pointerId));
       })));
     }
-    function Qe(f) {
-      if (Ze(f) || f.button !== 0 || i.readonly || f.target.closest(".aw-screen-widget,.aw-selection")) return;
-      const e = ze(f);
-      A = { kind: "marquee", point: e, extend: f.shiftKey, previous: [...i.selectedIds] }, f.shiftKey || c("selection", []), P.value = { x: e.x, y: e.y, w: 0, h: 0 }, b.value.setPointerCapture(f.pointerId);
+    function lt(U) {
+      if (Ze(U) || U.button !== 0 || i.readonly || U.target.closest(".aw-screen-widget,.aw-selection")) return;
+      const f = ze(U);
+      T = { kind: "marquee", point: f, extend: U.shiftKey, previous: [...i.selectedIds] }, U.shiftKey || c("selection", []), A.value = { x: f.x, y: f.y, w: 0, h: 0 }, b.value.setPointerCapture(U.pointerId);
     }
-    function be(f, e) {
-      i.readonly || (f.preventDefault(), f.stopPropagation(), Z.value && (A = {
+    function ye(U, f) {
+      i.readonly || (U.preventDefault(), U.stopPropagation(), Z.value && (T = {
         kind: "resize",
-        handle: e,
-        point: ze(f),
+        handle: f,
+        point: ze(U),
         box: { ...Z.value },
-        original: _.value.filter((t) => !t.locked).map((t) => ({ id: t.id, x: t.x, y: t.y, w: t.w, h: t.h }))
-      }, we("缩放组件"), b.value.setPointerCapture(f.pointerId)));
+        original: _.value.filter((e) => !e.locked).map((e) => ({ id: e.id, x: e.x, y: e.y, w: e.w, h: e.h }))
+      }, we("缩放组件"), b.value.setPointerCapture(U.pointerId)));
     }
-    function Se(f) {
+    function Se(U) {
       if (i.readonly || _.value.length !== 1) return;
-      const e = _.value[0];
-      if (e.locked) return;
-      f.preventDefault(), f.stopPropagation();
-      const t = e.x + e.w / 2, M = e.y + e.h / 2, m = ze(f);
-      A = {
+      const f = _.value[0];
+      if (f.locked) return;
+      U.preventDefault(), U.stopPropagation();
+      const e = f.x + f.w / 2, t = f.y + f.h / 2, m = ze(U);
+      T = {
         kind: "rotate",
-        nodeId: e.id,
-        cx: t,
-        cy: M,
-        startAngle: Math.atan2(m.y - M, m.x - t),
-        initialRotation: Number(e.rotation || 0)
-      }, we("旋转组件"), b.value.setPointerCapture(f.pointerId);
+        nodeId: f.id,
+        cx: e,
+        cy: t,
+        startAngle: Math.atan2(m.y - t, m.x - e),
+        initialRotation: Number(f.rotation || 0)
+      }, we("旋转组件"), b.value.setPointerCapture(U.pointerId);
     }
-    function qe(f) {
+    function qe(U) {
       if (i.readonly) return;
-      const e = f.target.closest?.("[data-node-id]");
-      if (e) {
-        const t = e.getAttribute("data-node-id"), M = i.project.nodes.find((m) => m.id === t);
-        M && !i.selectedIds.includes(t) && !M.locked && c("selection", [t]);
+      const f = U.target.closest?.("[data-node-id]");
+      if (f) {
+        const e = f.getAttribute("data-node-id"), t = i.project.nodes.find((m) => m.id === e);
+        t && !i.selectedIds.includes(e) && !t.locked && c("selection", [e]);
       }
-      c("context-menu", { x: f.clientX, y: f.clientY, hasTarget: !!e });
+      c("context-menu", { x: U.clientX, y: U.clientY, hasTarget: !!f });
     }
-    function Pe(f) {
-      if (!A) return;
-      if (A.kind === "pan") {
-        b.value.scrollLeft = A.left - (f.clientX - A.x), b.value.scrollTop = A.top - (f.clientY - A.y);
+    function Pe(U) {
+      if (!T) return;
+      if (T.kind === "pan") {
+        b.value.scrollLeft = T.left - (U.clientX - T.x), b.value.scrollTop = T.top - (U.clientY - T.y);
         return;
       }
-      const e = ze(f), t = e.x - (A.point?.x ?? 0), M = e.y - (A.point?.y ?? 0);
-      if (A.kind === "rotate") {
-        const R = i.project.nodes.find((ye) => ye.id === A.nodeId);
-        if (!R) return;
-        const Y = (Math.atan2(e.y - A.cy, e.x - A.cx) - A.startAngle) * 180 / Math.PI;
-        let W = A.initialRotation + Y;
-        for (W = f.shiftKey ? Math.round(W / 15) * 15 : Math.round(W); W > 180; ) W -= 360;
-        for (; W < -180; ) W += 360;
-        R.rotation = W;
+      const f = ze(U), e = f.x - (T.point?.x ?? 0), t = f.y - (T.point?.y ?? 0);
+      if (T.kind === "rotate") {
+        const q = i.project.nodes.find((ce) => ce.id === T.nodeId);
+        if (!q) return;
+        const W = (Math.atan2(f.y - T.cy, f.x - T.cx) - T.startAngle) * 180 / Math.PI;
+        let J = T.initialRotation + W;
+        for (J = U.shiftKey ? Math.round(J / 15) * 15 : Math.round(J); J > 180; ) J -= 360;
+        for (; J < -180; ) J += 360;
+        q.rotation = J;
         return;
       }
-      if (A.kind === "marquee") {
-        P.value = {
-          x: Math.min(e.x, A.point.x),
-          y: Math.min(e.y, A.point.y),
-          w: Math.abs(t),
-          h: Math.abs(M)
+      if (T.kind === "marquee") {
+        A.value = {
+          x: Math.min(f.x, T.point.x),
+          y: Math.min(f.y, T.point.y),
+          w: Math.abs(e),
+          h: Math.abs(t)
         };
         return;
       }
-      const m = A.original, N = i.project.nodes.filter((R) => m.some((Y) => Y.id === R.id));
-      if (A.kind === "move") {
-        B.value = [];
-        let R = A.box.x + t, Y = A.box.y + M;
-        if (i.project.snap && !f.altKey) {
-          const W = Ql(
-            { ...A.box, x: R, y: Y },
-            i.project.nodes.filter((ye) => !m.some((ne) => ne.id === ye.id)),
+      const m = T.original, V = i.project.nodes.filter((q) => m.some((W) => W.id === q.id));
+      if (T.kind === "move") {
+        R.value = [];
+        let q = T.box.x + e, W = T.box.y + t;
+        if (i.project.snap && !U.altKey) {
+          const J = Ql(
+            { ...T.box, x: q, y: W },
+            i.project.nodes.filter((ce) => !m.some((ne) => ne.id === ce.id)),
             i.project.width,
             i.project.height,
             i.project.grid,
             8 / y.value
           );
-          R = W.x, Y = W.y, H.value = W.guides;
+          q = J.x, W = J.y, H.value = J.guides;
         } else H.value = [];
-        for (const W of N) {
-          const ye = m.find((ne) => ne.id === W.id);
-          W.x = Math.round(ye.x + R - A.box.x), W.y = Math.round(ye.y + Y - A.box.y);
+        for (const J of V) {
+          const ce = m.find((ne) => ne.id === J.id);
+          J.x = Math.round(ce.x + q - T.box.x), J.y = Math.round(ce.y + W - T.box.y);
         }
       }
-      if (A.kind === "resize") {
-        const R = A.box, Y = A.handle;
-        let W = R.x, ye = R.y, ne = R.w, ue = R.h;
-        if (Y.includes("e") && (ne = Math.max(24, R.w + t)), Y.includes("s") && (ue = Math.max(24, R.h + M)), Y.includes("w") && (ne = Math.max(24, R.w - t), W = R.x + R.w - ne), Y.includes("n") && (ue = Math.max(24, R.h - M), ye = R.y + R.h - ue), f.shiftKey) {
-          const ke = R.w / R.h;
-          Math.abs(t) > Math.abs(M) ? ue = ne / ke : ne = ue * ke, Y.includes("w") && (W = R.x + R.w - ne), Y.includes("n") && (ye = R.y + R.h - ue);
+      if (T.kind === "resize") {
+        const q = T.box, W = T.handle;
+        let J = q.x, ce = q.y, ne = q.w, ue = q.h;
+        if (W.includes("e") && (ne = Math.max(24, q.w + e)), W.includes("s") && (ue = Math.max(24, q.h + t)), W.includes("w") && (ne = Math.max(24, q.w - e), J = q.x + q.w - ne), W.includes("n") && (ue = Math.max(24, q.h - t), ce = q.y + q.h - ue), U.shiftKey) {
+          const ke = q.w / q.h;
+          Math.abs(e) > Math.abs(t) ? ue = ne / ke : ne = ue * ke, W.includes("w") && (J = q.x + q.w - ne), W.includes("n") && (ce = q.y + q.h - ue);
         }
-        if (i.project.snap && !f.altKey) {
-          const ke = i.project.nodes.filter((et) => !m.some((rt) => rt.id === et.id)), he = _l(
-            { x: W, y: ye, w: ne, h: ue },
-            Y,
+        if (i.project.snap && !U.altKey) {
+          const ke = i.project.nodes.filter((_e) => !m.some((rt) => rt.id === _e.id)), he = _l(
+            { x: J, y: ce, w: ne, h: ue },
+            W,
             ke,
             i.project.width,
             i.project.height,
             {
               threshold: 8 / y.value,
               minSize: 24,
-              keepAspect: !!f.shiftKey,
-              aspectRatio: R.w / Math.max(1, R.h)
+              keepAspect: !!U.shiftKey,
+              aspectRatio: q.w / Math.max(1, q.h)
             }
           );
-          W = he.x, ye = he.y, ne = he.w, ue = he.h, H.value = he.guides, B.value = he.sizeGuides;
+          J = he.x, ce = he.y, ne = he.w, ue = he.h, H.value = he.guides, R.value = he.sizeGuides;
         } else
-          H.value = [], B.value = [];
+          H.value = [], R.value = [];
         const Be = m.map((ke) => ({ ...ke }));
-        eo(Be, R, { x: W, y: ye, w: ne, h: ue });
-        for (const ke of N) {
-          const he = Be.find((et) => et.id === ke.id);
+        eo(Be, q, { x: J, y: ce, w: ne, h: ue });
+        for (const ke of V) {
+          const he = Be.find((_e) => _e.id === ke.id);
           Object.assign(ke, {
             x: Math.round(he.x),
             y: Math.round(he.y),
@@ -2140,143 +2140,143 @@ const pa = { class: "aw-editor-region" }, va = { class: "aw-ruler-h" }, ya = { c
         }
       }
     }
-    function He(f) {
-      A && (de = { clientX: f.clientX, clientY: f.clientY, altKey: f.altKey, shiftKey: f.shiftKey }, se || (se = requestAnimationFrame(() => {
+    function He(U) {
+      T && (de = { clientX: U.clientX, clientY: U.clientY, altKey: U.altKey, shiftKey: U.shiftKey }, se || (se = requestAnimationFrame(() => {
         se = null, Pe(de);
       })));
     }
-    function _e(f) {
-      if (A) {
-        if (se && (cancelAnimationFrame(se), se = null, Pe(de)), A.kind === "marquee") {
-          const e = P.value, t = i.project.nodes.filter(
-            (M) => M.visible && !M.locked && M.x < e.x + e.w && M.x + M.w > e.x && M.y < e.y + e.h && M.y + M.h > e.y
-          ).map((M) => M.id);
-          c("selection", A.extend ? [.../* @__PURE__ */ new Set([...A.previous, ...t])] : t);
-        } else A.kind !== "pan" && (Le() || c("record"));
-        A = null, H.value = [], B.value = [], P.value = null, F.value = !1, b.value?.hasPointerCapture(f.pointerId) && b.value.releasePointerCapture(f.pointerId);
+    function Qe(U) {
+      if (T) {
+        if (se && (cancelAnimationFrame(se), se = null, Pe(de)), T.kind === "marquee") {
+          const f = A.value, e = i.project.nodes.filter(
+            (t) => t.visible && !t.locked && t.x < f.x + f.w && t.x + t.w > f.x && t.y < f.y + f.h && t.y + t.h > f.y
+          ).map((t) => t.id);
+          c("selection", T.extend ? [.../* @__PURE__ */ new Set([...T.previous, ...e])] : e);
+        } else T.kind !== "pan" && (Le() || c("record"));
+        T = null, H.value = [], R.value = [], A.value = null, G.value = !1, b.value?.hasPointerCapture(U.pointerId) && b.value.releasePointerCapture(U.pointerId);
       }
     }
-    function Je(f) {
-      (f.ctrlKey || f.metaKey) && (f.preventDefault(), x.value = Math.min(4, Math.max(0.25, x.value * (f.deltaY > 0 ? 0.93 : 1.07))), ve());
+    function Je(U) {
+      (U.ctrlKey || U.metaKey) && (U.preventDefault(), x.value = Math.min(4, Math.max(0.25, x.value * (U.deltaY > 0 ? 0.93 : 1.07))), ve());
     }
-    function Ae(f) {
-      /INPUT|TEXTAREA|SELECT/.test(f.target.tagName) || f.target.isContentEditable || f.code === "Space" && (f.preventDefault(), C.value = f.type === "keydown");
+    function Ae(U) {
+      /INPUT|TEXTAREA|SELECT/.test(U.target.tagName) || U.target.isContentEditable || U.code === "Space" && (U.preventDefault(), C.value = U.type === "keydown");
     }
-    function Fe(f) {
-      if (f.preventDefault(), i.readonly) return;
-      const e = f.dataTransfer.getData("astra/component");
-      if (e) {
-        const t = ze(f);
-        c("add", e, t);
+    function Fe(U) {
+      if (U.preventDefault(), i.readonly) return;
+      const f = U.dataTransfer.getData("astra/component");
+      if (f) {
+        const e = ze(U);
+        c("add", f, e);
       }
     }
     sl(() => {
-      q = new ResizeObserver(ve), q.observe(b.value), b.value.addEventListener("wheel", Je, { passive: !1 }), window.addEventListener("keydown", Ae), window.addEventListener("keyup", Ae), ve();
+      B = new ResizeObserver(ve), B.observe(b.value), b.value.addEventListener("wheel", Je, { passive: !1 }), window.addEventListener("keydown", Ae), window.addEventListener("keyup", Ae), ve();
     }), Ue(
       () => [i.project.width, i.project.height],
       () => {
         x.value = 1, ve();
       }
     ), Vn(() => {
-      Me(), cancelAnimationFrame(se), q?.disconnect(), b.value?.removeEventListener("wheel", Je), window.removeEventListener("keydown", Ae), window.removeEventListener("keyup", Ae);
+      Me(), cancelAnimationFrame(se), B?.disconnect(), b.value?.removeEventListener("wheel", Je), window.removeEventListener("keydown", Ae), window.removeEventListener("keyup", Ae);
     });
-    function Re(f) {
-      x.value = Math.max(0.25, Math.min(4, x.value + f)), ve();
+    function Re(U) {
+      x.value = Math.max(0.25, Math.min(4, x.value + U)), ve();
     }
-    return T({
+    return D({
       fit() {
         x.value = 1, ve();
       },
       changeZoom: Re,
-      hand: E
-    }), (f, e) => (r(), u("div", pa, [
-      e[8] || (e[8] = n("div", {
+      hand: P
+    }), (U, f) => (r(), u("div", pa, [
+      f[8] || (f[8] = l("div", {
         class: "aw-ruler-corner",
         "aria-hidden": "true"
       }, "px", -1)),
-      n("div", va, [
-        (r(!0), u(U, null, J(Ve.value, (t) => (r(), u("span", {
-          key: t,
-          style: ge({ left: ee.value + t * y.value + "px" })
-        }, h(t), 5))), 128))
+      l("div", va, [
+        (r(!0), u(L, null, F(Ve.value, (e) => (r(), u("span", {
+          key: e,
+          style: be({ left: ee.value + e * y.value + "px" })
+        }, h(e), 5))), 128))
       ]),
-      n("div", ya, [
-        (r(!0), u(U, null, J(Ee.value, (t) => (r(), u("span", {
-          key: t,
-          style: ge({ top: te.value + t * y.value + "px" })
-        }, h(t), 5))), 128))
+      l("div", ya, [
+        (r(!0), u(L, null, F(Ee.value, (e) => (r(), u("span", {
+          key: e,
+          style: be({ top: te.value + e * y.value + "px" })
+        }, h(e), 5))), 128))
       ]),
-      n("div", {
+      l("div", {
         ref_key: "viewport",
         ref: b,
-        class: ae(["aw-canvas-viewport", { panning: C.value || E.value || F.value }]),
-        onPointerdown: Qe,
+        class: ae(["aw-canvas-viewport", { panning: C.value || P.value || G.value }]),
+        onPointerdown: lt,
         onPointermove: He,
-        onPointerup: _e,
-        onPointercancel: _e,
-        onDragover: e[2] || (e[2] = fe(() => {
+        onPointerup: Qe,
+        onPointercancel: Qe,
+        onDragover: f[2] || (f[2] = ge(() => {
         }, ["prevent"])),
         onDrop: Fe
       }, [
-        n("div", {
+        l("div", {
           class: "aw-canvas-space",
-          style: ge({
-            width: Math.max(l.project.width * y.value + 88, 100) + "px",
-            height: Math.max(l.project.height * y.value + 100, 100) + "px"
+          style: be({
+            width: Math.max(n.project.width * y.value + 88, 100) + "px",
+            height: Math.max(n.project.height * y.value + 100, 100) + "px"
           })
         }, [
-          n("div", {
+          l("div", {
             ref_key: "stage",
             ref: O,
             class: "aw-stage",
-            style: ge({
-              width: l.project.width + "px",
-              height: l.project.height + "px",
+            style: be({
+              width: n.project.width + "px",
+              height: n.project.height + "px",
               left: ee.value + "px",
               top: te.value + "px",
               transform: `scale(${y.value})`
             }),
-            onContextmenu: fe(qe, ["prevent"])
+            onContextmenu: ge(qe, ["prevent"])
           }, [
             d(ql, {
-              project: l.project,
-              playing: l.playing,
-              assets: l.assets,
-              "selected-ids": l.selectedIds,
+              project: n.project,
+              playing: n.playing,
+              assets: n.assets,
+              "selected-ids": n.selectedIds,
               interactive: !1,
-              onNodeDown: lt,
-              onNodeDoubleClick: e[1] || (e[1] = (t, M) => {
-                M.stopPropagation(), l.readonly || c("selection", [t.id]);
+              onNodeDown: nt,
+              onNodeDoubleClick: f[1] || (f[1] = (e, t) => {
+                t.stopPropagation(), n.readonly || c("selection", [e.id]);
               })
             }, {
               default: yn(() => [
-                l.project.grid ? (r(), u("div", {
+                n.project.grid ? (r(), u("div", {
                   key: 0,
                   class: "aw-editor-grid",
-                  style: ge(Oe.value)
+                  style: be(Oe.value)
                 }, null, 4)) : k("", !0),
-                (r(!0), u(U, null, J(H.value, (t, M) => (r(), u("div", {
-                  key: M,
-                  class: ae(["aw-alignment-guide", t.axis]),
-                  style: ge(t.axis === "x" ? { left: t.position + "px" } : { top: t.position + "px" })
+                (r(!0), u(L, null, F(H.value, (e, t) => (r(), u("div", {
+                  key: t,
+                  class: ae(["aw-alignment-guide", e.axis]),
+                  style: be(e.axis === "x" ? { left: e.position + "px" } : { top: e.position + "px" })
                 }, null, 6))), 128)),
-                (r(!0), u(U, null, J(B.value, (t, M) => (r(), u("div", {
-                  key: "sg-" + M,
-                  class: ae(["aw-size-guide", [t.axis, t.source]]),
-                  style: ge({
-                    left: t.x + "px",
-                    top: t.y + "px",
-                    width: t.axis === "w" ? t.length + "px" : void 0,
-                    height: t.axis === "h" ? t.length + "px" : void 0,
+                (r(!0), u(L, null, F(R.value, (e, t) => (r(), u("div", {
+                  key: "sg-" + t,
+                  class: ae(["aw-size-guide", [e.axis, e.source]]),
+                  style: be({
+                    left: e.x + "px",
+                    top: e.y + "px",
+                    width: e.axis === "w" ? e.length + "px" : void 0,
+                    height: e.axis === "h" ? e.length + "px" : void 0,
                     "--handle-scale": 1 / y.value
                   })
                 }, [
-                  n("span", null, h(t.axis === "w" ? "等宽 " : "等高 ") + h(t.value), 1)
+                  l("span", null, h(e.axis === "w" ? "等宽 " : "等高 ") + h(e.value), 1)
                 ], 6))), 128)),
                 Z.value ? (r(), u("div", {
                   key: 1,
                   class: "aw-selection",
-                  style: ge({
+                  style: be({
                     left: Z.value.x + "px",
                     top: Z.value.y + "px",
                     width: Z.value.w + "px",
@@ -2284,32 +2284,32 @@ const pa = { class: "aw-editor-region" }, va = { class: "aw-ruler-h" }, ya = { c
                     "--handle-scale": 1 / y.value
                   })
                 }, [
-                  n("span", ca, [
-                    V(h(_.value.length > 1 ? _.value.length + " 个组件" : _.value[0]?.name) + " ", 1),
-                    n("i", null, h(Math.round(Z.value.w)) + " × " + h(Math.round(Z.value.h)), 1)
+                  l("span", ca, [
+                    $(h(_.value.length > 1 ? _.value.length + " 个组件" : _.value[0]?.name) + " ", 1),
+                    l("i", null, h(Math.round(Z.value.w)) + " × " + h(Math.round(Z.value.h)), 1)
                   ]),
                   _.value.length === 1 && !_.value[0]?.locked ? (r(), u("button", {
                     key: 0,
                     class: "aw-rotate-handle",
                     "aria-label": "旋转组件",
                     title: "拖动旋转（按住 Shift 按 15° 步进）",
-                    onPointerdown: e[0] || (e[0] = (t) => Se(t))
+                    onPointerdown: f[0] || (f[0] = (e) => Se(e))
                   }, null, 32)) : k("", !0),
-                  (r(), u(U, null, J(["nw", "n", "ne", "e", "se", "s", "sw", "w"], (t) => n("button", {
-                    key: t,
-                    class: ae(["aw-resize-handle", t]),
-                    "aria-label": "从" + t + "方向缩放",
-                    onPointerdown: (M) => be(M, t)
+                  (r(), u(L, null, F(["nw", "n", "ne", "e", "se", "s", "sw", "w"], (e) => l("button", {
+                    key: e,
+                    class: ae(["aw-resize-handle", e]),
+                    "aria-label": "从" + e + "方向缩放",
+                    onPointerdown: (t) => ye(t, e)
                   }, null, 42, fa)), 64))
                 ], 4)) : k("", !0),
-                P.value ? (r(), u("div", {
+                A.value ? (r(), u("div", {
                   key: 2,
                   class: "aw-marquee",
-                  style: ge({
-                    left: P.value.x + "px",
-                    top: P.value.y + "px",
-                    width: P.value.w + "px",
-                    height: P.value.h + "px"
+                  style: be({
+                    left: A.value.x + "px",
+                    top: A.value.y + "px",
+                    width: A.value.w + "px",
+                    height: A.value.h + "px"
                   })
                 }, null, 4)) : k("", !0)
               ]),
@@ -2318,63 +2318,63 @@ const pa = { class: "aw-editor-region" }, va = { class: "aw-ruler-h" }, ya = { c
           ], 36)
         ], 4)
       ], 34),
-      n("div", ga, [
-        n("span", null, [
-          e[7] || (e[7] = n("i", null, null, -1)),
-          V(h(l.project.width) + " × " + h(l.project.height), 1)
+      l("div", ga, [
+        l("span", null, [
+          f[7] || (f[7] = l("i", null, null, -1)),
+          $(h(n.project.width) + " × " + h(n.project.height), 1)
         ]),
-        n("div", null, [
-          n("button", {
+        l("div", null, [
+          l("button", {
             "aria-label": "缩小画布",
-            onClick: e[3] || (e[3] = (t) => Re(-0.25))
+            onClick: f[3] || (f[3] = (e) => Re(-0.25))
           }, "−"),
-          n("button", {
+          l("button", {
             class: "zoom-value",
-            onClick: e[4] || (e[4] = (t) => {
+            onClick: f[4] || (f[4] = (e) => {
               x.value = 1, ve();
             })
           }, h(Math.round(y.value * 100)) + "%", 1),
-          n("button", {
+          l("button", {
             "aria-label": "放大画布",
-            onClick: e[5] || (e[5] = (t) => Re(0.25))
+            onClick: f[5] || (f[5] = (e) => Re(0.25))
           }, "+")
         ]),
-        n("button", {
+        l("button", {
           "aria-label": "适应画布",
-          onClick: e[6] || (e[6] = (t) => {
+          onClick: f[6] || (f[6] = (e) => {
             x.value = 1, ve();
           })
         }, " ⌖ ")
       ]),
-      e[9] || (e[9] = n("div", { class: "aw-canvas-hint" }, [
-        V(" 拖拽组件开始设计 "),
-        n("span", null, "·"),
-        V(" Shift 多选 "),
-        n("span", null, "·"),
-        V(" Space 拖动画布 ")
+      f[9] || (f[9] = l("div", { class: "aw-canvas-hint" }, [
+        $(" 拖拽组件开始设计 "),
+        l("span", null, "·"),
+        $(" Shift 多选 "),
+        l("span", null, "·"),
+        $(" Space 拖动画布 ")
       ], -1))
     ]));
   }
 };
-function St(l) {
-  const T = String(l ?? "").trim();
-  if (!T || !/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(T)) return null;
-  const v = Number(T);
-  return Number.isFinite(v) ? v : null;
+function St(n) {
+  const D = String(n ?? "").trim();
+  if (!D || !/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(D)) return null;
+  const p = Number(D);
+  return Number.isFinite(p) ? p : null;
 }
-function Cn(l) {
-  return l == null ? "" : String(l);
+function Cn(n) {
+  return n == null ? "" : String(n);
 }
-function wa(l, { min: T, max: v } = {}) {
-  const i = St(l);
-  return i === null || Number.isFinite(T) && i < T || Number.isFinite(v) && i > v ? null : i;
+function wa(n, { min: D, max: p } = {}) {
+  const i = St(n);
+  return i === null || Number.isFinite(D) && i < D || Number.isFinite(p) && i > p ? null : i;
 }
-function ka(l, T, { min: v, max: i } = {}) {
-  let c = St(l) ?? St(T) ?? (Number.isFinite(v) ? v : 0);
-  return Number.isFinite(v) && (c = Math.max(v, c)), Number.isFinite(i) && (c = Math.min(i, c)), c;
+function ka(n, D, { min: p, max: i } = {}) {
+  let c = St(n) ?? St(D) ?? (Number.isFinite(p) ? p : 0);
+  return Number.isFinite(p) && (c = Math.max(p, c)), Number.isFinite(i) && (c = Math.min(i, c)), c;
 }
-function ha(l, T, v) {
-  return v && St(l) === St(T) ? l : Cn(T);
+function ha(n, D, p) {
+  return p && St(n) === St(D) ? n : Cn(D);
 }
 const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value"], $a = {
   key: 2,
@@ -2398,105 +2398,105 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
     options: Array
   },
   emits: ["update:modelValue", "commit"],
-  setup(l, { emit: T }) {
-    const v = l, i = T;
-    function c(P) {
-      let C = v.type === "toggle" ? P.target.checked : v.type === "number" || v.type === "range" ? Number(P.target.value) : P.target.value;
+  setup(n, { emit: D }) {
+    const p = n, i = D;
+    function c(A) {
+      let C = p.type === "toggle" ? A.target.checked : p.type === "number" || p.type === "range" ? Number(A.target.value) : A.target.value;
       if (typeof C == "number") {
         if (!Number.isFinite(C)) return;
-        v.min !== void 0 && (C = Math.max(v.min, C)), v.max !== void 0 && (C = Math.min(v.max, C));
+        p.min !== void 0 && (C = Math.max(p.min, C)), p.max !== void 0 && (C = Math.min(p.max, C));
       }
       i("update:modelValue", C);
     }
-    const b = S(Cn(v.modelValue));
-    let O = !1, z = !1;
+    const b = S(Cn(p.modelValue));
+    let O = !1, I = !1;
     Ue(
-      () => v.modelValue,
-      (P) => {
-        b.value = ha(b.value, P, O);
+      () => p.modelValue,
+      (A) => {
+        b.value = ha(b.value, A, O);
       }
     );
-    function y(P) {
-      v.type === "number" && (O = !0, z = !1, b.value = P.target.value);
+    function y(A) {
+      p.type === "number" && (O = !0, I = !1, b.value = A.target.value);
     }
-    function x(P) {
-      b.value = P.target.value, z = !0;
-      const C = wa(b.value, v);
+    function x(A) {
+      b.value = A.target.value, I = !0;
+      const C = wa(b.value, p);
       C !== null && i("update:modelValue", C);
     }
     function H() {
-      const P = ka(b.value, v.modelValue, v);
-      b.value = Cn(P), z = !1, P !== v.modelValue && i("update:modelValue", P), i("commit");
+      const A = ka(b.value, p.modelValue, p);
+      b.value = Cn(A), I = !1, A !== p.modelValue && i("update:modelValue", A), i("commit");
     }
-    function B() {
-      v.type === "number" && (z && H(), O = !1);
+    function R() {
+      p.type === "number" && (I && H(), O = !1);
     }
-    return (P, C) => (r(), u("label", {
-      class: ae(["aw-control", ["control-" + l.type]])
+    return (A, C) => (r(), u("label", {
+      class: ae(["aw-control", ["control-" + n.type]])
     }, [
-      n("span", null, h(l.label), 1),
-      l.type === "toggle" ? (r(), u(U, { key: 0 }, [
-        n("input", {
+      l("span", null, h(n.label), 1),
+      n.type === "toggle" ? (r(), u(L, { key: 0 }, [
+        l("input", {
           type: "checkbox",
-          checked: l.modelValue,
-          "aria-label": l.label,
-          onChange: C[0] || (C[0] = (E) => {
-            c(E), i("commit");
+          checked: n.modelValue,
+          "aria-label": n.label,
+          onChange: C[0] || (C[0] = (P) => {
+            c(P), i("commit");
           })
         }, null, 40, xa),
-        C[7] || (C[7] = n("i", null, null, -1))
-      ], 64)) : l.type === "select" ? (r(), u("select", {
+        C[7] || (C[7] = l("i", null, null, -1))
+      ], 64)) : n.type === "select" ? (r(), u("select", {
         key: 1,
-        value: l.modelValue,
-        "aria-label": l.label,
-        onChange: C[1] || (C[1] = (E) => {
-          c(E), i("commit");
+        value: n.modelValue,
+        "aria-label": n.label,
+        onChange: C[1] || (C[1] = (P) => {
+          c(P), i("commit");
         })
       }, [
-        (r(!0), u(U, null, J(l.options, (E) => (r(), u("option", {
-          key: E.id ?? E,
-          value: E.id ?? E
-        }, h(E.name ?? E), 9, Va))), 128))
-      ], 40, Ca)) : l.type === "range" ? (r(), u("div", $a, [
-        n("input", {
+        (r(!0), u(L, null, F(n.options, (P) => (r(), u("option", {
+          key: P.id ?? P,
+          value: P.id ?? P
+        }, h(P.name ?? P), 9, Va))), 128))
+      ], 40, Ca)) : n.type === "range" ? (r(), u("div", $a, [
+        l("input", {
           type: "range",
-          value: l.modelValue,
-          min: l.min,
-          max: l.max,
-          step: l.step,
-          "aria-label": l.label,
+          value: n.modelValue,
+          min: n.min,
+          max: n.max,
+          step: n.step,
+          "aria-label": n.label,
           onInput: c,
-          onChange: C[2] || (C[2] = (E) => i("commit"))
+          onChange: C[2] || (C[2] = (P) => i("commit"))
         }, null, 40, Ma),
-        n("span", null, h(Number(l.modelValue).toFixed(l.step < 1 ? l.step < 0.1 ? 2 : 1 : 0)) + h(l.unit), 1)
-      ])) : l.type === "color" ? (r(), u("div", Sa, [
-        n("input", {
+        l("span", null, h(Number(n.modelValue).toFixed(n.step < 1 ? n.step < 0.1 ? 2 : 1 : 0)) + h(n.unit), 1)
+      ])) : n.type === "color" ? (r(), u("div", Sa, [
+        l("input", {
           type: "color",
-          value: l.modelValue,
-          "aria-label": l.label,
+          value: n.modelValue,
+          "aria-label": n.label,
           onInput: c,
-          onChange: C[3] || (C[3] = (E) => i("commit"))
+          onChange: C[3] || (C[3] = (P) => i("commit"))
         }, null, 40, ja),
-        n("input", {
-          value: l.modelValue,
-          "aria-label": l.label + " HEX",
+        l("input", {
+          value: n.modelValue,
+          "aria-label": n.label + " HEX",
           maxlength: "7",
-          onChange: C[4] || (C[4] = (E) => /^#[0-9a-f]{6}$/i.test(E.target.value) ? (i("update:modelValue", E.target.value), i("commit")) : E.target.value = l.modelValue)
+          onChange: C[4] || (C[4] = (P) => /^#[0-9a-f]{6}$/i.test(P.target.value) ? (i("update:modelValue", P.target.value), i("commit")) : P.target.value = n.modelValue)
         }, null, 40, Ua)
       ])) : (r(), u("div", La, [
-        n("input", {
-          type: l.type,
-          value: l.type === "number" ? b.value : l.modelValue,
-          min: l.min,
-          max: l.max,
-          step: l.step,
-          "aria-label": l.label,
+        l("input", {
+          type: n.type,
+          value: n.type === "number" ? b.value : n.modelValue,
+          min: n.min,
+          max: n.max,
+          step: n.step,
+          "aria-label": n.label,
           onFocus: y,
-          onInput: C[5] || (C[5] = (E) => l.type === "number" ? x(E) : c(E)),
-          onChange: C[6] || (C[6] = (E) => l.type === "number" ? H() : i("commit")),
-          onBlur: B
+          onInput: C[5] || (C[5] = (P) => n.type === "number" ? x(P) : c(P)),
+          onChange: C[6] || (C[6] = (P) => n.type === "number" ? H() : i("commit")),
+          onBlur: R
         }, null, 40, za),
-        l.unit ? (r(), u("small", Ia, h(l.unit), 1)) : k("", !0)
+        n.unit ? (r(), u("small", Ia, h(n.unit), 1)) : k("", !0)
       ]))
     ], 2));
   }
@@ -2507,10 +2507,10 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
   __name: "HeaderAppearance",
   props: { config: Object, compact: Boolean },
   emits: ["patch", "commit"],
-  setup(l, { emit: T }) {
-    const v = T;
-    function i(z, y) {
-      v("patch", { [z]: y });
+  setup(n, { emit: D }) {
+    const p = D;
+    function i(I, y) {
+      p("patch", { [I]: y });
     }
     const c = [
       ["sans-serif", "系统无衬线"],
@@ -2529,194 +2529,194 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
       ["subtitleOpacity", "副标题透明度", 0, 1, 0.05, ""],
       ["textGlow", "文字辉光", 0, 20, 0.5, "px"]
     ];
-    function O(z, y, x, H) {
-      const B = Number(z.target.value);
-      Number.isFinite(B) && i(y, Math.max(x, Math.min(H, B)));
+    function O(I, y, x, H) {
+      const R = Number(I.target.value);
+      Number.isFinite(R) && i(y, Math.max(x, Math.min(H, R)));
     }
-    return (z, y) => (r(), u("div", {
-      class: ae(["header-appearance", { "ha-compact": l.compact }])
+    return (I, y) => (r(), u("div", {
+      class: ae(["header-appearance", { "ha-compact": n.compact }])
     }, [
-      n("label", Ea, [
-        y[18] || (y[18] = V("主标题", -1)),
-        n("input", {
-          value: l.config.title,
+      l("label", Ea, [
+        y[18] || (y[18] = $("主标题", -1)),
+        l("input", {
+          value: n.config.title,
           "aria-label": "主标题",
           maxlength: "160",
           onInput: y[0] || (y[0] = (x) => i("title", x.target.value)),
-          onChange: y[1] || (y[1] = (x) => v("commit"))
+          onChange: y[1] || (y[1] = (x) => p("commit"))
         }, null, 40, Pa)
       ]),
-      n("label", Aa, [
-        y[19] || (y[19] = V("副标题", -1)),
-        n("input", {
-          value: l.config.subtitle,
+      l("label", Aa, [
+        y[19] || (y[19] = $("副标题", -1)),
+        l("input", {
+          value: n.config.subtitle,
           "aria-label": "副标题",
           maxlength: "160",
           onInput: y[2] || (y[2] = (x) => i("subtitle", x.target.value)),
-          onChange: y[3] || (y[3] = (x) => v("commit"))
+          onChange: y[3] || (y[3] = (x) => p("commit"))
         }, null, 40, Ta)
       ]),
-      n("div", Da, [
-        (r(), u(U, null, J([
+      l("div", Da, [
+        (r(), u(L, null, F([
           ["titleColor", "标题颜色"],
           ["accent", "副标题颜色"]
-        ], ([x, H]) => n("label", { key: x }, [
-          V(h(H), 1),
-          n("span", null, [
-            n("input", {
+        ], ([x, H]) => l("label", { key: x }, [
+          $(h(H), 1),
+          l("span", null, [
+            l("input", {
               type: "color",
-              value: l.config[x],
+              value: n.config[x],
               "aria-label": H,
-              onInput: (B) => i(x, B.target.value),
-              onChange: y[4] || (y[4] = (B) => v("commit"))
+              onInput: (R) => i(x, R.target.value),
+              onChange: y[4] || (y[4] = (R) => p("commit"))
             }, null, 40, Na),
-            n("input", {
-              value: l.config[x],
+            l("input", {
+              value: n.config[x],
               "aria-label": H + " HEX",
               maxlength: "7",
-              onChange: (B) => /^#[0-9a-f]{6}$/i.test(B.target.value) && (i(x, B.target.value), v("commit"))
+              onChange: (R) => /^#[0-9a-f]{6}$/i.test(R.target.value) && (i(x, R.target.value), p("commit"))
             }, null, 40, Oa)
           ])
         ])), 64))
       ]),
-      n("details", {
-        open: !l.compact
+      l("details", {
+        open: !n.compact
       }, [
-        y[24] || (y[24] = n("summary", null, [
-          V("文字排版与光效 "),
-          n("span", null, "TYPOGRAPHY")
+        y[24] || (y[24] = l("summary", null, [
+          $("文字排版与光效 "),
+          l("span", null, "TYPOGRAPHY")
         ], -1)),
-        n("label", Ra, [
-          y[20] || (y[20] = V("字体", -1)),
-          n("select", {
-            value: l.config.fontFamily,
+        l("label", Ra, [
+          y[20] || (y[20] = $("字体", -1)),
+          l("select", {
+            value: n.config.fontFamily,
             "aria-label": "Header 字体",
             onChange: y[5] || (y[5] = (x) => {
-              i("fontFamily", x.target.value), v("commit");
+              i("fontFamily", x.target.value), p("commit");
             })
           }, [
-            (r(), u(U, null, J(c, ([x, H]) => n("option", {
+            (r(), u(L, null, F(c, ([x, H]) => l("option", {
               key: x,
               value: x
             }, h(H), 9, qa)), 64))
           ], 40, Ba)
         ]),
-        n("label", Ja, [
-          y[21] || (y[21] = V("字重", -1)),
-          n("select", {
-            value: l.config.fontWeight,
+        l("label", Ja, [
+          y[21] || (y[21] = $("字重", -1)),
+          l("select", {
+            value: n.config.fontWeight,
             "aria-label": "Header 字重",
             onChange: y[6] || (y[6] = (x) => {
-              i("fontWeight", Number(x.target.value)), v("commit");
+              i("fontWeight", Number(x.target.value)), p("commit");
             })
           }, [
-            (r(), u(U, null, J([300, 400, 500, 600, 700], (x) => n("option", {
+            (r(), u(L, null, F([300, 400, 500, 600, 700], (x) => l("option", {
               key: x,
               value: x
             }, h(x), 9, Ga)), 64))
           ], 40, Fa)
         ]),
-        (r(), u(U, null, J(b, ([x, H, B, P, C, E]) => n("label", {
+        (r(), u(L, null, F(b, ([x, H, R, A, C, P]) => l("label", {
           key: x,
           class: "ha-row"
         }, [
-          V(h(H), 1),
-          n("span", Ka, [
-            n("input", {
+          $(h(H), 1),
+          l("span", Ka, [
+            l("input", {
               type: "number",
-              value: l.config[x],
+              value: n.config[x],
               "aria-label": H,
-              min: B,
-              max: P,
+              min: R,
+              max: A,
               step: C,
-              onInput: (F) => O(F, x, B, P),
-              onChange: y[7] || (y[7] = (F) => v("commit"))
+              onInput: (G) => O(G, x, R, A),
+              onChange: y[7] || (y[7] = (G) => p("commit"))
             }, null, 40, Wa),
-            n("small", null, h(E), 1)
+            l("small", null, h(P), 1)
           ])
         ])), 64)),
-        n("label", Xa, [
-          y[22] || (y[22] = V("渐变标题", -1)),
-          n("input", {
+        l("label", Xa, [
+          y[22] || (y[22] = $("渐变标题", -1)),
+          l("input", {
             type: "checkbox",
-            checked: l.config.titleGradient,
+            checked: n.config.titleGradient,
             "aria-label": "渐变标题",
             onChange: y[8] || (y[8] = (x) => {
-              i("titleGradient", x.target.checked), v("commit");
+              i("titleGradient", x.target.checked), p("commit");
             })
           }, null, 40, Ya)
         ]),
-        l.config.titleGradient ? (r(), u("label", Za, [
-          y[23] || (y[23] = V("渐变终点", -1)),
-          n("input", {
+        n.config.titleGradient ? (r(), u("label", Za, [
+          y[23] || (y[23] = $("渐变终点", -1)),
+          l("input", {
             type: "color",
-            value: l.config.titleGradientTo,
+            value: n.config.titleGradientTo,
             "aria-label": "标题渐变终点",
             onInput: y[9] || (y[9] = (x) => i("titleGradientTo", x.target.value)),
-            onChange: y[10] || (y[10] = (x) => v("commit"))
+            onChange: y[10] || (y[10] = (x) => p("commit"))
           }, null, 40, Qa)
         ])) : k("", !0)
       ], 8, Ha),
-      n("details", null, [
-        y[30] || (y[30] = n("summary", null, [
-          V("背景与适配 "),
-          n("span", null, "COMPOSITION")
+      l("details", null, [
+        y[30] || (y[30] = l("summary", null, [
+          $("背景与适配 "),
+          l("span", null, "COMPOSITION")
         ], -1)),
-        n("label", _a, [
-          y[25] || (y[25] = V("背景可见度", -1)),
-          n("span", ei, [
-            n("input", {
+        l("label", _a, [
+          y[25] || (y[25] = $("背景可见度", -1)),
+          l("span", ei, [
+            l("input", {
               type: "range",
-              value: l.config.background.opacity,
+              value: n.config.background.opacity,
               min: "0",
               max: "1",
               step: ".05",
               "aria-label": "背景可见度",
-              onInput: y[11] || (y[11] = (x) => v("patch", {
-                background: { ...l.config.background, opacity: Number(x.target.value) }
+              onInput: y[11] || (y[11] = (x) => p("patch", {
+                background: { ...n.config.background, opacity: Number(x.target.value) }
               })),
-              onChange: y[12] || (y[12] = (x) => v("commit"))
+              onChange: y[12] || (y[12] = (x) => p("commit"))
             }, null, 40, ti),
-            n("small", null, h(Math.round(l.config.background.opacity * 100)) + "%", 1)
+            l("small", null, h(Math.round(n.config.background.opacity * 100)) + "%", 1)
           ])
         ]),
-        n("label", ni, [
-          y[26] || (y[26] = V("画布底色", -1)),
-          n("input", {
+        l("label", ni, [
+          y[26] || (y[26] = $("画布底色", -1)),
+          l("input", {
             type: "color",
-            value: l.config.bgColor,
+            value: n.config.bgColor,
             "aria-label": "画布底色",
             onInput: y[13] || (y[13] = (x) => i("bgColor", x.target.value)),
-            onChange: y[14] || (y[14] = (x) => v("commit"))
+            onChange: y[14] || (y[14] = (x) => p("commit"))
           }, null, 40, li)
         ]),
-        n("label", oi, [
-          y[27] || (y[27] = V("底色透明度", -1)),
-          n("span", ai, [
-            n("input", {
+        l("label", oi, [
+          y[27] || (y[27] = $("底色透明度", -1)),
+          l("span", ai, [
+            l("input", {
               type: "number",
-              value: l.config.bgOpacity,
+              value: n.config.bgOpacity,
               min: "0",
               max: "1",
               step: ".05",
               "aria-label": "底色透明度",
               onInput: y[15] || (y[15] = (x) => O(x, "bgOpacity", 0, 1)),
-              onChange: y[16] || (y[16] = (x) => v("commit"))
+              onChange: y[16] || (y[16] = (x) => p("commit"))
             }, null, 40, ii)
           ])
         ]),
-        n("label", si, [
-          y[29] || (y[29] = V("组件适配", -1)),
-          n("select", {
-            value: l.config.fit,
+        l("label", si, [
+          y[29] || (y[29] = $("组件适配", -1)),
+          l("select", {
+            value: n.config.fit,
             "aria-label": "Header 适配方式",
             onChange: y[17] || (y[17] = (x) => {
-              i("fit", x.target.value), v("commit");
+              i("fit", x.target.value), p("commit");
             })
           }, [...y[28] || (y[28] = [
-            n("option", { value: "stretch" }, "填满组件", -1),
-            n("option", { value: "contain" }, "等比完整显示", -1),
-            n("option", { value: "cover" }, "等比铺满裁切", -1)
+            l("option", { value: "stretch" }, "填满组件", -1),
+            l("option", { value: "contain" }, "等比完整显示", -1),
+            l("option", { value: "cover" }, "等比铺满裁切", -1)
           ])], 40, ri)
         ])
       ])
@@ -2726,30 +2726,30 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
   __name: "HeaderSettings",
   props: { node: Object, theme: String },
   emits: ["record", "edit", "notify"],
-  setup(l, { emit: T }) {
-    const v = l, i = T, c = K(() => dl(v.node, $n(v.theme))), b = K(() => ln.find((P) => P.id === c.value.presetId));
-    function O(P) {
-      v.node.props.headerConfig || Ht(v.node, c.value), Object.assign(v.node.props.headerConfig, P);
-      const C = v.node.props.headerConfig;
-      Object.assign(v.node.props, {
+  setup(n, { emit: D }) {
+    const p = n, i = D, c = K(() => dl(p.node, $n(p.theme))), b = K(() => ln.find((A) => A.id === c.value.presetId));
+    function O(A) {
+      p.node.props.headerConfig || Ht(p.node, c.value), Object.assign(p.node.props.headerConfig, A);
+      const C = p.node.props.headerConfig;
+      Object.assign(p.node.props, {
         preset: C.presetId,
         text: C.title,
         subtitle: C.subtitle,
         titleSize: C.fontSize
       });
     }
-    function z(P) {
-      const C = ln.find((E) => E.id === P);
-      C && (Ht(v.node, Fl(c.value, C)), i("record"));
+    function I(A) {
+      const C = ln.find((P) => P.id === A);
+      C && (Ht(p.node, Fl(c.value, C)), i("record"));
     }
-    function y(P, C) {
-      O({ lines: c.value.lines.map((E) => ({ ...E, [P]: C })) }), i("record");
+    function y(A, C) {
+      O({ lines: c.value.lines.map((P) => ({ ...P, [A]: C })) }), i("record");
     }
-    function x(P) {
-      const C = qn.find((E) => E.id === P);
+    function x(A) {
+      const C = qn.find((P) => P.id === A);
       C && (O({
-        lines: c.value.lines.map((E) => ({
-          ...E,
+        lines: c.value.lines.map((P) => ({
+          ...P,
           effect: C.id,
           width: C.width,
           duration: C.duration,
@@ -2764,33 +2764,33 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
         "header.config.json"
       );
     }
-    async function B(P) {
-      const C = P.target.files?.[0];
-      if (P.target.value = "", !!C)
+    async function R(A) {
+      const C = A.target.files?.[0];
+      if (A.target.value = "", !!C)
         try {
           if (C.size > 6 * 1024 * 1024) throw Error("配置文件最大 6 MB");
-          Ht(v.node, pl(JSON.parse(await C.text()))), i("record"), i("notify", "Header 配置已导入，可继续进入设计器编辑");
-        } catch (E) {
-          i("notify", E.message);
+          Ht(p.node, pl(JSON.parse(await C.text()))), i("record"), i("notify", "Header 配置已导入，可继续进入设计器编辑");
+        } catch (P) {
+          i("notify", P.message);
         }
     }
-    return (P, C) => (r(), u("div", mi, [
-      n("div", pi, [
+    return (A, C) => (r(), u("div", mi, [
+      l("div", pi, [
         d(Jl, {
           config: c.value,
           playing: !1
         }, null, 8, ["config"]),
-        n("span", null, h(b.value?.en || "CUSTOM COMPOSITION"), 1)
+        l("span", null, h(b.value?.en || "CUSTOM COMPOSITION"), 1)
       ]),
-      n("button", {
+      l("button", {
         class: "aw-header-entry",
-        onClick: C[0] || (C[0] = (E) => i("edit"))
+        onClick: C[0] || (C[0] = (P) => i("edit"))
       }, [
-        n("span", null, [
+        l("span", null, [
           d(a(hn), { size: 17 }),
-          n("span", null, [
-            C[4] || (C[4] = n("strong", null, "进入 Header 设计器", -1)),
-            n("small", null, h(c.value.lines.length) + " 条光轨 · 配置双向同步", 1)
+          l("span", null, [
+            C[4] || (C[4] = l("strong", null, "进入 Header 设计器", -1)),
+            l("small", null, h(c.value.lines.length) + " 条光轨 · 配置双向同步", 1)
           ])
         ]),
         d(a($t), { size: 16 })
@@ -2801,29 +2801,29 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
         type: "select",
         options: [
           ...c.value.presetId === "custom" ? [{ id: "custom", name: "自定义设计" }] : [],
-          ...a(ln).map((E) => ({ id: E.id, name: E.name }))
+          ...a(ln).map((P) => ({ id: P.id, name: P.name }))
         ],
-        "onUpdate:modelValue": z
+        "onUpdate:modelValue": I
       }, null, 8, ["model-value", "options"]),
-      C[9] || (C[9] = n("p", { class: "aw-field-note" }, "切换预设保留标题，背景、轮廓与光效成套应用。", -1)),
+      C[9] || (C[9] = l("p", { class: "aw-field-note" }, "切换预设保留标题，背景、轮廓与光效成套应用。", -1)),
       d(ui, {
         config: c.value,
         compact: "",
         onPatch: O,
-        onCommit: C[1] || (C[1] = (E) => i("record"))
+        onCommit: C[1] || (C[1] = (P) => i("record"))
       }, null, 8, ["config"]),
-      n("details", vi, [
-        n("summary", null, [
-          C[5] || (C[5] = V(" 飞线快捷设置 ", -1)),
-          n("span", null, h(c.value.lines.length) + " TRACKS", 1)
+      l("details", vi, [
+        l("summary", null, [
+          C[5] || (C[5] = $(" 飞线快捷设置 ", -1)),
+          l("span", null, h(c.value.lines.length) + " TRACKS", 1)
         ]),
         d(g, {
-          "model-value": new Set(c.value.lines.map((E) => E.effect)).size === 1 ? c.value.lines[0]?.effect : "mixed",
+          "model-value": new Set(c.value.lines.map((P) => P.effect)).size === 1 ? c.value.lines[0]?.effect : "mixed",
           label: "全部光轨效果",
           type: "select",
           options: [
             { id: "mixed", name: "各轨道独立效果" },
-            ...a(qn).map((E) => ({ id: E.id, name: E.name }))
+            ...a(qn).map((P) => ({ id: P.id, name: P.name }))
           ],
           "onUpdate:modelValue": x
         }, null, 8, ["model-value", "options"]),
@@ -2834,29 +2834,29 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
           max: 20,
           step: 0.5,
           unit: "s",
-          "onUpdate:modelValue": C[2] || (C[2] = (E) => y("duration", E))
+          "onUpdate:modelValue": C[2] || (C[2] = (P) => y("duration", P))
         }, null, 8, ["model-value"]),
         d(g, {
-          "model-value": c.value.lines.some((E) => E.visible),
+          "model-value": c.value.lines.some((P) => P.visible),
           label: "显示飞线",
           type: "toggle",
-          "onUpdate:modelValue": C[3] || (C[3] = (E) => y("visible", E))
+          "onUpdate:modelValue": C[3] || (C[3] = (P) => y("visible", P))
         }, null, 8, ["model-value"]),
-        C[6] || (C[6] = n("p", { class: "aw-field-note" }, "逐条编辑、绘制节点、裁剪和背景上传均可在设计器中完成。", -1))
+        C[6] || (C[6] = l("p", { class: "aw-field-note" }, "逐条编辑、绘制节点、裁剪和背景上传均可在设计器中完成。", -1))
       ]),
-      n("div", yi, [
-        n("button", { onClick: H }, [
+      l("div", yi, [
+        l("button", { onClick: H }, [
           d(a(kn), { size: 12 }),
-          C[7] || (C[7] = V("导出配置", -1))
+          C[7] || (C[7] = $("导出配置", -1))
         ]),
-        n("label", null, [
+        l("label", null, [
           d(a(Mt), { size: 12 }),
-          C[8] || (C[8] = V("导入配置", -1)),
-          n("input", {
+          C[8] || (C[8] = $("导入配置", -1)),
+          l("input", {
             type: "file",
             accept: ".json,application/json",
             hidden: "",
-            onChange: B
+            onChange: R
           }, null, 32)
         ])
       ])
@@ -2920,100 +2920,107 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
     "code-edit",
     "clear-bg"
   ],
-  setup(l, { emit: T }) {
-    const v = l, i = T, c = ul(), b = K(() => v.node ? c.registry?.getWidget(v.node.type) : null), O = S("style"), z = S(""), y = S(""), x = S(!1), H = S(!1), B = S(null), P = S(""), C = S("{}"), E = S(""), F = S(""), q = S(""), A = S(""), se = S(1), de = S(65), re = S(10), we = S(14), Le = S(""), Me = S(""), _ = S(400), Z = S(300);
+  setup(n, { emit: D }) {
+    const p = n, i = D, c = ul(), b = K(() => p.node ? c.registry?.getWidget(p.node.type) : null), O = S("style"), I = S(""), y = S(""), x = S(!1), H = S(!1), R = S(null), A = S(""), C = S("{}"), P = S(""), G = S(""), B = S(""), T = S(""), se = S(1), de = S(65), re = S(10), we = S(14), Le = S(""), Me = S(""), _ = S(400), Z = S(300);
     Ue(
-      () => v.selected?.map((f) => f.id).join(","),
+      () => p.selected?.map((f) => f.id).join(","),
       () => {
-        const f = v.selected?.[0];
-        f && (A.value = f.style?.border ?? "glass", se.value = f.style?.opacity ?? 1, de.value = f.style?.bgOpacity ?? 65, re.value = f.style?.radius ?? 10, we.value = f.style?.fontSize ?? 14, Le.value = f.style?.color || "", Me.value = f.style?.accent || "", _.value = Math.round(f.w || 400), Z.value = Math.round(f.h || 300));
+        const f = p.selected?.[0];
+        f && (T.value = f.style?.border ?? "glass", se.value = f.style?.opacity ?? 1, de.value = f.style?.bgOpacity ?? 65, re.value = f.style?.radius ?? 10, we.value = f.style?.fontSize ?? 14, Le.value = f.style?.color || "", Me.value = f.style?.accent || "", _.value = Math.round(f.w || 400), Z.value = Math.round(f.h || 300));
       },
       { immediate: !0 }
     );
     function Ve(f, e) {
-      const t = (v.selected || []).filter((M) => !M.locked);
+      const t = (p.selected || []).filter((m) => !m.locked);
       if (t.length) {
-        for (const M of t)
-          M.style[f] = e;
+        for (const m of t)
+          m.style[f] = e;
         i("record");
       }
     }
     function Ee(f, e) {
-      const t = Math.max(20, Math.round(Number(e) || 0)), M = (v.selected || []).filter((m) => !m.locked);
-      if (M.length) {
-        for (const m of M)
-          m[f] = t;
+      const t = Math.max(20, Math.round(Number(e) || 0)), m = (p.selected || []).filter((V) => !V.locked);
+      if (m.length) {
+        for (const V of m)
+          V[f] = t;
         i("record");
       }
     }
     function ee() {
-      const f = F.value.trim();
+      const f = G.value.trim();
       if (!/^[a-zA-Z0-9_-]+$/.test(f)) {
         i("notify", "变量名仅支持字母、数字、下划线或短横线");
         return;
       }
-      v.project.variables ||= {}, v.project.variables[f] = q.value, F.value = "", q.value = "", i("record"), i("notify", `已添加变量 {{${f}}}`);
+      p.project.variables ||= {}, p.project.variables[f] = B.value, G.value = "", B.value = "", i("record"), i("notify", `已添加变量 {{${f}}}`);
     }
     function te(f) {
-      v.project.variables && (delete v.project.variables[f], i("record"));
+      p.project.variables && (delete p.project.variables[f], i("record"));
     }
     const Oe = S([{ id: "all", name: "全国行政区" }]), ve = S(""), ze = K(
-      () => rn[v.node?.props.geoRegion] || v.node?.props.geoRegion || "all"
+      () => rn[p.node?.props.geoRegion] || p.node?.props.geoRegion || "all"
     );
     Ue(
-      () => [v.node?.id, v.node?.props.variant, v.node?.props.geoCountry],
-      async ([f, e, t], M, m) => {
+      () => [p.node?.id, p.node?.props.variant, p.node?.props.geoCountry],
+      async ([f, e, t], m, V) => {
         if (!f || e !== "regions") return;
-        let N = !0;
-        m(() => N = !1), ve.value = "";
+        let q = !0;
+        V(() => q = !1), ve.value = "";
         try {
-          const R = await uo(t);
-          N && (Oe.value = [
+          const W = await uo(t);
+          q && (Oe.value = [
             { id: "all", name: "全国行政区" },
-            ...R.features.map((Y) => ({
-              id: rn[Y.properties.shapeName] || Y.properties.shapeName,
-              name: rn[Y.properties.shapeName] || Y.properties.shapeName
+            ...W.features.map((J) => ({
+              id: rn[J.properties.shapeName] || J.properties.shapeName,
+              name: rn[J.properties.shapeName] || J.properties.shapeName
             }))
           ]);
         } catch {
-          N && (ve.value = "行政区列表加载失败，请检查网络后重新选择国家。");
+          q && (ve.value = "行政区列表加载失败，请检查网络后重新选择国家。");
         }
       },
       { immediate: !0 }
     );
     function Ze(f) {
-      f === "regions" && (v.node.props.camera = [0, 61, 53], v.node.props.target = [0, 0, 0], v.node.props.showHUD = !1), f === "machine" && (v.node.props.camera = [-39, 26, 47], v.node.props.target = [-1, 5, 0], v.node.props.energy = !1);
+      f === "regions" && (p.node.props.camera = [0, 61, 53], p.node.props.target = [0, 0, 0], p.node.props.showHUD = !1), f === "machine" && (p.node.props.camera = [-39, 26, 47], p.node.props.target = [-1, 5, 0], p.node.props.energy = !1);
     }
-    const lt = K(() => ["scene", "globe", "model", "map"].includes(v.node?.type)), Qe = K(() => mo(c.components));
-    function be(f) {
-      if (!(!v.node || !f)) {
-        if (v.node.props.componentPath = f, !v.node.name || v.node.name === "代码组件") {
+    const nt = K(() => ["scene", "globe", "model", "map"].includes(p.node?.type)), lt = K(() => {
+      const f = [
+        { id: "style", name: "样式", icon: Jo },
+        { id: "data", name: "数据", icon: wn },
+        { id: "events", name: "交互", icon: al }
+      ];
+      return p.node?.type === "custom" ? f.filter((e) => e.id !== "data") : f;
+    }), ye = K(() => mo(c.components));
+    function Se(f) {
+      if (!(!p.node || !f)) {
+        if (p.node.props.componentPath = f, !p.node.name || p.node.name === "代码组件") {
           const t = (String(f).split("/").pop() || "").replace(/\.(?:vue|jsx|tsx|mjs|js|ts)$/i, "");
-          t && (v.node.name = t);
+          t && (p.node.name = t);
         }
         i("record");
       }
     }
-    function Se() {
-      if (!v.node) return;
+    function qe() {
+      if (!p.node) return;
       const f = po(C.value);
       if (!f.ok) {
-        E.value = f.error;
+        P.value = f.error;
         return;
       }
-      E.value = "";
+      P.value = "";
       const e = JSON.stringify(f.value, null, 2);
-      v.node.props.componentProps = e, C.value = e, i("record"), i("notify", "组件参数已更新");
+      p.node.props.componentProps = e, C.value = e, i("record"), i("notify", "组件参数已更新");
     }
     Ue(
-      () => v.node?.id,
+      () => p.node?.id,
       () => {
-        z.value = JSON.stringify(v.node?.data.rows || [], null, 2), P.value = JSON.stringify(v.node?.props.poi || [], null, 2), C.value = v.node?.props?.componentProps || "{}", y.value = "", E.value = "", B.value = null;
+        p.node?.type === "custom" && O.value === "data" && (O.value = "style"), I.value = JSON.stringify(p.node?.data.rows || [], null, 2), A.value = JSON.stringify(p.node?.props.poi || [], null, 2), C.value = p.node?.props?.componentProps || "{}", y.value = "", P.value = "", R.value = null;
       },
       { immediate: !0 }
     );
-    function qe() {
-      const f = v.node.data;
+    function Pe() {
+      const f = p.node.data;
       if (!$e) {
         if (f.kind === "websocket") {
           i("notify", "纯前端本地模式下示例 WebSocket 不可用，请填写外部 ws:// 地址或启用后端");
@@ -3024,27 +3031,27 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
       }
       f.url = location.origin.replace(/^http/, f.kind === "websocket" ? "ws" : "http") + (f.kind === "websocket" ? "/api/examples/ws" : "/api/examples/metrics"), f.path = "rows", f.headers = "{}", f.method = "GET", i("record");
     }
-    function Pe() {
+    function He() {
       try {
-        const f = JSON.parse(z.value);
+        const f = JSON.parse(I.value);
         if (!Array.isArray(f)) throw Error("数据应为 JSON 数组");
         if (f.length > 2e3) throw Error("最多支持 2,000 行数据");
-        v.node.data.rows = f, ["number", "progress"].includes(v.node.type) && (v.node.props.useDataValue = !0), y.value = "", i("record"), i("notify", "静态数据已更新");
+        p.node.data.rows = f, ["number", "progress"].includes(p.node.type) && (p.node.props.useDataValue = !0), y.value = "", i("record"), i("notify", "静态数据已更新");
       } catch (f) {
         y.value = f.message;
       }
     }
-    async function He() {
-      x.value = !0, B.value = null;
+    async function Qe() {
+      x.value = !0, R.value = null;
       try {
-        if (v.node.data.kind === "websocket") {
-          const e = Gl(v.node.data.url, v.project.variables), t = await Kl(e);
-          B.value = { ok: !0, message: t.message };
+        if (p.node.data.kind === "websocket") {
+          const e = Gl(p.node.data.url, p.project.variables), t = await Kl(e);
+          R.value = { ok: !0, message: t.message };
           return;
         }
         const f = await Wl(
-          v.node,
-          { ...v.project.variables, projectId: v.project.id },
+          p.node,
+          { ...p.project.variables, projectId: p.project.id },
           AbortSignal.timeout(1e4),
           void 0,
           {
@@ -3052,27 +3059,27 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             transformResponse: c.transformResponse
           }
         );
-        B.value = {
+        R.value = {
           ok: !0,
           message: `连接成功 · 返回 ${f.length} 行`,
           data: f.slice(0, 4)
         };
       } catch (f) {
-        B.value = { ok: !1, message: f.message };
+        R.value = { ok: !1, message: f.message };
       } finally {
         x.value = !1;
       }
     }
-    async function _e() {
+    async function Je() {
       H.value = !0;
       try {
         const f = await fetch(Xe("/api/metrics"), {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            projectId: v.project.id,
-            rows: v.node.data.rows,
-            fields: v.node.data.fields
+            projectId: p.project.id,
+            rows: p.node.data.rows,
+            fields: p.node.data.fields
           })
         }), e = await f.json();
         if (!f.ok) throw Error(e.error);
@@ -3083,41 +3090,41 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
         H.value = !1;
       }
     }
-    function Je() {
-      v.node.events.push({
+    function Ae() {
+      p.node.events.push({
         id: ct(),
         on: "click",
         action: "filter",
-        target: v.project.nodes.find((f) => f.id !== v.node.id)?.id || "*",
+        target: p.project.nodes.find((f) => f.id !== p.node.id)?.id || "*",
         key: "name",
         value: "$name"
       }), i("record");
     }
-    function Ae() {
+    function Fe() {
       try {
-        const f = JSON.parse(P.value);
+        const f = JSON.parse(A.value);
         if (!Array.isArray(f) || f.length > 30 || !f.every((e) => typeof e.name == "string" && [e.x, e.y, e.z].every(Number.isFinite)))
           throw Error("请输入最多 30 个标签，包含 name、x、y、z");
-        v.node.props.poi = f, i("record"), i("notify", "POI 标签已更新");
+        p.node.props.poi = f, i("record"), i("notify", "POI 标签已更新");
       } catch (f) {
         i("notify", f.message);
       }
     }
-    function Fe(f, e) {
-      const t = v.project, M = Math.min(f / t.width, e / t.height), m = (f - t.width * M) / 2, N = (e - t.height * M) / 2;
-      for (const R of t.nodes)
-        R.x = R.x * M + m, R.y = R.y * M + N, R.w *= M, R.h *= M, R.style.padding *= M, R.style.fontSize *= M, R.style.radius *= M;
+    function Re(f, e) {
+      const t = p.project, m = Math.min(f / t.width, e / t.height), V = (f - t.width * m) / 2, q = (e - t.height * m) / 2;
+      for (const W of t.nodes)
+        W.x = W.x * m + V, W.y = W.y * m + q, W.w *= m, W.h *= m, W.style.padding *= m, W.style.fontSize *= m, W.style.radius *= m;
       t.width = f, t.height = e, i("record");
     }
-    function Re() {
-      v.project.filters.matrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0], i("record");
+    function U() {
+      p.project.filters.matrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0], i("record");
     }
     return (f, e) => (r(), u("aside", gi, [
-      n("div", bi, [
+      l("div", bi, [
         d(a(ta), { size: 15 }),
-        n("strong", null, h(l.node ? "组件设置" : l.count > 1 ? "多选设置" : "画布设置"), 1),
-        e[301] || (e[301] = n("span", null, "实时生效", -1)),
-        n("button", {
+        l("strong", null, h(n.node ? "组件设置" : n.count > 1 ? "多选设置" : "画布设置"), 1),
+        e[301] || (e[301] = l("span", null, "实时生效", -1)),
+        l("button", {
           class: "aw-inspector-close",
           "aria-label": "关闭配置面板",
           onClick: e[0] || (e[0] = (t) => i("close"))
@@ -3125,86 +3132,82 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
           d(a(Bt), { size: 15 })
         ])
       ]),
-      l.node ? (r(), u(U, { key: 0 }, [
-        n("div", wi, [
-          (r(!0), u(U, null, J([
-            { id: "style", name: "样式", icon: a(Jo) },
-            { id: "data", name: "数据", icon: a(wn) },
-            { id: "events", name: "交互", icon: a(al) }
-          ], (t) => (r(), u("button", {
+      n.node ? (r(), u(L, { key: 0 }, [
+        l("div", wi, [
+          (r(!0), u(L, null, F(lt.value, (t) => (r(), u("button", {
             key: t.id,
             class: ae({ active: O.value === t.id }),
-            onClick: (M) => O.value = t.id
+            onClick: (m) => O.value = t.id
           }, [
-            (r(), G(xe(t.icon), { size: 13 })),
-            V(h(t.name), 1),
-            t.id === "events" && l.node.events.length ? (r(), u("i", hi, h(l.node.events.length), 1)) : k("", !0)
+            (r(), X(xe(t.icon), { size: 13 })),
+            $(h(t.name), 1),
+            t.id === "events" && n.node.events.length ? (r(), u("i", hi, h(n.node.events.length), 1)) : k("", !0)
           ], 10, ki))), 128))
         ]),
         (r(), u("div", {
           class: "aw-inspector-scroll",
-          key: l.node.id
+          key: n.node.id
         }, [
-          ["scene", "globe", "model"].includes(l.node.type) || l.node.type === "custom" && l.node.props.componentMode === "code" ? (r(), u("button", {
+          ["scene", "globe", "model"].includes(n.node.type) || n.node.type === "custom" && n.node.props.componentMode === "code" ? (r(), u("button", {
             key: 0,
             class: "aw-primary wide",
-            disabled: l.node.locked,
+            disabled: n.node.locked,
             onClick: e[1] || (e[1] = (t) => i("code-edit"))
           }, " 打开前端代码工作区 ↗ ", 8, xi)) : k("", !0),
-          n("div", Ci, [
-            n("span", null, h(l.node.type.toUpperCase()), 1),
-            pe(n("input", {
-              "onUpdate:modelValue": e[2] || (e[2] = (t) => l.node.name = t),
+          l("div", Ci, [
+            l("span", null, h(n.node.type.toUpperCase()), 1),
+            pe(l("input", {
+              "onUpdate:modelValue": e[2] || (e[2] = (t) => n.node.name = t),
               "aria-label": "组件名称",
               maxlength: "60",
               onChange: e[3] || (e[3] = (t) => i("record"))
             }, null, 544), [
-              [Ce, l.node.name]
+              [Ce, n.node.name]
             ])
           ]),
-          O.value === "style" ? (r(), u(U, { key: 1 }, [
-            n("section", Vi, [
-              e[302] || (e[302] = n("h3", null, [
-                V("位置与尺寸 "),
-                n("span", null, "PX")
+          O.value === "style" ? (r(), u(L, { key: 1 }, [
+            l("section", Vi, [
+              e[302] || (e[302] = l("h3", null, [
+                $("位置与尺寸 "),
+                l("span", null, "PX")
               ], -1)),
-              n("div", $i, [
+              l("div", $i, [
                 d(g, {
-                  modelValue: l.node.x,
-                  "onUpdate:modelValue": e[4] || (e[4] = (t) => l.node.x = t),
+                  modelValue: n.node.x,
+                  "onUpdate:modelValue": e[4] || (e[4] = (t) => n.node.x = t),
                   label: "X",
-                  min: -l.project.width,
-                  max: l.project.width * 2,
+                  min: -n.project.width,
+                  max: n.project.width * 2,
                   onCommit: e[5] || (e[5] = (t) => i("record"))
                 }, null, 8, ["modelValue", "min", "max"]),
                 d(g, {
-                  modelValue: l.node.y,
-                  "onUpdate:modelValue": e[6] || (e[6] = (t) => l.node.y = t),
+                  modelValue: n.node.y,
+                  "onUpdate:modelValue": e[6] || (e[6] = (t) => n.node.y = t),
                   label: "Y",
-                  min: -l.project.height,
-                  max: l.project.height * 2,
+                  min: -n.project.height,
+                  max: n.project.height * 2,
                   onCommit: e[7] || (e[7] = (t) => i("record"))
                 }, null, 8, ["modelValue", "min", "max"]),
                 d(g, {
-                  modelValue: l.node.w,
-                  "onUpdate:modelValue": e[8] || (e[8] = (t) => l.node.w = t),
+                  modelValue: n.node.w,
+                  "onUpdate:modelValue": e[8] || (e[8] = (t) => n.node.w = t),
                   label: "宽度",
                   min: 20,
-                  max: l.project.width * 3,
+                  max: n.project.width * 3,
                   onCommit: e[9] || (e[9] = (t) => i("record"))
                 }, null, 8, ["modelValue", "max"]),
                 d(g, {
-                  modelValue: l.node.h,
-                  "onUpdate:modelValue": e[10] || (e[10] = (t) => l.node.h = t),
+                  modelValue: n.node.h,
+                  "onUpdate:modelValue": e[10] || (e[10] = (t) => n.node.h = t),
                   label: "高度",
                   min: 20,
-                  max: l.project.height * 3,
+                  max: n.project.height * 3,
                   onCommit: e[11] || (e[11] = (t) => i("record"))
                 }, null, 8, ["modelValue", "max"])
               ]),
               d(g, {
-                modelValue: l.node.rotation,
-                "onUpdate:modelValue": e[12] || (e[12] = (t) => l.node.rotation = t),
+                modelValue: n.node.rotation,
+                "onUpdate:modelValue": e[12] || (e[12] = (t) => n.node.rotation = t),
                 label: "旋转角度",
                 min: -360,
                 max: 360,
@@ -3212,8 +3215,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 onCommit: e[13] || (e[13] = (t) => i("record"))
               }, null, 8, ["modelValue"]),
               d(g, {
-                modelValue: l.node.style.opacity,
-                "onUpdate:modelValue": e[14] || (e[14] = (t) => l.node.style.opacity = t),
+                modelValue: n.node.style.opacity,
+                "onUpdate:modelValue": e[14] || (e[14] = (t) => n.node.style.opacity = t),
                 label: "不透明度",
                 type: "range",
                 min: 0,
@@ -3222,57 +3225,57 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 onCommit: e[15] || (e[15] = (t) => i("record"))
               }, null, 8, ["modelValue"])
             ]),
-            l.node.type === "custom" ? (r(), u("section", Mi, [
-              e[308] || (e[308] = n("h3", null, "组件引入方式", -1)),
-              n("div", Si, [
-                (r(), u(U, null, J([
+            n.node.type === "custom" ? (r(), u("section", Mi, [
+              e[308] || (e[308] = l("h3", null, "组件引入方式", -1)),
+              l("div", Si, [
+                (r(), u(L, null, F([
                   { id: "component", name: "导入项目组件" },
                   { id: "code", name: "在线代码工作区" }
-                ], (t) => n("button", {
+                ], (t) => l("button", {
                   key: t.id,
                   type: "button",
-                  class: ae({ active: (l.node.props.componentMode || "component") === t.id }),
-                  onClick: (M) => {
-                    l.node.props.componentMode = t.id, i("record");
+                  class: ae({ active: (n.node.props.componentMode || "component") === t.id }),
+                  onClick: (m) => {
+                    n.node.props.componentMode = t.id, i("record");
                   }
                 }, h(t.name), 11, ji)), 64))
               ]),
-              (l.node.props.componentMode || "component") === "component" ? (r(), u(U, { key: 0 }, [
+              (n.node.props.componentMode || "component") === "component" ? (r(), u(L, { key: 0 }, [
                 d(g, {
-                  modelValue: l.node.props.componentPath,
-                  "onUpdate:modelValue": e[16] || (e[16] = (t) => l.node.props.componentPath = t),
+                  modelValue: n.node.props.componentPath,
+                  "onUpdate:modelValue": e[16] || (e[16] = (t) => n.node.props.componentPath = t),
                   label: "组件地址",
                   type: "text",
                   onCommit: e[17] || (e[17] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                Qe.value.length ? (r(), u("label", Ui, [
-                  e[304] || (e[304] = n("span", null, "从项目组件库选择", -1)),
-                  n("select", {
-                    value: l.node.props.componentPath,
+                ye.value.length ? (r(), u("label", Ui, [
+                  e[304] || (e[304] = l("span", null, "从项目组件库选择", -1)),
+                  l("select", {
+                    value: n.node.props.componentPath,
                     "aria-label": "从项目组件库选择",
-                    onChange: e[18] || (e[18] = (t) => be(t.target.value))
+                    onChange: e[18] || (e[18] = (t) => Se(t.target.value))
                   }, [
-                    e[303] || (e[303] = n("option", { value: "" }, "请选择已注册的 Vue 组件…", -1)),
-                    (r(!0), u(U, null, J(Qe.value, (t) => (r(), u("option", {
+                    e[303] || (e[303] = l("option", { value: "" }, "请选择已注册的 Vue 组件…", -1)),
+                    (r(!0), u(L, null, F(ye.value, (t) => (r(), u("option", {
                       key: t.path,
                       value: t.path
                     }, h(t.label), 9, zi))), 128))
                   ], 40, Li)
                 ])) : (r(), u("p", Ii, [...e[305] || (e[305] = [
-                  V(" 支持填写宿主组件地址（如 ", -1),
-                  n("code", null, "@/components/screen/SalesCard.vue", -1),
-                  V("、短路径 ", -1),
-                  n("code", null, "SalesCard", -1),
-                  V(" 或远程 ESM ", -1),
-                  n("code", null, ".js", -1),
-                  V(" 地址）。宿主项目可通过 ", -1),
-                  n("code", null, "createAstra({ components: import.meta.glob(...) })", -1),
-                  V(" 自动扫描组件库。 ", -1)
+                  $(" 支持填写宿主组件地址（如 ", -1),
+                  l("code", null, "@/components/screen/SalesCard.vue", -1),
+                  $("、短路径 ", -1),
+                  l("code", null, "SalesCard", -1),
+                  $(" 或远程 ESM ", -1),
+                  l("code", null, ".js", -1),
+                  $(" 地址）。宿主项目可通过 ", -1),
+                  l("code", null, "createAstra({ components: import.meta.glob(...) })", -1),
+                  $(" 自动扫描组件库。 ", -1)
                 ])])),
-                e[306] || (e[306] = n("label", { class: "aw-control" }, [
-                  n("span", null, "组件 Props 参数 (JSON)")
+                e[306] || (e[306] = l("label", { class: "aw-control" }, [
+                  l("span", null, "组件 Props 参数 (JSON)")
                 ], -1)),
-                pe(n("textarea", {
+                pe(l("textarea", {
                   "onUpdate:modelValue": e[19] || (e[19] = (t) => C.value = t),
                   class: "aw-code-input",
                   rows: "5",
@@ -3281,64 +3284,64 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 }, null, 512), [
                   [Ce, C.value]
                 ]),
-                E.value ? (r(), u("p", Ei, h(E.value), 1)) : k("", !0),
-                n("button", {
+                P.value ? (r(), u("p", Ei, h(P.value), 1)) : k("", !0),
+                l("button", {
                   type: "button",
                   class: "aw-secondary wide",
-                  onClick: Se
+                  onClick: qe
                 }, " 应用组件参数 ")
-              ], 64)) : (r(), u(U, { key: 1 }, [
-                e[307] || (e[307] = n("p", { class: "aw-field-note" }, "在隔离沙箱中直接编写 HTML / CSS / JavaScript 代码组件。", -1)),
-                n("button", {
+              ], 64)) : (r(), u(L, { key: 1 }, [
+                e[307] || (e[307] = l("p", { class: "aw-field-note" }, "在隔离沙箱中直接编写 HTML / CSS / JavaScript 代码组件。", -1)),
+                l("button", {
                   type: "button",
                   class: "aw-secondary wide",
-                  disabled: l.node.locked,
+                  disabled: n.node.locked,
                   onClick: e[20] || (e[20] = (t) => i("code-edit"))
                 }, " 进入前端代码工作区 ↗ ", 8, Pi)
               ], 64))
             ])) : k("", !0),
-            n("section", Ai, [
-              e[318] || (e[318] = n("h3", null, "内容与外观", -1)),
+            l("section", Ai, [
+              e[318] || (e[318] = l("h3", null, "内容与外观", -1)),
               ["scene", "globe", "model", "map", "header", "image", "video", "svg"].includes(
-                l.node.type
-              ) ? k("", !0) : (r(), G(g, {
+                n.node.type
+              ) ? k("", !0) : (r(), X(g, {
                 key: 0,
-                modelValue: l.node.props.title,
-                "onUpdate:modelValue": e[21] || (e[21] = (t) => l.node.props.title = t),
+                modelValue: n.node.props.title,
+                "onUpdate:modelValue": e[21] || (e[21] = (t) => n.node.props.title = t),
                 label: "标题",
                 type: "text",
                 onCommit: e[22] || (e[22] = (t) => i("record"))
               }, null, 8, ["modelValue"])),
-              l.node.type !== "header" ? (r(), G(g, {
+              n.node.type !== "header" ? (r(), X(g, {
                 key: 1,
-                modelValue: l.node.props.showTitle,
-                "onUpdate:modelValue": e[23] || (e[23] = (t) => l.node.props.showTitle = t),
+                modelValue: n.node.props.showTitle,
+                "onUpdate:modelValue": e[23] || (e[23] = (t) => n.node.props.showTitle = t),
                 label: "显示面板标题",
                 type: "toggle",
                 onCommit: e[24] || (e[24] = (t) => i("record"))
               }, null, 8, ["modelValue"])) : k("", !0),
-              l.node.type === "number" || l.node.type === "progress" ? (r(), u(U, { key: 2 }, [
+              n.node.type === "number" || n.node.type === "progress" ? (r(), u(L, { key: 2 }, [
                 d(g, {
-                  modelValue: l.node.props.value,
+                  modelValue: n.node.props.value,
                   "onUpdate:modelValue": [
-                    e[25] || (e[25] = (t) => l.node.props.value = t),
-                    e[26] || (e[26] = (t) => l.node.props.useDataValue = !1)
+                    e[25] || (e[25] = (t) => n.node.props.value = t),
+                    e[26] || (e[26] = (t) => n.node.props.useDataValue = !1)
                   ],
                   label: "指标数值",
                   step: 0.1,
                   onCommit: e[27] || (e[27] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                n("div", Ti, [
+                l("div", Ti, [
                   d(g, {
-                    modelValue: l.node.props.unit,
-                    "onUpdate:modelValue": e[28] || (e[28] = (t) => l.node.props.unit = t),
+                    modelValue: n.node.props.unit,
+                    "onUpdate:modelValue": e[28] || (e[28] = (t) => n.node.props.unit = t),
                     label: "单位",
                     type: "text",
                     onCommit: e[29] || (e[29] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.decimals,
-                    "onUpdate:modelValue": e[30] || (e[30] = (t) => l.node.props.decimals = t),
+                    modelValue: n.node.props.decimals,
+                    "onUpdate:modelValue": e[30] || (e[30] = (t) => n.node.props.decimals = t),
                     label: "小数位数",
                     min: 0,
                     max: 4,
@@ -3346,22 +3349,22 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   }, null, 8, ["modelValue"])
                 ]),
                 d(g, {
-                  modelValue: l.node.props.compact,
-                  "onUpdate:modelValue": e[32] || (e[32] = (t) => l.node.props.compact = t),
+                  modelValue: n.node.props.compact,
+                  "onUpdate:modelValue": e[32] || (e[32] = (t) => n.node.props.compact = t),
                   label: "紧凑指标",
                   type: "toggle",
                   onCommit: e[33] || (e[33] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.flip,
-                  "onUpdate:modelValue": e[34] || (e[34] = (t) => l.node.props.flip = t),
+                  modelValue: n.node.props.flip,
+                  "onUpdate:modelValue": e[34] || (e[34] = (t) => n.node.props.flip = t),
                   label: "数字翻动特效",
                   type: "toggle",
                   onCommit: e[35] || (e[35] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.trend,
-                  "onUpdate:modelValue": e[36] || (e[36] = (t) => l.node.props.trend = t),
+                  modelValue: n.node.props.trend,
+                  "onUpdate:modelValue": e[36] || (e[36] = (t) => n.node.props.trend = t),
                   label: "变化趋势",
                   min: -100,
                   max: 100,
@@ -3370,19 +3373,19 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[37] || (e[37] = (t) => i("record"))
                 }, null, 8, ["modelValue"])
               ], 64)) : k("", !0),
-              l.node.type === "text" ? (r(), u(U, { key: 3 }, [
-                pe(n("textarea", {
-                  "onUpdate:modelValue": e[38] || (e[38] = (t) => l.node.props.text = t),
+              n.node.type === "text" ? (r(), u(L, { key: 3 }, [
+                pe(l("textarea", {
+                  "onUpdate:modelValue": e[38] || (e[38] = (t) => n.node.props.text = t),
                   class: "aw-textarea",
                   "aria-label": "文字内容",
                   rows: "3",
                   onChange: e[39] || (e[39] = (t) => i("record"))
                 }, null, 544), [
-                  [Ce, l.node.props.text]
+                  [Ce, n.node.props.text]
                 ]),
                 d(g, {
-                  modelValue: l.node.props.align,
-                  "onUpdate:modelValue": e[40] || (e[40] = (t) => l.node.props.align = t),
+                  modelValue: n.node.props.align,
+                  "onUpdate:modelValue": e[40] || (e[40] = (t) => n.node.props.align = t),
                   label: "文字对齐",
                   type: "select",
                   options: [
@@ -3393,69 +3396,69 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[41] || (e[41] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.gradient,
-                  "onUpdate:modelValue": e[42] || (e[42] = (t) => l.node.style.gradient = t),
+                  modelValue: n.node.style.gradient,
+                  "onUpdate:modelValue": e[42] || (e[42] = (t) => n.node.style.gradient = t),
                   label: "渐变文字",
                   type: "toggle",
                   onCommit: e[43] || (e[43] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                l.node.style.gradient ? (r(), G(g, {
+                n.node.style.gradient ? (r(), X(g, {
                   key: 0,
-                  modelValue: l.node.style.gradientTo,
-                  "onUpdate:modelValue": e[44] || (e[44] = (t) => l.node.style.gradientTo = t),
+                  modelValue: n.node.style.gradientTo,
+                  "onUpdate:modelValue": e[44] || (e[44] = (t) => n.node.style.gradientTo = t),
                   label: "渐变终点",
                   type: "color",
                   onCommit: e[45] || (e[45] = (t) => i("record"))
                 }, null, 8, ["modelValue"])) : k("", !0)
               ], 64)) : k("", !0),
-              l.node.type === "header" ? (r(), G(fi, {
+              n.node.type === "header" ? (r(), X(fi, {
                 key: 4,
-                node: l.node,
-                theme: l.project.theme,
+                node: n.node,
+                theme: n.project.theme,
                 onRecord: e[46] || (e[46] = (t) => i("record")),
                 onEdit: e[47] || (e[47] = (t) => i("header-edit")),
                 onNotify: e[48] || (e[48] = (t) => i("notify", t))
               }, null, 8, ["node", "theme"])) : k("", !0),
-              a(Mn).includes(l.node.type) ? (r(), u(U, { key: 5 }, [
+              a(Mn).includes(n.node.type) ? (r(), u(L, { key: 5 }, [
                 d(g, {
-                  modelValue: l.node.props.legend,
-                  "onUpdate:modelValue": e[49] || (e[49] = (t) => l.node.props.legend = t),
+                  modelValue: n.node.props.legend,
+                  "onUpdate:modelValue": e[49] || (e[49] = (t) => n.node.props.legend = t),
                   label: "图例",
                   type: "toggle",
                   onCommit: e[50] || (e[50] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.grid,
-                  "onUpdate:modelValue": e[51] || (e[51] = (t) => l.node.props.grid = t),
+                  modelValue: n.node.props.grid,
+                  "onUpdate:modelValue": e[51] || (e[51] = (t) => n.node.props.grid = t),
                   label: "参考网格",
                   type: "toggle",
                   onCommit: e[52] || (e[52] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                ["line", "area"].includes(l.node.type) ? (r(), G(g, {
+                ["line", "area"].includes(n.node.type) ? (r(), X(g, {
                   key: 0,
-                  modelValue: l.node.props.smooth,
-                  "onUpdate:modelValue": e[53] || (e[53] = (t) => l.node.props.smooth = t),
+                  modelValue: n.node.props.smooth,
+                  "onUpdate:modelValue": e[53] || (e[53] = (t) => n.node.props.smooth = t),
                   label: "平滑曲线",
                   type: "toggle",
                   onCommit: e[54] || (e[54] = (t) => i("record"))
                 }, null, 8, ["modelValue"])) : k("", !0),
                 d(g, {
-                  modelValue: l.node.props.seriesName,
-                  "onUpdate:modelValue": e[55] || (e[55] = (t) => l.node.props.seriesName = t),
+                  modelValue: n.node.props.seriesName,
+                  "onUpdate:modelValue": e[55] || (e[55] = (t) => n.node.props.seriesName = t),
                   label: "主系列名称",
                   type: "text",
                   onCommit: e[56] || (e[56] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.secondaryName,
-                  "onUpdate:modelValue": e[57] || (e[57] = (t) => l.node.props.secondaryName = t),
+                  modelValue: n.node.props.secondaryName,
+                  "onUpdate:modelValue": e[57] || (e[57] = (t) => n.node.props.secondaryName = t),
                   label: "对比系列名称",
                   type: "text",
                   onCommit: e[58] || (e[58] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.chartDesign,
-                  "onUpdate:modelValue": e[59] || (e[59] = (t) => l.node.props.chartDesign = t),
+                  modelValue: n.node.props.chartDesign,
+                  "onUpdate:modelValue": e[59] || (e[59] = (t) => n.node.props.chartDesign = t),
                   label: "图表视觉",
                   type: "select",
                   options: [
@@ -3467,25 +3470,25 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   ],
                   onCommit: e[60] || (e[60] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                l.node.type === "donut" ? (r(), G(g, {
+                n.node.type === "donut" ? (r(), X(g, {
                   key: 1,
-                  modelValue: l.node.props.centerLabel,
-                  "onUpdate:modelValue": e[61] || (e[61] = (t) => l.node.props.centerLabel = t),
+                  modelValue: n.node.props.centerLabel,
+                  "onUpdate:modelValue": e[61] || (e[61] = (t) => n.node.props.centerLabel = t),
                   label: "中心说明",
                   type: "text",
                   onCommit: e[62] || (e[62] = (t) => i("record"))
                 }, null, 8, ["modelValue"])) : k("", !0),
-                l.node.type === "donut" ? (r(), G(g, {
+                n.node.type === "donut" ? (r(), X(g, {
                   key: 2,
-                  modelValue: l.node.props.centerValue,
-                  "onUpdate:modelValue": e[63] || (e[63] = (t) => l.node.props.centerValue = t),
+                  modelValue: n.node.props.centerValue,
+                  "onUpdate:modelValue": e[63] || (e[63] = (t) => n.node.props.centerValue = t),
                   label: "中心数值（留空自动求和）",
                   type: "text",
                   onCommit: e[64] || (e[64] = (t) => i("record"))
                 }, null, 8, ["modelValue"])) : k("", !0),
                 d(g, {
-                  modelValue: l.node.props.chartPalette,
-                  "onUpdate:modelValue": e[65] || (e[65] = (t) => l.node.props.chartPalette = t),
+                  modelValue: n.node.props.chartPalette,
+                  "onUpdate:modelValue": e[65] || (e[65] = (t) => n.node.props.chartPalette = t),
                   label: "配色方式",
                   type: "select",
                   options: [
@@ -3495,25 +3498,25 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[66] || (e[66] = (t) => i("record"))
                 }, null, 8, ["modelValue"])
               ], 64)) : k("", !0),
-              ["table", "ranking"].includes(l.node.type) ? (r(), u(U, { key: 6 }, [
+              ["table", "ranking"].includes(n.node.type) ? (r(), u(L, { key: 6 }, [
                 d(g, {
-                  modelValue: l.node.props.autoScroll,
-                  "onUpdate:modelValue": e[67] || (e[67] = (t) => l.node.props.autoScroll = t),
+                  modelValue: n.node.props.autoScroll,
+                  "onUpdate:modelValue": e[67] || (e[67] = (t) => n.node.props.autoScroll = t),
                   label: "动态轮播",
                   type: "toggle",
                   onCommit: e[68] || (e[68] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.rows,
-                  "onUpdate:modelValue": e[69] || (e[69] = (t) => l.node.props.rows = t),
+                  modelValue: n.node.props.rows,
+                  "onUpdate:modelValue": e[69] || (e[69] = (t) => n.node.props.rows = t),
                   label: "可见行数",
                   min: 1,
                   max: 12,
                   onCommit: e[70] || (e[70] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.interval,
-                  "onUpdate:modelValue": e[71] || (e[71] = (t) => l.node.props.interval = t),
+                  modelValue: n.node.props.interval,
+                  "onUpdate:modelValue": e[71] || (e[71] = (t) => n.node.props.interval = t),
                   label: "单行停留",
                   min: 1,
                   max: 20,
@@ -3521,24 +3524,24 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[72] || (e[72] = (t) => i("record"))
                 }, null, 8, ["modelValue"])
               ], 64)) : k("", !0),
-              ["image", "video", "svg"].includes(l.node.type) ? (r(), u(U, { key: 7 }, [
+              ["image", "video", "svg"].includes(n.node.type) ? (r(), u(L, { key: 7 }, [
                 d(g, {
-                  modelValue: l.node.props.url,
-                  "onUpdate:modelValue": e[73] || (e[73] = (t) => l.node.props.url = t),
+                  modelValue: n.node.props.url,
+                  "onUpdate:modelValue": e[73] || (e[73] = (t) => n.node.props.url = t),
                   label: "素材地址",
                   type: "text",
                   onCommit: e[74] || (e[74] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                n("button", {
+                l("button", {
                   class: "aw-secondary wide",
                   onClick: e[75] || (e[75] = (t) => i("assets"))
                 }, [
                   d(a(Mt), { size: 13 }),
-                  e[309] || (e[309] = V("从素材库选择", -1))
+                  e[309] || (e[309] = $("从素材库选择", -1))
                 ]),
                 d(g, {
-                  modelValue: l.node.props.objectFit,
-                  "onUpdate:modelValue": e[76] || (e[76] = (t) => l.node.props.objectFit = t),
+                  modelValue: n.node.props.objectFit,
+                  "onUpdate:modelValue": e[76] || (e[76] = (t) => n.node.props.objectFit = t),
                   label: "填充方式",
                   type: "select",
                   options: [
@@ -3549,10 +3552,10 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[77] || (e[77] = (t) => i("record"))
                 }, null, 8, ["modelValue"])
               ], 64)) : k("", !0),
-              l.node.type === "decoration" ? (r(), G(g, {
+              n.node.type === "decoration" ? (r(), X(g, {
                 key: 8,
-                modelValue: l.node.props.decoration,
-                "onUpdate:modelValue": e[78] || (e[78] = (t) => l.node.props.decoration = t),
+                modelValue: n.node.props.decoration,
+                "onUpdate:modelValue": e[78] || (e[78] = (t) => n.node.props.decoration = t),
                 label: "装饰类型",
                 type: "select",
                 options: [
@@ -3561,21 +3564,21 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 ],
                 onCommit: e[79] || (e[79] = (t) => i("record"))
               }, null, 8, ["modelValue"])) : k("", !0),
-              lt.value ? (r(), u(U, { key: 9 }, [
-                ["scene", "model"].includes(l.node.type) ? (r(), u("button", {
+              nt.value ? (r(), u(L, { key: 9 }, [
+                ["scene", "model"].includes(n.node.type) ? (r(), u("button", {
                   key: 0,
                   class: "aw-secondary wide aw-scene-editor-entry",
                   onClick: e[80] || (e[80] = (t) => i("scene-edit", "header-edit", "code-edit"))
                 }, [
-                  e[310] || (e[310] = V(" 进入 3D 场景编辑 ", -1)),
+                  e[310] || (e[310] = $(" 进入 3D 场景编辑 ", -1)),
                   d(a($t), { size: 13 })
                 ])) : k("", !0),
-                ["scene", "model"].includes(l.node.type) ? (r(), u("p", Di, " 在当前场景中添加模型、编辑材质与交互标签。已添加 " + h(l.node.props.sceneObjects?.length || 0) + " 个对象。 ", 1)) : k("", !0),
-                l.node.type === "scene" || l.node.type === "map" ? (r(), G(g, {
+                ["scene", "model"].includes(n.node.type) ? (r(), u("p", Di, " 在当前场景中添加模型、编辑材质与交互标签。已添加 " + h(n.node.props.sceneObjects?.length || 0) + " 个对象。 ", 1)) : k("", !0),
+                n.node.type === "scene" || n.node.type === "map" ? (r(), X(g, {
                   key: 2,
-                  modelValue: l.node.props.variant,
+                  modelValue: n.node.props.variant,
                   "onUpdate:modelValue": [
-                    e[81] || (e[81] = (t) => l.node.props.variant = t),
+                    e[81] || (e[81] = (t) => n.node.props.variant = t),
                     Ze
                   ],
                   label: "内置场景",
@@ -3590,12 +3593,12 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   ],
                   onCommit: e[82] || (e[82] = (t) => i("record"))
                 }, null, 8, ["modelValue"])) : k("", !0),
-                l.node.type === "scene" && l.node.props.variant === "regions" ? (r(), u(U, { key: 3 }, [
+                n.node.type === "scene" && n.node.props.variant === "regions" ? (r(), u(L, { key: 3 }, [
                   d(g, {
-                    modelValue: l.node.props.geoCountry,
+                    modelValue: n.node.props.geoCountry,
                     "onUpdate:modelValue": [
-                      e[83] || (e[83] = (t) => l.node.props.geoCountry = t),
-                      e[84] || (e[84] = (t) => l.node.props.geoRegion = "all")
+                      e[83] || (e[83] = (t) => n.node.props.geoCountry = t),
+                      e[84] || (e[84] = (t) => n.node.props.geoRegion = "all")
                     ],
                     label: "国家边界",
                     type: "select",
@@ -3610,13 +3613,13 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                     label: "聚焦省份",
                     type: "select",
                     options: Oe.value,
-                    "onUpdate:modelValue": e[86] || (e[86] = (t) => l.node.props.geoRegion = t),
+                    "onUpdate:modelValue": e[86] || (e[86] = (t) => n.node.props.geoRegion = t),
                     onCommit: e[87] || (e[87] = (t) => i("record"))
                   }, null, 8, ["model-value", "options"]),
                   ve.value ? (r(), u("p", Ni, h(ve.value), 1)) : k("", !0),
                   d(g, {
-                    modelValue: l.node.props.geoDepth,
-                    "onUpdate:modelValue": e[88] || (e[88] = (t) => l.node.props.geoDepth = t),
+                    modelValue: n.node.props.geoDepth,
+                    "onUpdate:modelValue": e[88] || (e[88] = (t) => n.node.props.geoDepth = t),
                     label: "立体挤出高度",
                     type: "range",
                     min: 0.3,
@@ -3625,10 +3628,10 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                     onCommit: e[89] || (e[89] = (t) => i("record"))
                   }, null, 8, ["modelValue"])
                 ], 64)) : k("", !0),
-                l.node.type === "scene" && l.node.props.variant === "machine" ? (r(), u(U, { key: 4 }, [
+                n.node.type === "scene" && n.node.props.variant === "machine" ? (r(), u(L, { key: 4 }, [
                   d(g, {
-                    modelValue: l.node.props.machineExplode,
-                    "onUpdate:modelValue": e[90] || (e[90] = (t) => l.node.props.machineExplode = t),
+                    modelValue: n.node.props.machineExplode,
+                    "onUpdate:modelValue": e[90] || (e[90] = (t) => n.node.props.machineExplode = t),
                     label: "机械拆解程度",
                     type: "range",
                     min: 0,
@@ -3637,47 +3640,47 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                     onCommit: e[91] || (e[91] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.machineCutaway,
-                    "onUpdate:modelValue": e[92] || (e[92] = (t) => l.node.props.machineCutaway = t),
+                    modelValue: n.node.props.machineCutaway,
+                    "onUpdate:modelValue": e[92] || (e[92] = (t) => n.node.props.machineCutaway = t),
                     label: "剖面显示",
                     type: "toggle",
                     onCommit: e[93] || (e[93] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.machineWireframe,
-                    "onUpdate:modelValue": e[94] || (e[94] = (t) => l.node.props.machineWireframe = t),
+                    modelValue: n.node.props.machineWireframe,
+                    "onUpdate:modelValue": e[94] || (e[94] = (t) => n.node.props.machineWireframe = t),
                     label: "线框显示",
                     type: "toggle",
                     onCommit: e[95] || (e[95] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.machineRunning,
-                    "onUpdate:modelValue": e[96] || (e[96] = (t) => l.node.props.machineRunning = t),
+                    modelValue: n.node.props.machineRunning,
+                    "onUpdate:modelValue": e[96] || (e[96] = (t) => n.node.props.machineRunning = t),
                     label: "传动系统运转",
                     type: "toggle",
                     onCommit: e[97] || (e[97] = (t) => i("record"))
                   }, null, 8, ["modelValue"])
                 ], 64)) : k("", !0),
-                l.node.type === "globe" ? (r(), u(U, { key: 5 }, [
+                n.node.type === "globe" ? (r(), u(L, { key: 5 }, [
                   d(g, {
-                    "model-value": l.node.props.surfaceColor || l.node.style.accent || "#092b3c",
+                    "model-value": n.node.props.surfaceColor || n.node.style.accent || "#092b3c",
                     label: "地球主体颜色",
                     type: "color",
-                    "onUpdate:modelValue": e[98] || (e[98] = (t) => l.node.props.surfaceColor = t),
+                    "onUpdate:modelValue": e[98] || (e[98] = (t) => n.node.props.surfaceColor = t),
                     onCommit: e[99] || (e[99] = (t) => i("record"))
                   }, null, 8, ["model-value"]),
-                  l.node.props.surfaceColor ? (r(), u("button", {
+                  n.node.props.surfaceColor ? (r(), u("button", {
                     key: 0,
                     class: "aw-inspector-link",
                     onClick: e[100] || (e[100] = (t) => {
-                      l.node.props.surfaceColor = "", i("record");
+                      n.node.props.surfaceColor = "", i("record");
                     })
                   }, " 恢复自动配色 ")) : k("", !0),
-                  e[311] || (e[311] = n("p", { class: "aw-field-note" }, " 主体颜色直接修改球面材质；下方强调颜色控制边界、光晕与装饰。 ", -1))
+                  e[311] || (e[311] = l("p", { class: "aw-field-note" }, " 主体颜色直接修改球面材质；下方强调颜色控制边界、光晕与装饰。 ", -1))
                 ], 64)) : k("", !0),
                 d(g, {
-                  modelValue: l.node.props.sceneStyle,
-                  "onUpdate:modelValue": e[101] || (e[101] = (t) => l.node.props.sceneStyle = t),
+                  modelValue: n.node.props.sceneStyle,
+                  "onUpdate:modelValue": e[101] || (e[101] = (t) => n.node.props.sceneStyle = t),
                   label: "场景视觉",
                   type: "select",
                   options: [
@@ -3690,38 +3693,38 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[102] || (e[102] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.showHUD,
-                  "onUpdate:modelValue": e[103] || (e[103] = (t) => l.node.props.showHUD = t),
+                  modelValue: n.node.props.showHUD,
+                  "onUpdate:modelValue": e[103] || (e[103] = (t) => n.node.props.showHUD = t),
                   label: "空间信息装饰",
                   type: "toggle",
                   onCommit: e[104] || (e[104] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                l.node.props.showHUD ? (r(), u(U, { key: 6 }, [
+                n.node.props.showHUD ? (r(), u(L, { key: 6 }, [
                   d(g, {
-                    modelValue: l.node.props.sceneTitle,
-                    "onUpdate:modelValue": e[105] || (e[105] = (t) => l.node.props.sceneTitle = t),
+                    modelValue: n.node.props.sceneTitle,
+                    "onUpdate:modelValue": e[105] || (e[105] = (t) => n.node.props.sceneTitle = t),
                     label: "场景标题",
                     type: "text",
                     onCommit: e[106] || (e[106] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.sceneCode,
-                    "onUpdate:modelValue": e[107] || (e[107] = (t) => l.node.props.sceneCode = t),
+                    modelValue: n.node.props.sceneCode,
+                    "onUpdate:modelValue": e[107] || (e[107] = (t) => n.node.props.sceneCode = t),
                     label: "场景编号",
                     type: "text",
                     onCommit: e[108] || (e[108] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.sceneNote,
-                    "onUpdate:modelValue": e[109] || (e[109] = (t) => l.node.props.sceneNote = t),
+                    modelValue: n.node.props.sceneNote,
+                    "onUpdate:modelValue": e[109] || (e[109] = (t) => n.node.props.sceneNote = t),
                     label: "底部说明",
                     type: "text",
                     onCommit: e[110] || (e[110] = (t) => i("record"))
                   }, null, 8, ["modelValue"])
                 ], 64)) : k("", !0),
                 d(g, {
-                  modelValue: l.node.props.fov,
-                  "onUpdate:modelValue": e[111] || (e[111] = (t) => l.node.props.fov = t),
+                  modelValue: n.node.props.fov,
+                  "onUpdate:modelValue": e[111] || (e[111] = (t) => n.node.props.fov = t),
                   label: "镜头视野",
                   type: "range",
                   min: 20,
@@ -3730,15 +3733,15 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[112] || (e[112] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.autoRotate,
-                  "onUpdate:modelValue": e[113] || (e[113] = (t) => l.node.props.autoRotate = t),
+                  modelValue: n.node.props.autoRotate,
+                  "onUpdate:modelValue": e[113] || (e[113] = (t) => n.node.props.autoRotate = t),
                   label: "定速巡航",
                   type: "toggle",
                   onCommit: e[114] || (e[114] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.rotateSpeed,
-                  "onUpdate:modelValue": e[115] || (e[115] = (t) => l.node.props.rotateSpeed = t),
+                  modelValue: n.node.props.rotateSpeed,
+                  "onUpdate:modelValue": e[115] || (e[115] = (t) => n.node.props.rotateSpeed = t),
                   label: "巡航速度",
                   type: "range",
                   min: 0.05,
@@ -3747,22 +3750,22 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[116] || (e[116] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.energy,
-                  "onUpdate:modelValue": e[117] || (e[117] = (t) => l.node.props.energy = t),
+                  modelValue: n.node.props.energy,
+                  "onUpdate:modelValue": e[117] || (e[117] = (t) => n.node.props.energy = t),
                   label: "能量光圈",
                   type: "toggle",
                   onCommit: e[118] || (e[118] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.shader,
-                  "onUpdate:modelValue": e[119] || (e[119] = (t) => l.node.props.shader = t),
+                  modelValue: n.node.props.shader,
+                  "onUpdate:modelValue": e[119] || (e[119] = (t) => n.node.props.shader = t),
                   label: "Shader 扫描材质",
                   type: "toggle",
                   onCommit: e[120] || (e[120] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.material,
-                  "onUpdate:modelValue": e[121] || (e[121] = (t) => l.node.props.material = t),
+                  modelValue: n.node.props.material,
+                  "onUpdate:modelValue": e[121] || (e[121] = (t) => n.node.props.material = t),
                   label: "模型材质",
                   type: "select",
                   options: [
@@ -3775,8 +3778,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[122] || (e[122] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.ambient,
-                  "onUpdate:modelValue": e[123] || (e[123] = (t) => l.node.props.ambient = t),
+                  modelValue: n.node.props.ambient,
+                  "onUpdate:modelValue": e[123] || (e[123] = (t) => n.node.props.ambient = t),
                   label: "环境光",
                   type: "range",
                   min: 0,
@@ -3785,8 +3788,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[124] || (e[124] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.directional,
-                  "onUpdate:modelValue": e[125] || (e[125] = (t) => l.node.props.directional = t),
+                  modelValue: n.node.props.directional,
+                  "onUpdate:modelValue": e[125] || (e[125] = (t) => n.node.props.directional = t),
                   label: "平行光",
                   type: "range",
                   min: 0,
@@ -3795,15 +3798,15 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[126] || (e[126] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.shadows,
-                  "onUpdate:modelValue": e[127] || (e[127] = (t) => l.node.props.shadows = t),
+                  modelValue: n.node.props.shadows,
+                  "onUpdate:modelValue": e[127] || (e[127] = (t) => n.node.props.shadows = t),
                   label: "柔和阴影",
                   type: "toggle",
                   onCommit: e[128] || (e[128] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.reflectionIntensity,
-                  "onUpdate:modelValue": e[129] || (e[129] = (t) => l.node.props.reflectionIntensity = t),
+                  modelValue: n.node.props.reflectionIntensity,
+                  "onUpdate:modelValue": e[129] || (e[129] = (t) => n.node.props.reflectionIntensity = t),
                   label: "环境反射",
                   type: "range",
                   min: 0,
@@ -3812,8 +3815,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[130] || (e[130] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.exposure,
-                  "onUpdate:modelValue": e[131] || (e[131] = (t) => l.node.props.exposure = t),
+                  modelValue: n.node.props.exposure,
+                  "onUpdate:modelValue": e[131] || (e[131] = (t) => n.node.props.exposure = t),
                   label: "镜头曝光",
                   type: "range",
                   min: 0.6,
@@ -3822,15 +3825,15 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[132] || (e[132] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.adaptiveQuality,
-                  "onUpdate:modelValue": e[133] || (e[133] = (t) => l.node.props.adaptiveQuality = t),
+                  modelValue: n.node.props.adaptiveQuality,
+                  "onUpdate:modelValue": e[133] || (e[133] = (t) => n.node.props.adaptiveQuality = t),
                   label: "自适应性能",
                   type: "toggle",
                   onCommit: e[134] || (e[134] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.props.terrain,
-                  "onUpdate:modelValue": e[135] || (e[135] = (t) => l.node.props.terrain = t),
+                  modelValue: n.node.props.terrain,
+                  "onUpdate:modelValue": e[135] || (e[135] = (t) => n.node.props.terrain = t),
                   label: "概念地形起伏",
                   type: "range",
                   min: 0,
@@ -3838,34 +3841,34 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   step: 0.5,
                   onCommit: e[136] || (e[136] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                n("details", Oi, [
-                  e[312] || (e[312] = n("summary", null, "初始视角与定点聚焦", -1)),
-                  n("div", Hi, [
-                    (r(!0), u(U, null, J(l.node.props.camera, (t, M) => (r(), G(g, {
-                      key: "camera" + M,
-                      modelValue: l.node.props.camera[M],
-                      "onUpdate:modelValue": (m) => l.node.props.camera[M] = m,
-                      label: "相机 " + ["X", "Y", "Z"][M],
+                l("details", Oi, [
+                  e[312] || (e[312] = l("summary", null, "初始视角与定点聚焦", -1)),
+                  l("div", Hi, [
+                    (r(!0), u(L, null, F(n.node.props.camera, (t, m) => (r(), X(g, {
+                      key: "camera" + m,
+                      modelValue: n.node.props.camera[m],
+                      "onUpdate:modelValue": (V) => n.node.props.camera[m] = V,
+                      label: "相机 " + ["X", "Y", "Z"][m],
                       min: -160,
                       max: 160,
                       step: 0.5,
-                      onCommit: e[137] || (e[137] = (m) => i("record"))
+                      onCommit: e[137] || (e[137] = (V) => i("record"))
                     }, null, 8, ["modelValue", "onUpdate:modelValue", "label"]))), 128)),
-                    (r(!0), u(U, null, J(l.node.props.target, (t, M) => (r(), G(g, {
-                      key: "target" + M,
-                      modelValue: l.node.props.target[M],
-                      "onUpdate:modelValue": (m) => l.node.props.target[M] = m,
-                      label: "目标 " + ["X", "Y", "Z"][M],
+                    (r(!0), u(L, null, F(n.node.props.target, (t, m) => (r(), X(g, {
+                      key: "target" + m,
+                      modelValue: n.node.props.target[m],
+                      "onUpdate:modelValue": (V) => n.node.props.target[m] = V,
+                      label: "目标 " + ["X", "Y", "Z"][m],
                       min: -100,
                       max: 100,
                       step: 0.5,
-                      onCommit: e[138] || (e[138] = (m) => i("record"))
+                      onCommit: e[138] || (e[138] = (V) => i("record"))
                     }, null, 8, ["modelValue", "onUpdate:modelValue", "label"]))), 128))
                   ])
                 ]),
                 d(g, {
-                  modelValue: l.node.props.quality,
-                  "onUpdate:modelValue": e[139] || (e[139] = (t) => l.node.props.quality = t),
+                  modelValue: n.node.props.quality,
+                  "onUpdate:modelValue": e[139] || (e[139] = (t) => n.node.props.quality = t),
                   label: "渲染质量",
                   type: "select",
                   options: [
@@ -3875,21 +3878,21 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   ],
                   onCommit: e[140] || (e[140] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                l.node.type === "model" ? (r(), u(U, { key: 7 }, [
+                n.node.type === "model" ? (r(), u(L, { key: 7 }, [
                   d(g, {
-                    modelValue: l.node.props.url,
-                    "onUpdate:modelValue": e[141] || (e[141] = (t) => l.node.props.url = t),
+                    modelValue: n.node.props.url,
+                    "onUpdate:modelValue": e[141] || (e[141] = (t) => n.node.props.url = t),
                     label: "GLB / glTF 地址",
                     type: "text",
                     onCommit: e[142] || (e[142] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
-                  n("button", {
+                  l("button", {
                     class: "aw-secondary wide",
                     onClick: e[143] || (e[143] = (t) => i("assets"))
                   }, " 从素材库选择模型"),
                   d(g, {
-                    modelValue: l.node.props.modelScale,
-                    "onUpdate:modelValue": e[144] || (e[144] = (t) => l.node.props.modelScale = t),
+                    modelValue: n.node.props.modelScale,
+                    "onUpdate:modelValue": e[144] || (e[144] = (t) => n.node.props.modelScale = t),
                     label: "模型缩放",
                     type: "range",
                     min: 0.1,
@@ -3898,56 +3901,56 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                     onCommit: e[145] || (e[145] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.modelSpin,
-                    "onUpdate:modelValue": e[146] || (e[146] = (t) => l.node.props.modelSpin = t),
+                    modelValue: n.node.props.modelSpin,
+                    "onUpdate:modelValue": e[146] || (e[146] = (t) => n.node.props.modelSpin = t),
                     label: "模型自转",
                     type: "toggle",
                     onCommit: e[147] || (e[147] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.modelAnimation,
-                    "onUpdate:modelValue": e[148] || (e[148] = (t) => l.node.props.modelAnimation = t),
+                    modelValue: n.node.props.modelAnimation,
+                    "onUpdate:modelValue": e[148] || (e[148] = (t) => n.node.props.modelAnimation = t),
                     label: "播放模型动画",
                     type: "toggle",
                     onCommit: e[149] || (e[149] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.draco,
-                    "onUpdate:modelValue": e[150] || (e[150] = (t) => l.node.props.draco = t),
+                    modelValue: n.node.props.draco,
+                    "onUpdate:modelValue": e[150] || (e[150] = (t) => n.node.props.draco = t),
                     label: "启用 Draco 解码",
                     type: "toggle",
                     onCommit: e[151] || (e[151] = (t) => i("record"))
                   }, null, 8, ["modelValue"])
                 ], 64)) : k("", !0),
-                n("details", Ri, [
-                  e[313] || (e[313] = n("summary", null, "POI 标签与场景交互", -1)),
+                l("details", Ri, [
+                  e[313] || (e[313] = l("summary", null, "POI 标签与场景交互", -1)),
                   d(g, {
-                    modelValue: l.node.props.showPOI,
-                    "onUpdate:modelValue": e[152] || (e[152] = (t) => l.node.props.showPOI = t),
+                    modelValue: n.node.props.showPOI,
+                    "onUpdate:modelValue": e[152] || (e[152] = (t) => n.node.props.showPOI = t),
                     label: "显示空间标签",
                     type: "toggle",
                     onCommit: e[153] || (e[153] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
-                  e[314] || (e[314] = n("p", { class: "aw-field-note" }, "预览中点击标签或模型区域，弹出数据卡片并平滑聚焦。", -1)),
-                  l.node.type === "model" ? (r(), u(U, { key: 0 }, [
-                    pe(n("textarea", {
-                      "onUpdate:modelValue": e[154] || (e[154] = (t) => P.value = t),
+                  e[314] || (e[314] = l("p", { class: "aw-field-note" }, "预览中点击标签或模型区域，弹出数据卡片并平滑聚焦。", -1)),
+                  n.node.type === "model" ? (r(), u(L, { key: 0 }, [
+                    pe(l("textarea", {
+                      "onUpdate:modelValue": e[154] || (e[154] = (t) => A.value = t),
                       class: "aw-code-input",
                       rows: "7",
                       "aria-label": "POI 标签 JSON"
                     }, null, 512), [
-                      [Ce, P.value]
+                      [Ce, A.value]
                     ]),
-                    n("button", {
+                    l("button", {
                       class: "aw-secondary wide",
-                      onClick: Ae
+                      onClick: Fe
                     }, " 应用 POI 标签 ")
                   ], 64)) : k("", !0)
                 ]),
-                l.node.type === "map" ? (r(), u(U, { key: 8 }, [
+                n.node.type === "map" ? (r(), u(L, { key: 8 }, [
                   d(g, {
-                    modelValue: l.node.props.mapEngine,
-                    "onUpdate:modelValue": e[155] || (e[155] = (t) => l.node.props.mapEngine = t),
+                    modelValue: n.node.props.mapEngine,
+                    "onUpdate:modelValue": e[155] || (e[155] = (t) => n.node.props.mapEngine = t),
                     label: "地图引擎",
                     type: "select",
                     options: [
@@ -3956,10 +3959,10 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                     ],
                     onCommit: e[156] || (e[156] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
-                  l.node.props.mapEngine === "leaflet" ? (r(), u(U, { key: 0 }, [
+                  n.node.props.mapEngine === "leaflet" ? (r(), u(L, { key: 0 }, [
                     d(g, {
-                      modelValue: l.node.props.tileLayer,
-                      "onUpdate:modelValue": e[157] || (e[157] = (t) => l.node.props.tileLayer = t),
+                      modelValue: n.node.props.tileLayer,
+                      "onUpdate:modelValue": e[157] || (e[157] = (t) => n.node.props.tileLayer = t),
                       label: "默认底图",
                       type: "select",
                       options: [
@@ -3969,16 +3972,16 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                       onCommit: e[158] || (e[158] = (t) => i("record"))
                     }, null, 8, ["modelValue"]),
                     d(g, {
-                      modelValue: l.node.props.gisOverlays,
-                      "onUpdate:modelValue": e[159] || (e[159] = (t) => l.node.props.gisOverlays = t),
+                      modelValue: n.node.props.gisOverlays,
+                      "onUpdate:modelValue": e[159] || (e[159] = (t) => n.node.props.gisOverlays = t),
                       label: "监测点与覆盖范围",
                       type: "toggle",
                       onCommit: e[160] || (e[160] = (t) => i("record"))
                     }, null, 8, ["modelValue"]),
-                    n("div", Bi, [
+                    l("div", Bi, [
                       d(g, {
-                        modelValue: l.node.props.lng,
-                        "onUpdate:modelValue": e[161] || (e[161] = (t) => l.node.props.lng = t),
+                        modelValue: n.node.props.lng,
+                        "onUpdate:modelValue": e[161] || (e[161] = (t) => n.node.props.lng = t),
                         label: "经度",
                         min: -180,
                         max: 180,
@@ -3986,8 +3989,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                         onCommit: e[162] || (e[162] = (t) => i("record"))
                       }, null, 8, ["modelValue"]),
                       d(g, {
-                        modelValue: l.node.props.lat,
-                        "onUpdate:modelValue": e[163] || (e[163] = (t) => l.node.props.lat = t),
+                        modelValue: n.node.props.lat,
+                        "onUpdate:modelValue": e[163] || (e[163] = (t) => n.node.props.lat = t),
                         label: "纬度",
                         min: -85,
                         max: 85,
@@ -3995,8 +3998,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                         onCommit: e[164] || (e[164] = (t) => i("record"))
                       }, null, 8, ["modelValue"]),
                       d(g, {
-                        modelValue: l.node.props.zoom,
-                        "onUpdate:modelValue": e[165] || (e[165] = (t) => l.node.props.zoom = t),
+                        modelValue: n.node.props.zoom,
+                        "onUpdate:modelValue": e[165] || (e[165] = (t) => n.node.props.zoom = t),
                         label: "地图层级",
                         min: 1,
                         max: 20,
@@ -4004,30 +4007,30 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                         onCommit: e[166] || (e[166] = (t) => i("record"))
                       }, null, 8, ["modelValue"])
                     ]),
-                    e[315] || (e[315] = n("p", { class: "aw-field-note" }, " 静态数据中填写 name、lat、lng、value、status，可选 radius（米），即可配置监测点与点击详情。底图需要联网。 ", -1))
+                    e[315] || (e[315] = l("p", { class: "aw-field-note" }, " 静态数据中填写 name、lat、lng、value、status，可选 radius（米），即可配置监测点与点击详情。底图需要联网。 ", -1))
                   ], 64)) : k("", !0)
                 ], 64)) : k("", !0),
-                l.node.type === "map" && l.node.props.mapEngine !== "leaflet" ? (r(), u("details", qi, [
-                  e[316] || (e[316] = n("summary", null, "Mapbox 地理数据", -1)),
-                  e[317] || (e[317] = n("p", { class: "aw-field-note" }, " 输入公开的 pk Token，启用真实地图、建筑白模与 DEM。未连接时展示概念场景。 ", -1)),
+                n.node.type === "map" && n.node.props.mapEngine !== "leaflet" ? (r(), u("details", qi, [
+                  e[316] || (e[316] = l("summary", null, "Mapbox 地理数据", -1)),
+                  e[317] || (e[317] = l("p", { class: "aw-field-note" }, " 输入公开的 pk Token，启用真实地图、建筑白模与 DEM。未连接时展示概念场景。 ", -1)),
                   d(g, {
-                    modelValue: l.node.props.mapToken,
-                    "onUpdate:modelValue": e[167] || (e[167] = (t) => l.node.props.mapToken = t),
+                    modelValue: n.node.props.mapToken,
+                    "onUpdate:modelValue": e[167] || (e[167] = (t) => n.node.props.mapToken = t),
                     label: "公开 Mapbox Token",
                     type: "password",
                     onCommit: e[168] || (e[168] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.mapStyle,
-                    "onUpdate:modelValue": e[169] || (e[169] = (t) => l.node.props.mapStyle = t),
+                    modelValue: n.node.props.mapStyle,
+                    "onUpdate:modelValue": e[169] || (e[169] = (t) => n.node.props.mapStyle = t),
                     label: "地图样式 URL",
                     type: "text",
                     onCommit: e[170] || (e[170] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
-                  n("div", Ji, [
+                  l("div", Ji, [
                     d(g, {
-                      modelValue: l.node.props.lng,
-                      "onUpdate:modelValue": e[171] || (e[171] = (t) => l.node.props.lng = t),
+                      modelValue: n.node.props.lng,
+                      "onUpdate:modelValue": e[171] || (e[171] = (t) => n.node.props.lng = t),
                       label: "经度",
                       min: -180,
                       max: 180,
@@ -4035,8 +4038,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                       onCommit: e[172] || (e[172] = (t) => i("record"))
                     }, null, 8, ["modelValue"]),
                     d(g, {
-                      modelValue: l.node.props.lat,
-                      "onUpdate:modelValue": e[173] || (e[173] = (t) => l.node.props.lat = t),
+                      modelValue: n.node.props.lat,
+                      "onUpdate:modelValue": e[173] || (e[173] = (t) => n.node.props.lat = t),
                       label: "纬度",
                       min: -85,
                       max: 85,
@@ -4044,8 +4047,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                       onCommit: e[174] || (e[174] = (t) => i("record"))
                     }, null, 8, ["modelValue"]),
                     d(g, {
-                      modelValue: l.node.props.zoom,
-                      "onUpdate:modelValue": e[175] || (e[175] = (t) => l.node.props.zoom = t),
+                      modelValue: n.node.props.zoom,
+                      "onUpdate:modelValue": e[175] || (e[175] = (t) => n.node.props.zoom = t),
                       label: "地图层级",
                       min: 1,
                       max: 22,
@@ -4053,8 +4056,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                       onCommit: e[176] || (e[176] = (t) => i("record"))
                     }, null, 8, ["modelValue"]),
                     d(g, {
-                      modelValue: l.node.props.pitch,
-                      "onUpdate:modelValue": e[177] || (e[177] = (t) => l.node.props.pitch = t),
+                      modelValue: n.node.props.pitch,
+                      "onUpdate:modelValue": e[177] || (e[177] = (t) => n.node.props.pitch = t),
                       label: "俯仰角",
                       min: 0,
                       max: 85,
@@ -4062,43 +4065,43 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                     }, null, 8, ["modelValue"])
                   ]),
                   d(g, {
-                    modelValue: l.node.props.bearing,
-                    "onUpdate:modelValue": e[179] || (e[179] = (t) => l.node.props.bearing = t),
+                    modelValue: n.node.props.bearing,
+                    "onUpdate:modelValue": e[179] || (e[179] = (t) => n.node.props.bearing = t),
                     label: "方位角",
                     min: -180,
                     max: 180,
                     onCommit: e[180] || (e[180] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.buildings,
-                    "onUpdate:modelValue": e[181] || (e[181] = (t) => l.node.props.buildings = t),
+                    modelValue: n.node.props.buildings,
+                    "onUpdate:modelValue": e[181] || (e[181] = (t) => n.node.props.buildings = t),
                     label: "3D 建筑白模",
                     type: "toggle",
                     onCommit: e[182] || (e[182] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.props.dem,
-                    "onUpdate:modelValue": e[183] || (e[183] = (t) => l.node.props.dem = t),
+                    modelValue: n.node.props.dem,
+                    "onUpdate:modelValue": e[183] || (e[183] = (t) => n.node.props.dem = t),
                     label: "DEM 地形",
                     type: "toggle",
                     onCommit: e[184] || (e[184] = (t) => i("record"))
                   }, null, 8, ["modelValue"])
                 ])) : k("", !0)
               ], 64)) : k("", !0),
-              b.value?.inspector ? (r(), G(xe(b.value.inspector), {
+              b.value?.inspector ? (r(), X(xe(b.value.inspector), {
                 key: 10,
-                node: l.node,
-                project: l.project,
+                node: n.node,
+                project: n.project,
                 onRecord: e[185] || (e[185] = (t) => i("record")),
                 onNotify: e[186] || (e[186] = (t) => i("notify", t))
               }, null, 40, ["node", "project"])) : k("", !0)
             ]),
-            n("section", Fi, [
-              n("h3", null, h(l.node.type === "header" ? "外层容器与边框" : "面板与边框"), 1),
-              l.node.type !== "header" ? (r(), u(U, { key: 0 }, [
+            l("section", Fi, [
+              l("h3", null, h(n.node.type === "header" ? "外层容器与边框" : "面板与边框"), 1),
+              n.node.type !== "header" ? (r(), u(L, { key: 0 }, [
                 d(g, {
-                  modelValue: l.node.style.skin,
-                  "onUpdate:modelValue": e[187] || (e[187] = (t) => l.node.style.skin = t),
+                  modelValue: n.node.style.skin,
+                  "onUpdate:modelValue": e[187] || (e[187] = (t) => n.node.style.skin = t),
                   label: "面板风格",
                   type: "select",
                   options: [
@@ -4111,23 +4114,23 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[188] || (e[188] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.background,
-                  "onUpdate:modelValue": e[189] || (e[189] = (t) => l.node.style.background = t),
+                  modelValue: n.node.style.background,
+                  "onUpdate:modelValue": e[189] || (e[189] = (t) => n.node.style.background = t),
                   label: "面板背景",
                   type: "toggle",
                   onCommit: e[190] || (e[190] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.border,
-                  "onUpdate:modelValue": e[191] || (e[191] = (t) => l.node.style.border = t),
+                  modelValue: n.node.style.border,
+                  "onUpdate:modelValue": e[191] || (e[191] = (t) => n.node.style.border = t),
                   label: "边框样式",
                   type: "select",
                   options: a(on),
                   onCommit: e[192] || (e[192] = (t) => i("record"))
                 }, null, 8, ["modelValue", "options"]),
                 d(g, {
-                  modelValue: l.node.style.texture,
-                  "onUpdate:modelValue": e[193] || (e[193] = (t) => l.node.style.texture = t),
+                  modelValue: n.node.style.texture,
+                  "onUpdate:modelValue": e[193] || (e[193] = (t) => n.node.style.texture = t),
                   label: "面板材质",
                   type: "select",
                   options: [
@@ -4139,15 +4142,15 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[194] || (e[194] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.backgroundImage,
-                  "onUpdate:modelValue": e[195] || (e[195] = (t) => l.node.style.backgroundImage = t),
+                  modelValue: n.node.style.backgroundImage,
+                  "onUpdate:modelValue": e[195] || (e[195] = (t) => n.node.style.backgroundImage = t),
                   label: "自定义面板背景 URL",
                   type: "text",
                   onCommit: e[196] || (e[196] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.bgOpacity,
-                  "onUpdate:modelValue": e[197] || (e[197] = (t) => l.node.style.bgOpacity = t),
+                  modelValue: n.node.style.bgOpacity,
+                  "onUpdate:modelValue": e[197] || (e[197] = (t) => n.node.style.bgOpacity = t),
                   label: "背景强度",
                   type: "range",
                   min: 0,
@@ -4156,44 +4159,44 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   onCommit: e[198] || (e[198] = (t) => i("record"))
                 }, null, 8, ["modelValue"])
               ], 64)) : k("", !0),
-              l.node.type === "header" ? (r(), G(g, {
+              n.node.type === "header" ? (r(), X(g, {
                 key: 1,
-                modelValue: l.node.style.border,
-                "onUpdate:modelValue": e[199] || (e[199] = (t) => l.node.style.border = t),
+                modelValue: n.node.style.border,
+                "onUpdate:modelValue": e[199] || (e[199] = (t) => n.node.style.border = t),
                 label: "边框样式",
                 type: "select",
                 options: a(on).filter((t) => t.id !== "solid"),
                 onCommit: e[200] || (e[200] = (t) => i("record"))
               }, null, 8, ["modelValue", "options"])) : k("", !0),
-              n("div", Gi, [
+              l("div", Gi, [
                 d(g, {
-                  modelValue: l.node.style.radius,
-                  "onUpdate:modelValue": e[201] || (e[201] = (t) => l.node.style.radius = t),
+                  modelValue: n.node.style.radius,
+                  "onUpdate:modelValue": e[201] || (e[201] = (t) => n.node.style.radius = t),
                   label: "圆角",
                   min: 0,
                   max: 80,
                   onCommit: e[202] || (e[202] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.padding,
-                  "onUpdate:modelValue": e[203] || (e[203] = (t) => l.node.style.padding = t),
+                  modelValue: n.node.style.padding,
+                  "onUpdate:modelValue": e[203] || (e[203] = (t) => n.node.style.padding = t),
                   label: "内边距",
                   min: 0,
                   max: 100,
                   onCommit: e[204] || (e[204] = (t) => i("record"))
                 }, null, 8, ["modelValue"])
               ]),
-              l.node.type !== "header" || l.node.style.border !== "none" || l.node.style.glow > 0 ? (r(), G(g, {
+              n.node.type !== "header" || n.node.style.border !== "none" || n.node.style.glow > 0 ? (r(), X(g, {
                 key: 2,
-                "model-value": l.node.style.accent || a(st).find((t) => t.id === l.project.theme)?.accent,
-                label: l.node.type === "header" ? "边框与辉光颜色" : "强调颜色",
+                "model-value": n.node.style.accent || a(st).find((t) => t.id === n.project.theme)?.accent,
+                label: n.node.type === "header" ? "边框与辉光颜色" : "强调颜色",
                 type: "color",
-                "onUpdate:modelValue": e[205] || (e[205] = (t) => l.node.style.accent = t),
+                "onUpdate:modelValue": e[205] || (e[205] = (t) => n.node.style.accent = t),
                 onCommit: e[206] || (e[206] = (t) => i("record"))
               }, null, 8, ["model-value", "label"])) : k("", !0),
               d(g, {
-                modelValue: l.node.style.shadow,
-                "onUpdate:modelValue": e[207] || (e[207] = (t) => l.node.style.shadow = t),
+                modelValue: n.node.style.shadow,
+                "onUpdate:modelValue": e[207] || (e[207] = (t) => n.node.style.shadow = t),
                 label: "面板阴影",
                 type: "range",
                 min: 0,
@@ -4202,8 +4205,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 onCommit: e[208] || (e[208] = (t) => i("record"))
               }, null, 8, ["modelValue"]),
               d(g, {
-                modelValue: l.node.style.glow,
-                "onUpdate:modelValue": e[209] || (e[209] = (t) => l.node.style.glow = t),
+                modelValue: n.node.style.glow,
+                "onUpdate:modelValue": e[209] || (e[209] = (t) => n.node.style.glow = t),
                 label: "局部辉光",
                 type: "range",
                 min: 0,
@@ -4212,11 +4215,11 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 onCommit: e[210] || (e[210] = (t) => i("record"))
               }, null, 8, ["modelValue"])
             ]),
-            l.node.type !== "header" ? (r(), u("details", Ki, [
-              e[319] || (e[319] = n("summary", null, "字体与细节", -1)),
+            n.node.type !== "header" ? (r(), u("details", Ki, [
+              e[319] || (e[319] = l("summary", null, "字体与细节", -1)),
               d(g, {
-                modelValue: l.node.style.fontFamily,
-                "onUpdate:modelValue": e[211] || (e[211] = (t) => l.node.style.fontFamily = t),
+                modelValue: n.node.style.fontFamily,
+                "onUpdate:modelValue": e[211] || (e[211] = (t) => n.node.style.fontFamily = t),
                 label: "字体",
                 type: "select",
                 options: [
@@ -4228,18 +4231,18 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 ],
                 onCommit: e[212] || (e[212] = (t) => i("record"))
               }, null, 8, ["modelValue"]),
-              n("div", Wi, [
+              l("div", Wi, [
                 d(g, {
-                  modelValue: l.node.style.fontSize,
-                  "onUpdate:modelValue": e[213] || (e[213] = (t) => l.node.style.fontSize = t),
+                  modelValue: n.node.style.fontSize,
+                  "onUpdate:modelValue": e[213] || (e[213] = (t) => n.node.style.fontSize = t),
                   label: "文字字号",
                   min: 8,
                   max: 160,
                   onCommit: e[214] || (e[214] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
                 d(g, {
-                  modelValue: l.node.style.fontWeight,
-                  "onUpdate:modelValue": e[215] || (e[215] = (t) => l.node.style.fontWeight = t),
+                  modelValue: n.node.style.fontWeight,
+                  "onUpdate:modelValue": e[215] || (e[215] = (t) => n.node.style.fontWeight = t),
                   label: "字重",
                   type: "select",
                   options: [300, 400, 500, 600, 700],
@@ -4247,171 +4250,171 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 }, null, 8, ["modelValue"])
               ]),
               d(g, {
-                "model-value": l.node.style.color || a(st).find((t) => t.id === l.project.theme)?.text,
+                "model-value": n.node.style.color || a(st).find((t) => t.id === n.project.theme)?.text,
                 label: "文字颜色",
                 type: "color",
-                "onUpdate:modelValue": e[217] || (e[217] = (t) => l.node.style.color = t),
+                "onUpdate:modelValue": e[217] || (e[217] = (t) => n.node.style.color = t),
                 onCommit: e[218] || (e[218] = (t) => i("record"))
               }, null, 8, ["model-value"])
             ])) : k("", !0)
           ], 64)) : k("", !0),
-          O.value === "data" ? (r(), u(U, { key: 2 }, [
-            n("section", Xi, [
-              n("h3", null, [
-                e[320] || (e[320] = V("数据来源 ", -1)),
+          O.value === "data" && n.node.type !== "custom" ? (r(), u(L, { key: 2 }, [
+            l("section", Xi, [
+              l("h3", null, [
+                e[320] || (e[320] = $("数据来源 ", -1)),
                 d(a(wn), { size: 13 })
               ]),
-              n("div", Yi, [
-                (r(), u(U, null, J([
+              l("div", Yi, [
+                (r(), u(L, null, F([
                   { id: "static", name: "静态 JSON" },
                   { id: "http", name: "HTTP API" },
                   { id: "sql", name: "SQL 数据库" },
                   { id: "websocket", name: "WebSocket" }
-                ], (t) => n("button", {
+                ], (t) => l("button", {
                   key: t.id,
-                  class: ae({ active: l.node.data.kind === t.id }),
-                  onClick: (M) => {
-                    l.node.data.kind = t.id, i("record");
+                  class: ae({ active: n.node.data.kind === t.id }),
+                  onClick: (m) => {
+                    n.node.data.kind = t.id, i("record");
                   }
                 }, h(t.name), 11, Zi)), 64))
               ]),
-              l.node.data.kind === "static" ? (r(), u(U, { key: 0 }, [
-                pe(n("textarea", {
-                  "onUpdate:modelValue": e[219] || (e[219] = (t) => z.value = t),
+              n.node.data.kind === "static" ? (r(), u(L, { key: 0 }, [
+                pe(l("textarea", {
+                  "onUpdate:modelValue": e[219] || (e[219] = (t) => I.value = t),
                   class: "aw-code-input",
                   rows: "15",
                   spellcheck: "false",
                   "aria-label": "静态数据 JSON"
                 }, null, 512), [
-                  [Ce, z.value]
+                  [Ce, I.value]
                 ]),
                 y.value ? (r(), u("p", Qi, h(y.value), 1)) : k("", !0),
-                n("button", {
+                l("button", {
                   class: "aw-primary wide",
-                  onClick: Pe
+                  onClick: He
                 }, "应用数据")
-              ], 64)) : l.node.data.kind === "sql" ? (r(), u(U, { key: 1 }, [
+              ], 64)) : n.node.data.kind === "sql" ? (r(), u(L, { key: 1 }, [
                 a($e) ? k("", !0) : (r(), u("p", _i, " SQL 数据查询与写入功能依赖独立后端（请在 .env.local 启用 VITE_ENABLE_BACKEND=true 并启动 big-screen-astra-pro-server）。 ")),
-                e[321] || (e[321] = n("p", { class: "aw-field-note" }, " 通过服务端安全查询你自己的 screen_metrics 数据表，支持 SELECT、筛选、聚合与排序。外部数据库可经 HTTP SQL 网关接入。 ", -1)),
-                pe(n("textarea", {
-                  "onUpdate:modelValue": e[220] || (e[220] = (t) => l.node.data.sql = t),
+                e[321] || (e[321] = l("p", { class: "aw-field-note" }, " 通过服务端安全查询你自己的 screen_metrics 数据表，支持 SELECT、筛选、聚合与排序。外部数据库可经 HTTP SQL 网关接入。 ", -1)),
+                pe(l("textarea", {
+                  "onUpdate:modelValue": e[220] || (e[220] = (t) => n.node.data.sql = t),
                   class: "aw-code-input",
                   rows: "6",
                   spellcheck: "false",
                   "aria-label": "SQL 查询",
                   onChange: e[221] || (e[221] = (t) => i("record"))
                 }, null, 544), [
-                  [Ce, l.node.data.sql]
+                  [Ce, n.node.data.sql]
                 ]),
                 d(g, {
-                  modelValue: l.node.data.params,
-                  "onUpdate:modelValue": e[222] || (e[222] = (t) => l.node.data.params = t),
+                  modelValue: n.node.data.params,
+                  "onUpdate:modelValue": e[222] || (e[222] = (t) => n.node.data.params = t),
                   label: "查询参数 JSON",
                   type: "text",
                   onCommit: e[223] || (e[223] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                n("button", {
+                l("button", {
                   class: "aw-secondary wide",
                   disabled: H.value || !a($e),
-                  onClick: _e
+                  onClick: Je
                 }, h(a($e) ? H.value ? "正在写入 SQL 数据…" : "将当前静态数据写入 SQL 表" : "未连接后端（仅云端/联调模式可用）"), 9, es)
-              ], 64)) : (r(), u(U, { key: 2 }, [
+              ], 64)) : (r(), u(L, { key: 2 }, [
                 d(g, {
-                  modelValue: l.node.data.url,
-                  "onUpdate:modelValue": e[224] || (e[224] = (t) => l.node.data.url = t),
-                  label: l.node.data.kind === "websocket" ? "WebSocket 地址" : "接口 URL",
+                  modelValue: n.node.data.url,
+                  "onUpdate:modelValue": e[224] || (e[224] = (t) => n.node.data.url = t),
+                  label: n.node.data.kind === "websocket" ? "WebSocket 地址" : "接口 URL",
                   type: "text",
                   onCommit: e[225] || (e[225] = (t) => i("record"))
                 }, null, 8, ["modelValue", "label"]),
-                n("button", {
+                l("button", {
                   class: "aw-inspector-link",
-                  onClick: qe
+                  onClick: Pe
                 }, [
-                  e[322] || (e[322] = V(" 使用本地演示数据源 ", -1)),
+                  e[322] || (e[322] = $(" 使用本地演示数据源 ", -1)),
                   d(a(Jt), { size: 12 })
                 ]),
-                e[323] || (e[323] = n("p", { class: "aw-field-note" }, " 支持变量：{{region}}、{{period}}。私有服务凭证请放在自己的 API 代理。 ", -1)),
-                l.node.data.kind === "http" ? (r(), u(U, { key: 0 }, [
+                e[323] || (e[323] = l("p", { class: "aw-field-note" }, " 支持变量：{{region}}、{{period}}。私有服务凭证请放在自己的 API 代理。 ", -1)),
+                n.node.data.kind === "http" ? (r(), u(L, { key: 0 }, [
                   d(g, {
-                    modelValue: l.node.data.method,
-                    "onUpdate:modelValue": e[226] || (e[226] = (t) => l.node.data.method = t),
+                    modelValue: n.node.data.method,
+                    "onUpdate:modelValue": e[226] || (e[226] = (t) => n.node.data.method = t),
                     label: "请求方法",
                     type: "select",
                     options: ["GET", "POST"],
                     onCommit: e[227] || (e[227] = (t) => i("record"))
                   }, null, 8, ["modelValue"]),
                   d(g, {
-                    modelValue: l.node.data.headers,
-                    "onUpdate:modelValue": e[228] || (e[228] = (t) => l.node.data.headers = t),
+                    modelValue: n.node.data.headers,
+                    "onUpdate:modelValue": e[228] || (e[228] = (t) => n.node.data.headers = t),
                     label: "请求头 JSON",
                     type: "text",
                     onCommit: e[229] || (e[229] = (t) => i("record"))
                   }, null, 8, ["modelValue"])
                 ], 64)) : k("", !0),
                 d(g, {
-                  modelValue: l.node.data.path,
-                  "onUpdate:modelValue": e[230] || (e[230] = (t) => l.node.data.path = t),
+                  modelValue: n.node.data.path,
+                  "onUpdate:modelValue": e[230] || (e[230] = (t) => n.node.data.path = t),
                   label: "响应数组路径",
                   type: "text",
                   onCommit: e[231] || (e[231] = (t) => i("record"))
                 }, null, 8, ["modelValue"]),
-                e[324] || (e[324] = n("p", { class: "aw-field-note" }, " 例如 data.items；留空表示根数组。WebSocket 每条推送应为 JSON。 ", -1))
+                e[324] || (e[324] = l("p", { class: "aw-field-note" }, " 例如 data.items；留空表示根数组。WebSocket 每条推送应为 JSON。 ", -1))
               ], 64)),
-              l.node.data.kind !== "static" ? (r(), u(U, { key: 3 }, [
-                l.node.data.kind !== "websocket" ? (r(), G(g, {
+              n.node.data.kind !== "static" ? (r(), u(L, { key: 3 }, [
+                n.node.data.kind !== "websocket" ? (r(), X(g, {
                   key: 0,
-                  modelValue: l.node.data.poll,
-                  "onUpdate:modelValue": e[232] || (e[232] = (t) => l.node.data.poll = t),
+                  modelValue: n.node.data.poll,
+                  "onUpdate:modelValue": e[232] || (e[232] = (t) => n.node.data.poll = t),
                   label: "自动刷新周期",
                   min: 5,
                   max: 86400,
                   unit: "s",
                   onCommit: e[233] || (e[233] = (t) => i("record"))
                 }, null, 8, ["modelValue"])) : k("", !0),
-                n("button", {
+                l("button", {
                   class: "aw-primary wide",
                   disabled: x.value || H.value,
-                  onClick: He
+                  onClick: Qe
                 }, [
                   d(a(Jt), { size: 13 }),
-                  V(h(x.value ? "正在测试…" : l.node.data.kind === "websocket" ? "测试 WebSocket 握手" : "测试连接"), 1)
+                  $(h(x.value ? "正在测试…" : n.node.data.kind === "websocket" ? "测试 WebSocket 握手" : "测试连接"), 1)
                 ], 8, ts),
-                B.value ? (r(), u("div", {
+                R.value ? (r(), u("div", {
                   key: 1,
-                  class: ae(["aw-test-result", { error: !B.value.ok }])
+                  class: ae(["aw-test-result", { error: !R.value.ok }])
                 }, [
-                  (r(), G(xe(B.value.ok ? a(vl) : a(Co)), { size: 13 })),
-                  V(h(B.value.message) + " ", 1),
-                  B.value.data ? (r(), u("pre", ns, h(JSON.stringify(B.value.data, null, 2)), 1)) : k("", !0)
+                  (r(), X(xe(R.value.ok ? a(vl) : a(Co)), { size: 13 })),
+                  $(h(R.value.message) + " ", 1),
+                  R.value.data ? (r(), u("pre", ns, h(JSON.stringify(R.value.data, null, 2)), 1)) : k("", !0)
                 ], 2)) : k("", !0)
               ], 64)) : k("", !0)
             ]),
-            n("section", ls, [
-              e[325] || (e[325] = n("h3", null, "字段映射", -1)),
+            l("section", ls, [
+              e[325] || (e[325] = l("h3", null, "字段映射", -1)),
               d(g, {
-                modelValue: l.node.data.fields.name,
-                "onUpdate:modelValue": e[234] || (e[234] = (t) => l.node.data.fields.name = t),
+                modelValue: n.node.data.fields.name,
+                "onUpdate:modelValue": e[234] || (e[234] = (t) => n.node.data.fields.name = t),
                 label: "名称字段",
                 type: "text",
                 onCommit: e[235] || (e[235] = (t) => i("record"))
               }, null, 8, ["modelValue"]),
               d(g, {
-                modelValue: l.node.data.fields.value,
-                "onUpdate:modelValue": e[236] || (e[236] = (t) => l.node.data.fields.value = t),
+                modelValue: n.node.data.fields.value,
+                "onUpdate:modelValue": e[236] || (e[236] = (t) => n.node.data.fields.value = t),
                 label: "数值字段",
                 type: "text",
                 onCommit: e[237] || (e[237] = (t) => i("record"))
               }, null, 8, ["modelValue"]),
               d(g, {
-                modelValue: l.node.data.fields.secondary,
-                "onUpdate:modelValue": e[238] || (e[238] = (t) => l.node.data.fields.secondary = t),
+                modelValue: n.node.data.fields.secondary,
+                "onUpdate:modelValue": e[238] || (e[238] = (t) => n.node.data.fields.secondary = t),
                 label: "对比字段",
                 type: "text",
                 onCommit: e[239] || (e[239] = (t) => i("record"))
               }, null, 8, ["modelValue"]),
               d(g, {
-                modelValue: l.node.data.maxRows,
-                "onUpdate:modelValue": e[240] || (e[240] = (t) => l.node.data.maxRows = t),
+                modelValue: n.node.data.maxRows,
+                "onUpdate:modelValue": e[240] || (e[240] = (t) => n.node.data.maxRows = t),
                 label: "最大数据行数",
                 min: 1,
                 max: 2e3,
@@ -4420,21 +4423,21 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             ])
           ], 64)) : k("", !0),
           O.value === "events" ? (r(), u("section", os, [
-            n("h3", null, [
-              e[326] || (e[326] = V("交互与联动 ", -1)),
+            l("h3", null, [
+              e[326] || (e[326] = $("交互与联动 ", -1)),
               d(a(al), { size: 13 })
             ]),
-            e[328] || (e[328] = n("p", { class: "aw-field-note" }, " 在实时预览中点击或悬浮此组件，触发其他组件更新。图表、列表与 POI 会传递选中数据。 ", -1)),
-            (r(!0), u(U, null, J(l.node.events, (t, M) => (r(), u("div", {
+            e[328] || (e[328] = l("p", { class: "aw-field-note" }, " 在实时预览中点击或悬浮此组件，触发其他组件更新。图表、列表与 POI 会传递选中数据。 ", -1)),
+            (r(!0), u(L, null, F(n.node.events, (t, m) => (r(), u("div", {
               key: t.id,
               class: "aw-event-card"
             }, [
-              n("div", null, [
-                n("strong", null, "联动 " + h(M + 1), 1),
-                n("button", {
+              l("div", null, [
+                l("strong", null, "联动 " + h(m + 1), 1),
+                l("button", {
                   "aria-label": "删除联动",
-                  onClick: (m) => {
-                    l.node.events.splice(M, 1), i("record");
+                  onClick: (V) => {
+                    n.node.events.splice(m, 1), i("record");
                   }
                 }, [
                   d(a(ft), { size: 12 })
@@ -4442,18 +4445,18 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
               ]),
               d(g, {
                 modelValue: t.on,
-                "onUpdate:modelValue": (m) => t.on = m,
+                "onUpdate:modelValue": (V) => t.on = V,
                 label: "触发事件",
                 type: "select",
                 options: [
                   { id: "click", name: "点击" },
                   { id: "hover", name: "悬浮" }
                 ],
-                onCommit: e[242] || (e[242] = (m) => i("record"))
+                onCommit: e[242] || (e[242] = (V) => i("record"))
               }, null, 8, ["modelValue", "onUpdate:modelValue"]),
               d(g, {
                 modelValue: t.action,
-                "onUpdate:modelValue": (m) => t.action = m,
+                "onUpdate:modelValue": (V) => t.action = V,
                 label: "执行动作",
                 type: "select",
                 options: [
@@ -4464,75 +4467,75 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                   { id: "link", name: "打开链接" },
                   { id: "emit", name: "通知宿主事件" }
                 ],
-                onCommit: e[243] || (e[243] = (m) => i("record"))
+                onCommit: e[243] || (e[243] = (V) => i("record"))
               }, null, 8, ["modelValue", "onUpdate:modelValue"]),
-              ["link", "emit"].includes(t.action) ? k("", !0) : (r(), G(g, {
+              ["link", "emit"].includes(t.action) ? k("", !0) : (r(), X(g, {
                 key: 0,
                 modelValue: t.target,
-                "onUpdate:modelValue": (m) => t.target = m,
+                "onUpdate:modelValue": (V) => t.target = V,
                 label: "目标组件",
                 type: "select",
                 options: [
                   { id: "*", name: "全部组件" },
-                  ...l.project.nodes.filter((m) => m.id !== l.node.id).map((m) => ({ id: m.id, name: m.name }))
+                  ...n.project.nodes.filter((V) => V.id !== n.node.id).map((V) => ({ id: V.id, name: V.name }))
                 ],
-                onCommit: e[244] || (e[244] = (m) => i("record"))
+                onCommit: e[244] || (e[244] = (V) => i("record"))
               }, null, 8, ["modelValue", "onUpdate:modelValue", "options"])),
-              ["filter", "drill", "emit"].includes(t.action) ? (r(), G(g, {
+              ["filter", "drill", "emit"].includes(t.action) ? (r(), X(g, {
                 key: 1,
                 modelValue: t.key,
-                "onUpdate:modelValue": (m) => t.key = m,
+                "onUpdate:modelValue": (V) => t.key = V,
                 label: t.action === "drill" ? "子数据字段" : t.action === "emit" ? "事件名称" : "筛选字段",
                 type: "text",
-                onCommit: e[245] || (e[245] = (m) => i("record"))
+                onCommit: e[245] || (e[245] = (V) => i("record"))
               }, null, 8, ["modelValue", "onUpdate:modelValue", "label"])) : k("", !0),
-              ["filter", "link", "emit"].includes(t.action) ? (r(), G(g, {
+              ["filter", "link", "emit"].includes(t.action) ? (r(), X(g, {
                 key: 2,
                 modelValue: t.value,
-                "onUpdate:modelValue": (m) => t.value = m,
+                "onUpdate:modelValue": (V) => t.value = V,
                 label: t.action === "link" ? "链接地址" : "取值表达式",
                 type: "text",
-                onCommit: e[246] || (e[246] = (m) => i("record"))
+                onCommit: e[246] || (e[246] = (V) => i("record"))
               }, null, 8, ["modelValue", "onUpdate:modelValue", "label"])) : k("", !0),
               ["filter", "emit"].includes(t.action) ? (r(), u("small", is, "$name / $value 表示选中项的数据。")) : k("", !0)
             ]))), 128)),
-            n("button", {
+            l("button", {
               class: "aw-secondary wide",
-              onClick: Je
+              onClick: Ae
             }, [
               d(a(Ye), { size: 13 }),
-              e[327] || (e[327] = V("添加联动", -1))
+              e[327] || (e[327] = $("添加联动", -1))
             ])
           ])) : k("", !0)
         ]))
       ], 64)) : (r(), u("div", ss, [
-        n("div", rs, [
-          n("span", null, h(l.count > 1 ? "MULTIPLE SELECTION" : "CANVAS SETTINGS"), 1),
-          n("h2", null, h(l.count > 1 ? "已选择 " + l.count + " 个组件" : "让画面，自成一格。"), 1),
-          n("p", null, h(l.count > 1 ? "支持批量统一外观与尺寸，或使用工具栏对齐排列。" : "从主题开始，每一处细节都可调整。"), 1)
+        l("div", rs, [
+          l("span", null, h(n.count > 1 ? "MULTIPLE SELECTION" : "CANVAS SETTINGS"), 1),
+          l("h2", null, h(n.count > 1 ? "已选择 " + n.count + " 个组件" : "让画面，自成一格。"), 1),
+          l("p", null, h(n.count > 1 ? "支持批量统一外观与尺寸，或使用工具栏对齐排列。" : "从主题开始，每一处细节都可调整。"), 1)
         ]),
-        l.count > 1 && l.selected.length > 1 ? (r(), u("section", ds, [
-          n("h3", null, [
-            e[329] || (e[329] = V(" 批量样式与尺寸 ", -1)),
-            n("span", null, "BATCH · " + h(l.selected.length), 1)
+        n.count > 1 && n.selected.length > 1 ? (r(), u("section", ds, [
+          l("h3", null, [
+            e[329] || (e[329] = $(" 批量样式与尺寸 ", -1)),
+            l("span", null, "BATCH · " + h(n.selected.length), 1)
           ]),
           d(g, {
-            modelValue: A.value,
+            modelValue: T.value,
             "onUpdate:modelValue": [
-              e[247] || (e[247] = (t) => A.value = t),
+              e[247] || (e[247] = (t) => T.value = t),
               e[248] || (e[248] = (t) => Ve("border", t))
             ],
             label: "统一边框",
             type: "select",
             options: a(on)
           }, null, 8, ["modelValue", "options"]),
-          n("div", us, [
+          l("div", us, [
             d(g, {
               modelValue: _.value,
               "onUpdate:modelValue": e[249] || (e[249] = (t) => _.value = t),
               label: "统一宽度",
               min: 20,
-              max: l.project.width * 3,
+              max: n.project.width * 3,
               onCommit: e[250] || (e[250] = (t) => Ee("w", _.value))
             }, null, 8, ["modelValue", "max"]),
             d(g, {
@@ -4540,7 +4543,7 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
               "onUpdate:modelValue": e[251] || (e[251] = (t) => Z.value = t),
               label: "统一高度",
               min: 20,
-              max: l.project.height * 3,
+              max: n.project.height * 3,
               onCommit: e[252] || (e[252] = (t) => Ee("h", Z.value))
             }, null, 8, ["modelValue", "max"])
           ]),
@@ -4583,16 +4586,16 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             unit: "px",
             onCommit: e[260] || (e[260] = (t) => Ve("fontSize", we.value))
           }, null, 8, ["modelValue"]),
-          n("div", ms, [
+          l("div", ms, [
             d(g, {
-              "model-value": Le.value || a(st).find((t) => t.id === l.project.theme)?.text,
+              "model-value": Le.value || a(st).find((t) => t.id === n.project.theme)?.text,
               label: "统一文字色",
               type: "color",
               "onUpdate:modelValue": e[261] || (e[261] = (t) => Le.value = t),
               onCommit: e[262] || (e[262] = (t) => Ve("color", Le.value))
             }, null, 8, ["model-value"]),
             d(g, {
-              "model-value": Me.value || a(st).find((t) => t.id === l.project.theme)?.accent,
+              "model-value": Me.value || a(st).find((t) => t.id === n.project.theme)?.accent,
               label: "统一强调色",
               type: "color",
               "onUpdate:modelValue": e[263] || (e[263] = (t) => Me.value = t),
@@ -4600,41 +4603,41 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             }, null, 8, ["model-value"])
           ])
         ])) : k("", !0),
-        n("section", ps, [
-          e[330] || (e[330] = n("h3", null, [
-            V("画布尺寸 "),
-            n("span", null, "PX")
+        l("section", ps, [
+          e[330] || (e[330] = l("h3", null, [
+            $("画布尺寸 "),
+            l("span", null, "PX")
           ], -1)),
-          n("div", vs, [
+          l("div", vs, [
             d(g, {
-              modelValue: l.project.width,
-              "onUpdate:modelValue": e[265] || (e[265] = (t) => l.project.width = t),
+              modelValue: n.project.width,
+              "onUpdate:modelValue": e[265] || (e[265] = (t) => n.project.width = t),
               label: "宽度",
               min: 320,
               max: 15360,
               onCommit: e[266] || (e[266] = (t) => i("record"))
             }, null, 8, ["modelValue"]),
             d(g, {
-              modelValue: l.project.height,
-              "onUpdate:modelValue": e[267] || (e[267] = (t) => l.project.height = t),
+              modelValue: n.project.height,
+              "onUpdate:modelValue": e[267] || (e[267] = (t) => n.project.height = t),
               label: "高度",
               min: 240,
               max: 8640,
               onCommit: e[268] || (e[268] = (t) => i("record"))
             }, null, 8, ["modelValue"])
           ]),
-          n("div", ys, [
-            (r(), u(U, null, J([
+          l("div", ys, [
+            (r(), u(L, null, F([
               ["1080P", 1920, 1080],
               ["4K", 3840, 2160],
               ["双联屏", 3840, 1080]
-            ], ([t, M, m]) => n("button", {
-              onClick: (N) => Fe(M, m)
+            ], ([t, m, V]) => l("button", {
+              onClick: (q) => Re(m, V)
             }, h(t), 9, cs)), 64))
           ]),
           d(g, {
-            modelValue: l.project.fit,
-            "onUpdate:modelValue": e[269] || (e[269] = (t) => l.project.fit = t),
+            modelValue: n.project.fit,
+            "onUpdate:modelValue": e[269] || (e[269] = (t) => n.project.fit = t),
             label: "屏幕适配",
             type: "select",
             options: [
@@ -4646,57 +4649,57 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[270] || (e[270] = (t) => i("record"))
           }, null, 8, ["modelValue"])
         ]),
-        n("section", fs, [
-          n("h3", null, [
-            e[331] || (e[331] = V(" 色彩主题 ", -1)),
-            n("span", null, h(a(st).length) + " THEMES", 1)
+        l("section", fs, [
+          l("h3", null, [
+            e[331] || (e[331] = $(" 色彩主题 ", -1)),
+            l("span", null, h(a(st).length) + " THEMES", 1)
           ]),
-          n("div", gs, [
-            (r(!0), u(U, null, J(a(st), (t) => (r(), u("button", {
+          l("div", gs, [
+            (r(!0), u(L, null, F(a(st), (t) => (r(), u("button", {
               key: t.id,
-              class: ae({ active: l.project.theme === t.id }),
+              class: ae({ active: n.project.theme === t.id }),
               "aria-label": "主题 " + t.name,
-              "aria-pressed": l.project.theme === t.id,
-              onClick: (M) => {
-                l.project.theme = t.id, i("record");
+              "aria-pressed": n.project.theme === t.id,
+              onClick: (m) => {
+                n.project.theme = t.id, i("record");
               }
             }, [
-              n("span", {
-                style: ge({ background: t.bg })
+              l("span", {
+                style: be({ background: t.bg })
               }, [
-                (r(!0), u(U, null, J(t.palette.slice(0, 3), (M) => (r(), u("i", {
-                  style: ge({ background: M })
+                (r(!0), u(L, null, F(t.palette.slice(0, 3), (m) => (r(), u("i", {
+                  style: be({ background: m })
                 }, null, 4))), 256)),
-                l.project.theme === t.id ? (r(), G(a(qt), {
+                n.project.theme === t.id ? (r(), X(a(qt), {
                   key: 0,
                   size: 12,
-                  style: ge({ color: t.accent })
+                  style: be({ color: t.accent })
                 }, null, 8, ["style"])) : k("", !0)
               ], 4),
-              n("small", null, h(t.name), 1)
+              l("small", null, h(t.name), 1)
             ], 10, bs))), 128))
           ])
         ]),
-        n("section", ws, [
-          e[332] || (e[332] = n("h3", null, "科技背景", -1)),
+        l("section", ws, [
+          e[332] || (e[332] = l("h3", null, "科技背景", -1)),
           d(g, {
-            modelValue: l.project.background.type,
-            "onUpdate:modelValue": e[271] || (e[271] = (t) => l.project.background.type = t),
+            modelValue: n.project.background.type,
+            "onUpdate:modelValue": e[271] || (e[271] = (t) => n.project.background.type = t),
             label: "动态背景",
             type: "select",
             options: a(to),
             onCommit: e[272] || (e[272] = (t) => i("record"))
           }, null, 8, ["modelValue", "options"]),
           d(g, {
-            "model-value": l.project.background.color || a(st).find((t) => t.id === l.project.theme)?.bg,
+            "model-value": n.project.background.color || a(st).find((t) => t.id === n.project.theme)?.bg,
             label: "背景底色",
             type: "color",
-            "onUpdate:modelValue": e[273] || (e[273] = (t) => l.project.background.color = t),
+            "onUpdate:modelValue": e[273] || (e[273] = (t) => n.project.background.color = t),
             onCommit: e[274] || (e[274] = (t) => i("record"))
           }, null, 8, ["model-value"]),
           d(g, {
-            modelValue: l.project.background.density,
-            "onUpdate:modelValue": e[275] || (e[275] = (t) => l.project.background.density = t),
+            modelValue: n.project.background.density,
+            "onUpdate:modelValue": e[275] || (e[275] = (t) => n.project.background.density = t),
             label: "粒子密度",
             type: "range",
             min: 10,
@@ -4704,8 +4707,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[276] || (e[276] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.background.opacity,
-            "onUpdate:modelValue": e[277] || (e[277] = (t) => l.project.background.opacity = t),
+            modelValue: n.project.background.opacity,
+            "onUpdate:modelValue": e[277] || (e[277] = (t) => n.project.background.opacity = t),
             label: "背景强度",
             type: "range",
             min: 0,
@@ -4714,8 +4717,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[278] || (e[278] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.background.speed,
-            "onUpdate:modelValue": e[279] || (e[279] = (t) => l.project.background.speed = t),
+            modelValue: n.project.background.speed,
+            "onUpdate:modelValue": e[279] || (e[279] = (t) => n.project.background.speed = t),
             label: "运动速度",
             type: "range",
             min: 0,
@@ -4724,67 +4727,67 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[280] || (e[280] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.background.image,
-            "onUpdate:modelValue": e[281] || (e[281] = (t) => l.project.background.image = t),
+            modelValue: n.project.background.image,
+            "onUpdate:modelValue": e[281] || (e[281] = (t) => n.project.background.image = t),
             label: "背景图片 URL",
             type: "text",
             onCommit: e[282] || (e[282] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
-          n("button", {
+          l("button", {
             class: "aw-secondary wide",
             onClick: e[283] || (e[283] = (t) => i("assets"))
           }, "打开素材库"),
-          l.project.background.assetId || l.project.background.image ? (r(), u("button", {
+          n.project.background.assetId || n.project.background.image ? (r(), u("button", {
             key: 0,
             class: "aw-secondary wide",
             onClick: e[284] || (e[284] = (t) => i("clear-bg"))
           }, " 清除背景图 ")) : k("", !0)
         ]),
-        n("section", ks, [
-          e[333] || (e[333] = n("h3", null, [
-            V("全局变量 "),
-            n("span", null, "VARIABLES")
+        l("section", ks, [
+          e[333] || (e[333] = l("h3", null, [
+            $("全局变量 "),
+            l("span", null, "VARIABLES")
           ], -1)),
-          e[334] || (e[334] = n("p", { class: "aw-field-note" }, " 供动态接口使用，如 {{region}}、{{period}}。 ", -1)),
-          (r(!0), u(U, null, J(Object.keys(l.project.variables || {}), (t) => (r(), u("div", {
+          e[334] || (e[334] = l("p", { class: "aw-field-note" }, " 供动态接口使用，如 {{region}}、{{period}}。 ", -1)),
+          (r(!0), u(L, null, F(Object.keys(n.project.variables || {}), (t) => (r(), u("div", {
             key: t,
             class: "aw-var-row"
           }, [
-            n("span", {
+            l("span", {
               class: "aw-var-key",
               title: t
             }, h(t), 9, hs),
-            pe(n("input", {
-              "onUpdate:modelValue": (M) => l.project.variables[t] = M,
+            pe(l("input", {
+              "onUpdate:modelValue": (m) => n.project.variables[t] = m,
               "aria-label": "变量值 " + t,
               maxlength: "120",
-              onChange: e[285] || (e[285] = (M) => i("record"))
+              onChange: e[285] || (e[285] = (m) => i("record"))
             }, null, 40, xs), [
-              [Ce, l.project.variables[t]]
+              [Ce, n.project.variables[t]]
             ]),
-            n("button", {
+            l("button", {
               "aria-label": "删除变量 " + t,
-              onClick: (M) => te(t)
+              onClick: (m) => te(t)
             }, [
               d(a(ft), { size: 12 })
             ], 8, Cs)
           ]))), 128)),
-          n("div", Vs, [
-            pe(n("input", {
-              "onUpdate:modelValue": e[286] || (e[286] = (t) => F.value = t),
+          l("div", Vs, [
+            pe(l("input", {
+              "onUpdate:modelValue": e[286] || (e[286] = (t) => G.value = t),
               "aria-label": "新增变量名",
               placeholder: "变量名 (如 region)"
             }, null, 512), [
-              [Ce, F.value]
+              [Ce, G.value]
             ]),
-            pe(n("input", {
-              "onUpdate:modelValue": e[287] || (e[287] = (t) => q.value = t),
+            pe(l("input", {
+              "onUpdate:modelValue": e[287] || (e[287] = (t) => B.value = t),
               "aria-label": "新增变量值",
               placeholder: "默认值 (如 shanghai)"
             }, null, 512), [
-              [Ce, q.value]
+              [Ce, B.value]
             ]),
-            n("button", {
+            l("button", {
               class: "aw-secondary",
               "aria-label": "添加变量",
               onClick: ee
@@ -4793,14 +4796,14 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             ])
           ])
         ]),
-        n("section", $s, [
-          e[337] || (e[337] = n("h3", null, [
-            V("画面滤镜 "),
-            n("span", null, "CINEMATIC")
+        l("section", $s, [
+          e[337] || (e[337] = l("h3", null, [
+            $("画面滤镜 "),
+            l("span", null, "CINEMATIC")
           ], -1)),
           d(g, {
-            modelValue: l.project.filters.glow,
-            "onUpdate:modelValue": e[288] || (e[288] = (t) => l.project.filters.glow = t),
+            modelValue: n.project.filters.glow,
+            "onUpdate:modelValue": e[288] || (e[288] = (t) => n.project.filters.glow = t),
             label: "全局辉光 Glow",
             type: "range",
             min: 0,
@@ -4810,8 +4813,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[289] || (e[289] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.filters.vignette,
-            "onUpdate:modelValue": e[290] || (e[290] = (t) => l.project.filters.vignette = t),
+            modelValue: n.project.filters.vignette,
+            "onUpdate:modelValue": e[290] || (e[290] = (t) => n.project.filters.vignette = t),
             label: "暗角",
             type: "range",
             min: 0,
@@ -4820,8 +4823,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[291] || (e[291] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.filters.brightness,
-            "onUpdate:modelValue": e[292] || (e[292] = (t) => l.project.filters.brightness = t),
+            modelValue: n.project.filters.brightness,
+            "onUpdate:modelValue": e[292] || (e[292] = (t) => n.project.filters.brightness = t),
             label: "亮度",
             type: "range",
             min: 0.3,
@@ -4830,8 +4833,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[293] || (e[293] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.filters.contrast,
-            "onUpdate:modelValue": e[294] || (e[294] = (t) => l.project.filters.contrast = t),
+            modelValue: n.project.filters.contrast,
+            "onUpdate:modelValue": e[294] || (e[294] = (t) => n.project.filters.contrast = t),
             label: "对比度",
             type: "range",
             min: 0.5,
@@ -4840,8 +4843,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[295] || (e[295] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.filters.saturation,
-            "onUpdate:modelValue": e[296] || (e[296] = (t) => l.project.filters.saturation = t),
+            modelValue: n.project.filters.saturation,
+            "onUpdate:modelValue": e[296] || (e[296] = (t) => n.project.filters.saturation = t),
             label: "饱和度",
             type: "range",
             min: 0,
@@ -4850,8 +4853,8 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             onCommit: e[297] || (e[297] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
           d(g, {
-            modelValue: l.project.filters.hue,
-            "onUpdate:modelValue": e[298] || (e[298] = (t) => l.project.filters.hue = t),
+            modelValue: n.project.filters.hue,
+            "onUpdate:modelValue": e[298] || (e[298] = (t) => n.project.filters.hue = t),
             label: "色相",
             type: "range",
             min: -180,
@@ -4859,39 +4862,39 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             unit: "°",
             onCommit: e[299] || (e[299] = (t) => i("record"))
           }, null, 8, ["modelValue"]),
-          n("details", Ms, [
-            e[336] || (e[336] = n("summary", null, "高级色彩矩阵 · 4 × 5", -1)),
-            n("div", Ss, [
-              (r(!0), u(U, null, J(l.project.filters.matrix, (t, M) => pe((r(), u("input", {
-                key: M,
-                "onUpdate:modelValue": (m) => l.project.filters.matrix[M] = m,
+          l("details", Ms, [
+            e[336] || (e[336] = l("summary", null, "高级色彩矩阵 · 4 × 5", -1)),
+            l("div", Ss, [
+              (r(!0), u(L, null, F(n.project.filters.matrix, (t, m) => pe((r(), u("input", {
+                key: m,
+                "onUpdate:modelValue": (V) => n.project.filters.matrix[m] = V,
                 type: "number",
                 min: "-3",
                 max: "3",
                 step: ".05",
-                "aria-label": "色彩矩阵 " + (M + 1),
-                onChange: e[300] || (e[300] = (m) => i("record"))
+                "aria-label": "色彩矩阵 " + (m + 1),
+                onChange: e[300] || (e[300] = (V) => i("record"))
               }, null, 40, js)), [
                 [
                   Ce,
-                  l.project.filters.matrix[M],
+                  n.project.filters.matrix[m],
                   void 0,
                   { number: !0 }
                 ]
               ])), 128))
             ]),
-            n("button", {
+            l("button", {
               class: "aw-secondary wide",
-              onClick: Re
+              onClick: U
             }, [
               d(a(Xo), { size: 12 }),
-              e[335] || (e[335] = V("重置矩阵 ", -1))
+              e[335] || (e[335] = $("重置矩阵 ", -1))
             ])
           ])
         ]),
-        n("div", Us, [
+        l("div", Us, [
           d(a(Ao), { size: 14 }),
-          e[338] || (e[338] = n("p", null, "配置实时生效。选中画布组件，可单独调整样式、数据与交互。", -1))
+          e[338] || (e[338] = l("p", null, "配置实时生效。选中画布组件，可单独调整样式、数据与交互。", -1))
         ])
       ]))
     ]));
@@ -4936,42 +4939,42 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
 }, Js = { key: 7 }, Fs = ["x", "y", "height", "opacity"], Gs = {
   __name: "MiniPreview",
   props: { type: String, color: { default: "#448f85" } },
-  setup(l) {
-    return (T, v) => (r(), u("svg", {
+  setup(n) {
+    return (D, p) => (r(), u("svg", {
       class: "aw-mini-preview",
       viewBox: "0 0 120 60",
       "aria-hidden": "true",
-      style: ge({ color: l.color })
+      style: be({ color: n.color })
     }, [
-      ["line", "area"].includes(l.type) ? (r(), u("g", zs, [
-        v[0] || (v[0] = n("path", {
+      ["line", "area"].includes(n.type) ? (r(), u("g", zs, [
+        p[0] || (p[0] = l("path", {
           d: "M8 47H112M8 29H112M8 11H112",
           stroke: "currentColor",
           opacity: ".08"
         }, null, -1)),
-        l.type === "area" ? (r(), u("path", Is)) : k("", !0),
-        v[1] || (v[1] = n("path", {
+        n.type === "area" ? (r(), u("path", Is)) : k("", !0),
+        p[1] || (p[1] = l("path", {
           d: "M8 42L24 33L39 38L55 19L72 26L87 13L112 18",
           fill: "none",
           stroke: "currentColor",
           "stroke-width": "2"
         }, null, -1)),
-        v[2] || (v[2] = n("path", {
+        p[2] || (p[2] = l("path", {
           d: "M8 49L24 41L39 43L55 31L72 35L87 24L112 29",
           fill: "none",
           stroke: "currentColor",
           opacity: ".24",
           "stroke-width": "1.5"
         }, null, -1))
-      ])) : ["donut", "pie", "progress", "gauge", "globe"].includes(l.type) ? (r(), u("g", Es, [
-        v[3] || (v[3] = n("circle", {
+      ])) : ["donut", "pie", "progress", "gauge", "globe"].includes(n.type) ? (r(), u("g", Es, [
+        p[3] || (p[3] = l("circle", {
           cx: "60",
           cy: "30",
           r: "21",
           opacity: ".12",
           "stroke-width": "7"
         }, null, -1)),
-        v[4] || (v[4] = n("circle", {
+        p[4] || (p[4] = l("circle", {
           cx: "60",
           cy: "30",
           r: "21",
@@ -4979,39 +4982,39 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
           "stroke-dasharray": "80 132",
           transform: "rotate(-90 60 30)"
         }, null, -1)),
-        l.type === "globe" ? (r(), u("circle", Ps)) : (r(), u("text", As, " 78% "))
-      ])) : ["number", "clock", "text", "header"].includes(l.type) ? (r(), u("g", Ts, [
-        n("text", {
+        n.type === "globe" ? (r(), u("circle", Ps)) : (r(), u("text", As, " 78% "))
+      ])) : ["number", "clock", "text", "header"].includes(n.type) ? (r(), u("g", Ts, [
+        l("text", {
           x: "60",
           y: "33",
           "text-anchor": "middle",
           fill: "currentColor",
-          "font-size": l.type === "number" ? 23 : 16,
+          "font-size": n.type === "number" ? 23 : 16,
           "font-weight": "500"
-        }, h(l.type === "number" ? "36,892" : l.type === "clock" ? "14:32:08" : l.type === "header" ? "智慧 · 未来" : "Aa 标题"), 9, Ds),
-        v[5] || (v[5] = n("path", {
+        }, h(n.type === "number" ? "36,892" : n.type === "clock" ? "14:32:08" : n.type === "header" ? "智慧 · 未来" : "Aa 标题"), 9, Ds),
+        p[5] || (p[5] = l("path", {
           d: "M35 45H85",
           stroke: "currentColor",
           opacity: ".2"
         }, null, -1))
-      ])) : ["scene", "model", "map"].includes(l.type) ? (r(), u("g", Ns, [...v[6] || (v[6] = [
-        n("path", {
+      ])) : ["scene", "model", "map"].includes(n.type) ? (r(), u("g", Ns, [...p[6] || (p[6] = [
+        l("path", {
           d: "M10 44L56 18L111 39L64 58Z",
           opacity: ".22"
         }, null, -1),
-        n("path", { d: "M27 41V24L40 17L52 23V40L40 47ZM40 17V47M27 24L40 31L52 23M57 37V12L70 5L83 11V35L70 43ZM70 5V43M57 12L70 20L83 11M82 42V30L94 24L104 29V42L94 48ZM94 24V48M82 30L94 36L104 29" }, null, -1)
-      ])])) : ["table", "ranking", "hbar"].includes(l.type) ? (r(), u("g", Os, [
-        (r(), u(U, null, J([83, 62, 72, 48], (i, c) => n("g", {
+        l("path", { d: "M27 41V24L40 17L52 23V40L40 47ZM40 17V47M27 24L40 31L52 23M57 37V12L70 5L83 11V35L70 43ZM70 5V43M57 12L70 20L83 11M82 42V30L94 24L104 29V42L94 48ZM94 24V48M82 30L94 36L104 29" }, null, -1)
+      ])])) : ["table", "ranking", "hbar"].includes(n.type) ? (r(), u("g", Os, [
+        (r(), u(L, null, F([83, 62, 72, 48], (i, c) => l("g", {
           transform: `translate(14 ${9 + c * 12})`
         }, [
-          v[7] || (v[7] = n("circle", {
+          p[7] || (p[7] = l("circle", {
             cx: "0",
             cy: "3",
             r: "2",
             fill: "currentColor",
             opacity: ".3"
           }, null, -1)),
-          v[8] || (v[8] = n("rect", {
+          p[8] || (p[8] = l("rect", {
             x: "9",
             width: "90",
             height: "6",
@@ -5019,7 +5022,7 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             fill: "currentColor",
             opacity: ".08"
           }, null, -1)),
-          n("rect", {
+          l("rect", {
             x: "9",
             width: i,
             height: "6",
@@ -5028,32 +5031,32 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             opacity: 0.6 - c * 0.1
           }, null, 8, Rs)
         ], 8, Hs)), 64))
-      ])) : l.type === "radar" ? (r(), u("g", Bs, [...v[9] || (v[9] = [
-        n("path", {
+      ])) : n.type === "radar" ? (r(), u("g", Bs, [...p[9] || (p[9] = [
+        l("path", {
           d: "M60 5L88 24L77 54H43L32 24ZM60 15L78 27L71 44H49L42 27Z",
           opacity: ".2"
         }, null, -1),
-        n("path", {
+        l("path", {
           d: "M60 9L78 27L72 48L43 51L39 26Z",
           fill: "currentColor",
           "fill-opacity": ".13"
         }, null, -1)
-      ])])) : ["image", "video", "svg"].includes(l.type) ? (r(), u("g", qs, [...v[10] || (v[10] = [
-        n("rect", {
+      ])])) : ["image", "video", "svg"].includes(n.type) ? (r(), u("g", qs, [...p[10] || (p[10] = [
+        l("rect", {
           x: "27",
           y: "8",
           width: "66",
           height: "44",
           rx: "4"
         }, null, -1),
-        n("path", { d: "M29 45L48 28L61 39L75 23L91 40" }, null, -1),
-        n("circle", {
+        l("path", { d: "M29 45L48 28L61 39L75 23L91 40" }, null, -1),
+        l("circle", {
           cx: "46",
           cy: "19",
           r: "4"
         }, null, -1)
       ])])) : (r(), u("g", Js, [
-        (r(), u(U, null, J([17, 31, 24, 42, 34, 48, 38], (i, c) => n("rect", {
+        (r(), u(L, null, F([17, 31, 24, 42, 34, 48, 38], (i, c) => l("rect", {
           key: c,
           x: 15 + c * 13,
           y: 54 - i,
@@ -5090,34 +5093,34 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
 }, fr = ["d"], gr = { key: 6 }, br = ["transform"], wr = ["d"], kr = ["d"], hr = {
   __name: "TemplatePreview",
   props: { template: Object },
-  setup(l) {
-    const T = l, v = K(() => Rt(T.template.id)), i = K(() => $n(v.value.theme)), c = K(
-      () => v.value.nodes.find((O) => ["scene", "globe", "map"].includes(O.type))
+  setup(n) {
+    const D = n, p = K(() => Rt(D.template.id)), i = K(() => $n(p.value.theme)), c = K(
+      () => p.value.nodes.find((O) => ["scene", "globe", "map"].includes(O.type))
     ), b = [12, 31, 22, 46, 35, 55, 42, 61, 49, 70];
-    return (O, z) => (r(), u("svg", {
+    return (O, I) => (r(), u("svg", {
       viewBox: "0 0 1920 1080",
       class: "aw-template-layout",
       "aria-hidden": "true",
-      style: ge({ color: l.template.color })
+      style: be({ color: n.template.color })
     }, [
-      n("rect", {
+      l("rect", {
         width: "1920",
         height: "1080",
         fill: i.value.bg
       }, null, 8, Ks),
-      z[16] || (z[16] = n("path", {
+      I[16] || (I[16] = l("path", {
         d: "M0 100H580L650 135H1270L1340 100H1920M0 115H560M1360 115H1920",
         fill: "none",
         stroke: "currentColor",
         "stroke-width": "4",
         opacity: ".6"
       }, null, -1)),
-      n("text", Ws, h(l.template.en), 1),
-      (r(!0), u(U, null, J(v.value.nodes, (y) => (r(), u(U, {
+      l("text", Ws, h(n.template.en), 1),
+      (r(!0), u(L, null, F(p.value.nodes, (y) => (r(), u(L, {
         key: y.id
       }, [
         y.type === "number" ? (r(), u("g", Xs, [
-          n("rect", {
+          l("rect", {
             x: y.x,
             y: y.y,
             width: y.w,
@@ -5126,21 +5129,21 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             fill: "currentColor",
             opacity: ".07"
           }, null, 8, Ys),
-          n("text", {
+          l("text", {
             x: y.x + 22,
             y: y.y + 35,
             "font-size": "16",
             fill: "currentColor",
             opacity: ".55"
           }, h(y.props.title), 9, Zs),
-          n("text", {
+          l("text", {
             x: y.x + 22,
             y: y.y + 85,
             "font-size": "45",
             fill: "#e6eff1"
           }, h(y.props.value.toLocaleString()), 9, Qs)
         ])) : a(Mn).includes(y.type) || y.type === "table" || y.type === "ranking" ? (r(), u("g", _s, [
-          n("rect", {
+          l("rect", {
             x: y.x,
             y: y.y,
             width: y.w,
@@ -5152,17 +5155,17 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             "stroke-opacity": ".22",
             "stroke-width": "2"
           }, null, 8, er),
-          n("path", {
+          l("path", {
             d: `M${y.x + 20} ${y.y + 34}H${y.x + y.w * 0.66}`,
             stroke: "currentColor",
             opacity: ".5",
             "stroke-width": "5"
           }, null, 8, tr),
-          n("g", {
+          l("g", {
             transform: `translate(${y.x + 25},${y.y + 60}) scale(${(y.w - 50) / 320},${(y.h - 90) / 160})`
           }, [
-            ["donut", "gauge", "radar"].includes(y.type) ? (r(), u(U, { key: 0 }, [
-              z[0] || (z[0] = n("circle", {
+            ["donut", "gauge", "radar"].includes(y.type) ? (r(), u(L, { key: 0 }, [
+              I[0] || (I[0] = l("circle", {
                 cx: "115",
                 cy: "80",
                 r: "60",
@@ -5171,7 +5174,7 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 "stroke-width": "14",
                 opacity: ".15"
               }, null, -1)),
-              z[1] || (z[1] = n("circle", {
+              I[1] || (I[1] = l("circle", {
                 cx: "115",
                 cy: "80",
                 r: "60",
@@ -5181,25 +5184,25 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
                 "stroke-dasharray": "255 377",
                 transform: "rotate(-90 115 80)"
               }, null, -1)),
-              z[2] || (z[2] = n("path", {
+              I[2] || (I[2] = l("path", {
                 d: "M225 40H310M225 80H290M225 120H300",
                 stroke: "currentColor",
                 "stroke-width": "7",
                 opacity: ".45"
               }, null, -1))
-            ], 64)) : ["area", "line"].includes(y.type) ? (r(), u(U, { key: 1 }, [
-              z[3] || (z[3] = n("path", {
+            ], 64)) : ["area", "line"].includes(y.type) ? (r(), u(L, { key: 1 }, [
+              I[3] || (I[3] = l("path", {
                 d: "M0 130L35 115L75 124L110 65L150 89L195 35L240 54L280 17L320 30V160H0Z",
                 fill: "currentColor",
                 opacity: ".12"
               }, null, -1)),
-              z[4] || (z[4] = n("path", {
+              I[4] || (I[4] = l("path", {
                 d: "M0 130L35 115L75 124L110 65L150 89L195 35L240 54L280 17L320 30",
                 fill: "none",
                 stroke: "currentColor",
                 "stroke-width": "4"
               }, null, -1))
-            ], 64)) : ["hbar", "table", "ranking"].includes(y.type) ? (r(), u(U, { key: 2 }, J([280, 234, 260, 198], (x, H) => n("rect", {
+            ], 64)) : ["hbar", "table", "ranking"].includes(y.type) ? (r(), u(L, { key: 2 }, F([280, 234, 260, 198], (x, H) => l("rect", {
               x: "0",
               y: H * 37,
               width: x,
@@ -5207,7 +5210,7 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
               rx: "3",
               fill: "currentColor",
               opacity: 0.65 - H * 0.1
-            }, null, 8, lr)), 64)) : (r(), u(U, { key: 3 }, J(b, (x, H) => n("rect", {
+            }, null, 8, lr)), 64)) : (r(), u(L, { key: 3 }, F(b, (x, H) => l("rect", {
               x: H * 32,
               y: 160 - x * 2,
               width: "19",
@@ -5222,24 +5225,24 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
         key: 0,
         transform: `translate(${c.value.x + c.value.w * 0.5},${c.value.y + c.value.h * 0.59}) scale(${c.value.w / 850})`
       }, [
-        l.template.id === "campus" ? (r(), u("ellipse", ir)) : k("", !0),
-        z[15] || (z[15] = n("g", {
+        n.template.id === "campus" ? (r(), u("ellipse", ir)) : k("", !0),
+        I[15] || (I[15] = l("g", {
           transform: "scale(1 .46) rotate(-30)",
           fill: "none",
           stroke: "currentColor",
           "stroke-opacity": ".25",
           "stroke-width": "2"
         }, [
-          n("rect", {
+          l("rect", {
             x: "-270",
             y: "-200",
             width: "540",
             height: "400"
           }),
-          n("path", { d: "M-270 -100H270M-270 0H270M-270 100H270M-150 -200V200M0 -200V200M150 -200V200" })
+          l("path", { d: "M-270 -100H270M-270 0H270M-270 100H270M-150 -200V200M0 -200V200M150 -200V200" })
         ], -1)),
-        l.template.id === "agriculture" ? (r(), u("g", sr, [
-          (r(), u(U, null, J(5, (y) => n("rect", {
+        n.template.id === "agriculture" ? (r(), u("g", sr, [
+          (r(), u(L, null, F(5, (y) => l("rect", {
             x: -245 + (y - 1) * 70,
             y: "-160",
             width: "52",
@@ -5248,7 +5251,7 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             fill: "currentColor",
             opacity: 0.16 + y * 0.05
           }, null, 8, rr)), 64)),
-          z[5] || (z[5] = n("rect", {
+          I[5] || (I[5] = l("rect", {
             x: "140",
             y: "-160",
             width: "100",
@@ -5256,52 +5259,52 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             fill: "#75cbc5",
             opacity: ".3"
           }, null, -1))
-        ])) : l.template.id === "industry" ? (r(), u("g", dr, [
-          (r(), u(U, null, J(6, (y) => n("g", {
+        ])) : n.template.id === "industry" ? (r(), u("g", dr, [
+          (r(), u(L, null, F(6, (y) => l("g", {
             transform: `translate(${y % 3 * 150 - 180},${Math.floor(y / 3) * 65 - 60})`
-          }, [...z[6] || (z[6] = [
-            n("path", {
+          }, [...I[6] || (I[6] = [
+            l("path", {
               d: "M0 30V-20L30-45L60-20V30L30 50Z",
               fill: "#2b3035",
               stroke: "currentColor",
               "stroke-width": "2"
             }, null, -1),
-            n("path", {
+            l("path", {
               d: "M30 15V-35L55-55L80-40",
               fill: "none",
               stroke: "currentColor",
               "stroke-width": "8"
             }, null, -1)
           ])], 8, ur)), 64))
-        ])) : l.template.id === "regions" ? (r(), u("g", mr, [...z[7] || (z[7] = [
-          n("path", {
+        ])) : n.template.id === "regions" ? (r(), u("g", mr, [...I[7] || (I[7] = [
+          l("path", {
             d: "M-310 -38L-265 -110L-196 -98L-158 -145L-96 -126L-30 -148L10 -105L96 -98L138 -158L213 -180L240 -124L320 -93L254 -32L279 20L218 67L194 132L116 145L89 100L24 118L-35 72L-124 82L-181 32L-245 40Z",
             fill: "#327cad",
             stroke: "currentColor",
             "stroke-width": "4"
           }, null, -1),
-          n("path", {
+          l("path", {
             d: "M-155 -120L-124 82M-30 -148L-35 72M96 -98L89 100M194 -90L194 132M-260 -30H260M-200 30H230",
             fill: "none",
             stroke: "currentColor",
             opacity: ".5",
             "stroke-width": "2"
           }, null, -1)
-        ])])) : l.template.id === "gis" ? (r(), u("g", pr, [
-          z[8] || (z[8] = n("rect", {
+        ])])) : n.template.id === "gis" ? (r(), u("g", pr, [
+          I[8] || (I[8] = l("rect", {
             x: "-355",
             y: "-200",
             width: "710",
             height: "400",
             fill: "#183c36"
           }, null, -1)),
-          z[9] || (z[9] = n("path", {
+          I[9] || (I[9] = l("path", {
             d: "M-355 100L355 -110M-200 -200L50 200M-355 -100L355 80",
             stroke: "#77ac8e",
             opacity: ".35",
             "stroke-width": "14"
           }, null, -1)),
-          (r(), u(U, null, J(6, (y) => n("rect", {
+          (r(), u(L, null, F(6, (y) => l("rect", {
             x: y % 3 * 180 - 290,
             y: Math.floor(y / 3) * 150 - 160,
             width: "120",
@@ -5311,19 +5314,19 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             "stroke-dasharray": "8 6",
             "stroke-width": "3"
           }, null, 8, vr)), 64)),
-          (r(), u(U, null, J(3, (y) => n("circle", {
+          (r(), u(L, null, F(3, (y) => l("circle", {
             cx: y * 170 - 340,
             cy: y % 2 ? 30 : -100,
             r: "10",
             fill: "currentColor"
           }, null, 8, yr)), 64))
-        ])) : l.template.id === "machine" ? (r(), u("g", cr, [
-          z[10] || (z[10] = n("path", {
+        ])) : n.template.id === "machine" ? (r(), u("g", cr, [
+          I[10] || (I[10] = l("path", {
             d: "M-360 0H340",
             stroke: "currentColor",
             "stroke-width": "30"
           }, null, -1)),
-          z[11] || (z[11] = n("rect", {
+          I[11] || (I[11] = l("rect", {
             x: "-120",
             y: "-100",
             width: "150",
@@ -5333,7 +5336,7 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             stroke: "currentColor",
             "stroke-width": "3"
           }, null, -1)),
-          z[12] || (z[12] = n("rect", {
+          I[12] || (I[12] = l("rect", {
             x: "125",
             y: "-78",
             width: "190",
@@ -5343,13 +5346,13 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             stroke: "currentColor",
             "stroke-width": "3"
           }, null, -1)),
-          (r(), u(U, null, J(12, (y) => n("path", {
+          (r(), u(L, null, F(12, (y) => l("path", {
             d: `M${130 + y * 14} -72V72`,
             stroke: "currentColor",
             opacity: ".65",
             "stroke-width": "3"
           }, null, 8, fr)), 64)),
-          z[13] || (z[13] = n("ellipse", {
+          I[13] || (I[13] = l("ellipse", {
             cx: "-260",
             cy: "0",
             rx: "20",
@@ -5358,23 +5361,23 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
             stroke: "currentColor",
             "stroke-width": "8"
           }, null, -1)),
-          z[14] || (z[14] = n("path", {
+          I[14] || (I[14] = l("path", {
             d: "M-280 -160V160M-310 0L-200 120M-300 10L-210 -130",
             stroke: "currentColor",
             "stroke-width": "18",
             opacity: ".4"
           }, null, -1))
         ])) : (r(), u("g", gr, [
-          (r(!0), u(U, null, J(l.template.id === "city" ? 20 : 6, (y) => (r(), u("g", {
+          (r(!0), u(L, null, F(n.template.id === "city" ? 20 : 6, (y) => (r(), u("g", {
             transform: `translate(${y % 5 * 110 - 220},${Math.floor(y / 5) * 45 - 70})`
           }, [
-            n("path", {
+            l("path", {
               d: `M0 30V${-b[y % 10]}L30 ${-b[y % 10] - 15}L60 ${-b[y % 10]}V30L30 45Z`,
               fill: "#142b45",
               stroke: "currentColor",
               "stroke-width": "2"
             }, null, 8, wr),
-            n("path", {
+            l("path", {
               d: `M30 ${-b[y % 10] - 15}V45M0 ${-b[y % 10]}L30 ${-b[y % 10] + 15}L60 ${-b[y % 10]}`,
               fill: "none",
               stroke: "currentColor",
@@ -5387,51 +5390,51 @@ const xa = ["checked", "aria-label"], Ca = ["value", "aria-label"], Va = ["value
     ], 4));
   }
 }, Vt = "https://shanghai-city-observatory.brainy-pony-0848.chatgpt.site", Ot = "https://yinweinidongle.github.io";
-async function e1(l, T = {}) {
-  const v = crypto.randomUUID(), i = window.open(Vt + "/?assistant=1&bridge=" + v, "_blank");
+async function e1(n, D = {}) {
+  const p = crypto.randomUUID(), i = window.open(Vt + "/?assistant=1&bridge=" + p, "_blank");
   if (!i) throw Error("请允许打开完整服务版窗口后重试");
-  const c = (await Promise.all(l.assets.map((b) => gn("assets", b.id)))).filter(
+  const c = (await Promise.all(n.assets.map((b) => gn("assets", b.id)))).filter(
     (b) => b?.blob
   );
   if (c.reduce((b, O) => b + O.blob.size, 0) > 100 * 1024 * 1024)
     throw Error("本机素材超过 100 MB，请导出项目包后在完整服务版导入");
   return new Promise((b, O) => {
-    const z = setTimeout(() => {
+    const I = setTimeout(() => {
       window.removeEventListener("message", y), O(Error("服务版已打开；未自动接收时可导入项目包"));
     }, 45e3);
     function y(x) {
-      x.source !== i || x.origin !== Vt || x.data?.nonce !== v || (x.data.type === "astra:agent-ready" && i.postMessage(
+      x.source !== i || x.origin !== Vt || x.data?.nonce !== p || (x.data.type === "astra:agent-ready" && i.postMessage(
         {
           type: "astra:agent-project",
-          nonce: v,
-          project: bn(l),
+          nonce: p,
+          project: bn(n),
           assets: c,
-          intent: T
+          intent: D
         },
         Vt
-      ), x.data.type === "astra:agent-received" && (clearTimeout(z), window.removeEventListener("message", y), b()));
+      ), x.data.type === "astra:agent-received" && (clearTimeout(I), window.removeEventListener("message", y), b()));
     }
-    window.addEventListener("message", y), i.postMessage({ type: "astra:agent-ping", nonce: v }, Vt);
+    window.addEventListener("message", y), i.postMessage({ type: "astra:agent-ping", nonce: p }, Vt);
   });
 }
-function xr(l, T) {
-  const v = new URLSearchParams(location.search).get("bridge");
-  if (!v || !window.opener || location.origin !== Vt) return () => {
+function xr(n, D) {
+  const p = new URLSearchParams(location.search).get("bridge");
+  if (!p || !window.opener || location.origin !== Vt) return () => {
   };
   let i = !1;
   async function c(b) {
-    if (!(b.source !== window.opener || b.origin !== Ot || b.data?.nonce !== v)) {
+    if (!(b.source !== window.opener || b.origin !== Ot || b.data?.nonce !== p)) {
       if (b.data.type === "astra:agent-ping") {
-        window.opener.postMessage({ type: "astra:agent-ready", nonce: v }, Ot);
+        window.opener.postMessage({ type: "astra:agent-ready", nonce: p }, Ot);
         return;
       }
       if (!(b.data.type !== "astra:agent-project" || i)) {
         i = !0;
         try {
-          const O = Ne(b.data.project), z = Array.isArray(b.data.assets) ? b.data.assets : [];
-          if (z.length > 500 || z.reduce((y, x) => y + (x.blob?.size || 0), 0) > 100 * 1024 * 1024)
+          const O = Ne(b.data.project), I = Array.isArray(b.data.assets) ? b.data.assets : [];
+          if (I.length > 500 || I.reduce((y, x) => y + (x.blob?.size || 0), 0) > 100 * 1024 * 1024)
             throw Error("素材传输过大");
-          for (const y of z)
+          for (const y of I)
             y.blob instanceof Blob && O.assets.some((x) => x.id === y.id) && await ml("assets", y);
           b.data.intent && typeof b.data.intent.prompt == "string" && sessionStorage.setItem(
             "astra:agent-intent",
@@ -5440,14 +5443,14 @@ function xr(l, T) {
               mode: b.data.intent.mode,
               scope: b.data.intent.scope
             })
-          ), await l(O), window.dispatchEvent(new Event("astra:agent-intent")), window.opener.postMessage({ type: "astra:agent-received", nonce: v }, Ot), history.replaceState({}, "", location.pathname + "?assistant=1");
+          ), await n(O), window.dispatchEvent(new Event("astra:agent-intent")), window.opener.postMessage({ type: "astra:agent-received", nonce: p }, Ot), history.replaceState({}, "", location.pathname + "?assistant=1");
         } catch (O) {
-          T(O.message);
+          D(O.message);
         }
       }
     }
   }
-  return window.addEventListener("message", c), window.opener.postMessage({ type: "astra:agent-ready", nonce: v }, Ot), () => window.removeEventListener("message", c);
+  return window.addEventListener("message", c), window.opener.postMessage({ type: "astra:agent-ready", nonce: p }, Ot), () => window.removeEventListener("message", c);
 }
 const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = { class: "aw-workspace-breadcrumb" }, Sr = { class: "aw-top-actions" }, jr = { class: "aw-save-status" }, Ur = { class: "aw-theme-wrap" }, Lr = ["aria-expanded"], zr = {
   key: 0,
@@ -5559,8 +5562,8 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
     "widget-action",
     "ready"
   ],
-  setup(l, { expose: T, emit: v }) {
-    const i = l, c = v, b = no({
+  setup(n, { expose: D, emit: p }) {
+    const i = n, c = p, b = no({
       storage: i.storage || void 0,
       request: i.request || void 0,
       transformResponse: i.transformResponse || void 0,
@@ -5570,175 +5573,175 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       resolveComponent: i.resolveComponent || void 0,
       features: i.features || void 0,
       uiTheme: i.uiTheme || void 0,
-      onAction: (p) => c("widget-action", p)
-    }), O = S(an(i.uiTheme || b.uiTheme || so())), z = K(
-      () => sn.find((p) => p.id === O.value) || sn[0]
+      onAction: (v) => c("widget-action", v)
+    }), O = S(an(i.uiTheme || b.uiTheme || so())), I = K(
+      () => sn.find((v) => v.id === O.value) || sn[0]
     ), y = S(!1);
     Ue(
       () => i.uiTheme,
-      (p) => {
-        p && (O.value = an(p));
+      (v) => {
+        v && (O.value = an(v));
       }
     );
-    function x(p) {
-      const o = an(p);
+    function x(v) {
+      const o = an(v);
       O.value = o, ro(o), c("update:ui-theme", o), y.value = !1;
     }
     const H = K(() => ({
       ...i.embedded ? lo : oo,
       ...b.features || {},
       ...i.features || {}
-    })), B = S(), P = At(() => import("./AgentPanel-mN4J89Uv.js"));
+    })), R = S(), A = At(() => import("./AgentPanel-DjYz__LQ.js"));
     let C = {};
     try {
       C = JSON.parse(localStorage.getItem("astra:workbench-panels") || "{}") || {};
     } catch {
     }
-    const E = !i.embedded && new URLSearchParams(location.search).get("assistant") === "1", F = S(
+    const P = !i.embedded && new URLSearchParams(location.search).get("assistant") === "1", G = S(
       typeof C.left == "boolean" ? C.left : window.innerWidth > 800
-    ), q = S(
-      E || (typeof C.right == "boolean" ? C.right : window.innerWidth > 980)
-    ), A = S(E || C.panel === "agent" ? "agent" : "inspector"), se = K(() => q.value && A.value === "agent"), de = K(() => q.value && A.value === "inspector"), re = K(() => !F.value && !q.value), we = S(se.value), Le = S(de.value), Me = S(!1), _ = Nl(null), Z = S(!0);
+    ), B = S(
+      P || (typeof C.right == "boolean" ? C.right : window.innerWidth > 980)
+    ), T = S(P || C.panel === "agent" ? "agent" : "inspector"), se = K(() => B.value && T.value === "agent"), de = K(() => B.value && T.value === "inspector"), re = K(() => !G.value && !B.value), we = S(se.value), Le = S(de.value), Me = S(!1), _ = Nl(null), Z = S(!0);
     let Ve = () => {
     }, Ee = {
       left: typeof C.restore?.left == "boolean" ? C.restore.left : !0,
       right: typeof C.restore?.right == "boolean" ? C.restore.right : window.innerWidth > 980
     };
     function ee() {
-      we.value = !0, A.value = "agent", q.value = !0, window.innerWidth <= 800 && (F.value = !1);
+      we.value = !0, T.value = "agent", B.value = !0, window.innerWidth <= 800 && (G.value = !1);
     }
     function te() {
-      q.value = !1;
+      B.value = !1;
     }
     function Oe() {
-      F.value = !F.value, F.value && window.innerWidth <= 800 && (q.value = !1);
+      G.value = !G.value, G.value && window.innerWidth <= 800 && (B.value = !1);
     }
     function ve() {
-      q.value = !q.value, q.value && window.innerWidth <= 800 && (F.value = !1);
+      B.value = !B.value, B.value && window.innerWidth <= 800 && (G.value = !1);
     }
     function ze() {
-      de.value ? te() : (A.value = "inspector", q.value = !0, window.innerWidth <= 800 && (F.value = !1));
+      de.value ? te() : (T.value = "inspector", B.value = !0, window.innerWidth <= 800 && (G.value = !1));
     }
     function Ze() {
-      re.value ? (F.value = Ee.left, q.value = Ee.right, !F.value && !q.value && (F.value = !0), window.innerWidth <= 800 && q.value && (F.value = !1)) : (Ee = { left: F.value, right: q.value }, F.value = !1, q.value = !1);
+      re.value ? (G.value = Ee.left, B.value = Ee.right, !G.value && !B.value && (G.value = !0), window.innerWidth <= 800 && B.value && (G.value = !1)) : (Ee = { left: G.value, right: B.value }, G.value = !1, B.value = !1);
     }
-    Ue(se, (p) => {
-      p && (we.value = !0);
-    }), Ue(de, (p) => {
-      p && (Le.value = !0);
-    }), Ue([F, q, A], ([p, o, s]) => {
+    Ue(se, (v) => {
+      v && (we.value = !0);
+    }), Ue(de, (v) => {
+      v && (Le.value = !0);
+    }), Ue([G, B, T], ([v, o, s]) => {
       try {
         localStorage.setItem(
           "astra:workbench-panels",
-          JSON.stringify({ left: p, right: o, panel: s, restore: Ee })
+          JSON.stringify({ left: v, right: o, panel: s, restore: Ee })
         );
       } catch {
       }
     });
-    function lt(p) {
-      _.value = p?.project || null, p && (Z.value = !0);
+    function nt(v) {
+      _.value = v?.project || null, v && (Z.value = !0);
     }
-    async function Qe(p) {
-      await Ct(), await m.commitAgentDraft(p.project, p.baseRevision), _.value = null, m.notify("智能设计已应用，可整体撤销并继续手动编辑");
+    async function lt(v) {
+      await Ct(), await m.commitAgentDraft(v.project, v.baseRevision), _.value = null, m.notify("智能设计已应用，可整体撤销并继续手动编辑");
     }
-    async function be(p) {
-      if (await Ct(), p !== L.value) throw Error("当前作品已有后续修改，请使用顶部撤销");
+    async function ye(v) {
+      if (await Ct(), v !== z.value) throw Error("当前作品已有后续修改，请使用顶部撤销");
       m.undo(), _.value = null, await Ct(), m.notify("已撤销本轮，上一版本完整保留");
     }
-    const Se = At(() => import("./Studio-DKGgPNNd.js")), qe = S(""), Pe = S(null), He = S(!1), _e = At(() => import("./CodeEditor-oqV3nvAD.js")), Je = S(""), Ae = K(
-      () => Y.value ? ["scene", "model", "globe", "custom"].includes(Y.value.type) ? Y.value : null : N.value.nodes.find((p) => ["scene", "model", "globe", "custom"].includes(p.type))
+    const Se = At(() => import("./Studio-DWdWL5pY.js")), qe = S(""), Pe = S(null), He = S(!1), Qe = At(() => import("./CodeEditor-BSPz6rDw.js")), Je = S(""), Ae = K(
+      () => W.value ? ["scene", "model", "globe", "custom"].includes(W.value.type) ? W.value : null : V.value.nodes.find((v) => ["scene", "model", "globe", "custom"].includes(v.type))
     ), Fe = K(
-      () => N.value.nodes.find((p) => p.id === Je.value)
+      () => V.value.nodes.find((v) => v.id === Je.value)
     );
-    function Re(p = Ae.value) {
-      if (p) {
-        if (p.locked) {
+    function Re(v = Ae.value) {
+      if (v) {
+        if (v.locked) {
           m.notify("请先解锁组件再编辑代码");
           return;
         }
-        Je.value = p.id, Q.value = "code";
+        Je.value = v.id, Q.value = "code";
       }
     }
-    async function f(p) {
+    async function U(v) {
       const o = Fe.value;
-      o && (o.props.codeWorkspace = p, m.record(), await m.save(), Q.value = null, m.notify("代码已应用，可整体撤销并继续编辑"));
+      o && (o.props.codeWorkspace = v, m.record(), await m.save(), Q.value = null, m.notify("代码已应用，可整体撤销并继续编辑"));
     }
-    const e = At(() => import("./SceneEditor-srldXWxR.js")), t = S("");
-    let M = i.project ? JSON.stringify(i.project) : "";
+    const f = At(() => import("./SceneEditor-BdUZRA0b.js")), e = S("");
+    let t = i.project ? JSON.stringify(i.project) : "";
     const m = aa({
       storage: b.storage,
       registry: b.registry,
       initialProject: i.project,
       autoHydrate: !i.project,
-      onSave: (p) => {
-        M = JSON.stringify(p), c("save", p);
+      onSave: (v) => {
+        t = JSON.stringify(v), c("save", v);
       },
-      onChange: (p) => {
-        M = JSON.stringify(p), c("change", p), c("update:project", p);
+      onChange: (v) => {
+        t = JSON.stringify(v), c("change", v), c("update:project", v);
       }
     });
     Ue(
       () => i.project,
-      (p) => {
-        if (!p) return;
-        const o = JSON.stringify(p);
-        o !== M && (M = o, m.setProject(p, { savePrevious: !1 }));
+      (v) => {
+        if (!v) return;
+        const o = JSON.stringify(v);
+        o !== t && (t = o, m.setProject(v, { savePrevious: !1 }));
       }
     );
     const {
-      project: N,
-      selectedIds: R,
-      selection: Y,
-      selected: W,
-      ready: ye,
+      project: V,
+      selectedIds: q,
+      selection: W,
+      selected: J,
+      ready: ce,
       playing: ne,
       assetUrls: ue,
       libraryAssets: Be,
       projects: ke,
       snapshots: he,
-      saveStatus: et,
+      saveStatus: _e,
       toast: rt,
       canUndo: w,
       canRedo: j,
-      revision: L
-    } = m, D = K(
-      () => Y.value ? ["scene", "model"].includes(Y.value.type) ? Y.value : null : N.value.nodes.find((p) => ["scene", "model"].includes(p.type))
-    ), X = K(
-      () => N.value.nodes.find((p) => p.id === t.value)
+      revision: z
+    } = m, N = K(
+      () => W.value ? ["scene", "model"].includes(W.value.type) ? W.value : null : V.value.nodes.find((v) => ["scene", "model"].includes(v.type))
+    ), Y = K(
+      () => V.value.nodes.find((v) => v.id === e.value)
     );
-    function le(p = D.value) {
-      p && (t.value = p.id, Q.value = "scene");
+    function le(v = N.value) {
+      v && (e.value = v.id, Q.value = "scene");
     }
-    async function gt(p) {
-      const o = X.value;
-      o && (Object.assign(o.props, p), R.value = [o.id], m.record(), await m.save(), Q.value = null, m.notify("场景已更新，原场景与大屏布局已保留"));
+    async function gt(v) {
+      const o = Y.value;
+      o && (Object.assign(o.props, v), q.value = [o.id], m.record(), await m.save(), Q.value = null, m.notify("场景已更新，原场景与大屏布局已保留"));
     }
     const Ft = K(
-      () => N.value.nodes.find((p) => p.id === qe.value)
+      () => V.value.nodes.find((v) => v.id === qe.value)
     );
-    function Gt(p = Y.value?.type === "header" ? Y.value : N.value.nodes.find((s) => s.type === "header"), o = null) {
-      qe.value = p?.id || "", Pe.value = JSON.parse(
+    function Gt(v = W.value?.type === "header" ? W.value : V.value.nodes.find((s) => s.type === "header"), o = null) {
+      qe.value = v?.id || "", Pe.value = JSON.parse(
         JSON.stringify(
-          o || dl(p || { props: {}, style: {} }, Qt.value)
+          o || dl(v || { props: {}, style: {} }, Qt.value)
         )
       ), Q.value = "header";
     }
-    function gl(p) {
-      const o = m.raw(), s = o.nodes.find(($) => $.id === qe.value);
-      if (s) s.props.headerConfig = p;
+    function gl(v) {
+      const o = m.raw(), s = o.nodes.find((M) => M.id === qe.value);
+      if (s) s.props.headerConfig = v;
       else {
-        const $ = fn("header", { x: 0, y: 0, w: o.width });
-        $.props.headerConfig = p, o.nodes.push($);
+        const M = fn("header", { x: 0, y: 0, w: o.width });
+        M.props.headerConfig = v, o.nodes.push(M);
       }
       return o;
     }
-    async function bl(p) {
+    async function bl(v) {
       if (!He.value) {
         He.value = !0;
         try {
-          const o = Ft.value || fn("header", { x: 0, y: 0, w: N.value.width });
-          Ht(o, p), Ft.value || N.value.nodes.push(o), R.value = [o.id], m.record(), await m.save(), Q.value = null, m.notify(
-            et.value === "保存失败，请导出备份" ? "Header 已应用，本机保存失败，请导出配置备份" : "Header 已应用，背景、光轨与文字配置已完整保存"
+          const o = Ft.value || fn("header", { x: 0, y: 0, w: V.value.width });
+          Ht(o, v), Ft.value || V.value.nodes.push(o), q.value = [o.id], m.record(), await m.save(), Q.value = null, m.notify(
+            _e.value === "保存失败，请导出备份" ? "Header 已应用，本机保存失败，请导出配置备份" : "Header 已应用，背景、光轨与文字配置已完整保存"
           );
         } catch (o) {
           m.notify(o.message);
@@ -5749,7 +5752,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
     }
     const ie = S(
       !i.embedded && new URLSearchParams(location.search).get("panel") === "templates" ? "templates" : "components"
-    ), bt = S("全部"), wt = S(""), Te = S(), Kt = S(), Wt = S(), Q = S(null), Ge = S(!1), tt = S(!1), De = S(!1), ce = S(null), jt = S(""), ot = S(""), dt = S(""), ut = S(""), Ut = S(""), mt = S(""), Lt = S(""), kt = S(null), zt = S([]), Xt = S([]), me = S(!1), nt = S("public"), ht = S(""), pt = S(""), at = S("");
+    ), bt = S("全部"), wt = S(""), Te = S(), Kt = S(), Wt = S(), Q = S(null), Ge = S(!1), et = S(!1), De = S(!1), fe = S(null), jt = S(""), ot = S(""), dt = S(""), ut = S(""), Ut = S(""), mt = S(""), Lt = S(""), kt = S(null), zt = S([]), Xt = S([]), me = S(!1), tt = S("public"), ht = S(""), pt = S(""), at = S("");
     S(!1);
     let Yt = null, Sn = null, it = null;
     const It = /* @__PURE__ */ new Map(), jn = K(
@@ -5765,76 +5768,76 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         { id: "assets", name: "素材", icon: Po, enabled: !0 },
         { id: "projects", name: "项目", icon: Xn, enabled: H.value.projects },
         { id: "history", name: "历史", icon: pn, enabled: H.value.snapshots }
-      ].filter((p) => p.enabled)
+      ].filter((v) => v.enabled)
     ), Zt = K(() => ao(b.registry)), wl = K(() => {
-      const p = ["全部", "基础", "图表", "空间", "信息", "装饰", "媒体"], o = [
-        ...new Set(Zt.value.map((s) => s.category).filter((s) => s && !p.includes(s)))
+      const v = ["全部", "基础", "图表", "空间", "信息", "装饰", "媒体"], o = [
+        ...new Set(Zt.value.map((s) => s.category).filter((s) => s && !v.includes(s)))
       ];
-      return [...p, ...o];
+      return [...v, ...o];
     }), Un = K(
       () => Zt.value.filter(
-        (p) => (bt.value === "全部" || p.category === bt.value) && (p.name + p.description).includes(wt.value)
+        (v) => (bt.value === "全部" || v.category === bt.value) && (v.name + v.description).includes(wt.value)
       )
     ), Ln = K(
-      () => N.value.nodes.filter((p) => p.data?.kind && p.data.kind !== "static").length
+      () => V.value.nodes.filter((v) => v.data?.kind && v.data.kind !== "static").length
     );
-    K(() => Tt.find((p) => p.id === N.value.templateId));
-    const Qt = K(() => $n(N.value.theme)), _t = K(() => N.value.nodes.length), kl = K(() => Zt.value.length), vt = K(() => !!kt.value?.user);
+    K(() => Tt.find((v) => v.id === V.value.templateId));
+    const Qt = K(() => $n(V.value.theme)), _t = K(() => V.value.nodes.length), kl = K(() => Zt.value.length), vt = K(() => !!kt.value?.user);
     async function hl() {
       if ($e)
         try {
-          const p = await fetch(Xe("/api/session"));
-          p.ok && (kt.value = await p.json());
+          const v = await fetch(Xe("/api/session"));
+          v.ok && (kt.value = await v.json());
         } catch {
         }
     }
-    async function xl(p) {
+    async function xl(v) {
       try {
-        const o = await fetch(Xe("/api/projects/" + p)), s = await o.json();
+        const o = await fetch(Xe("/api/projects/" + v)), s = await o.json();
         if (!o.ok) throw Error(s.error);
         await m.setProject(s.project);
       } catch (o) {
         m.notify(o.message);
       }
     }
-    async function Et(p, o = !1) {
-      if (o && ie.value === p && F.value) {
-        F.value = !1;
+    async function Et(v, o = !1) {
+      if (o && ie.value === v && G.value) {
+        G.value = !1;
         return;
       }
-      if (ie.value !== p && (wt.value = ""), ie.value = p, F.value = !0, window.innerWidth <= 800 && (q.value = !1), p === "projects" && (await m.save(), ke.value = (await b.storage.listProjects().catch(() => [])).sort(
-        (s, $) => ($.updatedAt || 0) - (s.updatedAt || 0)
+      if (ie.value !== v && (wt.value = ""), ie.value = v, G.value = !0, window.innerWidth <= 800 && (B.value = !1), v === "projects" && (await m.save(), ke.value = (await b.storage.listProjects().catch(() => [])).sort(
+        (s, M) => (M.updatedAt || 0) - (s.updatedAt || 0)
       ), vt.value))
         try {
           const s = await fetch(Xe("/api/projects"));
           s.ok && (Xt.value = await s.json());
         } catch {
         }
-      if (p === "history" && vt.value)
+      if (v === "history" && vt.value)
         try {
-          const s = await fetch(Xe("/api/versions?projectId=" + N.value.id));
+          const s = await fetch(Xe("/api/versions?projectId=" + V.value.id));
           s.ok && (zt.value = await s.json());
         } catch {
         }
     }
-    function en(p, o) {
-      return m.add(p, o);
+    function en(v, o) {
+      return m.add(v, o);
     }
-    function Cl(p, o) {
-      p.dataTransfer.setData("astra/component", o.type), p.dataTransfer.effectAllowed = "copy";
+    function Cl(v, o) {
+      v.dataTransfer.setData("astra/component", o.type), v.dataTransfer.effectAllowed = "copy";
     }
-    function Vl(p) {
-      p.visible = !p.visible, m.record();
+    function Vl(v) {
+      v.visible = !v.visible, m.record();
     }
-    function zn(p) {
-      p.locked = !p.locked, p.locked && (R.value = R.value.filter((o) => o !== p.id)), m.record();
+    function zn(v) {
+      v.locked = !v.locked, v.locked && (q.value = q.value.filter((o) => o !== v.id)), m.record();
     }
-    function $l(p) {
-      return ue.value[p.id] ? ue.value[p.id] : (!It.has(p.id) && p.blob && It.set(p.id, URL.createObjectURL(p.blob)), It.get(p.id) || p.url || "");
+    function $l(v) {
+      return ue.value[v.id] ? ue.value[v.id] : (!It.has(v.id) && v.blob && It.set(v.id, URL.createObjectURL(v.blob)), It.get(v.id) || v.url || "");
     }
-    async function Ml(p) {
-      const o = [...p.target.files];
-      if (p.target.value = "", !!o.length) {
+    async function Ml(v) {
+      const o = [...v.target.files];
+      if (v.target.value = "", !!o.length) {
         me.value = !0;
         try {
           await m.addAssets(o);
@@ -5845,9 +5848,9 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         }
       }
     }
-    async function Sl(p) {
-      const o = p.target.files?.[0];
-      if (p.target.value = "", !!o)
+    async function Sl(v) {
+      const o = v.target.files?.[0];
+      if (v.target.value = "", !!o)
         try {
           if (o.name.endsWith(".zip"))
             await m.setProject(await ia(o)), Be.value = await b.storage.listAssets().catch(() => []);
@@ -5861,17 +5864,17 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         }
     }
     function In() {
-      const p = bn(m.raw());
+      const v = bn(m.raw());
       xn(
-        new Blob([JSON.stringify(p, null, 2)], { type: "application/json" }),
-        p.name + ".astra.json"
-      ), tt.value = !1, m.notify("项目配置已导出");
+        new Blob([JSON.stringify(v, null, 2)], { type: "application/json" }),
+        v.name + ".astra.json"
+      ), et.value = !1, m.notify("项目配置已导出");
     }
     async function En() {
       me.value = !0;
       try {
-        const p = bn(m.raw()), o = [
-          { name: "screen.astra.json", content: JSON.stringify(p, null, 2) },
+        const v = bn(m.raw()), o = [
+          { name: "screen.astra.json", content: JSON.stringify(v, null, 2) },
           {
             name: "README.md",
             content: `# Astra 大屏项目
@@ -5884,18 +5887,18 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
 `
           }
         ];
-        for (const s of p.assets) {
-          const $ = Be.value.find((Ke) => Ke.id === s.id), oe = $?.blob ? $ : await gn("assets", s.id).catch(() => null);
+        for (const s of v.assets) {
+          const M = Be.value.find((Ke) => Ke.id === s.id), oe = M?.blob ? M : await gn("assets", s.id).catch(() => null);
           oe?.blob && o.push({
             name: "assets/" + s.id + "-" + s.name.replace(/[^\w.\u4e00-\u9fff-]/g, "_"),
             content: new Uint8Array(await oe.blob.arrayBuffer())
           });
         }
-        xn(cl(o), p.name + ".astra.zip"), m.notify("可编辑项目与素材已打包");
-      } catch (p) {
-        m.notify(p.message);
+        xn(cl(o), v.name + ".astra.zip"), m.notify("可编辑项目与素材已打包");
+      } catch (v) {
+        m.notify(v.message);
       } finally {
-        me.value = !1, tt.value = !1;
+        me.value = !1, et.value = !1;
       }
     }
     async function Pt() {
@@ -5905,45 +5908,45 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       it && (clearTimeout(it), it = null, m.record("微调组件位置"));
     }
     function An() {
-      Ge.value = !1, tt.value = !1, De.value = !1, y.value = !1, ce.value = null;
+      Ge.value = !1, et.value = !1, De.value = !1, y.value = !1, fe.value = null;
     }
-    function Tn(p) {
-      const o = p.target;
-      o?.closest?.(".aw-more-wrap") || (tt.value = !1), o?.closest?.(".aw-align-wrap") || (Ge.value = !1), o?.closest?.(".aw-doc-wrap") || (De.value = !1), o?.closest?.(".aw-theme-wrap") || (y.value = !1), o?.closest?.(".aw-context-menu") || (ce.value = null);
+    function Tn(v) {
+      const o = v.target;
+      o?.closest?.(".aw-more-wrap") || (et.value = !1), o?.closest?.(".aw-align-wrap") || (Ge.value = !1), o?.closest?.(".aw-doc-wrap") || (De.value = !1), o?.closest?.(".aw-theme-wrap") || (y.value = !1), o?.closest?.(".aw-context-menu") || (fe.value = null);
     }
-    function jl(p) {
+    function jl(v) {
       An();
       const o = Math.max(12, window.innerWidth - 190), s = Math.max(12, window.innerHeight - 280);
-      ce.value = {
-        x: Math.min(p.x, o),
-        y: Math.min(p.y, s)
+      fe.value = {
+        x: Math.min(v.x, o),
+        y: Math.min(v.y, s)
       };
     }
     async function tn() {
       await m.save(), window.open(
-        je("/player?local=" + encodeURIComponent(N.value.id)),
+        je("/player?local=" + encodeURIComponent(V.value.id)),
         "_blank",
         "noopener"
       );
     }
-    function Ul(p) {
-      ut.value = p.id, Ut.value = p.name;
+    function Ul(v) {
+      ut.value = v.id, Ut.value = v.name;
     }
-    function Dn(p) {
-      if (ut.value !== p.id) return;
+    function Dn(v) {
+      if (ut.value !== v.id) return;
       const o = Ut.value.trim().slice(0, 60);
-      ut.value = "", o && o !== p.name && (p.name = o, m.record("重命名组件"));
+      ut.value = "", o && o !== v.name && (v.name = o, m.record("重命名组件"));
     }
-    function Ll(p) {
-      ot.value && ot.value !== p.id && m.moveLayer(ot.value, p.id), ot.value = "", dt.value = "";
+    function Ll(v) {
+      ot.value && ot.value !== v.id && m.moveLayer(ot.value, v.id), ot.value = "", dt.value = "";
     }
-    function zl(p) {
-      mt.value = p.id, Lt.value = p.name;
+    function zl(v) {
+      mt.value = v.id, Lt.value = v.name;
     }
-    async function Nn(p) {
-      if (mt.value !== p.id) return;
+    async function Nn(v) {
+      if (mt.value !== v.id) return;
       const o = Lt.value.trim();
-      mt.value = "", o && o !== p.name && await m.renameSnapshot(p.id, o);
+      mt.value = "", o && o !== v.name && await m.renameSnapshot(v.id, o);
     }
     async function Il() {
       if (!vt.value) {
@@ -5952,25 +5955,25 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       }
       me.value = !0;
       try {
-        const p = await fetch(Xe("/api/versions"), {
+        const v = await fetch(Xe("/api/versions"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             project: m.raw(),
             name: "云端快照 " + (/* @__PURE__ */ new Date()).toLocaleString("zh-CN")
           })
-        }), o = await p.json();
-        if (!p.ok) throw Error(o.error);
+        }), o = await v.json();
+        if (!v.ok) throw Error(o.error);
         zt.value.unshift(o), m.notify("云端快照已保存");
-      } catch (p) {
-        m.notify(p.message);
+      } catch (v) {
+        m.notify(v.message);
       } finally {
         me.value = !1;
       }
     }
-    async function El(p) {
+    async function El(v) {
       try {
-        const o = await fetch(Xe("/api/versions/" + p.id)), s = await o.json();
+        const o = await fetch(Xe("/api/versions/" + v.id)), s = await o.json();
         if (!o.ok) throw Error(s.error);
         await m.restoreSnapshot({ project: s.project });
       } catch (o) {
@@ -5982,37 +5985,37 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         at.value = "请先登录，发布记录与素材会保存在你的账号下。";
         return;
       }
-      if (nt.value === "password" && ht.value.length < 6) {
+      if (tt.value === "password" && ht.value.length < 6) {
         at.value = "查看密码至少 6 位";
         return;
       }
       me.value = !0;
       try {
         await m.save();
-        for (const s of N.value.assets) {
+        for (const s of V.value.assets) {
           if (s.cloud) continue;
-          const $ = await gn("assets", s.id);
-          if ($?.blob) {
+          const M = await gn("assets", s.id);
+          if (M?.blob) {
             const oe = new FormData();
-            oe.set("file", $.blob, s.name), oe.set("id", s.id), oe.set("projectId", N.value.id);
+            oe.set("file", M.blob, s.name), oe.set("id", s.id), oe.set("projectId", V.value.id);
             const Ke = await fetch(Xe("/api/assets"), { method: "POST", body: oe }), Ie = await Ke.json();
             if (!Ke.ok) throw Error(Ie.error);
             s.cloud = !0, s.url = Ie.url;
           }
         }
-        const p = await fetch(Xe("/api/publish"), {
+        const v = await fetch(Xe("/api/publish"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             project: m.raw(),
-            mode: nt.value,
-            password: nt.value === "password" ? ht.value : void 0
+            mode: tt.value,
+            password: tt.value === "password" ? ht.value : void 0
           })
-        }), o = await p.json();
-        if (!p.ok) throw Error(o.error);
+        }), o = await v.json();
+        if (!v.ok) throw Error(o.error);
         pt.value = o.url, ht.value = "", m.notify("大屏已发布，历史版本已自动保存");
-      } catch (p) {
-        at.value = p.message || "发布失败，请重试";
+      } catch (v) {
+        at.value = v.message || "发布失败，请重试";
       } finally {
         me.value = !1;
       }
@@ -6030,67 +6033,67 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
     function Dl() {
       c("publish", m.raw()), Q.value = "publish", pt.value = "", at.value = "";
     }
-    function On(p) {
-      if (i.embedded && B.value && document.activeElement && document.activeElement !== document.body && !B.value.contains(document.activeElement) || Q.value === "header") return;
-      if (_.value && Z.value && !/INPUT|TEXTAREA|SELECT/.test(p.target.tagName)) {
-        (p.metaKey || p.ctrlKey) && p.key.toLowerCase() === "s" && (p.preventDefault(), m.notify("当前为智能草稿，点击应用后保存到项目"));
+    function On(v) {
+      if (i.embedded && R.value && document.activeElement && document.activeElement !== document.body && !R.value.contains(document.activeElement) || Q.value === "header") return;
+      if (_.value && Z.value && !/INPUT|TEXTAREA|SELECT/.test(v.target.tagName)) {
+        (v.metaKey || v.ctrlKey) && v.key.toLowerCase() === "s" && (v.preventDefault(), m.notify("当前为智能草稿，点击应用后保存到项目"));
         return;
       }
-      if (p.key === "Escape") {
+      if (v.key === "Escape") {
         Q.value = null, An(), ut.value = "", mt.value = "";
         return;
       }
       if (Q.value) {
-        if (p.key === "Tab") {
-          const $ = document.querySelector(".aw-dialog"), oe = [
-            ...$?.querySelectorAll(
+        if (v.key === "Tab") {
+          const M = document.querySelector(".aw-dialog"), oe = [
+            ...M?.querySelectorAll(
               'button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]'
             ) || []
           ];
-          p.shiftKey && document.activeElement === oe[0] ? (p.preventDefault(), oe.at(-1)?.focus()) : !p.shiftKey && document.activeElement === oe.at(-1) && (p.preventDefault(), oe[0]?.focus());
+          v.shiftKey && document.activeElement === oe[0] ? (v.preventDefault(), oe.at(-1)?.focus()) : !v.shiftKey && document.activeElement === oe.at(-1) && (v.preventDefault(), oe[0]?.focus());
         }
         return;
       }
-      if (/INPUT|TEXTAREA|SELECT/.test(p.target.tagName) || p.target.isContentEditable) return;
-      const o = p.metaKey || p.ctrlKey, s = p.key.toLowerCase();
+      if (/INPUT|TEXTAREA|SELECT/.test(v.target.tagName) || v.target.isContentEditable) return;
+      const o = v.metaKey || v.ctrlKey, s = v.key.toLowerCase();
       if (o && s === "z")
-        p.preventDefault(), Pn(), p.shiftKey ? m.redo() : m.undo();
+        v.preventDefault(), Pn(), v.shiftKey ? m.redo() : m.undo();
       else if (o && s === "y")
-        p.preventDefault(), Pn(), m.redo();
+        v.preventDefault(), Pn(), m.redo();
       else if (o && s === "a")
-        p.preventDefault(), R.value = N.value.nodes.filter(($) => !$.locked && $.visible).map(($) => $.id);
+        v.preventDefault(), q.value = V.value.nodes.filter((M) => !M.locked && M.visible).map((M) => M.id);
       else if (o && s === "d")
-        p.preventDefault(), m.duplicate();
+        v.preventDefault(), m.duplicate();
       else if (o && s === "g")
-        p.preventDefault(), p.shiftKey ? m.ungroup() : m.group();
+        v.preventDefault(), v.shiftKey ? m.ungroup() : m.group();
       else if (o && s === "c")
-        Yt = JSON.parse(JSON.stringify(W.value)), m.notify("组件已复制");
+        Yt = JSON.parse(JSON.stringify(J.value)), m.notify("组件已复制");
       else if (o && s === "v" && Yt) {
-        const $ = /* @__PURE__ */ new Map(), oe = Yt.map((Ke) => {
+        const M = /* @__PURE__ */ new Map(), oe = Yt.map((Ke) => {
           const Ie = structuredClone(Ke);
-          return Ie.id = crypto.randomUUID(), Ie.x += 30, Ie.y += 30, Ie.group && ($.has(Ie.group) || $.set(Ie.group, crypto.randomUUID()), Ie.group = $.get(Ie.group)), Ie;
+          return Ie.id = crypto.randomUUID(), Ie.x += 30, Ie.y += 30, Ie.group && (M.has(Ie.group) || M.set(Ie.group, crypto.randomUUID()), Ie.group = M.get(Ie.group)), Ie;
         });
-        N.value.nodes.push(...oe), R.value = oe.map((Ke) => Ke.id), m.record();
+        V.value.nodes.push(...oe), q.value = oe.map((Ke) => Ke.id), m.record();
       } else if (o && s === "s")
-        p.preventDefault(), m.save(), m.notify("设计已保存到本机");
-      else if (["Delete", "Backspace"].includes(p.key))
-        p.preventDefault(), m.remove();
-      else if (p.key.startsWith("Arrow") && W.value.length) {
-        p.preventDefault();
-        const $ = p.shiftKey ? 10 : 1;
-        W.value.filter((oe) => !oe.locked).forEach((oe) => {
-          p.key === "ArrowLeft" && (oe.x -= $), p.key === "ArrowRight" && (oe.x += $), p.key === "ArrowUp" && (oe.y -= $), p.key === "ArrowDown" && (oe.y += $);
+        v.preventDefault(), m.save(), m.notify("设计已保存到本机");
+      else if (["Delete", "Backspace"].includes(v.key))
+        v.preventDefault(), m.remove();
+      else if (v.key.startsWith("Arrow") && J.value.length) {
+        v.preventDefault();
+        const M = v.shiftKey ? 10 : 1;
+        J.value.filter((oe) => !oe.locked).forEach((oe) => {
+          v.key === "ArrowLeft" && (oe.x -= M), v.key === "ArrowRight" && (oe.x += M), v.key === "ArrowUp" && (oe.y -= M), v.key === "ArrowDown" && (oe.y += M);
         }), clearTimeout(it), it = setTimeout(() => {
           it = null, m.record("微调组件位置");
         }, 450);
       } else s === "v" && Te.value ? Te.value.hand = !1 : s === "h" && Te.value ? Te.value.hand = !Te.value.hand : s === "?" && (Q.value = "help");
     }
-    return Ue(Q, async (p) => {
-      i.embedded || (document.body.style.overflow = p ? "hidden" : ""), p ? (Sn = document.activeElement, await Ct(), (B.value || document).querySelector(
-        p === "header" ? ".header-studio.is-embedded button" : ".aw-dialog button,.aw-dialog input,.aw-dialog a"
+    return Ue(Q, async (v) => {
+      i.embedded || (document.body.style.overflow = v ? "hidden" : ""), v ? (Sn = document.activeElement, await Ct(), (R.value || document).querySelector(
+        v === "header" ? ".header-studio.is-embedded button" : ".aw-dialog button,.aw-dialog input,.aw-dialog a"
       )?.focus()) : Sn?.focus?.();
-    }), Ue(ye, async (p) => {
-      if (!p || (c("ready", {
+    }), Ue(ce, async (v) => {
+      if (!v || (c("ready", {
         save: m.save,
         getProject: m.raw,
         setProject: m.setProject,
@@ -6102,23 +6105,23 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       const o = new URLSearchParams(location.search), s = o.get("template");
       if (o.get("headerImport") === "1") {
         try {
-          const $ = JSON.parse(sessionStorage.getItem("astra:header-transfer") || "null");
-          $?.config && Date.now() - $.createdAt < 36e5 ? Gt(void 0, pl($.config)) : m.notify("Header 设计已过期，请从设计器重新传递");
+          const M = JSON.parse(sessionStorage.getItem("astra:header-transfer") || "null");
+          M?.config && Date.now() - M.createdAt < 36e5 ? Gt(void 0, pl(M.config)) : m.notify("Header 设计已过期，请从设计器重新传递");
         } catch {
           m.notify("Header 配置读取失败，可通过导入配置恢复");
         }
         sessionStorage.removeItem("astra:header-transfer"), history.replaceState({}, "", je("/"));
         return;
       }
-      s && Tt.some(($) => $.id === s) && (await m.applyTemplate(s), ie.value = "templates", F.value = !0, history.replaceState({}, "", location.pathname + "?panel=templates"));
+      s && Tt.some((M) => M.id === s) && (await m.applyTemplate(s), ie.value = "templates", G.value = !0, history.replaceState({}, "", location.pathname + "?panel=templates"));
     }), sl(() => {
-      document.addEventListener("keydown", On), window.addEventListener("pointerdown", Tn), i.embedded || (hl(), Ve = xr(async (p) => {
-        for (; !ye.value; ) await new Promise((o) => setTimeout(o, 40));
-        await m.setProject(p), ee(), m.notify("已接收当前项目与素材，可继续智能创作");
+      document.addEventListener("keydown", On), window.addEventListener("pointerdown", Tn), i.embedded || (hl(), Ve = xr(async (v) => {
+        for (; !ce.value; ) await new Promise((o) => setTimeout(o, 40));
+        await m.setProject(v), ee(), m.notify("已接收当前项目与素材，可继续智能创作");
       }, m.notify));
     }), Vn(() => {
       clearTimeout(it), Ve(), document.removeEventListener("keydown", On), window.removeEventListener("pointerdown", Tn), i.embedded || (document.body.style.overflow = ""), yt([...It.values()]);
-    }), T({
+    }), D({
       save: m.save,
       getProject: m.raw,
       setProject: m.setProject,
@@ -6128,67 +6131,67 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       notify: m.notify,
       setUiTheme: x,
       uiTheme: O
-    }), (p, o) => (r(), u("div", {
+    }), (v, o) => (r(), u("div", {
       ref_key: "rootEl",
-      ref: B,
+      ref: R,
       class: ae(["astra-workbench", [
-        l.embedded ? "is-embedded" : "is-standalone",
+        n.embedded ? "is-embedded" : "is-standalone",
         {
-          "library-collapsed": !F.value,
-          "inspector-collapsed": !q.value,
+          "library-collapsed": !G.value,
+          "inspector-collapsed": !B.value,
           "agent-open": se.value,
-          "is-readonly": l.readonly
+          "is-readonly": n.readonly
         }
       ]]),
       "data-ui-theme": O.value
     }, [
-      n("header", Vr, [
-        nn(p.$slots, "brand", {}, () => [
-          l.embedded ? (r(), u("button", {
+      l("header", Vr, [
+        nn(v.$slots, "brand", {}, () => [
+          n.embedded ? (r(), u("button", {
             key: 1,
             type: "button",
             class: "aw-brand",
             "aria-label": "返回",
             onClick: o[0] || (o[0] = (s) => c("exit"))
           }, [
-            n("span", null, [
+            l("span", null, [
               d(a(dn), {
                 size: 21,
                 "stroke-width": 1.6
               })
             ]),
-            o[88] || (o[88] = n("strong", null, [
-              V("astra"),
-              n("span", null, "studio")
+            o[88] || (o[88] = l("strong", null, [
+              $("astra"),
+              l("span", null, "studio")
             ], -1)),
-            o[89] || (o[89] = n("i", null, "2.0", -1))
+            o[89] || (o[89] = l("i", null, "2.0", -1))
           ])) : (r(), u("a", {
             key: 0,
             class: "aw-brand",
             href: a(je)("/"),
             "aria-label": "Astra Studio 首页"
           }, [
-            n("span", null, [
+            l("span", null, [
               d(a(dn), {
                 size: 21,
                 "stroke-width": 1.6
               })
             ]),
-            o[86] || (o[86] = n("strong", null, [
-              V("astra"),
-              n("span", null, "studio")
+            o[86] || (o[86] = l("strong", null, [
+              $("astra"),
+              l("span", null, "studio")
             ], -1)),
-            o[87] || (o[87] = n("i", null, "2.0", -1))
+            o[87] || (o[87] = l("i", null, "2.0", -1))
           ], 8, $r))
         ]),
-        n("div", Mr, [
-          nn(p.$slots, "breadcrumb", {}, () => [
-            o[90] || (o[90] = n("span", null, "我的工作空间", -1)),
+        l("div", Mr, [
+          nn(v.$slots, "breadcrumb", {}, () => [
+            o[90] || (o[90] = l("span", null, "我的工作空间", -1)),
             d(a($t), { size: 12 }),
-            o[91] || (o[91] = n("strong", null, "大屏设计器", -1))
+            o[91] || (o[91] = l("strong", null, "大屏设计器", -1))
           ])
         ]),
-        n("div", Sr, [
+        l("div", Sr, [
           H.value.ai ? (r(), u("button", {
             key: 0,
             class: ae(["aw-copilot-launch", { "is-running": Me.value }]),
@@ -6196,7 +6199,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
             onClick: ee
           }, [
             d(a(ol), { size: 14 }),
-            o[92] || (o[92] = n("span", null, "智能创作", -1))
+            o[92] || (o[92] = l("span", null, "智能创作", -1))
           ], 2)) : k("", !0),
           H.value.templates ? (r(), u("button", {
             key: 1,
@@ -6204,64 +6207,64 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
             onClick: o[1] || (o[1] = (s) => Et("templates"))
           }, [
             d(a(Zn), { size: 13 }),
-            o[93] || (o[93] = V("行业模板 ", -1)),
-            o[94] || (o[94] = n("i", null, "NEW", -1))
+            o[93] || (o[93] = $("行业模板 ", -1)),
+            o[94] || (o[94] = l("i", null, "NEW", -1))
           ])) : k("", !0),
-          n("span", jr, [
-            o[95] || (o[95] = n("i", null, null, -1)),
-            V(h(a(et)), 1)
+          l("span", jr, [
+            o[95] || (o[95] = l("i", null, null, -1)),
+            $(h(a(_e)), 1)
           ]),
-          n("div", Ur, [
-            n("button", {
+          l("div", Ur, [
+            l("button", {
               type: "button",
               class: "aw-secondary aw-theme-trigger",
               title: "切换工作台主题配色",
               "aria-label": "切换工作台主题配色",
               "aria-haspopup": "menu",
               "aria-expanded": y.value,
-              onClick: o[2] || (o[2] = fe((s) => y.value = !y.value, ["stop"]))
+              onClick: o[2] || (o[2] = ge((s) => y.value = !y.value, ["stop"]))
             }, [
               d(a(Fo), { size: 14 }),
-              n("i", {
+              l("i", {
                 class: "aw-theme-swatch-dot",
-                style: ge({ background: z.value.swatches[2] })
+                style: be({ background: I.value.swatches[2] })
               }, null, 4),
-              n("span", null, h(z.value.name), 1),
+              l("span", null, h(I.value.name), 1),
               d(a(un), { size: 12 })
             ], 8, Lr),
             y.value ? (r(), u("div", zr, [
-              o[96] || (o[96] = n("span", { class: "aw-theme-menu-title" }, "工作台主题配色", -1)),
-              (r(!0), u(U, null, J(a(sn), (s) => (r(), u("button", {
+              o[96] || (o[96] = l("span", { class: "aw-theme-menu-title" }, "工作台主题配色", -1)),
+              (r(!0), u(L, null, F(a(sn), (s) => (r(), u("button", {
                 key: s.id,
                 type: "button",
                 role: "menuitemradio",
                 "aria-checked": O.value === s.id,
                 class: ae(["aw-theme-option", { active: O.value === s.id }]),
-                onClick: ($) => x(s.id)
+                onClick: (M) => x(s.id)
               }, [
-                n("span", Er, [
-                  (r(!0), u(U, null, J(s.swatches, ($, oe) => (r(), u("i", {
+                l("span", Er, [
+                  (r(!0), u(L, null, F(s.swatches, (M, oe) => (r(), u("i", {
                     key: oe,
-                    style: ge({ background: $ })
+                    style: be({ background: M })
                   }, null, 4))), 128))
                 ]),
-                n("span", Pr, [
-                  n("strong", null, h(s.name), 1),
-                  n("small", null, h(s.description), 1)
+                l("span", Pr, [
+                  l("strong", null, h(s.name), 1),
+                  l("small", null, h(s.description), 1)
                 ]),
-                O.value === s.id ? (r(), G(a(qt), {
+                O.value === s.id ? (r(), X(a(qt), {
                   key: 0,
                   size: 13
                 })) : k("", !0)
               ], 10, Ir))), 128))
             ])) : k("", !0)
           ]),
-          n("button", {
+          l("button", {
             class: "aw-secondary",
             onClick: Tl
           }, [
             d(a(Kn), { size: 14 }),
-            o[97] || (o[97] = V("预览", -1))
+            o[97] || (o[97] = $("预览", -1))
           ]),
           H.value.publish ? (r(), u("button", {
             key: 2,
@@ -6269,14 +6272,14 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
             onClick: Dl
           }, [
             d(a(vn), { size: 14 }),
-            o[98] || (o[98] = V("发布大屏", -1))
+            o[98] || (o[98] = $("发布大屏", -1))
           ])) : k("", !0),
-          nn(p.$slots, "toolbar-actions", {
-            project: a(N),
+          nn(v.$slots, "toolbar-actions", {
+            project: a(V),
             save: a(m).save,
             raw: a(m).raw
           }),
-          l.embedded ? k("", !0) : (r(), u("button", {
+          n.embedded ? k("", !0) : (r(), u("button", {
             key: 3,
             class: "aw-avatar",
             title: a($e) ? kt.value?.user?.name || "登录以同步云端项目" : "本地独立工作空间 · 打开项目管理",
@@ -6284,26 +6287,26 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
           }, h(kt.value?.user?.name?.slice(0, 1) || "A"), 9, Ar))
         ])
       ]),
-      n("div", Tr, [
-        n("nav", Dr, [
-          n("div", null, [
-            (r(!0), u(U, null, J(jn.value, (s) => (r(), u("button", {
+      l("div", Tr, [
+        l("nav", Dr, [
+          l("div", null, [
+            (r(!0), u(L, null, F(jn.value, (s) => (r(), u("button", {
               key: s.id,
               class: ae({ active: ie.value === s.id }),
               "aria-label": s.name,
               "aria-pressed": ie.value === s.id,
-              "aria-expanded": ie.value === s.id && F.value,
+              "aria-expanded": ie.value === s.id && G.value,
               "aria-controls": "aw-library-panel",
-              onClick: ($) => Et(s.id, !0)
+              onClick: (M) => Et(s.id, !0)
             }, [
-              (r(), G(xe(s.icon), {
+              (r(), X(xe(s.icon), {
                 size: 19,
                 "stroke-width": 1.6
               })),
-              n("span", null, h(s.name), 1)
+              l("span", null, h(s.name), 1)
             ], 10, Nr))), 128))
           ]),
-          n("div", null, [
+          l("div", null, [
             H.value.headerStudio ? (r(), u("button", {
               key: 0,
               title: "编辑科技 Header",
@@ -6311,21 +6314,21 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               onClick: o[4] || (o[4] = (s) => Gt())
             }, [
               d(a(hn), { size: 18 }),
-              o[99] || (o[99] = n("span", null, "Header", -1))
+              o[99] || (o[99] = l("span", null, "Header", -1))
             ])) : k("", !0),
-            n("button", {
+            l("button", {
               "aria-label": "帮助与快捷键",
               onClick: o[5] || (o[5] = (s) => Q.value = "help")
             }, [
               d(a(Vo), { size: 19 }),
-              o[100] || (o[100] = n("span", null, "帮助", -1))
+              o[100] || (o[100] = l("span", null, "帮助", -1))
             ])
           ])
         ]),
-        pe(n("aside", Or, [
-          n("div", Hr, [
-            n("h2", null, h(jn.value.find((s) => s.id === ie.value)?.name) + h(ie.value === "components" ? "库" : ie.value === "templates" ? "市场" : ie.value === "assets" ? "库" : ""), 1),
-            n("span", null, h(ie.value === "components" ? kl.value : ie.value === "layers" ? _t.value : ie.value === "templates" ? a(Tt).length : ie.value === "assets" ? a(Be).length : ""), 1),
+        pe(l("aside", Or, [
+          l("div", Hr, [
+            l("h2", null, h(jn.value.find((s) => s.id === ie.value)?.name) + h(ie.value === "components" ? "库" : ie.value === "templates" ? "市场" : ie.value === "assets" ? "库" : ""), 1),
+            l("span", null, h(ie.value === "components" ? kl.value : ie.value === "layers" ? _t.value : ie.value === "templates" ? a(Tt).length : ie.value === "assets" ? a(Be).length : ""), 1),
             ie.value === "assets" ? (r(), u("button", {
               key: 0,
               title: "上传素材",
@@ -6340,7 +6343,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
             }, [
               d(a(Ye), { size: 16 })
             ])) : k("", !0),
-            n("button", {
+            l("button", {
               class: "aw-library-collapse",
               "aria-label": "收起资源面板",
               title: "收起左侧面板",
@@ -6349,83 +6352,83 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               d(a(nl), { size: 16 })
             ])
           ]),
-          ie.value === "components" ? (r(), u(U, { key: 0 }, [
-            o[105] || (o[105] = n("p", { class: "aw-library-subtitle" }, "拖入画布，让想法即刻呈现。", -1)),
-            n("div", Rr, [
+          ie.value === "components" ? (r(), u(L, { key: 0 }, [
+            o[105] || (o[105] = l("p", { class: "aw-library-subtitle" }, "拖入画布，让想法即刻呈现。", -1)),
+            l("div", Rr, [
               d(a(Zo), { size: 14 }),
-              pe(n("input", {
+              pe(l("input", {
                 "onUpdate:modelValue": o[8] || (o[8] = (s) => wt.value = s),
                 placeholder: "搜索组件…",
                 "aria-label": "搜索组件"
               }, null, 512), [
                 [Ce, wt.value]
               ]),
-              o[101] || (o[101] = n("span", null, "⌕", -1))
+              o[101] || (o[101] = l("span", null, "⌕", -1))
             ]),
-            n("div", Br, [
-              (r(!0), u(U, null, J(wl.value, (s) => (r(), u("button", {
+            l("div", Br, [
+              (r(!0), u(L, null, F(wl.value, (s) => (r(), u("button", {
                 key: s,
                 class: ae({ active: bt.value === s }),
-                onClick: ($) => bt.value = s
+                onClick: (M) => bt.value = s
               }, h(s), 11, qr))), 128))
             ]),
-            n("div", Jr, [
-              (r(!0), u(U, null, J(Un.value, (s) => (r(), u("button", {
+            l("div", Jr, [
+              (r(!0), u(L, null, F(Un.value, (s) => (r(), u("button", {
                 key: s.type,
                 draggable: "true",
                 class: "aw-component-card",
                 title: s.description,
-                onDragstart: ($) => Cl($, s),
-                onClick: ($) => en(s.type)
+                onDragstart: (M) => Cl(M, s),
+                onClick: (M) => en(s.type)
               }, [
-                n("div", null, [
+                l("div", null, [
                   d(Gs, {
                     type: s.type
                   }, null, 8, ["type"]),
-                  o[102] || (o[102] = n("span", { class: "aw-card-add" }, "+", -1))
+                  o[102] || (o[102] = l("span", { class: "aw-card-add" }, "+", -1))
                 ]),
-                n("strong", null, h(s.name), 1)
+                l("strong", null, h(s.name), 1)
               ], 40, Fr))), 128)),
               Un.value.length ? k("", !0) : (r(), u("div", Gr, [
-                o[103] || (o[103] = V(" 没有找到这个组件", -1)),
-                o[104] || (o[104] = n("br", null, null, -1)),
-                n("button", {
+                o[103] || (o[103] = $(" 没有找到这个组件", -1)),
+                o[104] || (o[104] = l("br", null, null, -1)),
+                l("button", {
                   onClick: o[9] || (o[9] = (s) => {
                     wt.value = "", bt.value = "全部";
                   })
                 }, " 查看全部组件 ")
               ]))
             ]),
-            o[106] || (o[106] = n("div", { class: "aw-library-footer" }, [
-              n("i"),
-              V("原生 SVG · ECharts · Three.js")
+            o[106] || (o[106] = l("div", { class: "aw-library-footer" }, [
+              l("i"),
+              $("原生 SVG · ECharts · Three.js")
             ], -1))
-          ], 64)) : ie.value === "templates" ? (r(), u(U, { key: 1 }, [
-            o[109] || (o[109] = n("p", { class: "aw-library-subtitle" }, "城市、空间地图与机械孪生。预览后，自由创作。", -1)),
-            n("div", Kr, [
-              (r(!0), u(U, null, J(a(Tt), (s) => (r(), u("article", {
+          ], 64)) : ie.value === "templates" ? (r(), u(L, { key: 1 }, [
+            o[109] || (o[109] = l("p", { class: "aw-library-subtitle" }, "城市、空间地图与机械孪生。预览后，自由创作。", -1)),
+            l("div", Kr, [
+              (r(!0), u(L, null, F(a(Tt), (s) => (r(), u("article", {
                 key: s.id,
                 class: "aw-template-card"
               }, [
-                n("button", {
+                l("button", {
                   class: "aw-template-thumb",
                   "aria-label": "使用模板 " + s.name,
-                  style: ge({ "--template-accent": s.color }),
-                  onClick: ($) => a(m).applyTemplate(s.id)
+                  style: be({ "--template-accent": s.color }),
+                  onClick: (M) => a(m).applyTemplate(s.id)
                 }, [
-                  s.id !== "blank" ? (r(), G(hr, {
+                  s.id !== "blank" ? (r(), X(hr, {
                     key: 0,
                     template: s
-                  }, null, 8, ["template"])) : (r(), G(a(Ye), {
+                  }, null, 8, ["template"])) : (r(), X(a(Ye), {
                     key: 1,
                     size: 27,
                     "stroke-width": 1
                   }))
                 ], 12, Wr),
-                n("div", null, [
-                  n("strong", null, h(s.name), 1),
-                  n("span", null, [
-                    V(h(s.tag) + " ", 1),
+                l("div", null, [
+                  l("strong", null, h(s.name), 1),
+                  l("span", null, [
+                    $(h(s.tag) + " ", 1),
                     [
                       "city",
                       "industry",
@@ -6436,9 +6439,9 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                       "machine"
                     ].includes(s.id) ? (r(), u("i", Xr, "NEW")) : k("", !0)
                   ]),
-                  n("p", null, h(s.description), 1),
-                  n("div", Yr, [
-                    !l.embedded && [
+                  l("p", null, h(s.description), 1),
+                  l("div", Yr, [
+                    !n.embedded && [
                       "city",
                       "industry",
                       "agriculture",
@@ -6452,91 +6455,91 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                       target: "_blank",
                       rel: "noopener"
                     }, [
-                      o[107] || (o[107] = V("全屏预览 ", -1)),
+                      o[107] || (o[107] = $("全屏预览 ", -1)),
                       d(a(We), { size: 10 })
                     ], 8, Zr)) : k("", !0),
-                    n("button", {
-                      onClick: ($) => a(m).applyTemplate(s.id)
+                    l("button", {
+                      onClick: (M) => a(m).applyTemplate(s.id)
                     }, [
-                      o[108] || (o[108] = V("使用模板 ", -1)),
+                      o[108] || (o[108] = $("使用模板 ", -1)),
                       d(a(Ye), { size: 10 })
                     ], 8, Qr)
                   ])
                 ])
               ]))), 128))
             ]),
-            o[110] || (o[110] = n("div", { class: "aw-library-footer" }, "切换模板时，当前项目会自动保存。", -1))
-          ], 64)) : ie.value === "layers" ? (r(), u(U, { key: 2 }, [
-            o[112] || (o[112] = n("p", { class: "aw-library-subtitle" }, "上方组件位于更高图层；支持拖拽调序，双击重命名。", -1)),
-            n("div", _r, [
-              (r(!0), u(U, null, J([...a(N).nodes].reverse(), (s) => (r(), u("div", {
+            o[110] || (o[110] = l("div", { class: "aw-library-footer" }, "切换模板时，当前项目会自动保存。", -1))
+          ], 64)) : ie.value === "layers" ? (r(), u(L, { key: 2 }, [
+            o[112] || (o[112] = l("p", { class: "aw-library-subtitle" }, "上方组件位于更高图层；支持拖拽调序，双击重命名。", -1)),
+            l("div", _r, [
+              (r(!0), u(L, null, F([...a(V).nodes].reverse(), (s) => (r(), u("div", {
                 key: s.id,
                 draggable: "true",
                 class: ae(["aw-layer-row", {
-                  active: a(R).includes(s.id),
+                  active: a(q).includes(s.id),
                   hidden: !s.visible,
                   "is-drag-over": dt.value === s.id && ot.value !== s.id
                 }]),
-                onDragstart: ($) => ot.value = s.id,
-                onDragend: o[13] || (o[13] = ($) => {
+                onDragstart: (M) => ot.value = s.id,
+                onDragend: o[13] || (o[13] = (M) => {
                   ot.value = "", dt.value = "";
                 }),
-                onDragover: fe(($) => dt.value = s.id, ["prevent"]),
-                onDragleave: ($) => dt.value === s.id && (dt.value = ""),
-                onDrop: fe(($) => Ll(s), ["prevent"])
+                onDragover: ge((M) => dt.value = s.id, ["prevent"]),
+                onDragleave: (M) => dt.value === s.id && (dt.value = ""),
+                onDrop: ge((M) => Ll(s), ["prevent"])
               }, [
-                n("button", {
+                l("button", {
                   class: "aw-layer-select",
-                  onClick: ($) => a(m).select(s, $.shiftKey),
-                  onDblclick: fe(($) => Ul(s), ["stop"])
+                  onClick: (M) => a(m).select(s, M.shiftKey),
+                  onDblclick: ge((M) => Ul(s), ["stop"])
                 }, [
-                  (r(), G(xe(
+                  (r(), X(xe(
                     ["scene", "globe", "model", "map"].includes(s.type) ? a(Dt) : a(Mn).includes(s.type) ? a(wn) : s.type === "header" ? a(hn) : a(_o)
                   ), { size: 14 })),
-                  n("span", null, [
+                  l("span", null, [
                     ut.value === s.id ? pe((r(), u("input", {
                       key: 0,
-                      "onUpdate:modelValue": o[10] || (o[10] = ($) => Ut.value = $),
+                      "onUpdate:modelValue": o[10] || (o[10] = (M) => Ut.value = M),
                       class: "aw-layer-rename-input",
                       "aria-label": "重命名图层",
                       maxlength: "60",
                       autofocus: "",
-                      onClick: o[11] || (o[11] = fe(() => {
+                      onClick: o[11] || (o[11] = ge(() => {
                       }, ["stop"])),
                       onKeydown: [
-                        xt(fe(($) => Dn(s), ["prevent"]), ["enter"]),
-                        o[12] || (o[12] = xt(fe(($) => ut.value = "", ["stop"]), ["esc"]))
+                        xt(ge((M) => Dn(s), ["prevent"]), ["enter"]),
+                        o[12] || (o[12] = xt(ge((M) => ut.value = "", ["stop"]), ["esc"]))
                       ],
-                      onBlur: ($) => Dn(s)
+                      onBlur: (M) => Dn(s)
                     }, null, 40, nd)), [
                       [Ce, Ut.value]
                     ]) : (r(), u("strong", ld, h(s.name), 1)),
-                    n("small", null, h(s.group ? "组合 · " : "") + h(Math.round(s.w)) + " × " + h(Math.round(s.h)), 1)
+                    l("small", null, h(s.group ? "组合 · " : "") + h(Math.round(s.w)) + " × " + h(Math.round(s.h)), 1)
                   ])
                 ], 40, td),
-                n("button", {
+                l("button", {
                   "aria-label": (s.locked ? "解锁" : "锁定") + s.name,
-                  onClick: ($) => zn(s)
+                  onClick: (M) => zn(s)
                 }, [
-                  (r(), G(xe(s.locked ? a(_n) : a(Do)), { size: 12 }))
+                  (r(), X(xe(s.locked ? a(_n) : a(Do)), { size: 12 }))
                 ], 8, od),
-                n("button", {
+                l("button", {
                   "aria-label": (s.visible ? "隐藏" : "显示") + s.name,
-                  onClick: ($) => Vl(s)
+                  onClick: (M) => Vl(s)
                 }, [
-                  (r(), G(xe(s.visible ? a(Kn) : a(Lo)), { size: 13 }))
+                  (r(), X(xe(s.visible ? a(Kn) : a(Lo)), { size: 13 }))
                 ], 8, ad)
               ], 42, ed))), 128)),
-              a(N).nodes.length ? k("", !0) : (r(), u("div", id, [...o[111] || (o[111] = [
-                V(" 画布还是空的", -1),
-                n("br", null, null, -1),
-                V("从组件库添加第一个组件吧。 ", -1)
+              a(V).nodes.length ? k("", !0) : (r(), u("div", id, [...o[111] || (o[111] = [
+                $(" 画布还是空的", -1),
+                l("br", null, null, -1),
+                $("从组件库添加第一个组件吧。 ", -1)
               ])]))
             ]),
-            o[113] || (o[113] = n("div", { class: "aw-library-footer" }, "拖拽调整层级 · 双击改名 · ⌘G 组合", -1))
-          ], 64)) : ie.value === "assets" ? (r(), u(U, { key: 3 }, [
-            o[118] || (o[118] = n("p", { class: "aw-library-subtitle" }, "把你的品牌、场景和想象带进来。", -1)),
-            n("button", {
+            o[113] || (o[113] = l("div", { class: "aw-library-footer" }, "拖拽调整层级 · 双击改名 · ⌘G 组合", -1))
+          ], 64)) : ie.value === "assets" ? (r(), u(L, { key: 3 }, [
+            o[118] || (o[118] = l("p", { class: "aw-library-subtitle" }, "把你的品牌、场景和想象带进来。", -1)),
+            l("button", {
               class: "aw-upload-zone",
               disabled: me.value,
               onClick: o[14] || (o[14] = (s) => Kt.value.click())
@@ -6545,39 +6548,39 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                 size: 22,
                 "stroke-width": 1.4
               }),
-              n("strong", null, h(me.value ? "正在处理素材…" : "上传自定义素材"), 1),
-              o[114] || (o[114] = n("span", null, "图片 / 视频 / SVG / GLB / glTF", -1)),
-              o[115] || (o[115] = n("small", null, "单个文件最大 50 MB · 本机保存", -1))
+              l("strong", null, h(me.value ? "正在处理素材…" : "上传自定义素材"), 1),
+              o[114] || (o[114] = l("span", null, "图片 / 视频 / SVG / GLB / glTF", -1)),
+              o[115] || (o[115] = l("small", null, "单个文件最大 50 MB · 本机保存", -1))
             ], 8, sd),
-            n("div", rd, [
-              (r(!0), u(U, null, J(a(Be), (s) => (r(), u("article", {
+            l("div", rd, [
+              (r(!0), u(L, null, F(a(Be), (s) => (r(), u("article", {
                 key: s.id
               }, [
-                n("button", {
+                l("button", {
                   class: "aw-asset-thumb",
                   "aria-label": "添加素材 " + s.name,
-                  onClick: ($) => a(m).useAsset(s)
+                  onClick: (M) => a(m).useAsset(s)
                 }, [
                   ["image", "svg"].includes(s.type) ? (r(), u("img", {
                     key: 0,
                     src: $l(s),
                     alt: s.name,
                     loading: "lazy"
-                  }, null, 8, ud)) : (r(), G(xe(s.type === "model" ? a(Dt) : a(oa)), {
+                  }, null, 8, ud)) : (r(), X(xe(s.type === "model" ? a(Dt) : a(oa)), {
                     key: 1,
                     size: 28,
                     "stroke-width": 1
                   })),
-                  o[116] || (o[116] = n("i", null, "+", -1))
+                  o[116] || (o[116] = l("i", null, "+", -1))
                 ], 8, dd),
-                n("div", null, [
-                  n("strong", {
+                l("div", null, [
+                  l("strong", {
                     title: s.name
                   }, h(s.name), 9, md),
-                  n("span", null, h(s.type.toUpperCase()) + " · " + h((s.size / 1024 / 1024).toFixed(1)) + " MB", 1),
-                  n("button", {
+                  l("span", null, h(s.type.toUpperCase()) + " · " + h((s.size / 1024 / 1024).toFixed(1)) + " MB", 1),
+                  l("button", {
                     "aria-label": "删除素材 " + s.name,
-                    onClick: ($) => a(m).deleteAsset(s)
+                    onClick: (M) => a(m).deleteAsset(s)
                   }, [
                     d(a(ft), { size: 11 })
                   ], 8, pd)
@@ -6585,163 +6588,163 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                 ["image", "svg"].includes(s.type) ? (r(), u("button", {
                   key: 0,
                   class: "aw-asset-bg",
-                  onClick: ($) => a(N).background.assetId === s.id ? a(m).clearBackgroundImage() : a(m).setBackgroundAsset(s)
-                }, h(a(N).background.assetId === s.id ? "清除画布背景" : "设为画布背景"), 9, vd)) : k("", !0)
+                  onClick: (M) => a(V).background.assetId === s.id ? a(m).clearBackgroundImage() : a(m).setBackgroundAsset(s)
+                }, h(a(V).background.assetId === s.id ? "清除画布背景" : "设为画布背景"), 9, vd)) : k("", !0)
               ]))), 128)),
-              n("button", {
+              l("button", {
                 class: "aw-model-sample",
                 onClick: o[15] || (o[15] = (s) => en("model"))
               }, [
                 d(a(Dt), { size: 21 }),
-                o[117] || (o[117] = n("div", null, [
-                  n("strong", null, "工业设备示例模型"),
-                  n("span", null, "内置 GLB · 可拾取 · 带动画")
+                o[117] || (o[117] = l("div", null, [
+                  l("strong", null, "工业设备示例模型"),
+                  l("span", null, "内置 GLB · 可拾取 · 带动画")
                 ], -1)),
                 d(a(Ye), { size: 14 })
               ])
             ])
-          ], 64)) : ie.value === "projects" ? (r(), u(U, { key: 4 }, [
-            o[123] || (o[123] = n("p", { class: "aw-library-subtitle" }, "你的创作，始终在这里。", -1)),
-            n("button", {
+          ], 64)) : ie.value === "projects" ? (r(), u(L, { key: 4 }, [
+            o[123] || (o[123] = l("p", { class: "aw-library-subtitle" }, "你的创作，始终在这里。", -1)),
+            l("button", {
               class: "aw-new-project",
               onClick: o[16] || (o[16] = (s) => a(m).applyTemplate("blank"))
             }, [
               d(a(Ye), { size: 15 }),
-              o[119] || (o[119] = V("新建空白大屏 ", -1))
+              o[119] || (o[119] = $("新建空白大屏 ", -1))
             ]),
-            n("div", yd, [
-              (r(!0), u(U, null, J(a(ke), (s) => (r(), u("div", {
+            l("div", yd, [
+              (r(!0), u(L, null, F(a(ke), (s) => (r(), u("div", {
                 key: s.id,
                 class: "aw-project-row-wrap"
               }, [
-                n("button", {
-                  class: ae({ active: s.id === a(N).id }),
-                  onClick: ($) => a(m).setProject(s)
+                l("button", {
+                  class: ae({ active: s.id === a(V).id }),
+                  onClick: (M) => a(m).setProject(s)
                 }, [
-                  n("span", null, [
+                  l("span", null, [
                     d(a(tl), { size: 19 })
                   ]),
-                  n("div", null, [
-                    n("strong", null, h(s.name), 1),
-                    n("small", null, h(s.width) + " × " + h(s.height) + " · " + h(s.nodes.length) + " 个组件", 1),
-                    n("time", null, h(new Date(s.updatedAt).toLocaleDateString("zh-CN")), 1)
+                  l("div", null, [
+                    l("strong", null, h(s.name), 1),
+                    l("small", null, h(s.width) + " × " + h(s.height) + " · " + h(s.nodes.length) + " 个组件", 1),
+                    l("time", null, h(new Date(s.updatedAt).toLocaleDateString("zh-CN")), 1)
                   ]),
-                  s.id === a(N).id ? (r(), G(a(qt), {
+                  s.id === a(V).id ? (r(), X(a(qt), {
                     key: 0,
                     size: 13
                   })) : k("", !0)
                 ], 10, cd),
-                n("div", fd, [
-                  n("button", {
+                l("div", fd, [
+                  l("button", {
                     "aria-label": "复制项目 " + s.name,
                     title: "复制项目",
-                    onClick: fe(($) => a(m).duplicateProject(s), ["stop"])
+                    onClick: ge((M) => a(m).duplicateProject(s), ["stop"])
                   }, [
                     d(a(Nt), { size: 12 })
                   ], 8, gd),
-                  n("button", {
+                  l("button", {
                     class: "danger",
                     "aria-label": "删除项目 " + s.name,
                     title: "删除项目",
-                    onClick: fe(($) => a(m).deleteProject(s.id), ["stop"])
+                    onClick: ge((M) => a(m).deleteProject(s.id), ["stop"])
                   }, [
                     d(a(ft), { size: 12 })
                   ], 8, bd)
                 ])
               ]))), 128))
             ]),
-            Xt.value.some((s) => !a(ke).some(($) => $.id === s.id)) ? (r(), u("div", wd, [
-              o[120] || (o[120] = n("h3", null, "云端项目", -1)),
-              (r(!0), u(U, null, J(Xt.value.filter((s) => !a(ke).some(($) => $.id === s.id)), (s) => (r(), u("button", {
+            Xt.value.some((s) => !a(ke).some((M) => M.id === s.id)) ? (r(), u("div", wd, [
+              o[120] || (o[120] = l("h3", null, "云端项目", -1)),
+              (r(!0), u(L, null, F(Xt.value.filter((s) => !a(ke).some((M) => M.id === s.id)), (s) => (r(), u("button", {
                 key: s.id,
-                onClick: ($) => xl(s.id)
+                onClick: (M) => xl(s.id)
               }, [
                 d(a(Mo), { size: 15 }),
-                n("span", null, h(s.name), 1),
+                l("span", null, h(s.name), 1),
                 d(a(We), { size: 11 })
               ], 8, kd))), 128))
             ])) : k("", !0),
-            n("div", hd, [
-              n("button", {
+            l("div", hd, [
+              l("button", {
                 class: "aw-secondary wide",
                 onClick: o[17] || (o[17] = (s) => Wt.value.click())
               }, [
                 d(a(Mt), { size: 13 }),
-                o[121] || (o[121] = V("导入项目配置 ", -1))
+                o[121] || (o[121] = $("导入项目配置 ", -1))
               ]),
-              o[122] || (o[122] = n("p", null, "本机草稿保存在当前浏览器。发布后获得跨设备分享链接。", -1))
+              o[122] || (o[122] = l("p", null, "本机草稿保存在当前浏览器。发布后获得跨设备分享链接。", -1))
             ])
-          ], 64)) : ie.value === "history" ? (r(), u(U, { key: 5 }, [
-            o[128] || (o[128] = n("p", { class: "aw-library-subtitle" }, "每一次尝试，都有回到原点的自由。", -1)),
-            n("div", xd, [
-              n("div", Cd, [
-                pe(n("input", {
+          ], 64)) : ie.value === "history" ? (r(), u(L, { key: 5 }, [
+            o[128] || (o[128] = l("p", { class: "aw-library-subtitle" }, "每一次尝试，都有回到原点的自由。", -1)),
+            l("div", xd, [
+              l("div", Cd, [
+                pe(l("input", {
                   "onUpdate:modelValue": o[18] || (o[18] = (s) => jt.value = s),
                   class: "aw-snapshot-input",
                   "aria-label": "快照备注名称",
                   placeholder: "快照备注名（可选）",
                   maxlength: "60",
-                  onKeydown: xt(fe(Pt, ["prevent"]), ["enter"])
+                  onKeydown: xt(ge(Pt, ["prevent"]), ["enter"])
                 }, null, 40, Vd), [
                   [Ce, jt.value]
                 ]),
-                n("button", {
+                l("button", {
                   class: "aw-primary wide",
                   onClick: Pt
                 }, [
                   d(a(Ye), { size: 13 }),
-                  o[124] || (o[124] = V("保存设计快照 ", -1))
+                  o[124] || (o[124] = $("保存设计快照 ", -1))
                 ])
               ]),
-              n("button", {
+              l("button", {
                 class: "aw-secondary wide",
                 disabled: me.value || !a($e),
                 title: a($e) ? "保存云端版本" : "纯前端本地模式未连接云端后端",
                 onClick: Il
               }, [
                 d(a($o), { size: 13 }),
-                V(h(a($e) ? "保存云端版本" : "保存云端版本（需后端）"), 1)
+                $(h(a($e) ? "保存云端版本" : "保存云端版本（需后端）"), 1)
               ], 8, $d)
             ]),
-            n("div", Md, [
-              (r(!0), u(U, null, J([...a(he), ...zt.value], (s) => (r(), u("div", {
+            l("div", Md, [
+              (r(!0), u(L, null, F([...a(he), ...zt.value], (s) => (r(), u("div", {
                 key: s.id
               }, [
-                o[126] || (o[126] = n("span", { class: "aw-version-dot" }, null, -1)),
-                n("div", null, [
+                o[126] || (o[126] = l("span", { class: "aw-version-dot" }, null, -1)),
+                l("div", null, [
                   s.project && mt.value === s.id ? pe((r(), u("input", {
                     key: 0,
-                    "onUpdate:modelValue": o[19] || (o[19] = ($) => Lt.value = $),
+                    "onUpdate:modelValue": o[19] || (o[19] = (M) => Lt.value = M),
                     class: "aw-layer-rename-input",
                     "aria-label": "重命名快照",
                     maxlength: "60",
                     autofocus: "",
                     onKeydown: [
-                      xt(fe(($) => Nn(s), ["prevent"]), ["enter"]),
-                      o[20] || (o[20] = xt(fe(($) => mt.value = "", ["stop"]), ["esc"]))
+                      xt(ge((M) => Nn(s), ["prevent"]), ["enter"]),
+                      o[20] || (o[20] = xt(ge((M) => mt.value = "", ["stop"]), ["esc"]))
                     ],
-                    onBlur: ($) => Nn(s)
+                    onBlur: (M) => Nn(s)
                   }, null, 40, Sd)), [
                     [Ce, Lt.value]
                   ]) : (r(), u("strong", jd, h(s.name), 1)),
-                  n("small", null, h(s.project ? "本机快照" : "云端版本") + " · " + h(new Date(s.createdAt || s.created_at).toLocaleString("zh-CN", {
+                  l("small", null, h(s.project ? "本机快照" : "云端版本") + " · " + h(new Date(s.createdAt || s.created_at).toLocaleString("zh-CN", {
                     month: "2-digit",
                     day: "2-digit",
                     hour: "2-digit",
                     minute: "2-digit"
                   })), 1),
-                  n("div", Ud, [
-                    n("button", {
-                      onClick: ($) => s.project ? a(m).restoreSnapshot(s) : El(s)
+                  l("div", Ud, [
+                    l("button", {
+                      onClick: (M) => s.project ? a(m).restoreSnapshot(s) : El(s)
                     }, [
-                      o[125] || (o[125] = V(" 恢复此版本 ", -1)),
+                      o[125] || (o[125] = $(" 恢复此版本 ", -1)),
                       d(a(pn), { size: 11 })
                     ], 8, Ld),
                     s.project ? (r(), u("button", {
                       key: 0,
                       "aria-label": "重命名快照 " + s.name,
                       title: "重命名快照",
-                      onClick: ($) => zl(s)
+                      onClick: (M) => zl(s)
                     }, [
                       d(a(Ko), { size: 11 })
                     ], 8, zd)) : k("", !0),
@@ -6750,7 +6753,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                       class: "danger",
                       "aria-label": "删除快照 " + s.name,
                       title: "删除快照",
-                      onClick: ($) => a(m).deleteSnapshot(s.id)
+                      onClick: (M) => a(m).deleteSnapshot(s.id)
                     }, [
                       d(a(ft), { size: 11 })
                     ], 8, Id)) : k("", !0)
@@ -6758,114 +6761,114 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                 ])
               ]))), 128)),
               !a(he).length && !zt.value.length ? (r(), u("div", Ed, [...o[127] || (o[127] = [
-                V(" 还没有历史快照", -1),
-                n("br", null, null, -1),
-                V("在重要修改前，保存一个版本。 ", -1)
+                $(" 还没有历史快照", -1),
+                l("br", null, null, -1),
+                $("在重要修改前，保存一个版本。 ", -1)
               ])])) : k("", !0)
             ]),
-            o[129] || (o[129] = n("div", { class: "aw-library-footer" }, "恢复后仍可撤销。发布会自动保存云端版本。", -1))
+            o[129] || (o[129] = l("div", { class: "aw-library-footer" }, "恢复后仍可撤销。发布会自动保存云端版本。", -1))
           ], 64)) : k("", !0)
         ], 512), [
-          [Rn, F.value]
+          [Rn, G.value]
         ]),
-        n("main", Pd, [
-          n("div", Ad, [
-            n("div", null, [
+        l("main", Pd, [
+          l("div", Ad, [
+            l("div", null, [
               d(a(Xn), { size: 15 }),
-              pe(n("input", {
-                "onUpdate:modelValue": o[21] || (o[21] = (s) => a(N).name = s),
+              pe(l("input", {
+                "onUpdate:modelValue": o[21] || (o[21] = (s) => a(V).name = s),
                 "aria-label": "大屏名称",
                 maxlength: "80",
                 onChange: o[22] || (o[22] = (s) => a(m).record())
               }, null, 544), [
-                [Ce, a(N).name]
+                [Ce, a(V).name]
               ]),
-              n("div", Td, [
-                n("button", {
+              l("div", Td, [
+                l("button", {
                   class: "aw-document-tag-btn",
                   "aria-label": "大屏文档菜单",
                   "aria-haspopup": "menu",
                   "aria-expanded": De.value,
-                  onClick: o[23] || (o[23] = fe((s) => De.value = !De.value, ["stop"]))
+                  onClick: o[23] || (o[23] = ge((s) => De.value = !De.value, ["stop"]))
                 }, [
-                  o[130] || (o[130] = V(" 大屏 ", -1)),
+                  o[130] || (o[130] = $(" 大屏 ", -1)),
                   d(a(un), { size: 12 })
                 ], 8, Dd),
                 De.value ? (r(), u("div", Nd, [
-                  n("button", {
+                  l("button", {
                     onClick: o[24] || (o[24] = (s) => {
-                      a(m).duplicateProject(a(N)), De.value = !1;
+                      a(m).duplicateProject(a(V)), De.value = !1;
                     })
                   }, [
                     d(a(Nt), { size: 13 }),
-                    o[131] || (o[131] = V("复制当前大屏 ", -1))
+                    o[131] || (o[131] = $("复制当前大屏 ", -1))
                   ]),
-                  n("button", {
+                  l("button", {
                     onClick: o[25] || (o[25] = (s) => {
                       Pt(), De.value = !1;
                     })
                   }, [
                     d(a(Yo), { size: 13 }),
-                    o[132] || (o[132] = V("保存设计快照 ", -1))
+                    o[132] || (o[132] = $("保存设计快照 ", -1))
                   ]),
-                  n("button", {
+                  l("button", {
                     onClick: o[26] || (o[26] = (s) => {
                       tn(), De.value = !1;
                     })
                   }, [
                     d(a(mn), { size: 13 }),
-                    o[133] || (o[133] = V("新窗口全屏运行 ", -1))
+                    o[133] || (o[133] = $("新窗口全屏运行 ", -1))
                   ]),
-                  n("button", {
+                  l("button", {
                     onClick: o[27] || (o[27] = (s) => {
                       In(), De.value = !1;
                     })
                   }, [
                     d(a(Wn), { size: 13 }),
-                    o[134] || (o[134] = V("导出 JSON 配置 ", -1))
+                    o[134] || (o[134] = $("导出 JSON 配置 ", -1))
                   ]),
-                  n("button", {
+                  l("button", {
                     disabled: me.value,
                     onClick: o[28] || (o[28] = (s) => {
                       En(), De.value = !1;
                     })
                   }, [
                     d(a(kn), { size: 13 }),
-                    o[135] || (o[135] = V("打包项目与素材 ", -1))
+                    o[135] || (o[135] = $("打包项目与素材 ", -1))
                   ], 8, Od)
                 ])) : k("", !0)
               ])
             ]),
-            n("div", null, [
-              n("div", Hd, [
-                n("button", {
+            l("div", null, [
+              l("div", Hd, [
+                l("button", {
                   "aria-label": "切换左侧面板",
-                  title: F.value ? "收起左侧面板" : "展开左侧面板",
-                  "aria-expanded": F.value,
+                  title: G.value ? "收起左侧面板" : "展开左侧面板",
+                  "aria-expanded": G.value,
                   "aria-controls": "aw-library-panel",
                   onClick: Oe
                 }, [
                   d(a(nl), { size: 16 })
                 ], 8, Rd),
-                n("button", {
+                l("button", {
                   "aria-label": re.value ? "退出专注模式" : "专注画布",
                   title: re.value ? "恢复面板布局" : "同时收起左右面板",
                   "aria-pressed": re.value,
                   onClick: Ze
                 }, [
-                  (r(), G(xe(re.value ? a(Ho) : a(el)), { size: 15 }))
+                  (r(), X(xe(re.value ? a(Ho) : a(el)), { size: 15 }))
                 ], 8, Bd),
-                n("button", {
+                l("button", {
                   "aria-label": "切换右侧面板",
-                  title: q.value ? "收起右侧面板" : "展开右侧面板",
-                  "aria-expanded": q.value,
-                  "aria-controls": A.value === "agent" ? "aw-agent-panel" : "aw-property-panel",
+                  title: B.value ? "收起右侧面板" : "展开右侧面板",
+                  "aria-expanded": B.value,
+                  "aria-controls": T.value === "agent" ? "aw-agent-panel" : "aw-property-panel",
                   onClick: ve
                 }, [
                   d(a(Go), { size: 16 })
                 ], 8, qd)
               ]),
-              n("button", {
+              l("button", {
                 "aria-label": "撤销",
                 title: "撤销 ⌘Z",
                 disabled: !a(w),
@@ -6873,7 +6876,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               }, [
                 d(a(na), { size: 15 })
               ], 8, Jd),
-              n("button", {
+              l("button", {
                 "aria-label": "重做",
                 title: "重做 ⌘⇧Z",
                 disabled: !a(j),
@@ -6881,50 +6884,50 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               }, [
                 d(a(Wo), { size: 15 })
               ], 8, Fd),
-              o[140] || (o[140] = n("i", null, null, -1)),
+              o[140] || (o[140] = l("i", null, null, -1)),
               H.value.export ? (r(), u("div", Gd, [
-                n("button", {
+                l("button", {
                   title: "导入导出与更多操作",
                   "aria-label": "导入导出菜单",
-                  onClick: o[31] || (o[31] = (s) => tt.value = !tt.value)
+                  onClick: o[31] || (o[31] = (s) => et.value = !et.value)
                 }, [
                   d(a(Uo), { size: 18 })
                 ]),
-                tt.value ? (r(), u("div", Kd, [
-                  n("button", {
+                et.value ? (r(), u("div", Kd, [
+                  l("button", {
                     onClick: o[32] || (o[32] = (s) => {
-                      Wt.value.click(), tt.value = !1;
+                      Wt.value.click(), et.value = !1;
                     })
                   }, [
                     d(a(Mt), { size: 13 }),
-                    o[136] || (o[136] = V("导入项目配置", -1))
+                    o[136] || (o[136] = $("导入项目配置", -1))
                   ]),
-                  n("button", { onClick: In }, [
+                  l("button", { onClick: In }, [
                     d(a(Wn), { size: 13 }),
-                    o[137] || (o[137] = V("导出 JSON 配置", -1))
+                    o[137] || (o[137] = $("导出 JSON 配置", -1))
                   ]),
-                  n("button", {
+                  l("button", {
                     disabled: me.value,
                     onClick: En
                   }, [
                     d(a(kn), { size: 13 }),
-                    o[138] || (o[138] = V("打包项目与素材", -1))
+                    o[138] || (o[138] = $("打包项目与素材", -1))
                   ], 8, Wd),
-                  l.embedded ? k("", !0) : (r(), u("a", {
+                  n.embedded ? k("", !0) : (r(), u("a", {
                     key: 0,
                     href: a(je)("/city/"),
                     target: "_blank"
                   }, [
                     d(a(mn), { size: 13 }),
-                    o[139] || (o[139] = V("查看原智慧城市大屏", -1))
+                    o[139] || (o[139] = $("查看原智慧城市大屏", -1))
                   ], 8, Xd))
                 ])) : k("", !0)
               ])) : k("", !0)
             ])
           ]),
-          n("div", Yd, [
-            n("div", null, [
-              n("button", {
+          l("div", Yd, [
+            l("div", null, [
+              l("button", {
                 class: ae({ active: !Te.value?.hand }),
                 "aria-label": "选择工具",
                 title: "选择 V",
@@ -6932,7 +6935,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               }, [
                 d(a(Ro), { size: 16 })
               ], 2),
-              n("button", {
+              l("button", {
                 class: ae({ active: Te.value?.hand }),
                 "aria-label": "平移工具",
                 title: "平移 H / Space",
@@ -6940,33 +6943,33 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               }, [
                 d(a(Eo), { size: 16 })
               ], 2),
-              o[144] || (o[144] = n("i", null, null, -1)),
-              n("button", {
-                class: ae({ active: a(N).grid }),
-                "aria-pressed": a(N).grid,
-                title: a(N).grid ? "隐藏智能网格" : "显示智能网格",
+              o[144] || (o[144] = l("i", null, null, -1)),
+              l("button", {
+                class: ae({ active: a(V).grid }),
+                "aria-pressed": a(V).grid,
+                title: a(V).grid ? "隐藏智能网格" : "显示智能网格",
                 "aria-label": "显示智能网格",
                 onClick: o[35] || (o[35] = (s) => {
-                  a(N).grid = !a(N).grid, a(m).record();
+                  a(V).grid = !a(V).grid, a(m).record();
                 })
               }, [
                 d(a(zo), { size: 16 })
               ], 10, Zd),
-              n("button", {
-                class: ae({ active: a(N).snap }),
-                "aria-pressed": a(N).snap,
-                title: a(N).snap ? "关闭自动吸附对齐" : "开启自动吸附对齐",
+              l("button", {
+                class: ae({ active: a(V).snap }),
+                "aria-pressed": a(V).snap,
+                title: a(V).snap ? "关闭自动吸附对齐" : "开启自动吸附对齐",
                 "aria-label": "自动吸附对齐",
                 onClick: o[36] || (o[36] = (s) => {
-                  a(N).snap = !a(N).snap, a(m).record();
+                  a(V).snap = !a(V).snap, a(m).record();
                 })
               }, [
                 d(a(Oo), { size: 16 })
               ], 10, Qd),
-              o[145] || (o[145] = n("i", null, null, -1)),
-              n("div", _d, [
-                n("button", {
-                  disabled: !a(W).length,
+              o[145] || (o[145] = l("i", null, null, -1)),
+              l("div", _d, [
+                l("button", {
+                  disabled: !a(J).length,
                   title: "对齐与排列",
                   "aria-label": "对齐与排列",
                   "aria-haspopup": "menu",
@@ -6977,103 +6980,103 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                   d(a(un), { size: 10 })
                 ], 8, eu),
                 Ge.value ? (r(), u("div", tu, [
-                  o[143] || (o[143] = n("span", null, "对齐组件", -1)),
-                  n("div", null, [
-                    (r(!0), u(U, null, J([
+                  o[143] || (o[143] = l("span", null, "对齐组件", -1)),
+                  l("div", null, [
+                    (r(!0), u(L, null, F([
                       ["left", "左对齐", a(Fn)],
                       ["center", "水平居中", a(vo)],
                       ["right", "右对齐", a(co)],
                       ["top", "顶部对齐", a(fo)],
                       ["middle", "垂直居中", a(go)],
                       ["bottom", "底部对齐", a(yo)]
-                    ], ([s, $, oe]) => (r(), u("button", {
+                    ], ([s, M, oe]) => (r(), u("button", {
                       key: s,
-                      "aria-label": $,
-                      title: $,
+                      "aria-label": M,
+                      title: M,
                       onClick: (Ke) => {
                         a(m).align(s), Ge.value = !1;
                       }
                     }, [
-                      (r(), G(xe(oe), { size: 16 }))
+                      (r(), X(xe(oe), { size: 16 }))
                     ], 8, nu))), 128))
                   ]),
-                  n("button", {
+                  l("button", {
                     onClick: o[38] || (o[38] = (s) => {
                       a(m).distribute("x"), Ge.value = !1;
                     })
                   }, [
                     d(a(Bo), { size: 14 }),
-                    o[141] || (o[141] = V("水平等间距", -1))
+                    o[141] || (o[141] = $("水平等间距", -1))
                   ]),
-                  n("button", {
+                  l("button", {
                     onClick: o[39] || (o[39] = (s) => {
                       a(m).distribute("y"), Ge.value = !1;
                     })
                   }, [
                     d(a(qo), { size: 14 }),
-                    o[142] || (o[142] = V("垂直等间距 ", -1))
+                    o[142] || (o[142] = $("垂直等间距 ", -1))
                   ])
                 ])) : k("", !0)
               ]),
-              n("button", {
-                disabled: a(W).length < 2,
+              l("button", {
+                disabled: a(J).length < 2,
                 title: "组合 ⌘G",
                 "aria-label": "组合所选组件",
                 onClick: o[40] || (o[40] = (...s) => a(m).group && a(m).group(...s))
               }, [
                 d(a(Io), { size: 16 })
               ], 8, lu),
-              n("button", {
-                disabled: !a(W).some((s) => s.group),
+              l("button", {
+                disabled: !a(J).some((s) => s.group),
                 title: "取消组合 ⌘⇧G",
                 "aria-label": "取消组合",
                 onClick: o[41] || (o[41] = (...s) => a(m).ungroup && a(m).ungroup(...s))
               }, [
                 d(a(la), { size: 16 })
               ], 8, ou),
-              o[146] || (o[146] = n("i", null, null, -1)),
-              n("button", {
-                disabled: !a(W).length,
+              o[146] || (o[146] = l("i", null, null, -1)),
+              l("button", {
+                disabled: !a(J).length,
                 title: "上移一层",
                 "aria-label": "上移一层",
                 onClick: o[42] || (o[42] = (s) => a(m).reorder("up"))
               }, [
                 d(a(ho), { size: 15 })
               ], 8, au),
-              n("button", {
-                disabled: !a(W).length,
+              l("button", {
+                disabled: !a(J).length,
                 title: "下移一层",
                 "aria-label": "下移一层",
                 onClick: o[43] || (o[43] = (s) => a(m).reorder("down"))
               }, [
                 d(a(wo), { size: 15 })
               ], 8, iu),
-              n("button", {
-                disabled: !a(W).length,
+              l("button", {
+                disabled: !a(J).length,
                 title: "置顶",
                 "aria-label": "置顶",
                 onClick: o[44] || (o[44] = (s) => a(m).reorder("front"))
               }, [
                 d(a(ko), { size: 15 })
               ], 8, su),
-              n("button", {
-                disabled: !a(W).length,
+              l("button", {
+                disabled: !a(J).length,
                 title: "置底",
                 "aria-label": "置底",
                 onClick: o[45] || (o[45] = (s) => a(m).reorder("back"))
               }, [
                 d(a(bo), { size: 15 })
               ], 8, ru),
-              n("button", {
-                disabled: !a(W).length,
+              l("button", {
+                disabled: !a(J).length,
                 title: "复制 ⌘D",
                 "aria-label": "复制组件",
                 onClick: o[46] || (o[46] = (...s) => a(m).duplicate && a(m).duplicate(...s))
               }, [
                 d(a(Nt), { size: 15 })
               ], 8, du),
-              n("button", {
-                disabled: !a(W).length,
+              l("button", {
+                disabled: !a(J).length,
                 title: "删除 Delete",
                 "aria-label": "删除组件",
                 onClick: o[47] || (o[47] = (...s) => a(m).remove && a(m).remove(...s))
@@ -7081,11 +7084,11 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                 d(a(ft), { size: 15 })
               ], 8, uu)
             ]),
-            n("div", null, [
+            l("div", null, [
               _.value ? (r(), u("div", mu, [
                 d(a(ol), { size: 12 }),
-                n("span", null, h(Z.value ? "智能草稿 · 未应用" : "查看原稿"), 1),
-                n("button", {
+                l("span", null, h(Z.value ? "智能草稿 · 未应用" : "查看原稿"), 1),
+                l("button", {
                   onClick: o[48] || (o[48] = (s) => Z.value = !Z.value)
                 }, h(Z.value ? "对比原稿" : "预览草稿"), 1)
               ])) : k("", !0),
@@ -7096,26 +7099,26 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                 onClick: o[49] || (o[49] = (s) => Re())
               }, [
                 d(a(So), { size: 13 }),
-                o[147] || (o[147] = V("代码", -1))
+                o[147] || (o[147] = $("代码", -1))
               ])) : k("", !0),
-              D.value && !_.value ? (r(), u("button", {
+              N.value && !_.value ? (r(), u("button", {
                 key: 2,
                 class: "aw-scene-edit-launch",
                 "aria-label": "进入当前 3D 场景编辑",
                 onClick: o[50] || (o[50] = (s) => le())
               }, [
                 d(a(Dt), { size: 14 }),
-                o[148] || (o[148] = V("场景编辑", -1))
+                o[148] || (o[148] = $("场景编辑", -1))
               ])) : k("", !0),
-              n("span", null, h(a(W).length ? a(W).length + " 个已选" : _t.value + " 个组件"), 1),
-              n("button", {
+              l("span", null, h(a(J).length ? a(J).length + " 个已选" : _t.value + " 个组件"), 1),
+              l("button", {
                 title: a(ne) ? "暂停动效" : "播放动效",
                 "aria-label": a(ne) ? "暂停动效" : "播放动效",
                 onClick: o[51] || (o[51] = (s) => ne.value = !a(ne))
               }, [
-                (r(), G(xe(a(ne) ? a(ll) : a(Jt)), { size: 14 }))
+                (r(), X(xe(a(ne) ? a(ll) : a(Jt)), { size: 14 }))
               ], 8, pu),
-              n("button", {
+              l("button", {
                 title: de.value ? "收起配置面板" : "展开配置面板",
                 "aria-label": "切换配置面板",
                 "aria-expanded": de.value,
@@ -7126,17 +7129,17 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               ], 8, vu)
             ])
           ]),
-          a(ye) ? (r(), G(ba, {
+          a(ce) ? (r(), X(ba, {
             key: 0,
             ref_key: "editor",
             ref: Te,
-            project: _.value && Z.value ? _.value : a(N),
-            readonly: l.readonly || !!_.value && Z.value,
-            "selected-ids": _.value && Z.value ? [] : a(R),
+            project: _.value && Z.value ? _.value : a(V),
+            readonly: n.readonly || !!_.value && Z.value,
+            "selected-ids": _.value && Z.value ? [] : a(q),
             playing: a(ne) && !Q.value,
             assets: a(ue),
             onSelect: a(m).select,
-            onSelection: o[52] || (o[52] = (s) => R.value = s),
+            onSelection: o[52] || (o[52] = (s) => q.value = s),
             onRecord: a(m).record,
             onTransactionStart: a(m).beginTransaction,
             onTransactionEnd: a(m).commitTransaction,
@@ -7148,58 +7151,58 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               size: 24,
               class: "spin"
             }),
-            o[149] || (o[149] = V("正在恢复你的工作空间 ", -1))
+            o[149] || (o[149] = $("正在恢复你的工作空间 ", -1))
           ])),
-          n("button", {
+          l("button", {
             class: "aw-panel-handle aw-panel-handle-left",
-            "aria-label": F.value ? "收起左侧面板" : "展开左侧面板",
-            title: F.value ? "收起左侧面板" : "展开左侧面板",
-            "aria-expanded": F.value,
+            "aria-label": G.value ? "收起左侧面板" : "展开左侧面板",
+            title: G.value ? "收起左侧面板" : "展开左侧面板",
+            "aria-expanded": G.value,
             "aria-controls": "aw-library-panel",
             onClick: Oe
           }, [
-            (r(), G(xe(F.value ? a(Gn) : a($t)), { size: 14 }))
+            (r(), X(xe(G.value ? a(Gn) : a($t)), { size: 14 }))
           ], 8, cu),
-          n("button", {
+          l("button", {
             class: "aw-panel-handle aw-panel-handle-right",
-            "aria-label": q.value ? "收起右侧面板" : "展开右侧面板",
-            title: q.value ? "收起右侧面板" : "展开右侧面板",
-            "aria-expanded": q.value,
-            "aria-controls": A.value === "agent" ? "aw-agent-panel" : "aw-property-panel",
+            "aria-label": B.value ? "收起右侧面板" : "展开右侧面板",
+            title: B.value ? "收起右侧面板" : "展开右侧面板",
+            "aria-expanded": B.value,
+            "aria-controls": T.value === "agent" ? "aw-agent-panel" : "aw-property-panel",
             onClick: ve
           }, [
-            (r(), G(xe(q.value ? a($t) : a(Gn)), { size: 14 })),
-            Me.value && !q.value ? (r(), u("i", gu)) : k("", !0)
+            (r(), X(xe(B.value ? a($t) : a(Gn)), { size: 14 })),
+            Me.value && !B.value ? (r(), u("i", gu)) : k("", !0)
           ], 8, fu),
-          n("footer", bu, [
-            n("span", null, [
-              o[150] || (o[150] = n("i", null, null, -1)),
-              V(h(a($e) ? "云端联调模式" : "纯前端本地模式") + " ", 1),
-              n("b", null, h(Ln.value > 0 ? "已接入 " + Ln.value + " 个动态数据源" : "本地演示数据"), 1)
+          l("footer", bu, [
+            l("span", null, [
+              o[150] || (o[150] = l("i", null, null, -1)),
+              $(h(a($e) ? "云端联调模式" : "纯前端本地模式") + " ", 1),
+              l("b", null, h(Ln.value > 0 ? "已接入 " + Ln.value + " 个动态数据源" : "本地演示数据"), 1)
             ]),
-            n("span", null, [
-              o[152] || (o[152] = V("WebGL / SVG / ECharts ", -1)),
-              n("button", {
+            l("span", null, [
+              o[152] || (o[152] = $("WebGL / SVG / ECharts ", -1)),
+              l("button", {
                 onClick: o[53] || (o[53] = (s) => Q.value = "help")
               }, [
                 d(a(Yn), { size: 12 }),
-                o[151] || (o[151] = V("快捷键", -1))
+                o[151] || (o[151] = $("快捷键", -1))
               ])
             ])
           ])
         ]),
-        Le.value ? pe((r(), G(Ls, {
+        Le.value ? pe((r(), X(Ls, {
           key: 0,
-          onCodeEdit: o[54] || (o[54] = (s) => Re(a(Y))),
-          onHeaderEdit: o[55] || (o[55] = (s) => Gt(a(Y))),
-          onSceneEdit: o[56] || (o[56] = (s) => le(a(Y))),
+          onCodeEdit: o[54] || (o[54] = (s) => Re(a(W))),
+          onHeaderEdit: o[55] || (o[55] = (s) => Gt(a(W))),
+          onSceneEdit: o[56] || (o[56] = (s) => le(a(W))),
           onClearBg: a(m).clearBackgroundImage,
           id: "aw-property-panel",
           "aria-label": "配置面板",
-          project: a(N),
-          node: a(Y),
-          selected: a(W),
-          count: a(W).length,
+          project: a(V),
+          node: a(W),
+          selected: a(J),
+          count: a(J).length,
           onRecord: a(m).record,
           onNotify: a(m).notify,
           onAssets: o[57] || (o[57] = (s) => Et("assets")),
@@ -7207,30 +7210,30 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         }, null, 8, ["onClearBg", "project", "node", "selected", "count", "onRecord", "onNotify"])), [
           [Rn, de.value]
         ]) : k("", !0),
-        H.value.ai && we.value ? (r(), G(a(P), {
+        H.value.ai && we.value ? (r(), X(a(A), {
           key: 1,
           id: "aw-agent-panel",
           visible: se.value,
-          project: a(N),
-          revision: a(L),
-          "selected-ids": a(R),
-          "apply-design": Qe,
-          "undo-design": be,
+          project: a(V),
+          revision: a(z),
+          "selected-ids": a(q),
+          "apply-design": lt,
+          "undo-design": ye,
           onClose: te,
-          onDraft: lt,
+          onDraft: nt,
           onBusy: o[58] || (o[58] = (s) => Me.value = s),
           onNotify: a(m).notify
         }, null, 8, ["visible", "project", "revision", "selected-ids", "onNotify"])) : k("", !0),
-        F.value || q.value ? (r(), u("button", {
+        G.value || B.value ? (r(), u("button", {
           key: 2,
           class: "aw-panel-backdrop",
           "aria-label": "收起面板并返回画布",
           onClick: o[59] || (o[59] = (s) => {
-            F.value = !1, q.value = !1;
+            G.value = !1, B.value = !1;
           })
         })) : k("", !0)
       ]),
-      n("input", {
+      l("input", {
         ref_key: "fileInput",
         ref: Kt,
         type: "file",
@@ -7239,7 +7242,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         hidden: "",
         onChange: Ml
       }, null, 544),
-      n("input", {
+      l("input", {
         ref_key: "jsonInput",
         ref: Wt,
         type: "file",
@@ -7251,12 +7254,12 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         default: yn(() => [
           a(rt) && Q.value !== "scene" && Q.value !== "header" ? (r(), u("div", wu, [
             d(a(xo), { size: 16 }),
-            V(h(a(rt)), 1)
+            $(h(a(rt)), 1)
           ])) : k("", !0)
         ]),
         _: 1
       }),
-      Q.value === "header" && Pe.value ? (r(), G(a(Se), {
+      Q.value === "header" && Pe.value ? (r(), X(a(Se), {
         key: 0,
         embedded: "",
         "initial-config": Pe.value,
@@ -7265,27 +7268,27 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
         onApply: bl,
         onCancel: o[60] || (o[60] = (s) => Q.value = null)
       }, {
-        preview: yn(({ config: s, playing: $ }) => [
+        preview: yn(({ config: s, playing: M }) => [
           d(Bn, {
             project: gl(s),
-            playing: $,
+            playing: M,
             assets: a(ue),
             mode: "contain"
           }, null, 8, ["project", "playing", "assets"])
         ]),
         _: 1
       }, 8, ["initial-config", "target-name", "applying"])) : k("", !0),
-      Q.value === "code" && Fe.value ? (r(), G(a(_e), {
+      Q.value === "code" && Fe.value ? (r(), X(a(Qe), {
         key: 1,
         node: Fe.value,
         theme: Qt.value,
         assets: a(ue),
-        onApply: f,
+        onApply: U,
         onCancel: o[61] || (o[61] = (s) => Q.value = null)
       }, null, 8, ["node", "theme", "assets"])) : k("", !0),
-      Q.value === "scene" && X.value ? (r(), G(a(e), {
+      Q.value === "scene" && Y.value ? (r(), X(a(f), {
         key: 2,
-        node: X.value,
+        node: Y.value,
         theme: Qt.value,
         assets: a(ue),
         "model-assets": a(Be),
@@ -7297,28 +7300,28 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       Q.value === "preview" ? (r(), u("div", {
         key: 3,
         class: "aw-modal-backdrop preview-backdrop",
-        onClick: o[68] || (o[68] = fe((s) => Q.value = null, ["self"]))
+        onClick: o[68] || (o[68] = ge((s) => Q.value = null, ["self"]))
       }, [
-        n("section", ku, [
-          n("header", null, [
-            n("div", null, [
-              o[153] || (o[153] = n("span", { class: "aw-live-dot" }, null, -1)),
-              n("strong", null, h(a(N).name), 1),
-              o[154] || (o[154] = n("span", null, "实时预览 · 点击组件体验交互联动", -1))
+        l("section", ku, [
+          l("header", null, [
+            l("div", null, [
+              o[153] || (o[153] = l("span", { class: "aw-live-dot" }, null, -1)),
+              l("strong", null, h(a(V).name), 1),
+              o[154] || (o[154] = l("span", null, "实时预览 · 点击组件体验交互联动", -1))
             ]),
-            n("div", null, [
-              pe(n("select", {
-                "onUpdate:modelValue": o[63] || (o[63] = (s) => a(N).fit = s),
+            l("div", null, [
+              pe(l("select", {
+                "onUpdate:modelValue": o[63] || (o[63] = (s) => a(V).fit = s),
                 "aria-label": "预览适配方式"
               }, [...o[155] || (o[155] = [
-                n("option", { value: "contain" }, "等比适应", -1),
-                n("option", { value: "cover" }, "全屏铺满", -1),
-                n("option", { value: "width" }, "宽度适应", -1),
-                n("option", { value: "stretch" }, "拉伸填满", -1)
+                l("option", { value: "contain" }, "等比适应", -1),
+                l("option", { value: "cover" }, "全屏铺满", -1),
+                l("option", { value: "width" }, "宽度适应", -1),
+                l("option", { value: "stretch" }, "拉伸填满", -1)
               ])], 512), [
-                [Hl, a(N).fit]
+                [Hl, a(V).fit]
               ]),
-              l.embedded ? k("", !0) : (r(), u("button", {
+              n.embedded ? k("", !0) : (r(), u("button", {
                 key: 0,
                 title: "在新标签页全屏独立运行",
                 "aria-label": "新窗口独立运行",
@@ -7326,13 +7329,13 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               }, [
                 d(a(mn), { size: 15 })
               ])),
-              n("button", {
+              l("button", {
                 "aria-label": "预览全屏",
                 onClick: o[64] || (o[64] = (s) => s.currentTarget.closest("section").requestFullscreen?.())
               }, [
                 d(a(el), { size: 16 })
               ]),
-              n("button", {
+              l("button", {
                 "aria-label": "关闭预览",
                 onClick: o[65] || (o[65] = (s) => Q.value = null)
               }, [
@@ -7341,7 +7344,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
             ])
           ]),
           d(Bn, {
-            project: a(N),
+            project: a(V),
             playing: a(ne),
             assets: a(ue),
             request: a(b).request,
@@ -7349,13 +7352,13 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
             "asset-base-url": a(b).assetBaseUrl,
             onWidgetAction: o[66] || (o[66] = (s) => c("widget-action", s))
           }, null, 8, ["project", "playing", "assets", "request", "transform-response", "asset-base-url"]),
-          n("footer", null, [
-            o[156] || (o[156] = n("span", null, "真实场景交互 · 配置即所见", -1)),
-            n("button", {
+          l("footer", null, [
+            o[156] || (o[156] = l("span", null, "真实场景交互 · 配置即所见", -1)),
+            l("button", {
               onClick: o[67] || (o[67] = (s) => ne.value = !a(ne))
             }, [
-              (r(), G(xe(a(ne) ? a(ll) : a(Jt)), { size: 14 })),
-              V(h(a(ne) ? "暂停动效" : "播放动效"), 1)
+              (r(), X(xe(a(ne) ? a(ll) : a(Jt)), { size: 14 })),
+              $(h(a(ne) ? "暂停动效" : "播放动效"), 1)
             ])
           ])
         ])
@@ -7363,15 +7366,15 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       Q.value === "publish" ? (r(), u("div", {
         key: 4,
         class: "aw-modal-backdrop",
-        onClick: o[71] || (o[71] = fe((s) => !me.value && (Q.value = null), ["self"]))
+        onClick: o[71] || (o[71] = ge((s) => !me.value && (Q.value = null), ["self"]))
       }, [
-        n("section", hu, [
-          n("header", null, [
-            n("div", null, [
+        l("section", hu, [
+          l("header", null, [
+            l("div", null, [
               d(a(vn), { size: 17 }),
-              o[157] || (o[157] = n("strong", null, "让你的设计，被看见。", -1))
+              o[157] || (o[157] = l("strong", null, "让你的设计，被看见。", -1))
             ]),
-            n("button", {
+            l("button", {
               "aria-label": "关闭发布",
               disabled: me.value,
               onClick: o[69] || (o[69] = (s) => Q.value = null)
@@ -7379,53 +7382,53 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
               d(a(Bt), { size: 18 })
             ], 8, xu)
           ]),
-          n("div", Cu, [
-            n("div", Vu, [
-              n("span", null, [
+          l("div", Cu, [
+            l("div", Vu, [
+              l("span", null, [
                 d(a(tl), {
                   size: 24,
                   "stroke-width": 1.3
                 })
               ]),
-              n("div", null, [
-                n("strong", null, h(a(N).name), 1),
-                n("small", null, h(a(N).width) + " × " + h(a(N).height) + " · " + h(_t.value) + " 个组件", 1)
+              l("div", null, [
+                l("strong", null, h(a(V).name), 1),
+                l("small", null, h(a(V).width) + " × " + h(a(V).height) + " · " + h(_t.value) + " 个组件", 1)
               ]),
-              o[158] || (o[158] = n("i", null, "READY", -1))
+              o[158] || (o[158] = l("i", null, "READY", -1))
             ]),
-            pt.value ? (r(), u(U, { key: 1 }, [
-              n("div", Eu, [
+            pt.value ? (r(), u(L, { key: 1 }, [
+              l("div", Eu, [
                 d(a(vl), {
                   size: 30,
                   "stroke-width": 1.3
                 }),
-                o[163] || (o[163] = n("h3", null, "已经准备好，与你的观众见面。", -1)),
-                o[164] || (o[164] = n("p", null, "大屏已发布，访问权限已在服务端生效。", -1))
+                o[163] || (o[163] = l("h3", null, "已经准备好，与你的观众见面。", -1)),
+                o[164] || (o[164] = l("p", null, "大屏已发布，访问权限已在服务端生效。", -1))
               ]),
-              n("label", Pu, [
-                n("input", {
+              l("label", Pu, [
+                l("input", {
                   value: pt.value,
                   "aria-label": "大屏分享链接",
                   readonly: ""
                 }, null, 8, Au),
-                n("button", { onClick: Al }, [
+                l("button", { onClick: Al }, [
                   d(a(Nt), { size: 15 })
                 ])
               ]),
-              nt.value === "token" ? (r(), u("p", Tu, " 该链接含访问令牌，请仅分享给需要查看的人。重新发布将更新令牌。 ")) : k("", !0),
-              n("a", {
+              tt.value === "token" ? (r(), u("p", Tu, " 该链接含访问令牌，请仅分享给需要查看的人。重新发布将更新令牌。 ")) : k("", !0),
+              l("a", {
                 href: pt.value,
                 class: "aw-primary wide",
                 target: "_blank",
                 rel: "noopener"
               }, [
-                o[165] || (o[165] = V("打开已发布大屏 ", -1)),
+                o[165] || (o[165] = $("打开已发布大屏 ", -1)),
                 d(a(We), { size: 14 })
               ], 8, Du)
-            ], 64)) : (r(), u(U, { key: 0 }, [
-              o[162] || (o[162] = n("p", { class: "aw-publish-label" }, "选择访问方式", -1)),
-              n("div", $u, [
-                (r(!0), u(U, null, J([
+            ], 64)) : (r(), u(L, { key: 0 }, [
+              o[162] || (o[162] = l("p", { class: "aw-publish-label" }, "选择访问方式", -1)),
+              l("div", $u, [
+                (r(!0), u(L, null, F([
                   { id: "public", name: "公开分享", icon: a(jo), description: "持有链接即可查看" },
                   {
                     id: "password",
@@ -7440,21 +7443,21 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                     description: "使用独立访问令牌"
                   }
                 ], (s) => (r(), u("button", {
-                  class: ae({ active: nt.value === s.id }),
-                  onClick: ($) => nt.value = s.id
+                  class: ae({ active: tt.value === s.id }),
+                  onClick: (M) => tt.value = s.id
                 }, [
-                  (r(), G(xe(s.icon), { size: 18 })),
-                  n("strong", null, h(s.name), 1),
-                  n("span", null, h(s.description), 1),
-                  nt.value === s.id ? (r(), G(a(qt), {
+                  (r(), X(xe(s.icon), { size: 18 })),
+                  l("strong", null, h(s.name), 1),
+                  l("span", null, h(s.description), 1),
+                  tt.value === s.id ? (r(), X(a(qt), {
                     key: 0,
                     size: 13
                   })) : k("", !0)
                 ], 10, Mu))), 256))
               ]),
-              nt.value === "password" ? (r(), u("label", Su, [
-                o[159] || (o[159] = V("查看密码", -1)),
-                pe(n("input", {
+              tt.value === "password" ? (r(), u("label", Su, [
+                o[159] || (o[159] = $("查看密码", -1)),
+                pe(l("input", {
                   "onUpdate:modelValue": o[70] || (o[70] = (s) => ht.value = s),
                   type: "password",
                   minlength: "6",
@@ -7465,36 +7468,36 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                   [Ce, ht.value]
                 ])
               ])) : k("", !0),
-              n("div", ju, [
+              l("div", ju, [
                 d(a(pn), { size: 15 }),
-                o[160] || (o[160] = n("p", null, "发布时自动保存云端快照，可在历史中恢复。上传素材会同步到你的账号。", -1))
+                o[160] || (o[160] = l("p", null, "发布时自动保存云端快照，可在历史中恢复。上传素材会同步到你的账号。", -1))
               ]),
               vt.value ? k("", !0) : (r(), u("div", Uu, [
                 d(a(No), { size: 16 }),
-                n("div", null, [
-                  n("strong", null, h(a(Jn) ? "当前为静态托管本机模式" : a($e) ? "登录后发布并同步到云端" : "当前为纯前端本地独立运行模式"), 1),
-                  n("p", null, h(a(Jn) ? "可编辑、预览和导出项目；云端保存、SQL 与受保护分享需要连接独立后端服务。" : a($e) ? "编辑与本机保存无需登录。" : "编辑、本地预览、IndexedDB 自动保存、快照与 JSON/ZIP 导出均可离线使用；如需云端发布，请在 .env.local 设置 VITE_ENABLE_BACKEND=true 并启动 big-screen-astra-pro-server。"), 1),
+                l("div", null, [
+                  l("strong", null, h(a(Jn) ? "当前为静态托管本机模式" : a($e) ? "登录后发布并同步到云端" : "当前为纯前端本地独立运行模式"), 1),
+                  l("p", null, h(a(Jn) ? "可编辑、预览和导出项目；云端保存、SQL 与受保护分享需要连接独立后端服务。" : a($e) ? "编辑与本机保存无需登录。" : "编辑、本地预览、IndexedDB 自动保存、快照与 JSON/ZIP 导出均可离线使用；如需云端发布，请在 .env.local 设置 VITE_ENABLE_BACKEND=true 并启动 big-screen-astra-pro-server。"), 1),
                   a($e) ? (r(), u("a", {
                     key: 0,
                     href: kt.value?.signInUrl || "/signin-with-chatgpt?return_to=%2F",
                     target: "_top"
                   }, [
-                    o[161] || (o[161] = V("使用 ChatGPT 登录 ", -1)),
+                    o[161] || (o[161] = $("使用 ChatGPT 登录 ", -1)),
                     d(a(We), { size: 13 })
                   ], 8, Lu)) : k("", !0)
                 ])
               ])),
               at.value ? (r(), u("p", zu, h(at.value), 1)) : k("", !0),
-              n("button", {
+              l("button", {
                 class: "aw-primary wide publish-action",
                 disabled: me.value || !vt.value,
                 onClick: Pl
               }, [
-                (r(), G(xe(me.value ? a(Qn) : a(vn)), {
+                (r(), X(xe(me.value ? a(Qn) : a(vn)), {
                   class: ae({ spin: me.value }),
                   size: 15
                 }, null, 8, ["class"])),
-                V(h(me.value ? "正在同步素材并发布…" : "发布这个大屏"), 1)
+                $(h(me.value ? "正在同步素材并发布…" : "发布这个大屏"), 1)
               ], 8, Iu)
             ], 64))
           ])
@@ -7503,25 +7506,25 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       Q.value === "help" ? (r(), u("div", {
         key: 5,
         class: "aw-modal-backdrop",
-        onClick: o[73] || (o[73] = fe((s) => Q.value = null, ["self"]))
+        onClick: o[73] || (o[73] = ge((s) => Q.value = null, ["self"]))
       }, [
-        n("section", Nu, [
-          n("header", null, [
-            n("div", null, [
+        l("section", Nu, [
+          l("header", null, [
+            l("div", null, [
               d(a(Yn), { size: 18 }),
-              o[166] || (o[166] = n("strong", null, "让灵感，少一些等待。", -1))
+              o[166] || (o[166] = l("strong", null, "让灵感，少一些等待。", -1))
             ]),
-            n("button", {
+            l("button", {
               "aria-label": "关闭帮助",
               onClick: o[72] || (o[72] = (s) => Q.value = null)
             }, [
               d(a(Bt), { size: 18 })
             ])
           ]),
-          n("div", null, [
-            o[172] || (o[172] = n("p", null, "拖入组件 → 配置样式与数据 → 实时预览 → 发布分享", -1)),
-            n("dl", null, [
-              (r(), u(U, null, J([
+          l("div", null, [
+            o[172] || (o[172] = l("p", null, "拖入组件 → 配置样式与数据 → 实时预览 → 发布分享", -1)),
+            l("dl", null, [
+              (r(), u(L, null, F([
                 ["选择 / 平移", "V / H"],
                 ["临时平移画布", "Space + 拖动"],
                 ["多选组件", "Shift + 点击 / 框选"],
@@ -7535,154 +7538,154 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
                 ["等比缩放 / 关闭吸附", "Shift / Alt + 拖动"],
                 ["画布缩放", "⌘ + 滚轮"],
                 ["保存 / 删除", "⌘ S / Delete"]
-              ], ([s, $]) => (r(), u(U, null, [
-                n("dt", null, h(s), 1),
-                n("dd", null, h($), 1)
+              ], ([s, M]) => (r(), u(L, null, [
+                l("dt", null, h(s), 1),
+                l("dd", null, h(M), 1)
               ], 64))), 64))
             ]),
-            o[173] || (o[173] = n("p", null, "Windows / Linux 使用 Ctrl 替代 ⌘。所有演示数据均可替换为真实数据源。", -1)),
-            n("div", Ou, [
-              n("a", {
+            o[173] || (o[173] = l("p", null, "Windows / Linux 使用 Ctrl 替代 ⌘。所有演示数据均可替换为真实数据源。", -1)),
+            l("div", Ou, [
+              l("a", {
                 href: a(je)("/header-studio/"),
                 target: "_blank"
               }, [
-                o[167] || (o[167] = V("Header Studio ", -1)),
+                o[167] || (o[167] = $("Header Studio ", -1)),
                 d(a(We), { size: 12 })
               ], 8, Hu),
-              n("a", {
+              l("a", {
                 href: a(je)("/city/"),
                 target: "_blank"
               }, [
-                o[168] || (o[168] = V("城市大屏 ", -1)),
+                o[168] || (o[168] = $("城市大屏 ", -1)),
                 d(a(We), { size: 12 })
               ], 8, Ru),
-              n("a", {
+              l("a", {
                 href: a(je)("/demo01/"),
                 target: "_blank"
               }, [
-                o[169] || (o[169] = V("农业 ", -1)),
+                o[169] || (o[169] = $("农业 ", -1)),
                 d(a(We), { size: 12 })
               ], 8, Bu),
-              n("a", {
+              l("a", {
                 href: a(je)("/demo02/"),
                 target: "_blank"
               }, [
-                o[170] || (o[170] = V("工业 ", -1)),
+                o[170] || (o[170] = $("工业 ", -1)),
                 d(a(We), { size: 12 })
               ], 8, qu),
-              n("a", {
+              l("a", {
                 href: a(je)("/demo03/"),
                 target: "_blank"
               }, [
-                o[171] || (o[171] = V("园区 ", -1)),
+                o[171] || (o[171] = $("园区 ", -1)),
                 d(a(We), { size: 12 })
               ], 8, Ju)
             ])
           ])
         ])
       ])) : k("", !0),
-      ce.value ? (r(), u("div", {
+      fe.value ? (r(), u("div", {
         key: 6,
         class: "aw-context-menu",
         role: "menu",
         "aria-label": "画布快捷菜单",
-        style: ge({ left: ce.value.x + "px", top: ce.value.y + "px" })
+        style: be({ left: fe.value.x + "px", top: fe.value.y + "px" })
       }, [
-        a(W).length ? (r(), u(U, { key: 0 }, [
-          n("button", {
+        a(J).length ? (r(), u(L, { key: 0 }, [
+          l("button", {
             onClick: o[74] || (o[74] = (s) => {
-              a(m).duplicate(), ce.value = null;
+              a(m).duplicate(), fe.value = null;
             })
           }, [...o[174] || (o[174] = [
-            n("span", null, "复制组件", -1),
-            n("small", null, "⌘D", -1)
+            l("span", null, "复制组件", -1),
+            l("small", null, "⌘D", -1)
           ])]),
-          n("button", {
+          l("button", {
             onClick: o[75] || (o[75] = (s) => {
-              a(m).reorder("up"), ce.value = null;
+              a(m).reorder("up"), fe.value = null;
             })
           }, [...o[175] || (o[175] = [
-            n("span", null, "上移一层", -1)
+            l("span", null, "上移一层", -1)
           ])]),
-          n("button", {
+          l("button", {
             onClick: o[76] || (o[76] = (s) => {
-              a(m).reorder("down"), ce.value = null;
+              a(m).reorder("down"), fe.value = null;
             })
           }, [...o[176] || (o[176] = [
-            n("span", null, "下移一层", -1)
+            l("span", null, "下移一层", -1)
           ])]),
-          n("button", {
+          l("button", {
             onClick: o[77] || (o[77] = (s) => {
-              a(m).reorder("front"), ce.value = null;
+              a(m).reorder("front"), fe.value = null;
             })
           }, [...o[177] || (o[177] = [
-            n("span", null, "置于顶层", -1)
+            l("span", null, "置于顶层", -1)
           ])]),
-          n("button", {
+          l("button", {
             onClick: o[78] || (o[78] = (s) => {
-              a(m).reorder("back"), ce.value = null;
+              a(m).reorder("back"), fe.value = null;
             })
           }, [...o[178] || (o[178] = [
-            n("span", null, "置于底层", -1)
+            l("span", null, "置于底层", -1)
           ])]),
-          o[182] || (o[182] = n("i", null, null, -1)),
-          a(W).length >= 2 ? (r(), u("button", {
+          o[182] || (o[182] = l("i", null, null, -1)),
+          a(J).length >= 2 ? (r(), u("button", {
             key: 0,
             onClick: o[79] || (o[79] = (s) => {
-              a(m).group(), ce.value = null;
+              a(m).group(), fe.value = null;
             })
           }, [...o[179] || (o[179] = [
-            n("span", null, "组合组件", -1),
-            n("small", null, "⌘G", -1)
+            l("span", null, "组合组件", -1),
+            l("small", null, "⌘G", -1)
           ])])) : k("", !0),
-          a(W).some((s) => s.group) ? (r(), u("button", {
+          a(J).some((s) => s.group) ? (r(), u("button", {
             key: 1,
             onClick: o[80] || (o[80] = (s) => {
-              a(m).ungroup(), ce.value = null;
+              a(m).ungroup(), fe.value = null;
             })
           }, [...o[180] || (o[180] = [
-            n("span", null, "取消组合", -1),
-            n("small", null, "⌘⇧G", -1)
+            l("span", null, "取消组合", -1),
+            l("small", null, "⌘⇧G", -1)
           ])])) : k("", !0),
-          a(Y) ? (r(), u("button", {
+          a(W) ? (r(), u("button", {
             key: 2,
             onClick: o[81] || (o[81] = (s) => {
-              zn(a(Y)), ce.value = null;
+              zn(a(W)), fe.value = null;
             })
           }, [
-            n("span", null, h(a(Y).locked ? "解锁组件" : "锁定组件"), 1)
+            l("span", null, h(a(W).locked ? "解锁组件" : "锁定组件"), 1)
           ])) : k("", !0),
-          n("button", {
+          l("button", {
             class: "danger",
             onClick: o[82] || (o[82] = (s) => {
-              a(m).remove(), ce.value = null;
+              a(m).remove(), fe.value = null;
             })
           }, [...o[181] || (o[181] = [
-            n("span", null, "删除组件", -1),
-            n("small", null, "Del", -1)
+            l("span", null, "删除组件", -1),
+            l("small", null, "Del", -1)
           ])])
-        ], 64)) : (r(), u(U, { key: 1 }, [
-          n("button", {
+        ], 64)) : (r(), u(L, { key: 1 }, [
+          l("button", {
             onClick: o[83] || (o[83] = (s) => {
-              tn(), ce.value = null;
+              tn(), fe.value = null;
             })
           }, [...o[183] || (o[183] = [
-            n("span", null, "新窗口全屏运行", -1)
+            l("span", null, "新窗口全屏运行", -1)
           ])]),
-          n("button", {
+          l("button", {
             onClick: o[84] || (o[84] = (s) => {
-              Pt(), ce.value = null;
+              Pt(), fe.value = null;
             })
           }, [...o[184] || (o[184] = [
-            n("span", null, "保存设计快照", -1)
+            l("span", null, "保存设计快照", -1)
           ])]),
-          n("button", {
+          l("button", {
             onClick: o[85] || (o[85] = (s) => {
-              R.value = a(N).nodes.filter(($) => !$.locked && $.visible).map(($) => $.id), ce.value = null;
+              q.value = a(V).nodes.filter((M) => !M.locked && M.visible).map((M) => M.id), fe.value = null;
             })
           }, [...o[185] || (o[185] = [
-            n("span", null, "全选可用组件", -1),
-            n("small", null, "⌘A", -1)
+            l("span", null, "全选可用组件", -1),
+            l("small", null, "⌘A", -1)
           ])])
         ], 64))
       ], 4)) : k("", !0)
@@ -7694,7 +7697,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
   props: {
     embedded: { type: Boolean, default: !0 }
   },
-  setup(l, { attrs: T, slots: v, expose: i }) {
+  setup(n, { attrs: D, slots: p, expose: i }) {
     const c = S(null);
     return i({
       save: () => c.value?.save?.(),
@@ -7705,7 +7708,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       applyTemplate: (b) => c.value?.applyTemplate?.(b),
       notify: (b) => c.value?.notify?.(b),
       setUiTheme: (b) => c.value?.setUiTheme?.(b)
-    }), () => Bl(Fu, { ...T, embedded: l.embedded, ref: c }, v);
+    }), () => Bl(Fu, { ...D, embedded: n.embedded, ref: c }, p);
   }
 });
 export {

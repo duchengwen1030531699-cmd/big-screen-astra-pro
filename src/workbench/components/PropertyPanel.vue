@@ -168,6 +168,14 @@ function variantView(value) {
   }
 }
 const isSpatial = computed(() => ['scene', 'globe', 'model', 'map'].includes(props.node?.type));
+const inspectorTabs = computed(() => {
+  const base = [
+    { id: 'style', name: '样式', icon: Paintbrush },
+    { id: 'data', name: '数据', icon: Database },
+    { id: 'events', name: '交互', icon: Workflow },
+  ];
+  return props.node?.type === 'custom' ? base.filter((t) => t.id !== 'data') : base;
+});
 const hostComponents = computed(() => listAvailableComponents(ctx.components));
 
 function selectHostComponent(path) {
@@ -199,6 +207,9 @@ function applyComponentProps() {
 watch(
   () => props.node?.id,
   () => {
+    if (props.node?.type === 'custom' && tab.value === 'data') {
+      tab.value = 'style';
+    }
     jsonDraft.value = JSON.stringify(props.node?.data.rows || [], null, 2);
     poiDraft.value = JSON.stringify(props.node?.props.poi || [], null, 2);
     componentPropsDraft.value = props.node?.props?.componentProps || '{}';
@@ -361,11 +372,7 @@ function resetMatrix() {
     <template v-if="node"
       ><div class="aw-inspector-tabs">
         <button
-          v-for="t in [
-            { id: 'style', name: '样式', icon: Paintbrush },
-            { id: 'data', name: '数据', icon: Database },
-            { id: 'events', name: '交互', icon: Workflow },
-          ]"
+          v-for="t in inspectorTabs"
           :key="t.id"
           :class="{ active: tab === t.id }"
           @click="tab = t.id"
@@ -1263,7 +1270,7 @@ function resetMatrix() {
             />
           </details>
         </template>
-        <template v-if="tab === 'data'"
+        <template v-if="tab === 'data' && node.type !== 'custom'"
           ><section class="aw-inspector-section">
             <h3>数据来源 <Database :size="13" /></h3>
             <div class="aw-data-source-picker">
