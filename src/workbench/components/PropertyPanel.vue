@@ -26,7 +26,12 @@ import Control from './Control.vue';
 import { themes, borderStyles, backgroundStyles, chartTypes, id } from '../catalog.js';
 import HeaderSettings from './HeaderSettings.vue';
 import { fetchRows, interpolate, testWebSocket } from '../runtime/data.js';
-import { listAvailableComponents, parseComponentProps } from '../component-loader.js';
+import {
+  listAvailableComponents,
+  loadAvailableComponents,
+  normalizeComponentPath,
+  parseComponentProps,
+} from '../component-loader.js';
 import { useAstraContext } from '../../sdk/context.js';
 const props = defineProps({
   project: Object,
@@ -176,15 +181,55 @@ const inspectorTabs = computed(() => {
   ];
   return props.node?.type === 'custom' ? base.filter((t) => t.id !== 'data') : base;
 });
-const hostComponents = computed(() => listAvailableComponents(ctx.components));
+const hostComponents = ref([]);
+let hostCompSeq = 0;
+
+watch(
+  () => [ctx.components, props.node?.type === 'custom'],
+  async ([comps, isCustom]) => {
+    const seq = ++hostCompSeq;
+    hostComponents.value = listAvailableComponents(comps);
+    if (!comps || !isCustom) return;
+    const loaded = await loadAvailableComponents(comps);
+    if (seq === hostCompSeq) {
+      hostComponents.value = loaded;
+    }
+  },
+  { immediate: true }
+);
+
+const selectedHostComponentPath = computed(() => {
+  const raw = String(props.node?.props?.componentPath || '').trim();
+  if (!raw) return '';
+  const exact = hostComponents.value.find((c) => c.path === raw);
+  if (exact) return exact.path;
+  const norm = normalizeComponentPath(raw);
+  if (!norm) return '';
+  return hostComponents.value.find((c) => c.normalized === norm)?.path || '';
+});
 
 function selectHostComponent(path) {
   if (!props.node || !path) return;
+  const prevRaw = String(props.node.props.componentPath || '').trim();
+  const prevEntry = hostComponents.value.find(
+    (c) => c.path === prevRaw || (prevRaw && c.normalized === normalizeComponentPath(prevRaw))
+  );
+  const nextEntry = hostComponents.value.find((c) => c.path === path);
   props.node.props.componentPath = path;
-  if (!props.node.name || props.node.name === '代码组件') {
-    const file = String(path).split('/').pop() || '';
-    const base = file.replace(/\.(?:vue|jsx|tsx|mjs|js|ts)$/i, '');
-    if (base) props.node.name = base;
+
+  const currentName = String(props.node.name || '').trim();
+  const isDefaultName =
+    !currentName ||
+    currentName === '代码组件' ||
+    (prevEntry && (currentName === prevEntry.name || currentName === prevEntry.label));
+  if (isDefaultName) {
+    if (nextEntry?.name) {
+      props.node.name = nextEntry.name;
+    } else {
+      const file = String(path).split('/').pop() || '';
+      const base = file.replace(/\.(?:vue|jsx|tsx|mjs|js|ts)$/i, '');
+      if (base) props.node.name = base;
+    }
   }
   emit('record');
 }
@@ -474,19 +519,30 @@ function resetMatrix() {
                 type="text"
                 @commit="emit('record')"
               />
-              <label v-if="hostComponents.length" class="aw-control">
-                <span>从项目组件库选择</span>
-                <select
-                  :value="node.props.componentPath"
-                  aria-label="从项目组件库选择"
-                  @change="selectHostComponent($event.target.value)"
-                >
-                  <option value="">请选择已注册的 Vue 组件…</option>
-                  <option v-for="c in hostComponents" :key="c.path" :value="c.path">
-                    {{ c.label }}
-                  </option>
-                </select>
-              </label>
+              <template v-if="hostComponents.length">
+                <label class="aw-control">
+                  <span>从项目组件库选择</span>
+                  <select
+                    :value="selectedHostComponentPath"
+                    aria-label="从项目组件库选择"
+                    @change="selectHostComponent($event.target.value)"
+                  >
+                    <option value="">请选择已注册的 Vue 组件…</option>
+                    <option
+                      v-for="c in hostComponents"
+                      :key="c.path"
+                      :value="c.path"
+                      :title="c.normalized"
+                    >
+                      {{ c.label }}
+                    </option>
+                  </select>
+                </label>
+                <p class="aw-field-note">
+                  在组件内通过 <code>defineOptions({ name: '组件名称' })</code> 或
+                  <code>title</code> 可自定义此处显示的中文名称。
+                </p>
+              </template>
               <p v-else class="aw-field-note">
                 支持填写宿主组件地址（如 <code>@/components/screen/SalesCard.vue</code>、短路径
                 <code>SalesCard</code> 或远程 ESM <code>.js</code> 地址）。宿主项目可通过

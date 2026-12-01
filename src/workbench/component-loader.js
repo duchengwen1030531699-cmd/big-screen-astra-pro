@@ -13,6 +13,55 @@ const UNSAFE_PROTOCOL_RE = /^(?:javascript|vbscript|data|file):/i;
 const REMOTE_ESM_RE = /^(?:https?:\/\/|\/(?!\/)).+\.(?:m?js)(?:[?#].*)?$/i;
 const EXT_RE = /\.(?:vue|jsx|tsx|mjs|js|ts)$/i;
 
+/** 缓存懒加载工厂函数对应的组件显示元数据，避免重复执行 `() => import(...)` */
+const loaderMetaCache = new WeakMap();
+
+/**
+ * 从路径提取不含扩展名的文件名。
+ * @param {string} rawPath
+ * @returns {string}
+ */
+function fileBaseName(rawPath) {
+  const norm = normalizeComponentPath(rawPath) || String(rawPath || '').trim();
+  const base = norm.split('/').pop() || '';
+  return stripVueExt(base);
+}
+
+/**
+ * 判断某个值是否为懒加载工厂函数（而非 Vue 类组件/函数式组件）。
+ * @param {unknown} val
+ * @returns {val is () => Promise<any>}
+ */
+function isLazyLoaderFn(val) {
+  if (typeof val !== 'function') return false;
+  const fn = /** @type {any} */ (val);
+  return !fn.prototype?.render && !fn.setup && !fn.render;
+}
+
+/**
+ * 判断某个值是否为带 `component` 字段的组件描述对象。
+ * @param {unknown} val
+ * @returns {boolean}
+ */
+function isComponentDescriptor(val) {
+  return Boolean(
+    val &&
+    typeof val === 'object' &&
+    !Array.isArray(val) &&
+    'component' in val &&
+    !isVueComponentLike(val)
+  );
+}
+
+/**
+ * 规整文本名称，屏蔽空白字符并限制长度。
+ * @param {unknown} raw
+ * @returns {string}
+ */
+function cleanLabel(raw) {
+  return typeof raw === 'string' ? raw.trim().slice(0, 80) : '';
+}
+
 /**
  * 校验组件地址是否包含非法协议或目录穿越 `..` 分段。
  * @param {string} raw
@@ -69,26 +118,207 @@ export function isRemoteEsmUrl(rawPath) {
 }
 
 /**
- * 从宿主注入的组件映射表提取可展示的组件条目列表（按友好路径排序）。
+ * 从组件定义、模块导出或描述对象中提取显示名称与描述。
+ * 优先级：描述对象(title/label/name) -> 模块导出 astraMeta -> 组件选项(astraTitle/astraName/title/label/name) -> 文件名。
+ * @param {any} rawTarget
+ * @param {string} [fallbackPath='']
+ * @returns {{ name: string, description: string, hasCustomName: boolean }}
+ */
+export function extractComponentMeta(rawTarget, fallbackPath = '') {
+  const fallback = fileBaseName(fallbackPath) || String(fallbackPath || '').trim();
+  const isDesc = isComponentDescriptor(rawTarget);
+  const desc = isDesc ? /** @type {Record<string, any>} */ (rawTarget) : null;
+  const mod = isDesc ? desc?.component : rawTarget;
+  const comp = mod && typeof mod === 'object' ? mod.default || mod.Component || mod : mod;
+  const modObj = mod && typeof mod === 'object' ? /** @type {Record<string, any>} */ (mod) : null;
+  const compObj =
+    comp && (typeof comp === 'object' || typeof comp === 'function')
+      ? /** @type {Record<string, any>} */ (comp)
+      : null;
+
+  const customName =
+    cleanLabel(desc?.title) ||
+    cleanLabel(desc?.label) ||
+    cleanLabel(desc?.name) ||
+    cleanLabel(modObj?.astraMeta?.title) ||
+    cleanLabel(modObj?.astraMeta?.label) ||
+    cleanLabel(modObj?.astraMeta?.name) ||
+    cleanLabel(compObj?.astraTitle) ||
+    cleanLabel(compObj?.astraName) ||
+    cleanLabel(compObj?.title) ||
+    cleanLabel(compObj?.label) ||
+    cleanLabel(compObj?.name);
+
+  const inferredName = cleanLabel(compObj?.__name) || fallback;
+  const description =
+    cleanLabel(desc?.description) ||
+    cleanLabel(modObj?.astraMeta?.description) ||
+    cleanLabel(compObj?.astraDescription) ||
+    '';
+
+  return {
+    name: customName || inferredName,
+    description,
+    hasCustomName: Boolean(customName),
+  };
+}
+
+/**
+ * 统计同名条目并自动追加相对路径区分，返回排序后的条目列表。
+ * @param {Array<{ path: string, name: string, normalized: string, description: string, pendingLazy?: boolean }>} rawEntries
+ * @returns {AstraComponentEntry[]}
+ */
+function finalizeComponentEntries(rawEntries) {
+  const nameCounts = new Map();
+  for (const item of rawEntries) {
+    if (!item.pendingLazy) {
+      nameCounts.set(item.name, (nameCounts.get(item.name) || 0) + 1);
+    }
+  }
+  const entries = rawEntries.map((item) => {
+    let label;
+    if (item.pendingLazy) {
+      label = item.normalized;
+    } else if ((nameCounts.get(item.name) || 0) > 1) {
+      label = `${item.name} (${item.normalized})`;
+    } else {
+      label = item.name;
+    }
+    return {
+      path: item.path,
+      name: item.name,
+      label,
+      normalized: item.normalized,
+      ...(item.description ? { description: item.description } : {}),
+    };
+  });
+  entries.sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
+  return entries;
+}
+
+/**
+ * 从宿主注入的组件映射表同步提取组件条目列表（已缓存或同步组件直接显示自定义名称）。
  * @param {AstraComponentMap | null | undefined} components
  * @returns {AstraComponentEntry[]}
  */
 export function listAvailableComponents(components) {
   if (!components || typeof components !== 'object') return [];
-  /** @type {AstraComponentEntry[]} */
-  const entries = [];
+  const rawEntries = [];
   for (const key of Object.keys(components)) {
     const val = components[key];
     if (!val) continue;
     const normalized = normalizeComponentPath(key) || key;
-    entries.push({
+    if (isLazyLoaderFn(val)) {
+      const cached = loaderMetaCache.get(val);
+      if (cached) {
+        rawEntries.push({
+          path: key,
+          name: cached.name,
+          normalized,
+          description: cached.description,
+        });
+      } else {
+        rawEntries.push({
+          path: key,
+          name: fileBaseName(key) || normalized,
+          normalized,
+          description: '',
+          pendingLazy: true,
+        });
+      }
+      continue;
+    }
+    const meta = extractComponentMeta(val, key);
+    rawEntries.push({
       path: key,
-      label: normalized,
+      name: meta.name,
       normalized,
+      description: meta.description,
     });
   }
-  entries.sort((a, b) => a.label.localeCompare(b.label, 'zh-CN'));
-  return entries;
+  return finalizeComponentEntries(rawEntries);
+}
+
+/**
+ * 异步扫描并解析宿主组件库中全部组件的显示名称（支持 `import.meta.glob()` 懒加载组件内部 `defineOptions`）。
+ * @param {AstraComponentMap | null | undefined} components
+ * @returns {Promise<AstraComponentEntry[]>}
+ */
+export async function loadAvailableComponents(components) {
+  if (!components || typeof components !== 'object') return [];
+  const keys = Object.keys(components).filter((k) => Boolean(components[k]));
+  const rawEntries = await Promise.all(
+    keys.map(async (key) => {
+      const val = components[key];
+      const normalized = normalizeComponentPath(key) || key;
+      const fallback = fileBaseName(key) || normalized;
+
+      if (isComponentDescriptor(val)) {
+        const desc = /** @type {Record<string, any>} */ (val);
+        const descMeta = extractComponentMeta(desc, key);
+        if (descMeta.hasCustomName) {
+          return {
+            path: key,
+            name: descMeta.name,
+            normalized,
+            description: descMeta.description,
+          };
+        }
+        if (isLazyLoaderFn(desc.component)) {
+          let cached = loaderMetaCache.get(desc.component);
+          if (!cached) {
+            try {
+              const mod = await desc.component();
+              cached = extractComponentMeta({ ...desc, component: mod }, key);
+            } catch {
+              cached = { name: fallback, description: descMeta.description, hasCustomName: false };
+            }
+            loaderMetaCache.set(desc.component, cached);
+          }
+          return {
+            path: key,
+            name: cached.name || fallback,
+            normalized,
+            description: descMeta.description || cached.description || '',
+          };
+        }
+        return {
+          path: key,
+          name: descMeta.name,
+          normalized,
+          description: descMeta.description,
+        };
+      }
+
+      if (isLazyLoaderFn(val)) {
+        let cached = loaderMetaCache.get(val);
+        if (!cached) {
+          try {
+            const mod = await val();
+            cached = extractComponentMeta(mod, key);
+          } catch {
+            cached = { name: fallback, description: '', hasCustomName: false };
+          }
+          loaderMetaCache.set(val, cached);
+        }
+        return {
+          path: key,
+          name: cached.name || fallback,
+          normalized,
+          description: cached.description || '',
+        };
+      }
+
+      const meta = extractComponentMeta(val, key);
+      return {
+        path: key,
+        name: meta.name,
+        normalized,
+        description: meta.description,
+      };
+    })
+  );
+  return finalizeComponentEntries(rawEntries);
 }
 
 /**
@@ -158,13 +388,7 @@ function isVueComponentLike(candidate) {
   if (typeof candidate === 'object') {
     const obj = /** @type {Record<string, any>} */ (candidate);
     return Boolean(
-      obj.render ||
-      obj.setup ||
-      obj.template ||
-      obj.__name ||
-      obj.__vccOpts ||
-      obj.__asyncLoader ||
-      typeof obj.name === 'string'
+      obj.render || obj.setup || obj.template || obj.__name || obj.__vccOpts || obj.__asyncLoader
     );
   }
   return false;
@@ -177,13 +401,8 @@ function isVueComponentLike(candidate) {
  */
 async function unwrapComponentTarget(target) {
   if (!target) return null;
-  let resolved = target;
-  if (
-    typeof resolved === 'function' &&
-    !resolved.prototype?.render &&
-    !resolved.setup &&
-    !resolved.render
-  ) {
+  let resolved = isComponentDescriptor(target) ? target.component : target;
+  if (isLazyLoaderFn(resolved)) {
     resolved = resolved();
   }
   if (resolved && typeof resolved.then === 'function') {

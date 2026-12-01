@@ -1,7 +1,7 @@
 import { ref as d, shallowRef as V, computed as A, onErrorCaptured as I, watch as L, markRaw as K, onBeforeUnmount as Q, openBlock as u, createElementBlock as m, Fragment as H, normalizeClass as G, createBlock as X, resolveDynamicComponent as Y, mergeProps as Z, createElementVNode as f, toDisplayString as M, createCommentVNode as N, renderList as _, normalizeStyle as ee } from "vue";
 import { b as te } from "./compiler-BIoVwDM2.js";
 import { Q as U, K as ae } from "./context-DoCWroS7.js";
-import { p as ne, r as oe } from "./component-loader-C-cNuCPO.js";
+import { p as ne, r as oe } from "./component-loader-DghWXccx.js";
 const re = (o) => o.replace(/<\/script/gi, "<\\/script").replace(/<!--/g, "<\\!--");
 function se(o, S) {
   const a = o.activeFiles?.length ? o.activeFiles : o.files, x = te(a, o.activeEntry || o.entry, {

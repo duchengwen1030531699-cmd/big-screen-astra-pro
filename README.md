@@ -360,12 +360,19 @@ app.use(
 
 在设计器选中「代码组件」后：
 1. 在右侧属性栏 **「组件引入方式 → 导入项目组件」** 中，直接填写组件地址（例如 `@/components/screen/SalesCard.vue`、`screen/SalesCard` 或 `SalesCard` 智能匹配，也支持从下方「从项目组件库选择」下拉框一键选中；或填写浏览器可直接加载的 ESM `.js/.mjs` 模块 URL）。
+   - 组件显示名称优先读取你在 `.vue` 文件中设置的 `defineOptions({ title: '...' })` / `defineOptions({ name: '...' })`、`export const astraMeta = { name: '...' }` 或映射表配置 `{ name: '...', component: ... }`，未设置时回退为文件名。
 2. 在 **「组件 Props 参数 (JSON)」** 中填入业务属性（例如 `{ "title": "华东区销量", "departmentId": 12 }`）并点击「应用组件参数」。
 3. 宿主组件除了接收你填入的所有业务 Props 外，还会自动获得标准上下文 Props，并可通过 `@action` 向大屏联动或向外派发事件：
 
 ```vue
 <!-- @/components/screen/SalesCard.vue -->
 <script setup lang="ts">
+// 可选：在组件内部声明显示名称，设计器「从项目组件库选择」列表会直接显示该名称
+defineOptions({
+  name: 'SalesCard',
+  title: '华东销售概览卡片',
+});
+
 const props = defineProps<{
   title?: string;          // 来自 JSON Props 参数
   departmentId?: number;   // 来自 JSON Props 参数

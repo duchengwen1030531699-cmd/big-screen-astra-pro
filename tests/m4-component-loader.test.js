@@ -2,7 +2,9 @@ import { describe, it, expect, vi } from 'vitest';
 import { defineComponent, h } from 'vue';
 import {
   normalizeComponentPath,
+  extractComponentMeta,
   listAvailableComponents,
+  loadAvailableComponents,
   matchComponentEntry,
   resolveHostComponent,
   parseComponentProps,
@@ -47,11 +49,71 @@ describe('M4 代码组件外部项目组件按路径导入能力', () => {
     expect(isRemoteEsmUrl('https://cdn.example.com/Card.vue')).toBe(false);
   });
 
-  it('listAvailableComponents 能输出友好路径并按标签排序', () => {
-    const list = listAvailableComponents(componentsMap);
-    expect(list).toHaveLength(4);
-    expect(list.some((item) => item.label === 'components/screen/SalesCard.vue')).toBe(true);
-    expect(list.some((item) => item.label === 'components/widgets/EnergyCard.vue')).toBe(true);
+  it('listAvailableComponents 与 loadAvailableComponents 能提取自定义名称、区分同名组件并安全跳过报错项', async () => {
+    const NamedCardA = defineComponent({ name: '销售总览卡片', render: () => h('div') });
+    const NamedCardB = defineComponent({
+      name: 'EnergyComp',
+      title: '能耗监测面板',
+      render: () => h('div'),
+    });
+    const DupA = defineComponent({ name: '详情弹窗', render: () => h('div') });
+    const DupB = defineComponent({ name: '详情弹窗', render: () => h('div') });
+
+    const richMap = {
+      '/src/components/screen/Sales.vue': () => Promise.resolve({ default: NamedCardA }),
+      '/src/components/screen/Energy.vue': () =>
+        Promise.resolve({ default: NamedCardB, astraMeta: { title: '能耗实时监控' } }),
+      '/src/components/screen/Desc.vue': {
+        name: '描述符组件名称',
+        component: () => Promise.resolve({ default: SalesCard }),
+      },
+      '/src/components/a/Detail.vue': DupA,
+      '/src/components/b/Detail.vue': DupB,
+      '/src/components/screen/Broken.vue': () => Promise.reject(new Error('load failed')),
+    };
+
+    // 同步调用：已同步对象与描述符立即显示名称，未缓存懒加载工厂显示归一化路径
+    const syncList = listAvailableComponents(richMap);
+    expect(syncList.find((x) => x.path === '/src/components/screen/Desc.vue')?.label).toBe(
+      '描述符组件名称'
+    );
+    expect(syncList.find((x) => x.path === '/src/components/screen/Sales.vue')?.label).toBe(
+      'components/screen/Sales.vue'
+    );
+    // 同名组件自动附带路径区分
+    expect(syncList.find((x) => x.path === '/src/components/a/Detail.vue')?.label).toBe(
+      '详情弹窗 (components/a/Detail.vue)'
+    );
+
+    // 异步加载后：读取 defineOptions name / astraMeta title，并写入缓存供同步调用复用
+    const asyncList = await loadAvailableComponents(richMap);
+    expect(asyncList.find((x) => x.path === '/src/components/screen/Sales.vue')?.label).toBe(
+      '销售总览卡片'
+    );
+    expect(asyncList.find((x) => x.path === '/src/components/screen/Energy.vue')?.label).toBe(
+      '能耗实时监控'
+    );
+    expect(asyncList.find((x) => x.path === '/src/components/screen/Broken.vue')?.label).toBe(
+      'Broken'
+    );
+
+    // 缓存生效后，再次同步调用也能直接拿到中文名称
+    const cachedSyncList = listAvailableComponents(richMap);
+    expect(cachedSyncList.find((x) => x.path === '/src/components/screen/Sales.vue')?.label).toBe(
+      '销售总览卡片'
+    );
+
+    // 描述对象同样可以被 resolveHostComponent 正确加载渲染
+    const loadedDesc = await resolveHostComponent('/src/components/screen/Desc.vue', {
+      components: richMap,
+    });
+    expect(loadedDesc.ok).toBe(true);
+    expect(loadedDesc.component).toBe(SalesCard);
+
+    // extractComponentMeta 优先级校验
+    expect(
+      extractComponentMeta({ default: NamedCardB }, '/src/components/screen/Energy.vue').name
+    ).toBe('能耗监测面板');
   });
 
   it('resolveHostComponent 支持精确路径、@/与src/互转、无扩展名、尾部唯一匹配与歧义报错', async () => {

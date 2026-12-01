@@ -346,8 +346,20 @@ export interface AstraUiTheme {
 /** 宿主动态组件懒加载工厂 */
 export type AstraComponentLoader = () => Promise<any>;
 
+/** 带展示名称元数据的组件配置描述 */
+export interface AstraComponentDescriptor {
+  name?: string;
+  title?: string;
+  label?: string;
+  description?: string;
+  component: any | AstraComponentLoader;
+}
+
 /** 宿主注入的组件地址映射表（适配 `import.meta.glob()`） */
-export type AstraComponentMap = Record<string, any | AstraComponentLoader>;
+export type AstraComponentMap = Record<
+  string,
+  any | AstraComponentLoader | AstraComponentDescriptor
+>;
 
 /** 自定义宿主组件解析函数 */
 export type AstraComponentResolver = (path: string) => any | Promise<any>;
@@ -355,8 +367,10 @@ export type AstraComponentResolver = (path: string) => any | Promise<any>;
 /** 宿主组件库扫描条目 */
 export interface AstraComponentEntry {
   path: string;
+  name: string;
   label: string;
   normalized: string;
+  description?: string;
 }
 
 /** Vue 3 中间件插件安装选项 */

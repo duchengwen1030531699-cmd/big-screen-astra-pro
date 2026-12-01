@@ -844,7 +844,7 @@ const Ke = (e, a) => {
   },
   emits: ["action"],
   setup(e, { emit: a }) {
-    const i = Z(() => import("./LeafletScene-D6sgLd8X.js")), n = Z(() => import("./FrontendCode-ClidWwEb.js")), c = Z(() => import("./AdvancedChart-wU1oVvCe.js")), s = Z(() => import("./SpatialScene-fZmAK6cK.js").then((u) => u.S)), t = Z(() => import("./MapScene-CN3UtZeE.js")), r = e, o = a, f = Re(), p = L(() => f.registry?.getWidget(r.node.type)), b = J(/* @__PURE__ */ new Date()), w = J();
+    const i = Z(() => import("./LeafletScene-D6sgLd8X.js")), n = Z(() => import("./FrontendCode-D6ICAjiG.js")), c = Z(() => import("./AdvancedChart-wU1oVvCe.js")), s = Z(() => import("./SpatialScene-fZmAK6cK.js").then((u) => u.S)), t = Z(() => import("./MapScene-CN3UtZeE.js")), r = e, o = a, f = Re(), p = L(() => f.registry?.getWidget(r.node.type)), b = J(/* @__PURE__ */ new Date()), w = J();
     Y(
       () => r.playing,
       (u) => {
