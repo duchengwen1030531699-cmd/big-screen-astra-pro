@@ -49,25 +49,7 @@
     "vue": "^3.5.18"
   },
   "peerDependencies": {
-    "vue": "^3.5.0",
-    "echarts": "^6.0.0",
-    "three": "^0.180.0",
-    "leaflet": "^1.9.4",
-    "mapbox-gl": "^3.16.0"
-  },
-  "peerDependenciesMeta": {
-    "echarts": {
-      "optional": true
-    },
-    "three": {
-      "optional": true
-    },
-    "leaflet": {
-      "optional": true
-    },
-    "mapbox-gl": {
-      "optional": true
-    }
+    "vue": "^3.5.0"
   },
   "devDependencies": {
     "@types/three": "^0.180.0",
