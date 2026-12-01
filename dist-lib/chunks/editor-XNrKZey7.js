@@ -1,5 +1,5 @@
 import { ref as S, computed as K, watch as Ue, onBeforeUnmount as Vn, toRaw as Hn, onMounted as sl, openBlock as r, createElementBlock as u, createElementVNode as n, Fragment as U, renderList as J, normalizeStyle as ge, toDisplayString as h, withModifiers as fe, normalizeClass as ae, createVNode as d, withCtx as yn, createCommentVNode as k, createTextVNode as V, nextTick as Ct, unref as a, createBlock as G, resolveDynamicComponent as xe, withDirectives as pe, vModelText as Ce, defineAsyncComponent as At, shallowRef as Nl, renderSlot as nn, withKeys as xt, vShow as Rn, Transition as Ol, vModelSelect as Hl, defineComponent as Rl, h as Bl } from "vue";
-import { _ as ql, b as rl, r as dl, H as Jl, d as Ht, h as Fl, i as Gl, e as Kl, f as Wl, a as Bn } from "./ScreenPlayer-iqZX2uvp.js";
+import { _ as ql, b as rl, r as dl, H as Jl, d as Ht, h as Fl, i as Gl, e as Kl, f as Wl, a as Bn } from "./ScreenPlayer-CaRWHXIJ.js";
 import { K as ul, L as Ne, f as cn, y as yt, P as ct, n as Xl, b as Yl, k as fn, aj as Zl, af as ml, E as je, F as Ql, G as _l, B as eo, H as $n, $ as ln, _ as qn, Y as pl, h as Mn, e as on, I as st, ah as $e, d as to, a2 as Xe, ae as gn, v as bn, w as no, D as lo, a as oo, q as ao, ag as Jn } from "./context-DoCWroS7.js";
 import { m as Rt, c as io, r as an, l as so, u as sn, t as Tt, s as ro } from "./ui-themes-IJz7m062.js";
 import { c as I, a as rn, l as uo, X as Bt, A as We } from "./geography-BWtv032C.js";
@@ -5588,7 +5588,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       ...i.embedded ? lo : oo,
       ...b.features || {},
       ...i.features || {}
-    })), B = S(), P = At(() => import("./AgentPanel-DxIrYG-J.js"));
+    })), B = S(), P = At(() => import("./AgentPanel-mN4J89Uv.js"));
     let C = {};
     try {
       C = JSON.parse(localStorage.getItem("astra:workbench-panels") || "{}") || {};
@@ -5645,7 +5645,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       if (await Ct(), p !== L.value) throw Error("当前作品已有后续修改，请使用顶部撤销");
       m.undo(), _.value = null, await Ct(), m.notify("已撤销本轮，上一版本完整保留");
     }
-    const Se = At(() => import("./Studio-h7W6fxVD.js")), qe = S(""), Pe = S(null), He = S(!1), _e = At(() => import("./CodeEditor-D72uCpgj.js")), Je = S(""), Ae = K(
+    const Se = At(() => import("./Studio-DKGgPNNd.js")), qe = S(""), Pe = S(null), He = S(!1), _e = At(() => import("./CodeEditor-oqV3nvAD.js")), Je = S(""), Ae = K(
       () => Y.value ? ["scene", "model", "globe", "custom"].includes(Y.value.type) ? Y.value : null : N.value.nodes.find((p) => ["scene", "model", "globe", "custom"].includes(p.type))
     ), Fe = K(
       () => N.value.nodes.find((p) => p.id === Je.value)
@@ -5663,7 +5663,7 @@ const Cr = ["data-ui-theme"], Vr = { class: "aw-topbar" }, $r = ["href"], Mr = {
       const o = Fe.value;
       o && (o.props.codeWorkspace = p, m.record(), await m.save(), Q.value = null, m.notify("代码已应用，可整体撤销并继续编辑"));
     }
-    const e = At(() => import("./SceneEditor-Erd2NsSA.js")), t = S("");
+    const e = At(() => import("./SceneEditor-srldXWxR.js")), t = S("");
     let M = i.project ? JSON.stringify(i.project) : "";
     const m = aa({
       storage: b.storage,

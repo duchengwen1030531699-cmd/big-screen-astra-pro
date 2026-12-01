@@ -16,7 +16,7 @@ const D = { class: "aw-map" }, U = {
   },
   emits: ["action"],
   setup(r, { emit: B }) {
-    const A = O(() => import("./SpatialScene-DAv4fzvR.js").then((n) => n.S)), t = r, b = B, s = h(), l = h(""), i = h(null);
+    const A = O(() => import("./SpatialScene-fZmAK6cK.js").then((n) => n.S)), t = r, b = B, s = h(), l = h(""), i = h(null);
     let e, v, f, y = 0;
     const x = j(() => !!t.node.props.mapToken), C = matchMedia("(prefers-reduced-motion: reduce)").matches;
     async function k() {
