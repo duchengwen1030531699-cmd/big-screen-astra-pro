@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
 import ScreenCanvas from './ScreenCanvas.vue';
-import { bounds, snapPosition, scaleSelection } from '../layout.js';
+import { bounds, snapPosition, snapResize, scaleSelection } from '../layout.js';
 const props = defineProps({
   project: Object,
   selectedIds: Array,
@@ -25,6 +25,7 @@ const viewport = ref(),
   scale = ref(0.4),
   zoom = ref(1),
   guides = ref([]),
+  sizeGuides = ref([]),
   marquee = ref(null),
   space = ref(false),
   hand = ref(false),
@@ -227,6 +228,7 @@ function applyMove(e) {
   const originals = drag.original,
     items = props.project.nodes.filter((n) => originals.some((o) => o.id === n.id));
   if (drag.kind === 'move') {
+    sizeGuides.value = [];
     let x = drag.box.x + dx,
       y = drag.box.y + dy;
     if (props.project.snap && !e.altKey) {
@@ -271,6 +273,31 @@ function applyMove(e) {
       else w = hgt * ratio;
       if (h.includes('w')) x = b.x + b.w - w;
       if (h.includes('n')) y = b.y + b.h - hgt;
+    }
+    if (props.project.snap && !e.altKey) {
+      const others = props.project.nodes.filter((n) => !originals.some((o) => o.id === n.id));
+      const snap = snapResize(
+        { x, y, w, h: hgt },
+        h,
+        others,
+        props.project.width,
+        props.project.height,
+        {
+          threshold: 8 / scale.value,
+          minSize: 24,
+          keepAspect: !!e.shiftKey,
+          aspectRatio: b.w / Math.max(1, b.h),
+        }
+      );
+      x = snap.x;
+      y = snap.y;
+      w = snap.w;
+      hgt = snap.h;
+      guides.value = snap.guides;
+      sizeGuides.value = snap.sizeGuides;
+    } else {
+      guides.value = [];
+      sizeGuides.value = [];
     }
     const clones = originals.map((o) => ({ ...o }));
     scaleSelection(clones, b, { x, y, w, h: hgt });
@@ -320,6 +347,7 @@ function finish(e) {
   }
   drag = null;
   guides.value = [];
+  sizeGuides.value = [];
   marquee.value = null;
   panning.value = false;
   if (viewport.value?.hasPointerCapture(e.pointerId))
@@ -386,6 +414,7 @@ defineExpose({
 </script>
 <template>
   <div class="aw-editor-region">
+    <div class="aw-ruler-corner" aria-hidden="true">px</div>
     <div class="aw-ruler-h">
       <span v-for="x in rulerX" :key="x" :style="{ left: originX + x * scale + 'px' }">{{
         x
@@ -446,6 +475,21 @@ defineExpose({
               :class="g.axis"
               :style="g.axis === 'x' ? { left: g.position + 'px' } : { top: g.position + 'px' }"
             ></div>
+            <div
+              v-for="(sg, i) in sizeGuides"
+              :key="'sg-' + i"
+              class="aw-size-guide"
+              :class="[sg.axis, sg.source]"
+              :style="{
+                left: sg.x + 'px',
+                top: sg.y + 'px',
+                width: sg.axis === 'w' ? sg.length + 'px' : undefined,
+                height: sg.axis === 'h' ? sg.length + 'px' : undefined,
+                '--handle-scale': 1 / scale,
+              }"
+            >
+              <span>{{ sg.axis === 'w' ? '等宽 ' : '等高 ' }}{{ sg.value }}</span>
+            </div>
             <div
               v-if="box"
               class="aw-selection"

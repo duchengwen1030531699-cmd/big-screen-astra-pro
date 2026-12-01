@@ -8,8 +8,6 @@ Build interactive 3D data dashboards with natural language.
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
 
-[Open Studio](https://yinweinidongle.github.io/big-screen-astra/) · [AI Copilot](https://shanghai-city-observatory.brainy-pony-0848.chatgpt.site/?assistant=1) · [Header Studio](https://yinweinidongle.github.io/big-screen-astra/header-studio/)
-
 </div>
 
 ![Six dashboard templates: city, agriculture, industry, campus, satellite map and China 3D vector map](docs/screenshots/overview.webp)
@@ -73,20 +71,20 @@ Graphite, amber alloy and blue glass. Positions and labels stay in place.
 
 ## Industry templates
 
-[Smart City](https://yinweinidongle.github.io/big-screen-astra/templates/city/) · [Agriculture](https://yinweinidongle.github.io/big-screen-astra/templates/agriculture/) · [Industry](https://yinweinidongle.github.io/big-screen-astra/templates/industry/) · [Campus](https://yinweinidongle.github.io/big-screen-astra/templates/campus/) · [Satellite Map](https://yinweinidongle.github.io/big-screen-astra/templates/gis/) · [China 3D Vector Map](https://yinweinidongle.github.io/big-screen-astra/templates/regions/)
+Available locally via the dev server routes:
+
+Smart City (`/templates/city/`) · Agriculture (`/templates/agriculture/`) · Industry (`/templates/industry/`) · Campus (`/templates/campus/`) · Satellite Map (`/templates/gis/`) · China 3D Vector Map (`/templates/regions/`) · Machine Digital Twin (`/templates/machine/`)
 
 ## Quick start
 
 Node.js **22.12+**
 
 ```bash
-git clone https://github.com/yinweinidongle/big-screen-astra.git
-cd big-screen-astra
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Connect Copilot: copy `.dev.vars.example` to `.dev.vars`, then configure your model API key and encryption key. Supports OpenRouter, DeepSeek, Qwen, Kimi, OpenAI, Anthropic, Gemini and compatible endpoints.
+For standalone backend integration (AI Copilot / cloud projects), copy `.env.example` to `.env.local` and set `VITE_ENABLE_BACKEND=true`. For Vue 3 middleware SDK usage, see [README.md](README.md).
 
 [Development & deployment](docs/development.md) · [Code API](docs/frontend-code-agent.md) · [Agent architecture & audit](docs/agent-workflow-audit.md)
 

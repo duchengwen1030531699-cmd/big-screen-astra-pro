@@ -26,6 +26,8 @@ import Control from './Control.vue';
 import { themes, borderStyles, backgroundStyles, chartTypes, id } from '../catalog.js';
 import HeaderSettings from './HeaderSettings.vue';
 import { fetchRows, interpolate, testWebSocket } from '../runtime/data.js';
+import { listAvailableComponents, parseComponentProps } from '../component-loader.js';
+import { useAstraContext } from '../../sdk/context.js';
 const props = defineProps({
   project: Object,
   node: Object,
@@ -42,6 +44,8 @@ const emit = defineEmits([
   'code-edit',
   'clear-bg',
 ]);
+const ctx = useAstraContext();
+const customWidget = computed(() => (props.node ? ctx.registry?.getWidget(props.node.type) : null));
 const tab = ref('style'),
   jsonDraft = ref(''),
   jsonError = ref(''),
@@ -49,6 +53,8 @@ const tab = ref('style'),
   syncing = ref(false),
   testResult = ref(null),
   poiDraft = ref(''),
+  componentPropsDraft = ref('{}'),
+  componentPropsError = ref(''),
   newVarKey = ref(''),
   newVarVal = ref(''),
   batchBorder = ref(''),
@@ -162,12 +168,42 @@ function variantView(value) {
   }
 }
 const isSpatial = computed(() => ['scene', 'globe', 'model', 'map'].includes(props.node?.type));
+const hostComponents = computed(() => listAvailableComponents(ctx.components));
+
+function selectHostComponent(path) {
+  if (!props.node || !path) return;
+  props.node.props.componentPath = path;
+  if (!props.node.name || props.node.name === '代码组件') {
+    const file = String(path).split('/').pop() || '';
+    const base = file.replace(/\.(?:vue|jsx|tsx|mjs|js|ts)$/i, '');
+    if (base) props.node.name = base;
+  }
+  emit('record');
+}
+
+function applyComponentProps() {
+  if (!props.node) return;
+  const parsed = parseComponentProps(componentPropsDraft.value);
+  if (!parsed.ok) {
+    componentPropsError.value = parsed.error;
+    return;
+  }
+  componentPropsError.value = '';
+  const formatted = JSON.stringify(parsed.value, null, 2);
+  props.node.props.componentProps = formatted;
+  componentPropsDraft.value = formatted;
+  emit('record');
+  emit('notify', '组件参数已更新');
+}
+
 watch(
   () => props.node?.id,
   () => {
     jsonDraft.value = JSON.stringify(props.node?.data.rows || [], null, 2);
     poiDraft.value = JSON.stringify(props.node?.props.poi || [], null, 2);
+    componentPropsDraft.value = props.node?.props?.componentProps || '{}';
     jsonError.value = '';
+    componentPropsError.value = '';
     testResult.value = null;
   },
   { immediate: true }
@@ -222,7 +258,12 @@ async function test() {
     const data = await fetchRows(
       props.node,
       { ...props.project.variables, projectId: props.project.id },
-      AbortSignal.timeout(10000)
+      AbortSignal.timeout(10000),
+      undefined,
+      {
+        request: ctx.request,
+        transformResponse: ctx.transformResponse,
+      }
     );
     testResult.value = {
       ok: true,
@@ -335,7 +376,10 @@ function resetMatrix() {
       </div>
       <div class="aw-inspector-scroll" :key="node.id">
         <button
-          v-if="['scene', 'globe', 'model', 'custom'].includes(node.type)"
+          v-if="
+            ['scene', 'globe', 'model'].includes(node.type) ||
+            (node.type === 'custom' && node.props.componentMode === 'code')
+          "
           class="aw-primary wide"
           :disabled="node.locked"
           @click="emit('code-edit')"
@@ -396,6 +440,77 @@ function resetMatrix() {
               :step="0.05"
               @commit="emit('record')"
             />
+          </section>
+          <section v-if="node.type === 'custom'" class="aw-inspector-section">
+            <h3>组件引入方式</h3>
+            <div class="aw-data-source-picker">
+              <button
+                v-for="m in [
+                  { id: 'component', name: '导入项目组件' },
+                  { id: 'code', name: '在线代码工作区' },
+                ]"
+                :key="m.id"
+                type="button"
+                :class="{ active: (node.props.componentMode || 'component') === m.id }"
+                @click="
+                  node.props.componentMode = m.id;
+                  emit('record');
+                "
+              >
+                {{ m.name }}
+              </button>
+            </div>
+            <template v-if="(node.props.componentMode || 'component') === 'component'">
+              <Control
+                v-model="node.props.componentPath"
+                label="组件地址"
+                type="text"
+                @commit="emit('record')"
+              />
+              <label v-if="hostComponents.length" class="aw-control">
+                <span>从项目组件库选择</span>
+                <select
+                  :value="node.props.componentPath"
+                  aria-label="从项目组件库选择"
+                  @change="selectHostComponent($event.target.value)"
+                >
+                  <option value="">请选择已注册的 Vue 组件…</option>
+                  <option v-for="c in hostComponents" :key="c.path" :value="c.path">
+                    {{ c.label }}
+                  </option>
+                </select>
+              </label>
+              <p v-else class="aw-field-note">
+                支持填写宿主组件地址（如 <code>@/components/screen/SalesCard.vue</code>、短路径
+                <code>SalesCard</code> 或远程 ESM <code>.js</code> 地址）。宿主项目可通过
+                <code>createAstra({ components: import.meta.glob(...) })</code> 自动扫描组件库。
+              </p>
+              <label class="aw-control">
+                <span>组件 Props 参数 (JSON)</span>
+              </label>
+              <textarea
+                v-model="componentPropsDraft"
+                class="aw-code-input"
+                rows="5"
+                spellcheck="false"
+                aria-label="组件 Props 参数 JSON"
+              ></textarea>
+              <p v-if="componentPropsError" class="aw-form-error">{{ componentPropsError }}</p>
+              <button type="button" class="aw-secondary wide" @click="applyComponentProps">
+                应用组件参数
+              </button>
+            </template>
+            <template v-else>
+              <p class="aw-field-note">在隔离沙箱中直接编写 HTML / CSS / JavaScript 代码组件。</p>
+              <button
+                type="button"
+                class="aw-secondary wide"
+                :disabled="node.locked"
+                @click="emit('code-edit')"
+              >
+                进入前端代码工作区 ↗
+              </button>
+            </template>
           </section>
           <section class="aw-inspector-section">
             <h3>内容与外观</h3>
@@ -1007,6 +1122,14 @@ function resetMatrix() {
                   @commit="emit('record')"
                 /></details
             ></template>
+            <component
+              :is="customWidget.inspector"
+              v-if="customWidget?.inspector"
+              :node="node"
+              :project="project"
+              @record="emit('record')"
+              @notify="(msg) => emit('notify', msg)"
+            />
           </section>
           <section class="aw-inspector-section">
             <h3>{{ node.type === 'header' ? '外层容器与边框' : '面板与边框' }}</h3>
@@ -1328,10 +1451,11 @@ function resetMatrix() {
                   { id: 'toggle', name: '显示 / 隐藏' },
                   { id: 'drill', name: '数据下钻' },
                   { id: 'link', name: '打开链接' },
+                  { id: 'emit', name: '通知宿主事件' },
                 ]"
                 @commit="emit('record')"
               /><Control
-                v-if="event.action !== 'link'"
+                v-if="!['link', 'emit'].includes(event.action)"
                 v-model="event.target"
                 label="目标组件"
                 type="select"
@@ -1343,18 +1467,26 @@ function resetMatrix() {
                 ]"
                 @commit="emit('record')"
               /><Control
-                v-if="['filter', 'drill'].includes(event.action)"
+                v-if="['filter', 'drill', 'emit'].includes(event.action)"
                 v-model="event.key"
-                :label="event.action === 'drill' ? '子数据字段' : '筛选字段'"
+                :label="
+                  event.action === 'drill'
+                    ? '子数据字段'
+                    : event.action === 'emit'
+                      ? '事件名称'
+                      : '筛选字段'
+                "
                 type="text"
                 @commit="emit('record')"
               /><Control
-                v-if="['filter', 'link'].includes(event.action)"
+                v-if="['filter', 'link', 'emit'].includes(event.action)"
                 v-model="event.value"
                 :label="event.action === 'link' ? '链接地址' : '取值表达式'"
                 type="text"
                 @commit="emit('record')"
-              /><small v-if="event.action === 'filter'">$name / $value 表示选中项的数据。</small>
+              /><small v-if="['filter', 'emit'].includes(event.action)"
+                >$name / $value 表示选中项的数据。</small
+              >
             </div>
             <button class="aw-secondary wide" @click="addEvent"><Plus :size="13" />添加联动</button>
           </section></template

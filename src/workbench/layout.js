@@ -8,6 +8,8 @@
 /** @typedef {import('../types/astra.d.ts').AstraRect} AstraRect */
 /** @typedef {import('../types/astra.d.ts').AstraGuide} AstraGuide */
 /** @typedef {import('../types/astra.d.ts').AstraSnapResult} AstraSnapResult */
+/** @typedef {import('../types/astra.d.ts').AstraSizeGuide} AstraSizeGuide */
+/** @typedef {import('../types/astra.d.ts').AstraResizeSnapResult} AstraResizeSnapResult */
 
 /**
  * 计算一组画布组件的最小外接矩形包络盒。
@@ -69,6 +71,249 @@ export function snapPosition(rect, others, width, height, grid = true, threshold
       }
     }
   return { x, y, guides: guides.filter(Boolean) };
+}
+
+/**
+ * 计算两个矩形中心点之间的欧几里得距离，用于等宽/等高多候选时优先匹配最近相邻组件。
+ * @param {AstraRect} a
+ * @param {AstraRect} b
+ * @returns {number}
+ */
+function centerDistance(a, b) {
+  return Math.hypot(a.x + a.w / 2 - (b.x + b.w / 2), a.y + a.h / 2 - (b.y + b.h / 2));
+}
+
+/**
+ * 单轴缩放吸附计算：同时评估边缘/中线对齐与相邻组件等宽/等高匹配。
+ * @param {{
+ *   pos: number,
+ *   size: number,
+ *   anchorStart: boolean,
+ *   anchorEnd: boolean,
+ *   canvasSize: number,
+ *   peers: Pick<AstraNode, 'x' | 'y' | 'w' | 'h' | 'visible'>[],
+ *   rect: AstraRect,
+ *   posKey: 'x' | 'y',
+ *   sizeKey: 'w' | 'h',
+ *   threshold: number,
+ *   minSize: number,
+ * }} params
+ * @returns {{ pos: number, size: number, diff: number, kind: 'none' | 'edge' | 'size', guidePos?: number, matchedPeer?: AstraRect }}
+ */
+function snapResizeAxis({
+  pos,
+  size,
+  anchorStart,
+  anchorEnd,
+  canvasSize,
+  peers,
+  rect,
+  posKey,
+  sizeKey,
+  threshold,
+  minSize,
+}) {
+  if (!anchorStart && !anchorEnd) {
+    return { pos, size, diff: Infinity, kind: 'none' };
+  }
+  const fixedEnd = pos + size;
+  const movingEdge = anchorEnd ? pos + size : pos;
+  /** @type {{ pos: number, size: number, diff: number, dist: number, kind: 'edge' | 'size', guidePos?: number, matchedPeer?: AstraRect } | null} */
+  let best = null;
+
+  const consider = (candidate) => {
+    if (candidate.diff >= threshold || candidate.size < minSize) return;
+    if (
+      !best ||
+      candidate.diff + 0.5 < best.diff ||
+      (Math.abs(candidate.diff - best.diff) <= 0.5 && candidate.dist < best.dist)
+    ) {
+      best = candidate;
+    }
+  };
+
+  for (const target of [0, canvasSize / 2, canvasSize]) {
+    const nextSize = anchorEnd ? target - pos : fixedEnd - target;
+    consider({
+      pos: anchorEnd ? pos : target,
+      size: nextSize,
+      diff: Math.abs(movingEdge - target),
+      dist: Infinity,
+      kind: 'edge',
+      guidePos: target,
+    });
+  }
+
+  for (const peer of peers) {
+    const dist = centerDistance(rect, peer);
+    const pStart = peer[posKey];
+    const pSize = peer[sizeKey];
+    for (const target of [pStart, pStart + pSize / 2, pStart + pSize]) {
+      const nextSize = anchorEnd ? target - pos : fixedEnd - target;
+      consider({
+        pos: anchorEnd ? pos : target,
+        size: nextSize,
+        diff: Math.abs(movingEdge - target),
+        dist,
+        kind: 'edge',
+        guidePos: target,
+      });
+    }
+    consider({
+      pos: anchorEnd ? pos : fixedEnd - pSize,
+      size: pSize,
+      diff: Math.abs(size - pSize),
+      dist,
+      kind: 'size',
+      matchedPeer: peer,
+    });
+  }
+
+  return best || { pos, size, diff: Infinity, kind: 'none' };
+}
+
+/**
+ * 计算组件调整大小（Resize）时的智能吸附结果：同时支持边缘/中心对齐吸附与相邻组件等宽/等高自动匹配。
+ * @param {AstraRect} rect 依据当前指针偏移计算出的原始矩形
+ * @param {string} handle 拖拽方向手柄（`nw` / `n` / `ne` / `e` / `se` / `s` / `sw` / `w`）
+ * @param {Pick<AstraNode, 'x' | 'y' | 'w' | 'h' | 'visible'>[]} others 画布上其余未参与缩放的组件
+ * @param {number} width 画布总宽度
+ * @param {number} height 画布总高度
+ * @param {{ threshold?: number, minSize?: number, keepAspect?: boolean, aspectRatio?: number }} [options={}]
+ * @returns {AstraResizeSnapResult}
+ */
+export function snapResize(rect, handle, others, width, height, options = {}) {
+  const threshold = options.threshold ?? 8;
+  const minSize = options.minSize ?? 24;
+  const keepAspect = !!options.keepAspect;
+  const aspectRatio = options.aspectRatio || rect.w / Math.max(1, rect.h);
+  const peers = others.filter((n) => n.visible !== false);
+
+  const hasW = handle.includes('w');
+  const hasE = handle.includes('e');
+  const hasN = handle.includes('n');
+  const hasS = handle.includes('s');
+
+  const snapX = snapResizeAxis({
+    pos: rect.x,
+    size: rect.w,
+    anchorStart: hasW,
+    anchorEnd: hasE,
+    canvasSize: width,
+    peers,
+    rect,
+    posKey: 'x',
+    sizeKey: 'w',
+    threshold,
+    minSize,
+  });
+
+  const snapY = snapResizeAxis({
+    pos: rect.y,
+    size: rect.h,
+    anchorStart: hasN,
+    anchorEnd: hasS,
+    canvasSize: height,
+    peers,
+    rect,
+    posKey: 'y',
+    sizeKey: 'h',
+    threshold,
+    minSize,
+  });
+
+  let x = snapX.pos;
+  let w = snapX.size;
+  let y = snapY.pos;
+  let h = snapY.size;
+  let useXGuide = snapX.kind !== 'none';
+  let useYGuide = snapY.kind !== 'none';
+
+  if (keepAspect && (hasW || hasE) && (hasN || hasS)) {
+    const rightAnchor = rect.x + rect.w;
+    const bottomAnchor = rect.y + rect.h;
+    if (useXGuide && (!useYGuide || snapX.diff <= snapY.diff)) {
+      h = Math.max(minSize, w / aspectRatio);
+      w = h * aspectRatio;
+      x = hasW ? rightAnchor - w : rect.x;
+      y = hasN ? bottomAnchor - h : rect.y;
+      useYGuide = false;
+    } else if (useYGuide) {
+      w = Math.max(minSize, h * aspectRatio);
+      h = w / aspectRatio;
+      x = hasW ? rightAnchor - w : rect.x;
+      y = hasN ? bottomAnchor - h : rect.y;
+      useXGuide = false;
+    }
+  }
+
+  /** @type {AstraGuide[]} */
+  const guides = [];
+  if (useXGuide && snapX.kind === 'edge' && snapX.guidePos !== undefined) {
+    guides.push({ axis: 'x', position: snapX.guidePos });
+  }
+  if (useYGuide && snapY.kind === 'edge' && snapY.guidePos !== undefined) {
+    guides.push({ axis: 'y', position: snapY.guidePos });
+  }
+
+  /** @type {AstraSizeGuide[]} */
+  const sizeGuides = [];
+  const findNearestEqualPeer = (sizeKey, targetVal) => {
+    let hit = null;
+    let bestDist = Infinity;
+    for (const p of peers) {
+      if (Math.abs(p[sizeKey] - targetVal) < 0.5) {
+        const d = centerDistance({ x, y, w, h }, p);
+        if (d < bestDist) {
+          bestDist = d;
+          hit = p;
+        }
+      }
+    }
+    return hit;
+  };
+
+  const matchedWPeer =
+    useXGuide && snapX.kind === 'size'
+      ? snapX.matchedPeer
+      : hasW || hasE
+        ? findNearestEqualPeer('w', w)
+        : null;
+  if (matchedWPeer) {
+    sizeGuides.push(
+      { axis: 'w', x, y: y + h + 8, length: w, value: Math.round(w), source: 'active' },
+      {
+        axis: 'w',
+        x: matchedWPeer.x,
+        y: matchedWPeer.y + matchedWPeer.h + 8,
+        length: matchedWPeer.w,
+        value: Math.round(matchedWPeer.w),
+        source: 'peer',
+      }
+    );
+  }
+
+  const matchedHPeer =
+    useYGuide && snapY.kind === 'size'
+      ? snapY.matchedPeer
+      : hasN || hasS
+        ? findNearestEqualPeer('h', h)
+        : null;
+  if (matchedHPeer) {
+    sizeGuides.push(
+      { axis: 'h', x: x + w + 8, y, length: h, value: Math.round(h), source: 'active' },
+      {
+        axis: 'h',
+        x: matchedHPeer.x + matchedHPeer.w + 8,
+        y: matchedHPeer.y,
+        length: matchedHPeer.h,
+        value: Math.round(matchedHPeer.h),
+        source: 'peer',
+      }
+    );
+  }
+
+  return { x, y, w, h, guides, sizeGuides };
 }
 
 /**

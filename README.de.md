@@ -8,8 +8,6 @@ Interaktive 3D-Dashboards mit natürlicher Sprache gestalten.
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
 
-[Studio öffnen](https://yinweinidongle.github.io/big-screen-astra/) · [KI-Copilot](https://shanghai-city-observatory.brainy-pony-0848.chatgpt.site/?assistant=1) · [Header Studio](https://yinweinidongle.github.io/big-screen-astra/header-studio/)
-
 </div>
 
 ![Sechs Dashboard-Vorlagen: Stadt, Landwirtschaft, Industrie, Campus, Satellitenkarte und 3D-Vektorkarte Chinas](docs/screenshots/overview.webp)
@@ -73,20 +71,20 @@ Graphit, Bernsteinlegierung und blaues Glas. Positionen und Beschriftungen bleib
 
 ## Branchenvorlagen
 
-[Smart City](https://yinweinidongle.github.io/big-screen-astra/templates/city/) · [Landwirtschaft](https://yinweinidongle.github.io/big-screen-astra/templates/agriculture/) · [Industrie](https://yinweinidongle.github.io/big-screen-astra/templates/industry/) · [Campus](https://yinweinidongle.github.io/big-screen-astra/templates/campus/) · [Satellitenkarte](https://yinweinidongle.github.io/big-screen-astra/templates/gis/) · [3D-Vektorkarte Chinas](https://yinweinidongle.github.io/big-screen-astra/templates/regions/)
+Lokal über die Routen des Dev-Servers aufrufbar:
+
+Smart City (`/templates/city/`) · Landwirtschaft (`/templates/agriculture/`) · Industrie (`/templates/industry/`) · Campus (`/templates/campus/`) · Satellitenkarte (`/templates/gis/`) · 3D-Vektorkarte Chinas (`/templates/regions/`) · Maschinen-Digital-Twin (`/templates/machine/`)
 
 ## Schnellstart
 
 Node.js **22.12+**
 
 ```bash
-git clone https://github.com/yinweinidongle/big-screen-astra.git
-cd big-screen-astra
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Copilot verbinden: `.dev.vars.example` nach `.dev.vars` kopieren und Modell-API-Schlüssel sowie Verschlüsselungsschlüssel eintragen. Unterstützt OpenRouter, DeepSeek, Qwen, Kimi, OpenAI, Anthropic, Gemini und kompatible Endpunkte.
+Für eine optionale Backend-Anbindung `.env.example` nach `.env.local` kopieren und `VITE_ENABLE_BACKEND=true` setzen. Details zur Einbindung als Vue-3-Middleware finden sich in [README.md](README.md).
 
 [Entwicklung & Deployment](docs/development.md) · [Code-API](docs/frontend-code-agent.md) · [Agentenarchitektur & Audit](docs/agent-workflow-audit.md)
 

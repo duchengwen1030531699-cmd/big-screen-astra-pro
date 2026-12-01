@@ -17,8 +17,11 @@
     "src/workbench/history.js",
     "src/workbench/schema.js",
     "src/workbench/catalog.js",
+    "src/workbench/registry.js",
+    "src/workbench/ui-themes.js",
     "src/workbench/layout.js",
     "src/workbench/storage.js",
-    "src/workbench/useWorkbench.js"
+    "src/workbench/useWorkbench.js",
+    "src/sdk/**/*.js"
   ]
 }

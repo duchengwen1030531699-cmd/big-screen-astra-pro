@@ -123,7 +123,7 @@ export interface AstraNodeDataSource {
 /** 组件事件交互绑定 */
 export interface AstraNodeInteraction {
   on: 'click' | 'hover';
-  action: 'filter' | 'refresh' | 'toggle' | 'drill' | 'link';
+  action: 'filter' | 'refresh' | 'toggle' | 'drill' | 'link' | 'emit';
   [key: string]: unknown;
 }
 
@@ -198,6 +198,26 @@ export interface AstraSnapResult {
   guides: AstraGuide[];
 }
 
+/** 缩放等宽/等高匹配尺寸标注 */
+export interface AstraSizeGuide {
+  axis: 'w' | 'h';
+  x: number;
+  y: number;
+  length: number;
+  value: number;
+  source: 'active' | 'peer';
+}
+
+/** 缩放吸附计算结果 */
+export interface AstraResizeSnapResult {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  guides: AstraGuide[];
+  sizeGuides: AstraSizeGuide[];
+}
+
 /** 事务型历史栈初始化配置 */
 export interface HistoryManagerOptions {
   /** 最大保留的历史快照条数（默认 70） */
@@ -229,4 +249,127 @@ export interface HistoryManager<T = AstraProject> {
   size(): number;
   totalBytes(): number;
   currentLabel(): string;
+}
+
+/** 中间件存储与素材适配器接口（支持替换为业务后端 / OSS / MinIO） */
+export interface AstraStorageAdapter {
+  getActiveProjectId?(): Promise<string | null>;
+  setActiveProjectId?(id: string): Promise<void>;
+  getProject(id: string): Promise<AstraProject | null>;
+  saveProject(project: AstraProject): Promise<void>;
+  listProjects(): Promise<AstraProject[]>;
+  deleteProject(id: string): Promise<void>;
+  listSnapshots(projectId: string): Promise<AstraSnapshot[]>;
+  saveSnapshot(snapshot: AstraSnapshot): Promise<void>;
+  deleteSnapshot(id: string): Promise<void>;
+  listAssets(): Promise<AstraAssetMeta[]>;
+  uploadAsset(file: File): Promise<AstraAssetMeta & { blob?: Blob }>;
+  deleteAsset(id: string): Promise<void>;
+  resolveAssets(assets: AstraAssetMeta[]): Promise<Record<string, string>>;
+}
+
+/** 自定义 HTTP 请求上下文（用于复用宿主 Axios / Token / 拦截器） */
+export interface AstraRequestContext {
+  url: string;
+  method: string;
+  headers: Record<string, string>;
+  body?: unknown;
+  signal?: AbortSignal;
+  node: AstraNode;
+  variables: Record<string, unknown>;
+}
+
+/** 自定义请求适配器 */
+export type AstraRequestAdapter = (ctx: AstraRequestContext) => Promise<unknown>;
+
+/** 响应转换函数 */
+export type AstraTransformResponse = (raw: unknown, node: AstraNode) => unknown;
+
+/** 工作台功能开关配置 */
+export interface AstraFeatureFlags {
+  ai?: boolean;
+  templates?: boolean;
+  headerStudio?: boolean;
+  codeEditor?: boolean;
+  publish?: boolean;
+  projects?: boolean;
+  snapshots?: boolean;
+  export?: boolean;
+}
+
+/** 自定义组件注册定义 */
+export interface AstraWidgetDefinition {
+  type: string;
+  name: string;
+  category?: string;
+  icon?: string;
+  description?: string;
+  defaultSize?: { w?: number; h?: number };
+  defaultProps?: Record<string, any>;
+  defaultStyle?: Partial<AstraNodeStyle>;
+  defaultData?: Partial<AstraNodeDataSource>;
+  component: any;
+  inspector?: any;
+}
+
+/** 自定义组件注册中心接口 */
+export interface AstraWidgetRegistry {
+  registerWidget(def: AstraWidgetDefinition): AstraWidgetDefinition;
+  unregisterWidget(type: string): boolean;
+  getWidget(type: string): AstraWidgetDefinition | undefined;
+  hasWidget(type: string): boolean;
+  listWidgets(): AstraWidgetDefinition[];
+  clear(): void;
+}
+
+/** 大屏组件交互事件负载 */
+export interface AstraWidgetActionPayload {
+  node: AstraNode;
+  on: string;
+  row: Record<string, unknown>;
+  event?: AstraNodeInteraction | null;
+  value?: unknown;
+}
+
+/** 工作台 UI 主题标识 */
+export type AstraUiThemeId = 'claude-light' | 'claude-dark' | 'slate-light';
+
+/** 工作台 UI 主题定义 */
+export interface AstraUiTheme {
+  id: AstraUiThemeId;
+  name: string;
+  mode: 'light' | 'dark';
+  description: string;
+  swatches: [string, string, string];
+}
+
+/** 宿主动态组件懒加载工厂 */
+export type AstraComponentLoader = () => Promise<any>;
+
+/** 宿主注入的组件地址映射表（适配 `import.meta.glob()`） */
+export type AstraComponentMap = Record<string, any | AstraComponentLoader>;
+
+/** 自定义宿主组件解析函数 */
+export type AstraComponentResolver = (path: string) => any | Promise<any>;
+
+/** 宿主组件库扫描条目 */
+export interface AstraComponentEntry {
+  path: string;
+  label: string;
+  normalized: string;
+}
+
+/** Vue 3 中间件插件安装选项 */
+export interface AstraPluginOptions {
+  storage?: AstraStorageAdapter;
+  request?: AstraRequestAdapter;
+  transformResponse?: AstraTransformResponse;
+  assetBaseUrl?: string;
+  registry?: AstraWidgetRegistry;
+  widgets?: AstraWidgetDefinition[];
+  components?: AstraComponentMap;
+  resolveComponent?: AstraComponentResolver;
+  features?: AstraFeatureFlags;
+  uiTheme?: AstraUiThemeId;
+  onAction?: (payload: AstraWidgetActionPayload) => void;
 }

@@ -1,61 +1,77 @@
-* {
+.astra-workbench,
+.astra-workbench *,
+.astra-workbench *::before,
+.astra-workbench *::after {
   box-sizing: border-box;
 }
-body {
-  margin: 0;
-}
-button,
-input,
-select,
-textarea {
+.astra-workbench button,
+.astra-workbench input,
+.astra-workbench select,
+.astra-workbench textarea {
   font: inherit;
 }
-button,
-a,
-input,
-textarea,
-select {
+.astra-workbench button,
+.astra-workbench a,
+.astra-workbench input,
+.astra-workbench textarea,
+.astra-workbench select {
   -webkit-tap-highlight-color: transparent;
 }
-button {
+.astra-workbench button {
   cursor: pointer;
-}
-button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button {
   background: none;
   border: 0;
   color: inherit;
 }
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #378f80;
-  outline-offset: 3px;
+.astra-workbench button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.astra-workbench a {
+  color: inherit;
+  text-decoration: none;
+}
+.astra-workbench button:focus-visible,
+.astra-workbench a:focus-visible,
+.astra-workbench input:focus-visible,
+.astra-workbench select:focus-visible,
+.astra-workbench textarea:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
 }
 .astra-workbench {
-  --ui-bg: #f6f7f9;
-  --ui-text: #2e3742;
-  --ui-muted: #929ba7;
-  --ui-line: #e9ecf0;
-  --ui-accent: #358b78;
-  --ui-soft: #eef6f1;
+  --ui-bg: #f2f0e8;
+  --ui-surface: #faf9f5;
+  --ui-surface-2: #ffffff;
+  --ui-surface-muted: #edeae0;
+  --ui-hover: #eae6da;
+  --ui-line: #dad5c7;
+  --ui-line-strong: #bfb8a6;
+  --ui-text: #141413;
+  --ui-text-secondary: #3d3c38;
+  --ui-muted: #5e5c55;
+  --ui-placeholder: #7a776e;
+  --ui-accent: #c45d3a;
+  --ui-accent-hover: #aa4c2d;
+  --ui-accent-contrast: #ffffff;
+  --ui-soft: #f5e5dd;
+  --ui-brand-bg: #262522;
+  --ui-brand-fg: #f3dfd5;
+  --ui-canvas-bg: radial-gradient(ellipse at 50% 45%, #ebe8de 10%, #e4e0d4 85%);
+  --ui-shadow: 0 12px 32px rgba(20, 20, 19, 0.14);
+  --ui-danger: #c43628;
+  --ui-danger-soft: #fdebe9;
   --rail-width: 64px;
   --library-width: 245px;
   --inspector-width: 292px;
+  color-scheme: light;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
-  min-height: 650px;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
   overflow: hidden;
+  position: relative;
   background: var(--ui-bg);
   font-family:
     Inter,
@@ -67,6 +83,82 @@ textarea:focus-visible {
   color: var(--ui-text);
   font-size: 12px;
   line-height: 1.5;
+}
+.astra-workbench[data-ui-theme='claude-light'] {
+  color-scheme: light;
+  --ui-bg: #f2f0e8;
+  --ui-surface: #faf9f5;
+  --ui-surface-2: #ffffff;
+  --ui-surface-muted: #edeae0;
+  --ui-hover: #eae6da;
+  --ui-line: #dad5c7;
+  --ui-line-strong: #bfb8a6;
+  --ui-text: #141413;
+  --ui-text-secondary: #3d3c38;
+  --ui-muted: #5e5c55;
+  --ui-placeholder: #7a776e;
+  --ui-accent: #c45d3a;
+  --ui-accent-hover: #aa4c2d;
+  --ui-accent-contrast: #ffffff;
+  --ui-soft: #f5e5dd;
+  --ui-brand-bg: #262522;
+  --ui-brand-fg: #f3dfd5;
+  --ui-canvas-bg: radial-gradient(ellipse at 50% 45%, #ebe8de 10%, #e4e0d4 85%);
+  --ui-shadow: 0 12px 32px rgba(20, 20, 19, 0.14);
+  --ui-danger: #c43628;
+  --ui-danger-soft: #fdebe9;
+}
+.astra-workbench[data-ui-theme='claude-dark'] {
+  color-scheme: dark;
+  --ui-bg: #161614;
+  --ui-surface: #1f1f1c;
+  --ui-surface-2: #282723;
+  --ui-surface-muted: #2d2c28;
+  --ui-hover: #34332d;
+  --ui-line: #36352f;
+  --ui-line-strong: #4e4d45;
+  --ui-text: #f3f2ec;
+  --ui-text-secondary: #d1cfc5;
+  --ui-muted: #a8a69c;
+  --ui-placeholder: #88867c;
+  --ui-accent: #d97757;
+  --ui-accent-hover: #e5886a;
+  --ui-accent-contrast: #ffffff;
+  --ui-soft: rgba(217, 119, 87, 0.2);
+  --ui-brand-bg: #d97757;
+  --ui-brand-fg: #ffffff;
+  --ui-canvas-bg: radial-gradient(ellipse at 50% 45%, #191917 10%, #111110 85%);
+  --ui-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --ui-danger: #f06a5c;
+  --ui-danger-soft: rgba(240, 106, 92, 0.18);
+}
+.astra-workbench[data-ui-theme='slate-light'] {
+  color-scheme: light;
+  --ui-bg: #eceff3;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f7f9fc;
+  --ui-surface-muted: #eef2f7;
+  --ui-hover: #e5ecf4;
+  --ui-line: #d4dce6;
+  --ui-line-strong: #b4c2d4;
+  --ui-text: #0f172a;
+  --ui-text-secondary: #334155;
+  --ui-muted: #4b5a6e;
+  --ui-placeholder: #6b7a8f;
+  --ui-accent: #0f6cbd;
+  --ui-accent-hover: #0b5698;
+  --ui-accent-contrast: #ffffff;
+  --ui-soft: #e6f2fc;
+  --ui-brand-bg: #0f172a;
+  --ui-brand-fg: #e2e8f0;
+  --ui-canvas-bg: radial-gradient(ellipse at 50% 45%, #e8edf4 10%, #dfe6f0 85%);
+  --ui-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --ui-danger: #c62828;
+  --ui-danger-soft: #fdecec;
+}
+.astra-workbench.is-standalone {
+  height: 100dvh;
+  min-height: 650px;
 }
 .astra-workbench h1,
 .astra-workbench h2,
@@ -1095,6 +1187,23 @@ textarea:focus-visible {
     0 12px 65px #182e3b26,
     0 0 0 1px #0b162412;
 }
+.aw-ruler-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 23px;
+  height: 23px;
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  font: 7px monospace;
+  letter-spacing: -0.2px;
+  user-select: none;
+  background: var(--ui-surface-2, #f8f9fa);
+  border-right: 1px solid var(--ui-line, #e5eaec);
+  border-bottom: 1px solid var(--ui-line, #e5eaec);
+  color: var(--ui-muted, #aab6bb);
+}
 .aw-ruler-h {
   position: absolute;
   top: 0;
@@ -1274,6 +1383,68 @@ textarea:focus-visible {
   left: 0;
   right: 0;
   height: 1px;
+}
+.aw-size-guide {
+  position: absolute;
+  pointer-events: none;
+  z-index: 456;
+  --sg-color: var(--ui-accent, #d97757);
+}
+.aw-size-guide.peer {
+  opacity: 0.85;
+}
+.aw-size-guide.w {
+  height: calc(1.5px * var(--handle-scale, 1));
+  background: var(--sg-color);
+  transform: translateY(-50%);
+}
+.aw-size-guide.w::before,
+.aw-size-guide.w::after {
+  content: '';
+  position: absolute;
+  top: calc(-4px * var(--handle-scale, 1));
+  width: calc(1.5px * var(--handle-scale, 1));
+  height: calc(9px * var(--handle-scale, 1));
+  background: var(--sg-color);
+}
+.aw-size-guide.w::before {
+  left: 0;
+}
+.aw-size-guide.w::after {
+  right: 0;
+}
+.aw-size-guide.h {
+  width: calc(1.5px * var(--handle-scale, 1));
+  background: var(--sg-color);
+  transform: translateX(-50%);
+}
+.aw-size-guide.h::before,
+.aw-size-guide.h::after {
+  content: '';
+  position: absolute;
+  left: calc(-4px * var(--handle-scale, 1));
+  width: calc(9px * var(--handle-scale, 1));
+  height: calc(1.5px * var(--handle-scale, 1));
+  background: var(--sg-color);
+}
+.aw-size-guide.h::before {
+  top: 0;
+}
+.aw-size-guide.h::after {
+  bottom: 0;
+}
+.aw-size-guide > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--handle-scale, 1));
+  background: var(--sg-color);
+  color: #ffffff;
+  font: 600 10px/1.2 monospace;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 .aw-canvas-viewport.panning,
 .aw-canvas-viewport.panning * {
@@ -3017,6 +3188,10 @@ details.aw-inspector-section[open] > summary:after {
   .aw-canvas-viewport {
     inset: 20px 0 0 20px;
   }
+  .aw-ruler-corner {
+    width: 20px;
+    height: 20px;
+  }
   .aw-ruler-h {
     height: 20px;
     left: 20px;
@@ -3956,6 +4131,462 @@ details.aw-inspector-section[open] > summary:after {
 }
 .aw-context-menu i {
   height: 1px;
-  background: #e5ece9;
+  background: var(--ui-line);
   margin: 3px 4px;
+}
+
+/* ====== 工作台高对比度语义主题覆盖与主题切换器 ====== */
+.astra-workbench .aw-topbar,
+.astra-workbench .aw-library,
+.astra-workbench .aw-inspector,
+.astra-workbench .aw-document-bar {
+  background: var(--ui-surface);
+  border-color: var(--ui-line);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-rail,
+.astra-workbench .aw-edit-toolbar,
+.astra-workbench .aw-statusbar {
+  background: var(--ui-surface-2);
+  border-color: var(--ui-line);
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-brand > span {
+  background: var(--ui-brand-bg);
+  color: var(--ui-brand-fg);
+}
+.astra-workbench .aw-brand > strong {
+  color: var(--ui-text);
+}
+.astra-workbench .aw-brand > strong > span,
+.astra-workbench .aw-brand > i,
+.astra-workbench .aw-workspace-breadcrumb,
+.astra-workbench .aw-save-status {
+  color: var(--ui-muted);
+  border-color: var(--ui-line-strong);
+}
+.astra-workbench .aw-workspace-breadcrumb > strong,
+.astra-workbench .aw-library-heading > h2,
+.astra-workbench .aw-inspector-top > strong,
+.astra-workbench .aw-canvas-inspector-intro h2,
+.astra-workbench .aw-object-name > input,
+.astra-workbench .aw-inspector-section > h3,
+.astra-workbench .aw-inspector-section > summary,
+.astra-workbench .aw-component-card > strong,
+.astra-workbench .aw-template-card > div:last-child > strong,
+.astra-workbench .aw-layer-name,
+.astra-workbench .aw-project-row strong,
+.astra-workbench .aw-version-row strong,
+.astra-workbench .aw-dialog > header strong {
+  color: var(--ui-text);
+}
+.astra-workbench .aw-save-status > i {
+  background: var(--ui-accent);
+}
+.astra-workbench .aw-primary {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-contrast);
+}
+.astra-workbench .aw-primary:hover:not(:disabled) {
+  background: var(--ui-accent-hover);
+  border-color: var(--ui-accent-hover);
+}
+.astra-workbench .aw-secondary,
+.astra-workbench .aw-avatar,
+.astra-workbench .aw-template-explore {
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  border-color: var(--ui-line-strong);
+}
+.astra-workbench .aw-secondary:hover:not(:disabled),
+.astra-workbench .aw-avatar:hover,
+.astra-workbench .aw-template-explore:hover {
+  background: var(--ui-hover);
+  border-color: var(--ui-accent);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-copilot-launch {
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+.astra-workbench .aw-template-explore > i {
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+}
+.astra-workbench .aw-rail button,
+.astra-workbench .aw-rail a,
+.astra-workbench .aw-inspector-tabs button,
+.astra-workbench .aw-edit-toolbar button,
+.astra-workbench .aw-document-bar button,
+.astra-workbench .aw-statusbar button {
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-rail button:hover,
+.astra-workbench .aw-rail a:hover,
+.astra-workbench .aw-inspector-tabs button:hover,
+.astra-workbench .aw-edit-toolbar button:hover:not(:disabled),
+.astra-workbench .aw-document-bar button:hover:not(:disabled) {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-rail button.active,
+.astra-workbench .aw-edit-toolbar button.active,
+.astra-workbench .aw-panel-tools button[aria-expanded='true'],
+.astra-workbench .aw-panel-tools button[aria-pressed='true'],
+.astra-workbench .aw-component-categories > button.active,
+.astra-workbench .aw-data-source-picker > button.active {
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+.astra-workbench .aw-inspector-tabs button.active {
+  color: var(--ui-accent);
+  border-bottom-color: var(--ui-accent);
+}
+.astra-workbench .aw-inspector-tabs i,
+.astra-workbench .aw-library-heading > span,
+.astra-workbench .aw-var-key,
+.astra-workbench .aw-document-bar .aw-document-tag-btn {
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+  border-color: var(--ui-line);
+}
+.astra-workbench .aw-library-subtitle,
+.astra-workbench .aw-library-footer,
+.astra-workbench .aw-template-card > div:last-child > p,
+.astra-workbench .aw-template-card > div:last-child > span,
+.astra-workbench .aw-canvas-inspector-intro > span,
+.astra-workbench .aw-canvas-inspector-intro p,
+.astra-workbench .aw-object-name > span,
+.astra-workbench .aw-inspector-top > span,
+.astra-workbench .aw-inspector-section > h3 > span,
+.astra-workbench .aw-control,
+.astra-workbench .aw-control > span,
+.astra-workbench .aw-field-note,
+.astra-workbench .aw-inspector-note p,
+.astra-workbench .aw-range-control > span,
+.astra-workbench .aw-statusbar,
+.astra-workbench .aw-edit-toolbar > div:last-child > span,
+.astra-workbench .aw-empty-state,
+.astra-workbench .aw-layer-type,
+.astra-workbench .aw-project-row small,
+.astra-workbench .aw-version-row small {
+  color: var(--ui-muted);
+}
+.astra-workbench .aw-search {
+  background: var(--ui-surface-2);
+  border-color: var(--ui-line-strong);
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-search > input,
+.astra-workbench .aw-document-bar input,
+.astra-workbench .aw-input-unit > input,
+.astra-workbench .aw-control > select,
+.astra-workbench .aw-color-control,
+.astra-workbench .aw-color-control > input:not([type='color']),
+.astra-workbench .aw-code-input,
+.astra-workbench .aw-snapshot-input,
+.astra-workbench .aw-layer-rename-input,
+.astra-workbench .aw-var-row input,
+.astra-workbench .aw-var-add input,
+.astra-workbench .aw-publish-password > input {
+  background: var(--ui-surface-2);
+  border-color: var(--ui-line-strong);
+  color: var(--ui-text);
+}
+.astra-workbench input::placeholder,
+.astra-workbench textarea::placeholder {
+  color: var(--ui-placeholder);
+}
+.astra-workbench .aw-input-unit > input:focus,
+.astra-workbench .aw-control > select:focus,
+.astra-workbench .aw-snapshot-input:focus,
+.astra-workbench .aw-code-input:focus {
+  border-color: var(--ui-accent);
+  background: var(--ui-surface-2);
+}
+.astra-workbench .aw-input-unit > small {
+  color: var(--ui-muted);
+}
+.astra-workbench .aw-component-categories > button,
+.astra-workbench .aw-data-source-picker > button {
+  background: var(--ui-surface-muted);
+  color: var(--ui-text-secondary);
+  border-color: var(--ui-line);
+}
+.astra-workbench .aw-component-card,
+.astra-workbench .aw-template-card,
+.astra-workbench .aw-layer-row,
+.astra-workbench .aw-asset-card,
+.astra-workbench .aw-project-row,
+.astra-workbench .aw-version-row,
+.astra-workbench .aw-event-card,
+.astra-workbench .aw-upload-zone,
+.astra-workbench .aw-theme-grid > button {
+  background: var(--ui-surface-2);
+  border-color: var(--ui-line);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-component-card:hover,
+.astra-workbench .aw-template-card:hover,
+.astra-workbench .aw-layer-row:hover,
+.astra-workbench .aw-project-row:hover,
+.astra-workbench .aw-version-row:hover,
+.astra-workbench .aw-upload-zone:hover,
+.astra-workbench .aw-theme-grid > button:hover {
+  background: var(--ui-hover);
+  border-color: var(--ui-accent);
+}
+.astra-workbench .aw-layer-row.selected,
+.astra-workbench .aw-theme-grid > button.active {
+  background: var(--ui-soft);
+  border-color: var(--ui-accent);
+}
+.astra-workbench .aw-template-actions > a,
+.astra-workbench .aw-template-actions > button {
+  background: var(--ui-surface-muted);
+  border-color: var(--ui-line-strong);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-template-actions > a:hover,
+.astra-workbench .aw-template-actions > button:hover {
+  background: var(--ui-soft);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent);
+}
+.astra-workbench .aw-editor-region {
+  background: var(--ui-canvas-bg);
+}
+.astra-workbench .aw-ruler-corner,
+.astra-workbench .aw-ruler-h,
+.astra-workbench .aw-ruler-v {
+  background: var(--ui-surface-2);
+  border-color: var(--ui-line);
+  color: var(--ui-muted);
+}
+.astra-workbench .aw-ruler-h > span,
+.astra-workbench .aw-ruler-v > span {
+  color: var(--ui-muted);
+  border-color: var(--ui-line-strong);
+}
+.astra-workbench .aw-canvas-floating {
+  background: var(--ui-surface);
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-canvas-floating button,
+.astra-workbench .aw-canvas-floating span {
+  color: var(--ui-text);
+}
+.astra-workbench .aw-canvas-hint {
+  color: var(--ui-muted);
+}
+.astra-workbench .aw-panel-handle {
+  background: var(--ui-surface);
+  border-color: var(--ui-line-strong);
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-panel-handle:hover {
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+}
+.astra-workbench .aw-popup-menu,
+.astra-workbench .aw-context-menu,
+.astra-workbench .aw-dialog:not(.aw-preview-dialog) {
+  background: var(--ui-surface);
+  border-color: var(--ui-line-strong);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-popup-menu > button,
+.astra-workbench .aw-popup-menu > a,
+.astra-workbench .aw-edit-toolbar .aw-popup-menu.align-menu > button,
+.astra-workbench .aw-context-menu button {
+  color: var(--ui-text);
+}
+.astra-workbench .aw-popup-menu > button:hover:not(:disabled),
+.astra-workbench .aw-popup-menu > a:hover,
+.astra-workbench .aw-edit-toolbar .aw-popup-menu.align-menu > button:hover:not(:disabled),
+.astra-workbench .aw-context-menu button:hover:not(:disabled) {
+  background: var(--ui-hover);
+  color: var(--ui-accent);
+}
+.astra-workbench .aw-popup-menu > span {
+  color: var(--ui-muted);
+}
+.astra-workbench .aw-dialog:not(.aw-preview-dialog) > header {
+  border-bottom-color: var(--ui-line);
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-dialog:not(.aw-preview-dialog) > header button {
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-dialog:not(.aw-preview-dialog) > header button:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-publish-summary,
+.astra-workbench .aw-signin-note,
+.astra-workbench .aw-share-link {
+  background: var(--ui-surface-2);
+  border-color: var(--ui-line);
+}
+.astra-workbench .aw-publish-summary strong,
+.astra-workbench .aw-access-modes > button,
+.astra-workbench .aw-access-modes > button > strong,
+.astra-workbench .aw-help-dialog dt {
+  color: var(--ui-text);
+}
+.astra-workbench .aw-publish-summary small,
+.astra-workbench .aw-publish-label,
+.astra-workbench .aw-publish-note,
+.astra-workbench .aw-publish-note p,
+.astra-workbench .aw-access-modes > button > span,
+.astra-workbench .aw-help-dialog p,
+.astra-workbench .aw-help-dialog dd {
+  color: var(--ui-muted);
+}
+.astra-workbench .aw-access-modes > button {
+  border-color: var(--ui-line);
+  background: var(--ui-surface-2);
+}
+.astra-workbench .aw-access-modes > button.active {
+  border-color: var(--ui-accent);
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+}
+.astra-workbench .control-toggle > i {
+  background: var(--ui-line-strong);
+}
+.astra-workbench .control-toggle input:checked + i {
+  background: var(--ui-accent);
+}
+.astra-workbench .aw-range-control > input {
+  background: var(--ui-line-strong);
+}
+.astra-workbench .aw-range-control > input::-webkit-slider-thumb {
+  background: var(--ui-accent);
+  border-color: var(--ui-surface);
+  box-shadow: 0 0 0 1px var(--ui-accent);
+}
+.astra-workbench .aw-inspector-scroll,
+.astra-workbench .aw-component-list,
+.astra-workbench .aw-template-list,
+.astra-workbench .aw-layer-list,
+.astra-workbench .aw-asset-list {
+  scrollbar-color: var(--ui-line-strong) transparent;
+}
+.astra-workbench .aw-edit-toolbar > div > i,
+.astra-workbench .aw-inspector-section,
+.astra-workbench .aw-object-name,
+.astra-workbench .aw-canvas-inspector-intro,
+.astra-workbench .aw-inspector-top,
+.astra-workbench .aw-inspector-tabs {
+  border-color: var(--ui-line);
+}
+.astra-workbench .aw-edit-toolbar > div > i {
+  background: var(--ui-line);
+}
+.astra-workbench .aw-item-actions button,
+.astra-workbench .aw-snapshot-actions button,
+.astra-workbench .aw-var-row button,
+.astra-workbench .aw-inspector-close {
+  color: var(--ui-text-secondary);
+}
+.astra-workbench .aw-item-actions button:hover,
+.astra-workbench .aw-snapshot-actions button:hover {
+  background: var(--ui-hover);
+  color: var(--ui-text);
+}
+.astra-workbench .aw-item-actions button.danger:hover,
+.astra-workbench .aw-snapshot-actions button.danger:hover,
+.astra-workbench .aw-var-row button:hover,
+.astra-workbench .aw-context-menu button.danger:hover:not(:disabled) {
+  background: var(--ui-danger-soft);
+  color: var(--ui-danger);
+}
+.astra-workbench .aw-toast-message {
+  background: var(--ui-brand-bg);
+  color: var(--ui-brand-fg);
+  border: 1px solid var(--ui-line-strong);
+}
+
+/* ====== 顶栏主题切换器 ====== */
+.aw-theme-wrap {
+  position: relative;
+}
+.aw-theme-trigger {
+  gap: 7px;
+  padding: 0 11px;
+  min-height: 33px;
+}
+.aw-theme-swatch-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--ui-line-strong);
+  flex-shrink: 0;
+}
+.aw-theme-menu {
+  min-width: 224px;
+  top: calc(100% + 6px);
+  padding: 6px;
+}
+.aw-theme-menu-title {
+  padding: 4px 8px 6px !important;
+  font-size: 10px !important;
+  font-weight: 600;
+  color: var(--ui-muted) !important;
+  letter-spacing: 0.4px;
+}
+.aw-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 9px !important;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  text-align: left;
+}
+.aw-theme-option.active {
+  background: var(--ui-soft);
+  border-color: var(--ui-accent);
+  color: var(--ui-text);
+}
+.aw-theme-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.aw-theme-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+}
+.aw-theme-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.aw-theme-meta strong {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ui-text);
+  line-height: 1.3;
+}
+.aw-theme-meta small {
+  font-size: 9px;
+  color: var(--ui-muted);
+  line-height: 1.35;
+}
+.aw-theme-option > svg {
+  color: var(--ui-accent);
+  flex-shrink: 0;
 }

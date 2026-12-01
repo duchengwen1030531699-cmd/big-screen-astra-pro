@@ -8,8 +8,6 @@
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
 
-[エディター](https://yinweinidongle.github.io/big-screen-astra/) · [AI Copilot](https://shanghai-city-observatory.brainy-pony-0848.chatgpt.site/?assistant=1) · [Header Studio](https://yinweinidongle.github.io/big-screen-astra/header-studio/)
-
 </div>
 
 ![都市・農業・工業・キャンパス・衛星地図・中国 3D ベクトル地図、6つの大画面テンプレート](docs/screenshots/overview.webp)
@@ -73,20 +71,20 @@
 
 ## 業界テンプレート
 
-[都市](https://yinweinidongle.github.io/big-screen-astra/templates/city/) · [農業](https://yinweinidongle.github.io/big-screen-astra/templates/agriculture/) · [工業](https://yinweinidongle.github.io/big-screen-astra/templates/industry/) · [キャンパス](https://yinweinidongle.github.io/big-screen-astra/templates/campus/) · [衛星地図](https://yinweinidongle.github.io/big-screen-astra/templates/gis/) · [中国 3D ベクトル地図](https://yinweinidongle.github.io/big-screen-astra/templates/regions/)
+ローカル開発サーバーで以下のルートからプレビューできます：
+
+都市 (`/templates/city/`) · 農業 (`/templates/agriculture/`) · 工業 (`/templates/industry/`) · キャンパス (`/templates/campus/`) · 衛星地図 (`/templates/gis/`) · 中国 3D ベクトル地図 (`/templates/regions/`) · 機械デジタルツイン (`/templates/machine/`)
 
 ## クイックスタート
 
 Node.js **22.12+**
 
 ```bash
-git clone https://github.com/yinweinidongle/big-screen-astra.git
-cd big-screen-astra
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Copilot の接続：`.dev.vars.example` を `.dev.vars` にコピーし、モデルの API キーと暗号化キーを設定します。OpenRouter、DeepSeek、Qwen、Kimi、OpenAI、Anthropic、Gemini と互換 API に対応。
+独立バックエンドを連携する場合は `.env.example` を `.env.local` にコピーして `VITE_ENABLE_BACKEND=true` を設定してください。Vue 3 ミドルウェアとしての組み込み手順は [README.md](README.md) を参照してください。
 
 [開発とデプロイ](docs/development.md) · [コード API](docs/frontend-code-agent.md) · [エージェントの設計と監査](docs/agent-workflow-audit.md)
 

@@ -84,42 +84,76 @@ export function testWebSocket(url, timeoutMs = 4000) {
     }
   });
 }
-export async function fetchRows(node, variables = {}, signal, publicSlug) {
+export async function fetchRows(node, variables = {}, signal, publicSlug, options = {}) {
   const d = node.data;
-  let response;
+  let body;
   if (d.kind === 'sql' || publicSlug) {
-    response = await fetch(apiUrl(publicSlug ? `/api/public/${publicSlug}/query` : '/api/query'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(
-        publicSlug
-          ? { nodeId: node.id, variables }
-          : { projectId: variables.projectId, query: d.sql, params: JSON.parse(d.params || '[]') }
-      ),
-      signal,
-    });
+    const response = await fetch(
+      apiUrl(publicSlug ? `/api/public/${publicSlug}/query` : '/api/query'),
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(
+          publicSlug
+            ? { nodeId: node.id, variables }
+            : { projectId: variables.projectId, query: d.sql, params: JSON.parse(d.params || '[]') }
+        ),
+        signal,
+      }
+    );
+    if (!response.ok) {
+      let message;
+      try {
+        message = (await response.json()).error;
+      } catch {}
+      throw Error(message || `接口返回 ${response.status}`);
+    }
+    body = await response.json();
   } else {
     const url = interpolate(d.url, variables);
-    if (!/^https?:\/\//i.test(url) && !url.startsWith('/api/'))
+    const hasCustomRequest = typeof options.request === 'function';
+    if (
+      hasCustomRequest
+        ? !/^(https?:\/\/|\/)/i.test(url)
+        : !/^https?:\/\//i.test(url) && !url.startsWith('/api/')
+    )
       throw Error('请输入 HTTP/HTTPS 接口地址');
     const headers = JSON.parse(d.headers || '{}');
-    response = await fetch(url.startsWith('/api/') ? apiUrl(url) : url, {
-      method: d.method || 'GET',
-      headers,
-      signal,
-      ...(d.method === 'POST' ? { body: JSON.stringify(variables) } : {}),
-    });
+    if (hasCustomRequest) {
+      body = await options.request({
+        url,
+        method: d.method || 'GET',
+        headers,
+        body: d.method === 'POST' ? variables : undefined,
+        signal,
+        node,
+        variables,
+      });
+    } else {
+      const response = await fetch(url.startsWith('/api/') ? apiUrl(url) : url, {
+        method: d.method || 'GET',
+        headers,
+        signal,
+        ...(d.method === 'POST' ? { body: JSON.stringify(variables) } : {}),
+      });
+      if (!response.ok) {
+        let message;
+        try {
+          message = (await response.json()).error;
+        } catch {}
+        throw Error(message || `接口返回 ${response.status}`);
+      }
+      body = await response.json();
+    }
   }
-  if (!response.ok) {
-    let message;
-    try {
-      message = (await response.json()).error;
-    } catch {}
-    throw Error(message || `接口返回 ${response.status}`);
-  }
-  const body = await response.json();
+  const transformed =
+    typeof options.transformResponse === 'function' ? options.transformResponse(body, node) : body;
   return normalizeRows(
-    d.kind === 'sql' || publicSlug ? body : d.path ? pickPath(body, d.path) : body,
+    d.kind === 'sql' || publicSlug
+      ? transformed
+      : d.path
+        ? pickPath(transformed, d.path)
+        : transformed,
     d.maxRows
   );
 }
@@ -174,7 +208,7 @@ export function useDataRuntime(project, playing, options = {}) {
         projectId: project.value.id,
         ...(filters[node.id] ? { [filters[node.id].key]: filters[node.id].value } : {}),
       };
-      const rows = await fetchRows(node, variables, controller.signal, options.publicSlug);
+      const rows = await fetchRows(node, variables, controller.signal, options.publicSlug, options);
       if (!current() || controller.signal.aborted) return;
       data[node.id] = rows;
       status[node.id] = { state: 'ready', message: '已更新', time: Date.now() };
@@ -273,7 +307,7 @@ export function useDataRuntime(project, playing, options = {}) {
     () => project.value.variables,
     () =>
       project.value.nodes
-        .filter((n) => n.data.kind !== 'static' && n.data.kind !== 'websocket')
+        .filter((n) => !['static', 'websocket'].includes(n.data.kind))
         .forEach(refresh),
     { deep: true }
   );
@@ -290,12 +324,27 @@ export function useDataRuntime(project, playing, options = {}) {
   }
   const stopPlaying = watch(playing, visibility);
   document.addEventListener('visibilitychange', visibility);
+  function setVariables(nextVars = {}) {
+    if (!nextVars || typeof nextVars !== 'object') return;
+    project.value.variables = { ...(project.value.variables || {}), ...nextVars };
+  }
   function handle(node, on, row = {}) {
-    for (const e of node.events.filter((e) => e.on === on)) {
+    const matched = node.events.filter((e) => e.on === on);
+    if (!matched.length) {
+      if (options.emitAllActions) {
+        options.onAction?.({ node, on, row, event: null, value: undefined });
+      }
+      return;
+    }
+    for (const e of matched) {
       const value =
         typeof e.value === 'string' && e.value.startsWith('$')
           ? pickPath(row, e.value.slice(1))
           : e.value;
+      if (e.action === 'emit') {
+        options.onAction?.({ node, on, row, event: e, value });
+        continue;
+      }
       // 「打开链接」只打开一次外部标签页，避免目标组件为 `*` 时循环触发多次弹窗
       if (e.action === 'link') {
         try {
@@ -340,6 +389,7 @@ export function useDataRuntime(project, playing, options = {}) {
     hidden,
     drill,
     refresh,
+    setVariables,
     handle,
     clear(id) {
       delete filters[id];

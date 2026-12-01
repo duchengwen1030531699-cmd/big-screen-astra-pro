@@ -1,7 +1,9 @@
 <script setup>
-import { ref, computed, watch, onBeforeUnmount } from 'vue';
+import { ref, shallowRef, markRaw, computed, watch, onBeforeUnmount, onErrorCaptured } from 'vue';
 import { frontendDocument } from '../code/frontend.js';
 import { codeHash } from '../code/workspace.js';
+import { useAstraContext } from '../../sdk/context.js';
+import { resolveHostComponent, parseComponentProps } from '../component-loader.js';
 const props = defineProps({
   node: Object,
   rows: Array,
@@ -10,6 +12,7 @@ const props = defineProps({
   interactive: Boolean,
 });
 const emit = defineEmits(['action']);
+const ctx = useAstraContext();
 const host = ref(),
   frames = ref([]),
   active = ref(''),
@@ -18,10 +21,26 @@ const host = ref(),
   currentHash = ref(''),
   currentActivation = ref(''),
   requested = ref('');
-let observer, timer;
+const loadedComponent = shallowRef(null),
+  componentState = ref('idle'),
+  componentError = ref(''),
+  runtimeError = ref('');
+let observer,
+  timer,
+  loadSeq = 0;
 const workspace = computed(() => props.node.props.codeWorkspace),
+  isComponentMode = computed(
+    () =>
+      props.node.props.componentMode !== 'code' &&
+      (props.node.props.componentMode === 'component' ||
+        Boolean(props.node.props.componentPath) ||
+        !workspace.value?.activeFiles?.length)
+  ),
+  parsedProps = computed(() => parseComponentProps(props.node.props.componentProps)),
   signature = computed(() =>
-    workspace.value?.enabled !== false && workspace.value?.activeFiles?.length
+    !isComponentMode.value &&
+    workspace.value?.enabled !== false &&
+    workspace.value?.activeFiles?.length
       ? codeHash(workspace.value.activeFiles) +
         '|' +
         (workspace.value.activeEntry || workspace.value.entry) +
@@ -29,6 +48,59 @@ const workspace = computed(() => props.node.props.codeWorkspace),
         (workspace.value.activation || '')
       : ''
   );
+
+onErrorCaptured((err) => {
+  if (!isComponentMode.value) return true;
+  runtimeError.value = err instanceof Error ? err.message : String(err);
+  return false;
+});
+
+function onHostComponentAction(name, payload = {}) {
+  if (props.interactive) emit('action', name, payload);
+}
+
+watch(
+  () => [
+    isComponentMode.value,
+    props.node.props.componentPath,
+    ctx.components,
+    ctx.resolveComponent,
+  ],
+  async ([enabled, rawPath]) => {
+    const seq = ++loadSeq;
+    runtimeError.value = '';
+    if (!enabled) {
+      loadedComponent.value = null;
+      componentState.value = 'idle';
+      componentError.value = '';
+      return;
+    }
+    const targetPath = String(rawPath || '').trim();
+    if (!targetPath) {
+      loadedComponent.value = null;
+      componentState.value = 'idle';
+      componentError.value = '';
+      return;
+    }
+    componentState.value = 'loading';
+    componentError.value = '';
+    const res = await resolveHostComponent(targetPath, {
+      components: ctx.components,
+      resolveComponent: ctx.resolveComponent,
+    });
+    if (seq !== loadSeq) return;
+    if (res.ok && res.component) {
+      loadedComponent.value = markRaw(res.component);
+      componentState.value = 'ready';
+      componentError.value = '';
+    } else {
+      loadedComponent.value = null;
+      componentState.value = 'error';
+      componentError.value = res.error || '组件加载失败';
+    }
+  },
+  { immediate: true }
+);
 function send(target) {
   const rect = host.value?.getBoundingClientRect();
   for (const frame of host.value?.querySelectorAll('iframe') || []) {
@@ -144,32 +216,70 @@ onBeforeUnmount(() => {
   <div
     ref="host"
     class="aw-frontend-code"
-    :data-code-state="state"
+    :data-code-mode="isComponentMode ? 'component' : 'code'"
+    :data-code-state="isComponentMode ? componentState : state"
     :data-code-hash="currentHash"
     :data-code-activation="currentActivation"
-    :data-code-error="error"
+    :data-code-error="isComponentMode ? componentError || runtimeError : error"
   >
-    <iframe
-      v-for="f in frames"
-      :key="f.token"
-      :data-code-token="f.token"
-      :srcdoc="f.source"
-      sandbox="allow-scripts"
-      title="自定义前端组件"
-      referrerpolicy="no-referrer"
-      :style="{
-        pointerEvents: interactive && active === f.token ? 'auto' : 'none',
-        visibility: active === f.token ? 'visible' : 'hidden',
-      }"
-      @load="send($event.target.contentWindow)"
-    ></iframe>
-    <div v-if="state === 'idle'" class="aw-code-placeholder">
-      <span>⟨/⟩</span><strong>自由编写，让想法不受组件限制</strong
-      ><small>打开代码工作区，或让智能体为你创建</small>
-    </div>
-    <div v-if="state === 'error'" class="aw-code-error" role="alert">
-      {{ error.split('\n')[0] }}
-    </div>
+    <template v-if="isComponentMode">
+      <div
+        v-if="componentState === 'ready' && loadedComponent && !runtimeError"
+        class="aw-host-component-wrap"
+        :class="{ 'is-editing': !interactive }"
+      >
+        <component
+          :is="loadedComponent"
+          v-bind="parsedProps.value"
+          :astra-node="node"
+          :astra-theme="theme"
+          :astra-rows="rows"
+          :playing="playing"
+          :interactive="interactive"
+          :width="node.w"
+          :height="node.h"
+          @action="onHostComponentAction"
+        />
+      </div>
+      <div v-else-if="componentState === 'loading'" class="aw-code-placeholder">
+        <span>⋯</span><strong>正在加载项目组件</strong>
+        <small>{{ node.props.componentPath }}</small>
+      </div>
+      <div v-else-if="componentState === 'idle'" class="aw-code-placeholder">
+        <span>⟨/⟩</span><strong>填入项目组件地址，直接导入大屏</strong>
+        <small>支持 Vue 组件路径（如 @/components/screen/Card.vue）</small>
+      </div>
+      <div
+        v-if="componentState === 'error' || runtimeError || !parsedProps.ok"
+        class="aw-code-error"
+        role="alert"
+      >
+        {{ runtimeError || componentError || parsedProps.error }}
+      </div>
+    </template>
+    <template v-else>
+      <iframe
+        v-for="f in frames"
+        :key="f.token"
+        :data-code-token="f.token"
+        :srcdoc="f.source"
+        sandbox="allow-scripts"
+        title="自定义前端组件"
+        referrerpolicy="no-referrer"
+        :style="{
+          pointerEvents: interactive && active === f.token ? 'auto' : 'none',
+          visibility: active === f.token ? 'visible' : 'hidden',
+        }"
+        @load="send($event.target.contentWindow)"
+      ></iframe>
+      <div v-if="state === 'idle'" class="aw-code-placeholder">
+        <span>⟨/⟩</span><strong>自由编写，让想法不受组件限制</strong
+        ><small>打开代码工作区，或切换为「导入项目组件」模式</small>
+      </div>
+      <div v-if="state === 'error'" class="aw-code-error" role="alert">
+        {{ error.split('\n')[0] }}
+      </div>
+    </template>
   </div>
 </template>
 <style>
@@ -178,6 +288,15 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   min-height: 40px;
+}
+.aw-host-component-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.aw-host-component-wrap.is-editing {
+  pointer-events: none;
 }
 .aw-frontend-code iframe {
   position: absolute;

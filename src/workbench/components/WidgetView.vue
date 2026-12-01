@@ -4,6 +4,7 @@ import { sitePath } from '../../paths.js';
 import { computed, defineAsyncComponent, ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { chartTypes } from '../catalog.js';
 import { resolveHeaderConfig } from '../header.js';
+import { useAstraContext } from '../../sdk/context.js';
 import HeaderRenderer from '../../studio/HeaderRenderer.vue';
 import FlipNumber from './FlipNumber.vue';
 const LeafletScene = defineAsyncComponent(() => import('./LeafletScene.vue'));
@@ -21,6 +22,8 @@ const props = defineProps({
   status: Object,
 });
 const emit = defineEmits(['action']);
+const ctx = useAstraContext();
+const customWidget = computed(() => ctx.registry?.getWidget(props.node.type));
 const now = ref(new Date());
 const video = ref();
 watch(
@@ -339,6 +342,18 @@ function action(on, row) {
         />
       </svg>
     </div>
+    <component
+      :is="customWidget.component"
+      v-else-if="customWidget?.component"
+      :node="node"
+      :rows="rows"
+      :theme="theme"
+      :playing="playing"
+      :assets="assets"
+      :interactive="interactive"
+      :status="status"
+      @action="(...args) => emit('action', ...args)"
+    />
     <div v-if="status?.state === 'error'" class="aw-data-error" :title="status.message">
       <span>!</span>{{ status.message }}
     </div>

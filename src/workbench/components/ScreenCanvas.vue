@@ -1,9 +1,10 @@
 <script setup>
-import { sitePath } from '../../paths.js';
+import { sitePath, setAssetBaseUrl } from '../../paths.js';
 
-import { computed, useId } from 'vue';
+import { computed, useId, watch } from 'vue';
 import { themeById, chartTypes } from '../catalog.js';
 import { useDataRuntime } from '../runtime/data.js';
+import { provideAstraContext } from '../../sdk/context.js';
 import { toRef } from 'vue';
 import ParticleBackground from './ParticleBackground.vue';
 import WidgetView from './WidgetView.vue';
@@ -15,11 +16,36 @@ const props = defineProps({
   interactive: Boolean,
   selectedIds: { type: Array, default: () => [] },
   publicSlug: String,
+  request: Function,
+  transformResponse: Function,
+  assetBaseUrl: String,
+  components: Object,
+  resolveComponent: Function,
 });
-const emit = defineEmits(['nodeDown', 'nodeDoubleClick']);
+const emit = defineEmits(['nodeDown', 'nodeDoubleClick', 'widget-action']);
+watch(
+  () => props.assetBaseUrl,
+  (url) => {
+    if (typeof url === 'string' && url) setAssetBaseUrl(url);
+  },
+  { immediate: true }
+);
+const ctx = provideAstraContext({
+  request: props.request,
+  transformResponse: props.transformResponse,
+  assetBaseUrl: props.assetBaseUrl,
+  components: props.components,
+  resolveComponent: props.resolveComponent,
+});
 const theme = computed(() => themeById(props.project.theme)),
   runtime = useDataRuntime(toRef(props, 'project'), toRef(props, 'playing'), {
     publicSlug: props.publicSlug,
+    request: ctx.request,
+    transformResponse: ctx.transformResponse,
+    onAction: (payload) => {
+      ctx.onAction?.(payload);
+      emit('widget-action', payload);
+    },
   });
 const uid = 'screen-' + useId().replace(/[^a-z0-9]/gi, '');
 const matrix = computed(() =>

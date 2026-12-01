@@ -2,9 +2,33 @@
   "name": "big-screen-astra-pro",
   "version": "2.0.0",
   "type": "module",
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./src/types/astra.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/types/astra.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./player": {
+      "types": "./src/types/astra.d.ts",
+      "import": "./dist-lib/player.js"
+    },
+    "./editor": {
+      "types": "./src/types/astra.d.ts",
+      "import": "./dist-lib/editor.js"
+    },
+    "./core": {
+      "types": "./src/types/astra.d.ts",
+      "import": "./dist-lib/core.js"
+    },
+    "./style.css": "./dist-lib/style.css",
+    "./types": "./src/types/astra.d.ts"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "node scripts/clean-build.mjs && vite build",
+    "build:lib": "vite build --config vite.lib.config.js",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "format": "prettier --no-error-on-unmatched-pattern --write \"src/**/*.{js,vue,css}\" \"scripts/**/*.mjs\" \"tests/**/*.js\"",
     "format:check": "prettier --no-error-on-unmatched-pattern --check \"src/**/*.{js,vue,css}\" \"scripts/**/*.mjs\" \"tests/**/*.js\"",
@@ -23,6 +47,27 @@
     "ses": "^2.3.0",
     "three": "^0.180.0",
     "vue": "^3.5.18"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "echarts": "^6.0.0",
+    "three": "^0.180.0",
+    "leaflet": "^1.9.4",
+    "mapbox-gl": "^3.16.0"
+  },
+  "peerDependenciesMeta": {
+    "echarts": {
+      "optional": true
+    },
+    "three": {
+      "optional": true
+    },
+    "leaflet": {
+      "optional": true
+    },
+    "mapbox-gl": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/three": "^0.180.0",

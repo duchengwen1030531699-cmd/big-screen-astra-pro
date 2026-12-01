@@ -2,30 +2,78 @@
 import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import ScreenCanvas from './ScreenCanvas.vue';
 import { fitScale } from '../layout.js';
+import { provideAstraContext } from '../../sdk/context.js';
 const props = defineProps({
   project: Object,
   playing: { default: true },
   assets: Object,
   publicSlug: String,
   mode: String,
+  variables: Object,
+  request: Function,
+  transformResponse: Function,
+  assetBaseUrl: String,
+  storage: Object,
+  registry: Object,
+  components: Object,
+  resolveComponent: Function,
+});
+const emit = defineEmits(['widget-action', 'ready']);
+provideAstraContext({
+  request: props.request,
+  transformResponse: props.transformResponse,
+  assetBaseUrl: props.assetBaseUrl,
+  storage: props.storage,
+  registry: props.registry,
+  components: props.components,
+  resolveComponent: props.resolveComponent,
 });
 const host = ref(),
+  canvas = ref(),
   size = ref({ w: 1920, h: 1080 });
 let observer;
+const mergedProject = computed(() =>
+  props.variables && props.project
+    ? {
+        ...props.project,
+        variables: { ...(props.project.variables || {}), ...props.variables },
+      }
+    : props.project
+);
 const scale = computed(() =>
   fitScale(
-    props.project.width,
-    props.project.height,
+    mergedProject.value.width,
+    mergedProject.value.height,
     size.value.w,
     size.value.h,
-    props.mode || props.project.fit
+    props.mode || mergedProject.value.fit
   )
 );
+function refresh(nodeId) {
+  const rt = canvas.value?.runtime;
+  if (!rt || !mergedProject.value) return;
+  if (nodeId) {
+    const target = mergedProject.value.nodes?.find((n) => n.id === nodeId);
+    if (target) rt.refresh(target);
+    return;
+  }
+  mergedProject.value.nodes
+    ?.filter((n) => !['static', 'websocket'].includes(n.data?.kind))
+    .forEach((n) => rt.refresh(n));
+}
+function setVariables(vars) {
+  canvas.value?.runtime?.setVariables(vars);
+}
+function getRuntime() {
+  return canvas.value?.runtime;
+}
+defineExpose({ refresh, setVariables, getRuntime });
 onMounted(() => {
   observer = new ResizeObserver(
     ([entry]) => (size.value = { w: entry.contentRect.width, h: entry.contentRect.height })
   );
   observer.observe(host.value);
+  emit('ready', { refresh, setVariables, getRuntime });
 });
 onBeforeUnmount(() => observer?.disconnect());
 </script>
@@ -33,15 +81,25 @@ onBeforeUnmount(() => observer?.disconnect());
   <div ref="host" class="aw-player-host">
     <div
       class="aw-player-scaled"
-      :style="{ width: project.width * scale.x + 'px', height: project.height * scale.y + 'px' }"
+      :style="{
+        width: mergedProject.width * scale.x + 'px',
+        height: mergedProject.height * scale.y + 'px',
+      }"
     >
       <ScreenCanvas
-        :project="project"
+        ref="canvas"
+        :project="mergedProject"
         :playing="playing"
         :assets="assets"
         :public-slug="publicSlug"
+        :request="request"
+        :transform-response="transformResponse"
+        :asset-base-url="assetBaseUrl"
+        :components="components"
+        :resolve-component="resolveComponent"
         :interactive="true"
         :style="{ transform: `scale(${scale.x},${scale.y})` }"
+        @widget-action="emit('widget-action', $event)"
       />
     </div>
   </div>

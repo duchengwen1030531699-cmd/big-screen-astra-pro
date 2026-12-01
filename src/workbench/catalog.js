@@ -5,12 +5,14 @@
  */
 
 import { sitePath } from '../paths.js';
+import { defaultRegistry } from './registry.js';
 
 /** @typedef {import('../types/astra.d.ts').AstraTheme} AstraTheme */
 /** @typedef {import('../types/astra.d.ts').AstraBorderStyle} AstraBorderStyle */
 /** @typedef {import('../types/astra.d.ts').AstraBackgroundStyle} AstraBackgroundStyle */
 /** @typedef {import('../types/astra.d.ts').AstraCatalogItem} AstraCatalogItem */
 /** @typedef {import('../types/astra.d.ts').AstraNode} AstraNode */
+/** @typedef {import('../types/astra.d.ts').AstraWidgetRegistry} AstraWidgetRegistry */
 
 /** @type {AstraTheme[]} 内置大屏视觉主题列表 */
 export const themes = [
@@ -143,7 +145,7 @@ export const catalog = [
   item('globe', '智慧地球', '空间', 'Globe2', '三维地球、城市光点与飞线'),
   item('map', '3D 地图', '空间', 'Map', '建筑白模、DEM 地形与定点聚焦'),
   item('model', '3D 模型', '空间', 'Box', 'GLB / glTF、材质、动画与 POI'),
-  item('custom', '代码组件', '基础', 'Code2', '自由编写 HTML / CSS / SVG / Canvas 与交互'),
+  item('custom', '代码组件', '基础', 'Code2', '导入宿主项目组件地址，或在线编写自定义代码组件'),
 ];
 export const chartTypes = catalog.filter((c) => c.category === '图表').map((c) => c.type);
 export const chartData = [
@@ -172,20 +174,39 @@ export const listData = [
 export const id = () => crypto.randomUUID();
 
 /**
+ * 合并内置组件目录与注册表中的自定义组件目录。
+ * @param {AstraWidgetRegistry} [registry=defaultRegistry]
+ * @returns {AstraCatalogItem[]}
+ */
+export function getCatalog(registry = defaultRegistry) {
+  const custom = (registry?.listWidgets() || []).map((w) => ({
+    type: w.type,
+    name: w.name,
+    category: w.category || '业务组件',
+    icon: w.icon || 'Box',
+    description: w.description || '宿主项目自定义组件',
+    custom: true,
+  }));
+  return [...catalog, ...custom];
+}
+
+/**
  * 根据组件类型创建一个带有完整默认样式、三维场景字段与数据源配置的组件节点。
- * @param {string} type 组件类型标识（见 `catalog`）
+ * @param {string} type 组件类型标识（见 `catalog` 或自定义注册表）
  * @param {Partial<AstraNode>} [extra={}] 位置或覆写字段
+ * @param {AstraWidgetRegistry} [registry=defaultRegistry] 自定义组件注册表
  * @returns {AstraNode}
  */
-export function createNode(type, extra = {}) {
-  const entry = catalog.find((c) => c.type === type) || catalog[0],
+export function createNode(type, extra = {}, registry = defaultRegistry) {
+  const custom = registry?.getWidget(type);
+  const entry = custom || catalog.find((c) => c.type === type) || catalog[0],
     isChart = chartTypes.includes(type);
   const rows = ['table', 'ranking'].includes(type)
     ? listData
     : ['donut', 'pie', 'hbar', 'radar', 'treemap', 'funnel', 'sankey'].includes(type)
       ? categoryData
       : chartData;
-  return {
+  const base = /** @type {AstraNode} */ ({
     id: id(),
     type,
     name: entry.name,
@@ -219,6 +240,9 @@ export function createNode(type, extra = {}) {
     },
     props: {
       codeWorkspace: null,
+      componentMode: 'component',
+      componentPath: '',
+      componentProps: '{}',
       sceneObjects: [],
       sceneEnvironment: null,
       title: entry.name,
@@ -325,6 +349,21 @@ export function createNode(type, extra = {}) {
       maxRows: 500,
     },
     events: [],
+  });
+  if (custom) {
+    if (custom.defaultSize?.w) base.w = custom.defaultSize.w;
+    if (custom.defaultSize?.h) base.h = custom.defaultSize.h;
+    if (custom.defaultStyle) Object.assign(base.style, structuredClone(custom.defaultStyle));
+    if (custom.defaultProps) Object.assign(base.props, structuredClone(custom.defaultProps));
+    if (custom.defaultData) {
+      Object.assign(base.data, structuredClone(custom.defaultData));
+      if (custom.defaultData.fields) {
+        base.data.fields = { ...base.data.fields, ...custom.defaultData.fields };
+      }
+    }
+  }
+  return {
+    ...base,
     ...extra,
   };
 }

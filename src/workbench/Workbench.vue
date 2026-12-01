@@ -1,5 +1,11 @@
 <script setup>
 import { isStaticHosting, isBackendEnabled, sitePath, apiUrl } from '../paths.js';
+import {
+  provideAstraContext,
+  DEFAULT_EMBEDDED_FEATURES,
+  DEFAULT_STANDALONE_FEATURES,
+} from '../sdk/context.js';
+import { revokeBlobUrls } from '../sdk/adapters.js';
 
 import {
   defineAsyncComponent,
@@ -88,13 +94,15 @@ import {
   FolderPlus,
   LogIn,
   Cloud,
+  Palette,
 } from 'lucide-vue-next';
 import { useWorkbench } from './useWorkbench.js';
-import { catalog, chartTypes, themeById, createNode } from './catalog.js';
+import { uiThemes, resolveUiTheme, loadSavedUiTheme, saveUiTheme } from './ui-themes.js';
+import { catalog, getCatalog, chartTypes, themeById, createNode } from './catalog.js';
 import { templates } from './templates.js';
 import { importPackage } from './package.js';
 import { validateProject, projectForExport } from './schema.js';
-import { storeAll, storeGet } from './storage.js';
+import { storeGet } from './storage.js';
 import { downloadBlob, makeZip } from '../studio/export.js';
 import CanvasEditor from './components/CanvasEditor.vue';
 import PropertyPanel from './components/PropertyPanel.vue';
@@ -106,12 +114,74 @@ import './runtime/screen.css';
 import { validateConfig } from '../studio/presets.js';
 import { resolveHeaderConfig, applyHeaderConfig } from './header.js';
 import { receiveAgentProject } from './agent/bridge.js';
+const props = defineProps({
+  project: { type: Object, default: null },
+  embedded: { type: Boolean, default: false },
+  storage: { type: Object, default: null },
+  request: { type: Function, default: null },
+  transformResponse: { type: Function, default: null },
+  assetBaseUrl: { type: String, default: '' },
+  registry: { type: Object, default: null },
+  components: { type: Object, default: null },
+  resolveComponent: { type: Function, default: null },
+  features: { type: Object, default: null },
+  uiTheme: { type: String, default: '' },
+  readonly: { type: Boolean, default: false },
+});
+const emit = defineEmits([
+  'update:project',
+  'update:ui-theme',
+  'save',
+  'change',
+  'preview',
+  'publish',
+  'exit',
+  'widget-action',
+  'ready',
+]);
+const ctx = provideAstraContext({
+  storage: props.storage || undefined,
+  request: props.request || undefined,
+  transformResponse: props.transformResponse || undefined,
+  assetBaseUrl: props.assetBaseUrl || undefined,
+  registry: props.registry || undefined,
+  components: props.components || undefined,
+  resolveComponent: props.resolveComponent || undefined,
+  features: props.features || undefined,
+  uiTheme: props.uiTheme || undefined,
+  onAction: (payload) => emit('widget-action', payload),
+});
+const activeUiTheme = ref(resolveUiTheme(props.uiTheme || ctx.uiTheme || loadSavedUiTheme()));
+const currentUiTheme = computed(
+  () => uiThemes.find((t) => t.id === activeUiTheme.value) || uiThemes[0]
+);
+const showThemeMenu = ref(false);
+watch(
+  () => props.uiTheme,
+  (next) => {
+    if (next) activeUiTheme.value = resolveUiTheme(next);
+  }
+);
+function selectUiTheme(id) {
+  const next = resolveUiTheme(id);
+  activeUiTheme.value = next;
+  saveUiTheme(next);
+  emit('update:ui-theme', next);
+  showThemeMenu.value = false;
+}
+const resolvedFeatures = computed(() => ({
+  ...(props.embedded ? DEFAULT_EMBEDDED_FEATURES : DEFAULT_STANDALONE_FEATURES),
+  ...(ctx.features || {}),
+  ...(props.features || {}),
+}));
+const rootEl = ref();
 const AgentPanel = defineAsyncComponent(() => import('./components/AgentPanel.vue'));
 let panelPreferences = {};
 try {
   panelPreferences = JSON.parse(localStorage.getItem('astra:workbench-panels') || '{}') || {};
 } catch {}
-const explicitAssistant = new URLSearchParams(location.search).get('assistant') === '1';
+const explicitAssistant =
+  !props.embedded && new URLSearchParams(location.search).get('assistant') === '1';
 const libraryOpen = ref(
     typeof panelPreferences.left === 'boolean' ? panelPreferences.left : window.innerWidth > 800
   ),
@@ -244,7 +314,32 @@ async function applyCode(workspace) {
 }
 const SceneEditor = defineAsyncComponent(() => import('./components/SceneEditor.vue'));
 const sceneEditingId = ref('');
-const w = useWorkbench();
+let lastEmittedJson = props.project ? JSON.stringify(props.project) : '';
+const w = useWorkbench({
+  storage: ctx.storage,
+  registry: ctx.registry,
+  initialProject: props.project,
+  autoHydrate: !props.project,
+  onSave: (saved) => {
+    lastEmittedJson = JSON.stringify(saved);
+    emit('save', saved);
+  },
+  onChange: (changed) => {
+    lastEmittedJson = JSON.stringify(changed);
+    emit('change', changed);
+    emit('update:project', changed);
+  },
+});
+watch(
+  () => props.project,
+  (next) => {
+    if (!next) return;
+    const nextJson = JSON.stringify(next);
+    if (nextJson === lastEmittedJson) return;
+    lastEmittedJson = nextJson;
+    w.setProject(next, { savePrevious: false });
+  }
+);
 const {
   project,
   selectedIds,
@@ -339,7 +434,9 @@ async function applyHeader(value) {
   }
 }
 const nav = ref(
-    new URLSearchParams(location.search).get('panel') === 'templates' ? 'templates' : 'components'
+    !props.embedded && new URLSearchParams(location.search).get('panel') === 'templates'
+      ? 'templates'
+      : 'components'
   ),
   category = ref('全部'),
   query = ref(''),
@@ -371,16 +468,31 @@ let clipboard = null,
   lastFocus = null,
   nudgeTimer = null;
 const libraryUrls = new Map();
-const navItems = [
-  { id: 'components', name: '组件', icon: Blocks },
-  { id: 'templates', name: '模板', icon: LayoutTemplate },
-  { id: 'layers', name: '图层', icon: Layers },
-  { id: 'assets', name: '素材', icon: Image },
-  { id: 'projects', name: '项目', icon: FolderOpen },
-  { id: 'history', name: '历史', icon: History },
-];
+const navItems = computed(() =>
+  [
+    { id: 'components', name: '组件', icon: Blocks, enabled: true },
+    {
+      id: 'templates',
+      name: '模板',
+      icon: LayoutTemplate,
+      enabled: resolvedFeatures.value.templates,
+    },
+    { id: 'layers', name: '图层', icon: Layers, enabled: true },
+    { id: 'assets', name: '素材', icon: Image, enabled: true },
+    { id: 'projects', name: '项目', icon: FolderOpen, enabled: resolvedFeatures.value.projects },
+    { id: 'history', name: '历史', icon: History, enabled: resolvedFeatures.value.snapshots },
+  ].filter((item) => item.enabled)
+);
+const catalogList = computed(() => getCatalog(ctx.registry));
+const categories = computed(() => {
+  const base = ['全部', '基础', '图表', '空间', '信息', '装饰', '媒体'];
+  const extra = [
+    ...new Set(catalogList.value.map((c) => c.category).filter((c) => c && !base.includes(c))),
+  ];
+  return [...base, ...extra];
+});
 const filtered = computed(() =>
-  catalog.filter(
+  catalogList.value.filter(
     (c) =>
       (category.value === '全部' || c.category === category.value) &&
       (c.name + c.description).includes(query.value)
@@ -392,7 +504,7 @@ const dynamicDataCount = computed(
 const currentTemplate = computed(() => templates.find((t) => t.id === project.value.templateId));
 const currentTheme = computed(() => themeById(project.value.theme));
 const objectCount = computed(() => project.value.nodes.length);
-const libraryCount = computed(() => catalog.length);
+const libraryCount = computed(() => catalogList.value.length);
 const cloudReady = computed(() => !!session.value?.user);
 async function loadSession() {
   // 纯前端独立运行模式下不主动发起 /api/session 探测，避免无后端时控制台或网络出现 500 报错
@@ -423,7 +535,9 @@ async function openNav(id, toggle = false) {
   if (window.innerWidth <= 800) rightOpen.value = false;
   if (id === 'projects') {
     await w.save();
-    projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
+    projects.value = (await ctx.storage.listProjects().catch(() => [])).sort(
+      (a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)
+    );
     if (cloudReady.value)
       try {
         const r = await fetch(apiUrl('/api/projects'));
@@ -477,10 +591,10 @@ async function importConfig(e) {
   try {
     if (f.name.endsWith('.zip')) {
       await w.setProject(await importPackage(f));
-      libraryAssets.value = await storeAll('assets');
+      libraryAssets.value = await ctx.storage.listAssets().catch(() => []);
     } else {
       if (f.size > 8 * 1024 * 1024) throw Error('配置文件最大 8 MB');
-      await w.setProject(validateProject(JSON.parse(await f.text())));
+      await w.setProject(validateProject(JSON.parse(await f.text()), { registry: ctx.registry }));
     }
     w.notify('项目已恢复，可继续设计');
   } catch (e) {
@@ -512,7 +626,8 @@ async function exportPackage() {
         },
       ];
     for (const a of p.assets) {
-      const stored = await storeGet('assets', a.id);
+      const libHit = libraryAssets.value.find((item) => item.id === a.id);
+      const stored = libHit?.blob ? libHit : await storeGet('assets', a.id).catch(() => null);
       if (stored?.blob)
         entries.push({
           name: 'assets/' + a.id + '-' + a.name.replace(/[^\w.\u4e00-\u9fff-]/g, '_'),
@@ -543,6 +658,7 @@ function closePopups() {
   showAlign.value = false;
   showMore.value = false;
   showDocMenu.value = false;
+  showThemeMenu.value = false;
   contextMenu.value = null;
 }
 function handleGlobalPointerDown(e) {
@@ -550,6 +666,7 @@ function handleGlobalPointerDown(e) {
   if (!target?.closest?.('.aw-more-wrap')) showMore.value = false;
   if (!target?.closest?.('.aw-align-wrap')) showAlign.value = false;
   if (!target?.closest?.('.aw-doc-wrap')) showDocMenu.value = false;
+  if (!target?.closest?.('.aw-theme-wrap')) showThemeMenu.value = false;
   if (!target?.closest?.('.aw-context-menu')) contextMenu.value = null;
 }
 function openContextMenu(payload) {
@@ -692,7 +809,25 @@ async function copyShare() {
     w.notify('请选中链接复制');
   }
 }
+function openPreview() {
+  emit('preview', w.raw());
+  modal.value = 'preview';
+}
+function openPublish() {
+  emit('publish', w.raw());
+  modal.value = 'publish';
+  shareUrl.value = '';
+  publishError.value = '';
+}
 function keydown(e) {
+  if (props.embedded && rootEl.value && document.activeElement) {
+    if (
+      document.activeElement !== document.body &&
+      !rootEl.value.contains(document.activeElement)
+    ) {
+      return;
+    }
+  }
   if (modal.value === 'header') return;
   if (agentDraft.value && showAgentDraft.value && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
@@ -794,11 +929,14 @@ function keydown(e) {
   else if (k === '?') modal.value = 'help';
 }
 watch(modal, async (value) => {
-  document.body.style.overflow = value ? 'hidden' : '';
+  if (!props.embedded) {
+    document.body.style.overflow = value ? 'hidden' : '';
+  }
   if (value) {
     lastFocus = document.activeElement;
     await nextTick();
-    document
+    const container = rootEl.value || document;
+    container
       .querySelector(
         value === 'header'
           ? '.header-studio.is-embedded button'
@@ -809,6 +947,16 @@ watch(modal, async (value) => {
 });
 watch(ready, async (value) => {
   if (!value) return;
+  emit('ready', {
+    save: w.save,
+    getProject: w.raw,
+    setProject: w.setProject,
+    undo: w.undo,
+    redo: w.redo,
+    applyTemplate: w.applyTemplate,
+    notify: w.notify,
+  });
+  if (props.embedded) return;
   const params = new URLSearchParams(location.search),
     template = params.get('template');
   if (params.get('headerImport') === '1') {
@@ -834,63 +982,131 @@ watch(ready, async (value) => {
 onMounted(() => {
   document.addEventListener('keydown', keydown);
   window.addEventListener('pointerdown', handleGlobalPointerDown);
-  loadSession();
-  stopBridge = receiveAgentProject(async (project) => {
-    while (!ready.value) await new Promise((r) => setTimeout(r, 40));
-    await w.setProject(project);
-    openAgent();
-    w.notify('已接收当前项目与素材，可继续智能创作');
-  }, w.notify);
+  if (!props.embedded) {
+    loadSession();
+    stopBridge = receiveAgentProject(async (project) => {
+      while (!ready.value) await new Promise((r) => setTimeout(r, 40));
+      await w.setProject(project);
+      openAgent();
+      w.notify('已接收当前项目与素材，可继续智能创作');
+    }, w.notify);
+  }
 });
 onBeforeUnmount(() => {
   clearTimeout(nudgeTimer);
   stopBridge();
   document.removeEventListener('keydown', keydown);
   window.removeEventListener('pointerdown', handleGlobalPointerDown);
-  document.body.style.overflow = '';
-  for (const url of libraryUrls.values()) URL.revokeObjectURL(url);
+  if (!props.embedded) {
+    document.body.style.overflow = '';
+  }
+  revokeBlobUrls([...libraryUrls.values()]);
+});
+defineExpose({
+  save: w.save,
+  getProject: w.raw,
+  setProject: w.setProject,
+  undo: w.undo,
+  redo: w.redo,
+  applyTemplate: w.applyTemplate,
+  notify: w.notify,
+  setUiTheme: selectUiTheme,
+  uiTheme: activeUiTheme,
 });
 </script>
 <template>
   <div
+    ref="rootEl"
     class="astra-workbench"
-    :class="{
-      'library-collapsed': !libraryOpen,
-      'inspector-collapsed': !rightOpen,
-      'agent-open': agentOpen,
-    }"
+    :data-ui-theme="activeUiTheme"
+    :class="[
+      embedded ? 'is-embedded' : 'is-standalone',
+      {
+        'library-collapsed': !libraryOpen,
+        'inspector-collapsed': !rightOpen,
+        'agent-open': agentOpen,
+        'is-readonly': readonly,
+      },
+    ]"
   >
     <header class="aw-topbar">
-      <a class="aw-brand" :href="sitePath('/')" aria-label="Astra Studio 首页"
-        ><span><Blocks :size="21" :stroke-width="1.6" /></span
-        ><strong>astra<span>studio</span></strong
-        ><i>2.0</i></a
-      >
+      <slot name="brand">
+        <a v-if="!embedded" class="aw-brand" :href="sitePath('/')" aria-label="Astra Studio 首页"
+          ><span><Blocks :size="21" :stroke-width="1.6" /></span
+          ><strong>astra<span>studio</span></strong
+          ><i>2.0</i></a
+        >
+        <button v-else type="button" class="aw-brand" aria-label="返回" @click="emit('exit')">
+          <span><Blocks :size="21" :stroke-width="1.6" /></span
+          ><strong>astra<span>studio</span></strong
+          ><i>2.0</i>
+        </button>
+      </slot>
       <div class="aw-workspace-breadcrumb">
-        <span>我的工作空间</span><ChevronRight :size="12" /><strong>大屏设计器</strong>
+        <slot name="breadcrumb">
+          <span>我的工作空间</span><ChevronRight :size="12" /><strong>大屏设计器</strong>
+        </slot>
       </div>
       <div class="aw-top-actions">
         <button
+          v-if="resolvedFeatures.ai"
           class="aw-copilot-launch"
           :class="{ 'is-running': agentBusy }"
           aria-label="打开大屏设计智能体"
           @click="openAgent"
         >
           <Sparkles :size="14" /><span>智能创作</span></button
-        ><button class="aw-template-explore" @click="openNav('templates')">
-          <LayoutTemplate :size="13" />行业模板 <i>NEW</i></button
-        ><span class="aw-save-status"><i></i>{{ saveStatus }}</span
-        ><button class="aw-secondary" @click="modal = 'preview'"><Eye :size="14" />预览</button
         ><button
-          class="aw-primary"
-          @click="
-            modal = 'publish';
-            shareUrl = '';
-            publishError = '';
-          "
+          v-if="resolvedFeatures.templates"
+          class="aw-template-explore"
+          @click="openNav('templates')"
         >
+          <LayoutTemplate :size="13" />行业模板 <i>NEW</i></button
+        ><span class="aw-save-status"><i></i>{{ saveStatus }}</span>
+        <div class="aw-theme-wrap">
+          <button
+            type="button"
+            class="aw-secondary aw-theme-trigger"
+            title="切换工作台主题配色"
+            aria-label="切换工作台主题配色"
+            aria-haspopup="menu"
+            :aria-expanded="showThemeMenu"
+            @click.stop="showThemeMenu = !showThemeMenu"
+          >
+            <Palette :size="14" />
+            <i class="aw-theme-swatch-dot" :style="{ background: currentUiTheme.swatches[2] }"></i>
+            <span>{{ currentUiTheme.name }}</span>
+            <ChevronDown :size="12" />
+          </button>
+          <div v-if="showThemeMenu" class="aw-popup-menu aw-theme-menu" role="menu">
+            <span class="aw-theme-menu-title">工作台主题配色</span>
+            <button
+              v-for="item in uiThemes"
+              :key="item.id"
+              type="button"
+              role="menuitemradio"
+              :aria-checked="activeUiTheme === item.id"
+              class="aw-theme-option"
+              :class="{ active: activeUiTheme === item.id }"
+              @click="selectUiTheme(item.id)"
+            >
+              <span class="aw-theme-dots">
+                <i v-for="(c, idx) in item.swatches" :key="idx" :style="{ background: c }"></i>
+              </span>
+              <span class="aw-theme-meta">
+                <strong>{{ item.name }}</strong>
+                <small>{{ item.description }}</small>
+              </span>
+              <Check v-if="activeUiTheme === item.id" :size="13" />
+            </button>
+          </div>
+        </div>
+        <button class="aw-secondary" @click="openPreview"><Eye :size="14" />预览</button
+        ><button v-if="resolvedFeatures.publish" class="aw-primary" @click="openPublish">
           <Share2 :size="14" />发布大屏</button
+        ><slot name="toolbar-actions" :project="project" :save="w.save" :raw="w.raw"></slot
         ><button
+          v-if="!embedded"
           class="aw-avatar"
           :title="
             isBackendEnabled
@@ -920,7 +1136,12 @@ onBeforeUnmount(() => {
           </button>
         </div>
         <div>
-          <button title="编辑科技 Header" aria-label="打开 Header 设计器" @click="editHeader()">
+          <button
+            v-if="resolvedFeatures.headerStudio"
+            title="编辑科技 Header"
+            aria-label="打开 Header 设计器"
+            @click="editHeader()"
+          >
             <PanelTop :size="18" /><span>Header</span></button
           ><button aria-label="帮助与快捷键" @click="modal = 'help'">
             <HelpCircle :size="19" /><span>帮助</span>
@@ -975,7 +1196,7 @@ onBeforeUnmount(() => {
           </div>
           <div class="aw-component-categories">
             <button
-              v-for="c in ['全部', '基础', '图表', '空间', '信息', '装饰', '媒体']"
+              v-for="c in categories"
               :key="c"
               :class="{ active: category === c }"
               @click="category = c"
@@ -1047,6 +1268,7 @@ onBeforeUnmount(() => {
                 <div class="aw-template-actions">
                   <a
                     v-if="
+                      !embedded &&
                       [
                         'city',
                         'industry',
@@ -1428,7 +1650,7 @@ onBeforeUnmount(() => {
             ><button aria-label="重做" title="重做 ⌘⇧Z" :disabled="!canRedo" @click="w.redo">
               <Redo2 :size="15" /></button
             ><i></i>
-            <div class="aw-more-wrap">
+            <div v-if="resolvedFeatures.export" class="aw-more-wrap">
               <button
                 title="导入导出与更多操作"
                 aria-label="导入导出菜单"
@@ -1447,7 +1669,7 @@ onBeforeUnmount(() => {
                 ><button @click="exportConfig"><FileJson :size="13" />导出 JSON 配置</button
                 ><button :disabled="busy" @click="exportPackage">
                   <Download :size="13" />打包项目与素材</button
-                ><a :href="sitePath('/city/')" target="_blank"
+                ><a v-if="!embedded" :href="sitePath('/city/')" target="_blank"
                   ><ExternalLink :size="13" />查看原智慧城市大屏</a
                 >
               </div>
@@ -1614,7 +1836,7 @@ onBeforeUnmount(() => {
               </button>
             </div>
             <button
-              v-if="codeTarget && !agentDraft"
+              v-if="resolvedFeatures.codeEditor && codeTarget && !agentDraft"
               class="aw-code-edit-launch"
               aria-label="打开前端代码工作区"
               @click="editCode()"
@@ -1651,7 +1873,7 @@ onBeforeUnmount(() => {
           v-if="ready"
           ref="editor"
           :project="agentDraft && showAgentDraft ? agentDraft : project"
-          :readonly="!!agentDraft && showAgentDraft"
+          :readonly="readonly || (!!agentDraft && showAgentDraft)"
           :selected-ids="agentDraft && showAgentDraft ? [] : selectedIds"
           :playing="playing && !modal"
           :assets="assetUrls"
@@ -1721,7 +1943,7 @@ onBeforeUnmount(() => {
       />
       <AgentPanel
         id="aw-agent-panel"
-        v-if="agentLoaded"
+        v-if="resolvedFeatures.ai && agentLoaded"
         :visible="agentOpen"
         :project="project"
         :revision="revision"
@@ -1817,6 +2039,7 @@ onBeforeUnmount(() => {
               <option value="width">宽度适应</option>
               <option value="stretch">拉伸填满</option></select
             ><button
+              v-if="!embedded"
               title="在新标签页全屏独立运行"
               aria-label="新窗口独立运行"
               @click="openStandalonePlayer"
@@ -1830,7 +2053,15 @@ onBeforeUnmount(() => {
             ><button aria-label="关闭预览" @click="modal = null"><X :size="19" /></button>
           </div>
         </header>
-        <ScreenPlayer :project="project" :playing="playing" :assets="assetUrls" />
+        <ScreenPlayer
+          :project="project"
+          :playing="playing"
+          :assets="assetUrls"
+          :request="ctx.request"
+          :transform-response="ctx.transformResponse"
+          :asset-base-url="ctx.assetBaseUrl"
+          @widget-action="emit('widget-action', $event)"
+        />
         <footer>
           <span>真实场景交互 · 配置即所见</span
           ><button @click="playing = !playing">

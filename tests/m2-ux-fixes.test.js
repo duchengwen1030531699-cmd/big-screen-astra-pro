@@ -3,6 +3,7 @@ import { createRenderer, h, ref } from 'vue';
 import { useDataRuntime, interpolate, testWebSocket } from '../src/workbench/runtime/data.js';
 import { createNode } from '../src/workbench/catalog.js';
 import { createHistoryManager } from '../src/workbench/history.js';
+import { snapResize } from '../src/workbench/layout.js';
 
 describe('M2 工作台交互缺陷修复验证', () => {
   const originalWindow = globalThis.window;
@@ -149,5 +150,72 @@ describe('M2 工作台交互缺陷修复验证', () => {
       background: { assetId: '' },
       rotation: 0,
     });
+  });
+
+  it('snapResize 应支持相邻组件等宽/等高智能吸附、边缘对齐与最近邻优先', () => {
+    const peerNear = { x: 520, y: 120, w: 320, h: 240, visible: true };
+    const peerFar = { x: 1400, y: 700, w: 320, h: 180, visible: true };
+    const peerHidden = { x: 200, y: 120, w: 295, h: 240, visible: false };
+
+    // 1. 右侧手柄 e 接近相邻组件宽度 320 时自动吸附等宽并生成标注
+    const resE = snapResize(
+      { x: 100, y: 120, w: 316, h: 200 },
+      'e',
+      [peerNear, peerFar, peerHidden],
+      1920,
+      1080,
+      { threshold: 8 }
+    );
+    expect(resE.x).toBe(100);
+    expect(resE.w).toBe(320);
+    expect(resE.sizeGuides).toHaveLength(2);
+    expect(resE.sizeGuides[0]).toMatchObject({ axis: 'w', value: 320, source: 'active' });
+    // 优先匹配最近的 peerNear (x=520) 而非 peerFar (x=1400)
+    expect(resE.sizeGuides[1]).toMatchObject({ axis: 'w', x: 520, value: 320, source: 'peer' });
+
+    // 2. 左侧手柄 w 拖动时应锚定右边线并向左扩展到等宽 320
+    const resW = snapResize({ x: 104, y: 120, w: 316, h: 200 }, 'w', [peerNear], 1920, 1080, {
+      threshold: 8,
+    });
+    expect(resW.w).toBe(320);
+    expect(resW.x + resW.w).toBe(420); // 右边线 104+316=420 保持固定
+    expect(resW.x).toBe(100);
+
+    // 3. 底部手柄 s 接近相邻组件高度 240 时自动吸附等高
+    const resS = snapResize({ x: 100, y: 120, w: 280, h: 236 }, 's', [peerNear], 1920, 1080, {
+      threshold: 8,
+    });
+    expect(resS.y).toBe(120);
+    expect(resS.h).toBe(240);
+    expect(resS.sizeGuides.some((g) => g.axis === 'h' && g.value === 240)).toBe(true);
+
+    // 4. 右下角拖动且右边线接近相邻组件右边线 (520+320=840) 时触发边缘对齐参考线
+    const resEdge = snapResize({ x: 520, y: 400, w: 317, h: 160 }, 'se', [peerNear], 1920, 1080, {
+      threshold: 8,
+    });
+    expect(resEdge.w).toBe(320);
+    expect(resEdge.x + resEdge.w).toBe(840);
+    expect(resEdge.guides).toContainEqual({ axis: 'x', position: 840 });
+
+    // 5. 隐藏组件不应参与缩放吸附
+    const resIgnoreHidden = snapResize(
+      { x: 100, y: 120, w: 294, h: 200 },
+      'e',
+      [peerHidden],
+      1920,
+      1080,
+      { threshold: 8 }
+    );
+    expect(resIgnoreHidden.w).toBe(294);
+    expect(resIgnoreHidden.sizeGuides).toHaveLength(0);
+
+    // 6. 开启 keepAspect 等比缩放时，吸附宽度后高度按原比例联动
+    const resAspect = snapResize({ x: 100, y: 100, w: 318, h: 159 }, 'se', [peerNear], 1920, 1080, {
+      threshold: 8,
+      keepAspect: true,
+      aspectRatio: 2,
+    });
+    expect(resAspect.w).toBe(320);
+    expect(resAspect.h).toBe(160);
   });
 });

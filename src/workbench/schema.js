@@ -10,8 +10,10 @@ import { normalizeWorkspace } from './code/workspace.js';
 import { normalizeSceneEnvironment } from './scene/environment-config.js';
 import { normalizeSceneObjects } from './scene/config.js';
 import { catalog, themes, createNode } from './catalog.js';
+import { defaultRegistry } from './registry.js';
 
 /** @typedef {import('../types/astra.d.ts').AstraProject} AstraProject */
+/** @typedef {import('../types/astra.d.ts').AstraWidgetRegistry} AstraWidgetRegistry */
 
 /**
  * 将任意值约束为有限数值区间 `[min, max]`，若非有限数字则回退到默认值。
@@ -40,18 +42,38 @@ const copyConfig = (value) =>
       : value;
 
 /**
+ * 预留大屏项目 Schema 版本迁移入口（当前为 schema = 2 直通）。
+ * @param {any} raw
+ * @returns {any}
+ */
+export function migrateProject(raw) {
+  return raw;
+}
+
+/**
  * 校验并规范化大屏项目配置，确保所有画布参数、滤镜、素材索引与组件字段均在安全范围内。
  * @param {any} raw 原始项目 JSON 对象
+ * @param {{ registry?: AstraWidgetRegistry }} [options={}] 校验上下文选项
  * @returns {AstraProject} 规范化后的标准大屏项目对象
  */
-export function validateProject(raw) {
-  if (!raw || raw.schema !== 2 || !Array.isArray(raw.nodes) || raw.nodes.length > 200)
+export function validateProject(raw, options = {}) {
+  const migrated = migrateProject(raw);
+  if (
+    !migrated ||
+    migrated.schema !== 2 ||
+    !Array.isArray(migrated.nodes) ||
+    migrated.nodes.length > 200
+  )
     throw Error('请选择 Astra Studio 导出的项目配置，最多支持 200 个组件');
-  const json = JSON.stringify(raw);
+  const json = JSON.stringify(migrated);
   if (json.length > 8 * 1024 * 1024) throw Error('项目配置过大，请将媒体素材放入素材库');
-  const known = new Set(catalog.map((c) => c.type)),
+  const registry = options.registry || defaultRegistry;
+  const known = new Set([
+      ...catalog.map((c) => c.type),
+      ...(registry?.listWidgets() || []).map((w) => w.type),
+    ]),
     ids = new Set();
-  const p = copyConfig(raw);
+  const p = copyConfig(migrated);
   p.id = typeof p.id === 'string' ? p.id : crypto.randomUUID();
   p.name = String(p.name || '未命名大屏').slice(0, 80);
   p.width = finite(p.width, 320, 15360, 1920);
@@ -104,7 +126,7 @@ export function validateProject(raw) {
   p.variables = p.variables && typeof p.variables === 'object' ? p.variables : {};
   p.nodes = p.nodes.map((n) => {
     if (!known.has(n.type)) throw Error('配置包含不支持的组件类型：' + n.type);
-    const base = createNode(n.type);
+    const base = createNode(n.type, {}, registry);
     if (typeof n.id !== 'string' || ids.has(n.id)) n.id = crypto.randomUUID();
     ids.add(n.id);
     const item = {
@@ -142,6 +164,23 @@ export function validateProject(raw) {
       ? normalizeSceneEnvironment(item.props.sceneEnvironment)
       : null;
     item.props.codeWorkspace = normalizeWorkspace(item.props.codeWorkspace);
+    if (item.type === 'custom') {
+      const explicitMode = n.props?.componentMode;
+      const hasCodeFiles = Boolean(
+        item.props.codeWorkspace?.files?.length || item.props.codeWorkspace?.activeFiles?.length
+      );
+      item.props.componentPath = String(n.props?.componentPath || '')
+        .trim()
+        .slice(0, 240);
+      item.props.componentProps =
+        typeof n.props?.componentProps === 'string' ? n.props.componentProps.slice(0, 16000) : '{}';
+      item.props.componentMode =
+        explicitMode === 'component' || explicitMode === 'code'
+          ? explicitMode
+          : hasCodeFiles && !item.props.componentPath
+            ? 'code'
+            : 'component';
+    }
     if (item.type === 'header' && item.props.headerConfig)
       item.props.headerConfig = validateConfig(item.props.headerConfig);
     item.rotation = finite(n.rotation, -360, 360, 0);
@@ -150,7 +189,7 @@ export function validateProject(raw) {
           .filter(
             (e) =>
               ['click', 'hover'].includes(e.on) &&
-              ['filter', 'refresh', 'toggle', 'drill', 'link'].includes(e.action)
+              ['filter', 'refresh', 'toggle', 'drill', 'link', 'emit'].includes(e.action)
           )
           .slice(0, 20)
       : [];

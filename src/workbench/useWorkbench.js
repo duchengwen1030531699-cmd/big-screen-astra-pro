@@ -9,25 +9,38 @@ import { ref, computed, watch, onBeforeUnmount, toRaw } from 'vue';
 import { createNode, id } from './catalog.js';
 import { makeProject } from './templates.js';
 import { validateProject } from './schema.js';
-import {
-  storeGet,
-  storePut,
-  storeAll,
-  resolveAssets,
-  uploadAsset,
-  storeDelete,
-} from './storage.js';
 import { bounds, alignNodes, distributeNodes } from './layout.js';
 import { createHistoryManager } from './history.js';
+import { useAstraContext } from '../sdk/context.js';
+import { revokeBlobUrls } from '../sdk/adapters.js';
 
 /** @typedef {import('../types/astra.d.ts').AstraProject} AstraProject */
 /** @typedef {import('../types/astra.d.ts').AstraNode} AstraNode */
+/** @typedef {import('../types/astra.d.ts').AstraStorageAdapter} AstraStorageAdapter */
+/** @typedef {import('../types/astra.d.ts').AstraWidgetRegistry} AstraWidgetRegistry */
 
 /**
  * 创建工作台全局响应式状态与操作句柄。
+ * @param {{
+ *   storage?: AstraStorageAdapter,
+ *   registry?: AstraWidgetRegistry,
+ *   initialProject?: AstraProject | null,
+ *   autoHydrate?: boolean,
+ *   onSave?: (project: AstraProject) => void | Promise<void>,
+ *   onChange?: (project: AstraProject) => void,
+ * }} [options={}]
  */
-export function useWorkbench() {
-  const project = ref(/** @type {AstraProject} */ (makeProject())),
+export function useWorkbench(options = {}) {
+  const ctx = useAstraContext({ storage: options.storage, registry: options.registry });
+  const storage = ctx.storage;
+  const registry = ctx.registry;
+  const project = ref(
+      /** @type {AstraProject} */ (
+        options.initialProject
+          ? validateProject(JSON.parse(JSON.stringify(options.initialProject)), { registry })
+          : makeProject()
+      )
+    ),
     selectedIds = ref(/** @type {string[]} */ ([])),
     ready = ref(false),
     playing = ref(true),
@@ -125,6 +138,7 @@ export function useWorkbench() {
     const changed = historyManager.commitTransaction(project.value, txLabel);
     historyVersion.value += 1;
     if (changed) {
+      options.onChange?.(raw());
       scheduleSave();
     }
     return changed;
@@ -171,17 +185,33 @@ export function useWorkbench() {
     );
   }
   async function hydrate() {
+    let restored = false;
     try {
-      const setting = await storeGet('settings', 'active'),
-        saved = setting && (await storeGet('projects', setting.value));
-      if (saved) project.value = validateProject(saved);
-      libraryAssets.value = await storeAll('assets');
+      if (options.initialProject) {
+        project.value = validateProject(JSON.parse(JSON.stringify(options.initialProject)), {
+          registry,
+        });
+        restored = true;
+      } else if (options.autoHydrate !== false) {
+        const activeId = await storage.getActiveProjectId?.();
+        const saved = activeId ? await storage.getProject(activeId) : null;
+        if (saved) {
+          project.value = validateProject(saved, { registry });
+          restored = true;
+        }
+      }
+      const [assetsList, projectsList, snapshotsList] = await Promise.all([
+        storage.listAssets().catch(() => []),
+        storage.listProjects().catch(() => []),
+        storage.listSnapshots(project.value.id).catch(() => []),
+      ]);
+      libraryAssets.value = assetsList;
       await refreshAssets();
-      projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
-      snapshots.value = (await storeAll('snapshots'))
+      projects.value = [...projectsList].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      snapshots.value = snapshotsList
         .filter((s) => s.projectId === project.value.id)
-        .sort((a, b) => b.createdAt - a.createdAt);
-      saveStatus.value = saved ? '已恢复上次设计' : '所有修改自动保存';
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      saveStatus.value = restored ? '已恢复上次设计' : '所有修改自动保存';
     } catch (e) {
       notify('本机存储不可用，请及时导出配置');
       saveStatus.value = '存储不可用';
@@ -191,20 +221,22 @@ export function useWorkbench() {
   }
   async function refreshAssets() {
     const generation = ++assetsGeneration,
-      next = await resolveAssets(project.value.assets);
+      next = await storage.resolveAssets(project.value.assets);
     if (disposed || generation !== assetsGeneration) {
-      Object.values(next).forEach(URL.revokeObjectURL);
+      revokeBlobUrls(next);
       return;
     }
     const previous = assetUrls.value;
     assetUrls.value = next;
-    Object.values(previous).forEach(URL.revokeObjectURL);
+    revokeBlobUrls(previous);
   }
   async function save() {
     if (!ready.value) return;
     try {
-      await storePut('projects', { ...raw(), updatedAt: Date.now() });
-      await storePut('settings', { id: 'active', value: project.value.id });
+      const current = { ...raw(), updatedAt: Date.now() };
+      await storage.saveProject(current);
+      await storage.setActiveProjectId?.(project.value.id);
+      await options.onSave?.(current);
       saveStatus.value = '已保存到本机';
     } catch {
       saveStatus.value = '保存失败，请导出备份';
@@ -216,6 +248,7 @@ export function useWorkbench() {
       revision.value++;
       // 事务进行中（如拖拽/缩放期间）不频繁重建自动保存定时器，交由 commitTransaction 统一保存
       if (!ready.value || historyManager.inTransaction()) return;
+      options.onChange?.(raw());
       scheduleSave();
     },
     { deep: true }
@@ -233,10 +266,14 @@ export function useWorkbench() {
     } else if (!selectedIds.value.includes(node.id)) selectedIds.value = ids;
   }
   function add(type, position) {
-    const node = createNode(type, {
-      x: position?.x ?? Math.round((project.value.width - 400) / 2),
-      y: position?.y ?? Math.round((project.value.height - 300) / 2),
-    });
+    const node = createNode(
+      type,
+      {
+        x: position?.x ?? Math.round((project.value.width - 400) / 2),
+        y: position?.y ?? Math.round((project.value.height - 300) / 2),
+      },
+      registry
+    );
     if (type === 'header') {
       node.x = 0;
       node.y = 0;
@@ -354,11 +391,11 @@ export function useWorkbench() {
   }
   async function commitAgentDraft(value, baseRevision) {
     if (baseRevision !== revision.value) throw Error('原稿已经更新，请基于最新画布重新生成');
-    const next = validateProject(JSON.parse(JSON.stringify(value))),
-      nextUrls = await resolveAssets(next.assets);
+    const next = validateProject(JSON.parse(JSON.stringify(value)), { registry }),
+      nextUrls = await storage.resolveAssets(next.assets);
     await save();
     if (disposed || baseRevision !== revision.value) {
-      Object.values(nextUrls).forEach(URL.revokeObjectURL);
+      revokeBlobUrls(nextUrls);
       throw Error('准备应用期间原稿已更新，请保留手动修改后重试');
     }
     record();
@@ -368,24 +405,26 @@ export function useWorkbench() {
     assetUrls.value = nextUrls;
     selectedIds.value = [];
     record();
-    Object.values(previous).forEach(URL.revokeObjectURL);
+    revokeBlobUrls(previous);
     await save();
     if (saveStatus.value === '保存失败，请导出备份') notify('已应用，本机保存失败，请导出项目备份');
     return next;
   }
 
-  async function setProject(p) {
-    await save();
-    project.value = validateProject(p);
+  async function setProject(p, { savePrevious = true } = {}) {
+    if (savePrevious) await save();
+    project.value = validateProject(p, { registry });
     selectedIds.value = [];
     historyManager.reset(project.value, '切换项目');
     historyVersion.value += 1;
     await refreshAssets();
-    snapshots.value = (await storeAll('snapshots'))
-      .filter((s) => s.projectId === p.id)
-      .sort((a, b) => b.createdAt - a.createdAt);
-    await save();
-    projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
+    snapshots.value = (await storage.listSnapshots(project.value.id).catch(() => []))
+      .filter((s) => s.projectId === project.value.id)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (savePrevious) await save();
+    projects.value = (await storage.listProjects().catch(() => [])).sort(
+      (a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)
+    );
   }
   async function applyTemplate(t) {
     await setProject(makeProject(t));
@@ -397,44 +436,48 @@ export function useWorkbench() {
    * @returns {Promise<void>}
    */
   async function duplicateProject(targetProject) {
-    const cloned = validateProject(JSON.parse(JSON.stringify(targetProject)));
+    const cloned = validateProject(JSON.parse(JSON.stringify(targetProject)), { registry });
     cloned.id = id();
     cloned.name = String((cloned.name || '未命名大屏') + ' 副本').slice(0, 80);
     cloned.updatedAt = Date.now();
-    await storePut('projects', cloned);
+    await storage.saveProject(cloned);
     await setProject(cloned);
     notify('已复制项目「' + cloned.name + '」');
   }
 
   /**
-   * 从本机 IndexedDB 中删除指定项目及其关联快照；若删除的是当前活动项目，自动切换至下一个项目或空白项目。
+   * 从本机存储中删除指定项目及其关联快照；若删除的是当前活动项目，自动切换至下一个项目或空白项目。
    * @param {string} targetId 待删除的项目 ID
    * @returns {Promise<void>}
    */
   async function deleteProject(targetId) {
     if (!targetId) return;
-    await storeDelete('projects', targetId);
-    const allSnapshots = await storeAll('snapshots');
-    for (const s of allSnapshots) {
+    await storage.deleteProject(targetId);
+    const targetSnapshots = await storage.listSnapshots(targetId).catch(() => []);
+    for (const s of targetSnapshots) {
       if (s.projectId === targetId) {
-        await storeDelete('snapshots', s.id);
+        await storage.deleteSnapshot(s.id);
       }
     }
-    const remaining = (await storeAll('projects'))
+    const remaining = (await storage.listProjects().catch(() => []))
       .filter((p) => p.id !== targetId)
-      .sort((a, b) => b.updatedAt - a.updatedAt);
+      .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
     if (project.value.id === targetId) {
-      const next = validateProject(remaining.length ? remaining[0] : makeProject('blank'));
+      const next = validateProject(remaining.length ? remaining[0] : makeProject('blank'), {
+        registry,
+      });
       project.value = next;
       selectedIds.value = [];
       historyManager.reset(project.value, '切换项目');
       historyVersion.value += 1;
       await refreshAssets();
-      snapshots.value = (await storeAll('snapshots'))
+      snapshots.value = (await storage.listSnapshots(project.value.id).catch(() => []))
         .filter((s) => s.projectId === project.value.id)
-        .sort((a, b) => b.createdAt - a.createdAt);
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       await save();
-      projects.value = (await storeAll('projects')).sort((a, b) => b.updatedAt - a.updatedAt);
+      projects.value = (await storage.listProjects().catch(() => [])).sort(
+        (a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)
+      );
     } else {
       projects.value = remaining;
     }
@@ -453,14 +496,14 @@ export function useWorkbench() {
       createdAt: Date.now(),
       project: raw(),
     };
-    await storePut('snapshots', s);
+    await storage.saveSnapshot(s);
     snapshots.value.unshift(s);
     notify('快照已保存到本机');
     return s;
   }
 
   /**
-   * 重命名指定本地设计快照并持久化到 IndexedDB。
+   * 重命名指定本地设计快照并持久化到存储适配器。
    * @param {string} snapshotId 快照 ID
    * @param {string} nextName 新名称
    * @returns {Promise<void>}
@@ -476,7 +519,7 @@ export function useWorkbench() {
     const target = snapshots.value.find((s) => s.id === snapshotId);
     if (!target) return;
     const updated = { ...JSON.parse(JSON.stringify(toRaw(target))), name: cleanName };
-    await storePut('snapshots', updated);
+    await storage.saveSnapshot(updated);
     target.name = cleanName;
     notify('快照已重命名');
   }
@@ -487,7 +530,7 @@ export function useWorkbench() {
    * @returns {Promise<void>}
    */
   async function deleteSnapshot(snapshotId) {
-    await storeDelete('snapshots', snapshotId);
+    await storage.deleteSnapshot(snapshotId);
     snapshots.value = snapshots.value.filter((s) => s.id !== snapshotId);
     notify('快照已删除');
   }
@@ -522,7 +565,7 @@ export function useWorkbench() {
   }
 
   async function restoreSnapshot(s) {
-    project.value = validateProject(s.project);
+    project.value = validateProject(s.project, { registry });
     selectedIds.value = [];
     record();
     await refreshAssets();
@@ -531,7 +574,7 @@ export function useWorkbench() {
   async function addAssets(files) {
     const added = [];
     for (const file of files) {
-      const a = await uploadAsset(file);
+      const a = await storage.uploadAsset(file);
       libraryAssets.value.unshift(a);
       added.push(a);
       const { blob, ...meta } = a;
@@ -578,7 +621,7 @@ export function useWorkbench() {
       notify('素材正在当前大屏中使用，请先解除引用');
       return;
     }
-    await storeDelete('assets', a.id);
+    await storage.deleteAsset(a.id);
     libraryAssets.value = libraryAssets.value.filter((v) => v.id !== a.id);
     project.value.assets = project.value.assets.filter((v) => v.id !== a.id);
     await refreshAssets();
@@ -588,7 +631,7 @@ export function useWorkbench() {
     disposed = true;
     clearTimeout(saveTimer);
     clearTimeout(toastTimer);
-    Object.values(assetUrls.value).forEach(URL.revokeObjectURL);
+    revokeBlobUrls(assetUrls.value);
   });
   hydrate();
   return {

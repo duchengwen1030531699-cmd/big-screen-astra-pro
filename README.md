@@ -2,15 +2,11 @@
 
 # Astra Studio
 
-用自然语言，构建可交互的 3D 数据大屏。
+用自然语言，构建可交互的 3D 数据大屏（Vue 3 可视化大屏工作台 & 中间件）。
 
 **Vue 3 · Three.js · ECharts · MIT**
 
-官方网站：[https://www.astrascreen.com/](https://www.astrascreen.com/)
-
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md) · [Deutsch](README.de.md)
-
-[在线设计](https://yinweinidongle.github.io/big-screen-astra/) · [智能创作](https://shanghai-city-observatory.brainy-pony-0848.chatgpt.site/?assistant=1) · [Header 设计器](https://yinweinidongle.github.io/big-screen-astra/header-studio/)
 
 </div>
 
@@ -75,24 +71,431 @@
 
 ## 行业模板
 
-[智慧城市](https://yinweinidongle.github.io/big-screen-astra/templates/city/) · [智慧农业](https://yinweinidongle.github.io/big-screen-astra/templates/agriculture/) · [智慧工业](https://yinweinidongle.github.io/big-screen-astra/templates/industry/) · [智慧园区](https://yinweinidongle.github.io/big-screen-astra/templates/campus/) · [卫星地图](https://yinweinidongle.github.io/big-screen-astra/templates/gis/) · [中国矢量 3D 地图](https://yinweinidongle.github.io/big-screen-astra/templates/regions/)
+本地开发服务启动后可直接访问以下模板预览路由：
 
-## 快速启动
+智慧城市 (`/templates/city/`) · 智慧农业 (`/templates/agriculture/`) · 智慧工业 (`/templates/industry/`) · 智慧园区 (`/templates/campus/`) · 卫星地图 (`/templates/gis/`) · 中国矢量 3D 地图 (`/templates/regions/`) · 机械数字孪生 (`/templates/machine/`)
 
-Node.js **22.12+**
+## 快速启动（独立运行模式）
+
+环境要求：**Node.js 22.12+**、**pnpm**
 
 ```bash
-git clone https://github.com/yinweinidongle/big-screen-astra.git
-cd big-screen-astra
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-接入智能体：复制 `.dev.vars.example` 为 `.dev.vars`，配置模型 API Key 和加密密钥。支持 OpenRouter、DeepSeek、通义千问、Kimi、OpenAI、Anthropic、Gemini 等兼容接口。
+默认以**纯前端本地独立模式**运行（`.env.example` 中 `VITE_ENABLE_BACKEND=false`），所有大屏设计、快照与素材保存在浏览器 IndexedDB 中。
 
-[开发与部署](docs/development.md) · [编程接口](docs/frontend-code-agent.md) · [智能体架构与审计](docs/agent-workflow-audit.md)
+### 常用工程命令
 
-<sub>GitHub Pages 提供静态编辑；AI、云端与受保护分享使用完整服务。编辑器界面目前为中文。</sub>
+| 命令 | 说明 |
+| --- | --- |
+| `pnpm dev` | 启动本地开发服务器 |
+| `pnpm build` | 构建独立前端站点产物到 `dist/` |
+| `pnpm build:lib` | 构建 Vue 3 中间件库产物到 `dist-lib/` |
+| `pnpm build:pages` | 构建静态托管版本 |
+| `pnpm type-check` | 运行 TypeScript / JSDoc 静态类型检查 |
+| `pnpm format:check` | 检查 Prettier 代码格式 |
+| `pnpm test:unit` | 运行 Vitest 单元测试 |
+| `pnpm test` | 运行全套 13 项工作台、场景、代码沙箱与设计器校验 |
+
+### 联调独立后端（可选）
+
+如需启用 AI 智能创作、云端存储或密码/Token 分享功能，复制 `.env.example` 为 `.env.local` 并修改：
+
+```env
+VITE_ENABLE_BACKEND=true
+VITE_API_PROXY_TARGET=http://127.0.0.1:8787
+# 分域部署时填写后端完整根域名，同域反代留空即可
+# VITE_API_BASE_URL=https://api.example.com
+```
+
+---
+
+## 作为 Vue 3 中间件接入业务项目
+
+本项目支持通过 `pnpm build:lib` 打包为标准 ESM 组件库（同时保留原生 Vue 3 独立应用模式不变），可直接嵌入带 `vue-router`、Element Plus、Ant Design Vue 或 Tailwind CSS 的 Vue 3 业务系统：
+
+- **样式隔离**：工作台与 Header 设计器样式已严格收敛至 `.astra-workbench` 与 `.header-studio` 作用域，不重置宿主全局标签样式；
+- **路由安全**：内嵌模式（`embedded: true`）不读取地址栏参数、不修改 `window.history`、不锁死宿主 `body` 滚动条；
+- **多子路径导出**：支持将展示端播放器（`./player`）与设计器（`./editor`）分离按需引入。
+
+### 1. 构建与依赖说明
+
+在当前仓库执行库模式构建：
+
+```bash
+pnpm build:lib
+```
+
+生成的 `dist-lib/` 对应 `package.json` 的导出入口如下：
+
+| 导入路径 | 说明 |
+| --- | --- |
+| `big-screen-astra-pro` | 完整入口（`createAstra` 插件 + 播放器 + 设计器 + 核心工具） |
+| `big-screen-astra-pro/player` | 展示端轻量播放器（`AstraPlayer`、`ScreenCanvas`、`useDataRuntime`） |
+| `big-screen-astra-pro/editor` | 设计端工作台（`AstraWorkbench`、`useWorkbench`） |
+| `big-screen-astra-pro/core` | 纯逻辑核心（`validateProject`、`createNode`、`registerWidget`、适配器与历史栈） |
+| `big-screen-astra-pro/style.css` | 中间件统一样式文件（含组件库、3D 场景、地图与设计器样式） |
+| `big-screen-astra-pro/types` | TypeScript 类型声明文件 |
+
+宿主项目需要已安装 `vue (^3.5.0)`；`echarts`、`three`、`leaflet`、`mapbox-gl` 为可选 `peerDependencies`（`peerDependenciesMeta` 已标记 `optional: true`），按宿主实际使用到的组件类型安装即可：
+
+```bash
+pnpm add vue echarts three
+# 如需使用 GIS 地图组件，按需安装：
+# pnpm add leaflet mapbox-gl
+```
+
+### 2. 托管静态资源（3D 模型 / 地图 / 贴图）
+
+组件库内置了默认模型（`.glb`）、世界/行政区 GeoJSON 与贴图，位于本仓库 `public/assets/` 目录。作为中间件接入时，请将 `public/assets/` 复制或反向代理到宿主项目的静态目录（例如 `/astra-assets/`），并在初始化时配置 `assetBaseUrl`：
+
+```js
+import { setAssetBaseUrl } from 'big-screen-astra-pro/core';
+
+setAssetBaseUrl('/astra-assets');
+```
+
+### 3. 全局安装插件 `createAstra(options)`
+
+在宿主 Vue 3 项目的入口 `main.js` / `main.ts` 中通过 `app.use(createAstra(...))` 一次性注入后端存储、Axios 请求器、资源基路径与业务自定义组件：
+
+```ts
+// src/main.ts
+import { createApp } from 'vue';
+import App from './App.vue';
+import axios from './utils/request'; // 宿主项目自带请求实例（含 Token / 拦截器）
+import { createAstra, createHttpStorageAdapter } from 'big-screen-astra-pro';
+import 'big-screen-astra-pro/style.css';
+import BizVideoWidget from './widgets/BizVideoWidget.vue';
+import BizVideoInspector from './widgets/BizVideoInspector.vue';
+
+const app = createApp(App);
+
+app.use(
+  createAstra({
+    // 1. 静态资源基路径（指向托管的 public/assets 目录或 CDN）
+    assetBaseUrl: '/astra-assets',
+
+    // 2. 存储适配器（未传时默认回退到浏览器 IndexedDB）
+    storage: createHttpStorageAdapter({
+      baseUrl: '/api/astra',
+      headers: () => ({
+        Authorization: `Bearer ${localStorage.getItem('token') || ''}`,
+      }),
+    }),
+
+    // 3. 统一 HTTP 数据源请求适配器（大屏组件内配置的 HTTP 接口将走此函数）
+    request: async ({ url, method, headers, body, signal }) => {
+      const res = await axios.request({ url, method, headers, data: body, signal });
+      return res.data;
+    },
+
+    // 4. 全局响应结构转换（可选，例如统一解包 { code: 0, data: [...] }）
+    transformResponse: (raw: any) => (raw && 'data' in raw ? raw.data : raw),
+
+    // 5. 暴露宿主项目的组件库给「代码组件」（支持按路径直接导入摆放到大屏）
+    components: import.meta.glob('@/components/screen/**/*.vue'),
+
+    // 6. 注册宿主项目的自定义 Vue 3 业务组件到左侧组件库（可选）
+    widgets: [
+      {
+        type: 'biz-video-stream',
+        name: '实时监控流',
+        category: '业务组件',
+        icon: 'Video',
+        description: '接入业务安防监控视频流',
+        defaultSize: { w: 480, h: 300 },
+        defaultProps: { streamUrl: '', protocol: 'flv', autoplay: true },
+        component: BizVideoWidget,
+        inspector: BizVideoInspector, // 可选：右侧专属属性表单
+      },
+    ],
+  })
+);
+
+app.mount('#app');
+```
+
+### 4. 在页面中使用大屏设计器 `<AstraWorkbench>`
+
+`AstraWorkbench` 默认运行在 `embedded: true` 内嵌保护模式（容器宽高自适应父级 `100%`），可通过 `v-model:project`、事件回调和插槽无缝融入业务后台：
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { AstraWorkbench } from 'big-screen-astra-pro/editor';
+import { makeProject } from 'big-screen-astra-pro/core';
+
+const router = useRouter();
+const editorRef = ref();
+const project = ref(makeProject('city')); // 也可以从后端接口加载历史 JSON
+
+function handleSave(savedProject) {
+  console.log('已保存项目配置：', savedProject);
+}
+
+function handlePreview(rawProject) {
+  // 可选择打开自定义预览路由，工作台同时支持内置实时预览弹窗
+  console.log('预览快照：', rawProject);
+}
+
+function handlePublish(rawProject) {
+  // 对接业务项目自己的发布流程
+  console.log('发布大屏：', rawProject);
+}
+</script>
+
+<template>
+  <div style="width: 100%; height: calc(100vh - 64px)">
+    <AstraWorkbench
+      ref="editorRef"
+      v-model:project="project"
+      :features="{
+        ai: false,
+        publish: true,
+        templates: true,
+        headerStudio: true,
+        codeEditor: true,
+      }"
+      @save="handleSave"
+      @preview="handlePreview"
+      @publish="handlePublish"
+      @exit="router.back()"
+    >
+      <!-- 白标替换左上角 Brand -->
+      <template #brand>
+        <span style="font-weight: 600; cursor: pointer" @click="router.back()">← 返回控制台</span>
+      </template>
+
+      <!-- 在顶栏右侧追加宿主业务操作按钮 -->
+      <template #toolbar-actions="{ raw, save }">
+        <button class="aw-primary" @click="save()">提交保存</button>
+      </template>
+    </AstraWorkbench>
+  </div>
+</template>
+```
+
+#### `AstraWorkbench` 核心 API
+
+- **Props**：
+  - `project`（支持 `v-model:project`）：受控项目配置对象（`AstraProject`）；不传时自动从 `storage` 恢复或新建。
+  - `embedded`（`boolean`，`AstraWorkbench` 默认 `true`）：内嵌保护模式开关。
+  - `readonly`（`boolean`，默认 `false`）：只读查看模式。
+  - `features`（`AstraFeatureFlags`）：按需裁剪功能模块。`embedded: true` 时默认开启 `templates`、`headerStudio`、`codeEditor`、`projects`、`snapshots`、`export`，默认关闭 `ai` 与 `publish`。
+  - `storage` / `request` / `transformResponse` / `assetBaseUrl` / `registry` / `components` / `resolveComponent`：局部覆盖全局 `createAstra()` 注入的配置。
+- **Emits**：`update:project`、`save`、`change`、`preview`、`publish`、`exit`、`widget-action`、`ready`。
+- **Slots**：`#brand`、`#breadcrumb`、`#toolbar-actions`（插槽作用域提供 `{ project, save, raw }`）。
+- **Ref 实例方法（`defineExpose`）**：`save()`、`getProject()`、`setProject(project)`、`undo()`、`redo()`、`applyTemplate(templateId)`、`notify(message)`。
+
+### 5. 在展示页使用轻量播放器 `<AstraPlayer>`
+
+展示端只从 `big-screen-astra-pro/player` 引入，不包含任何编辑器界面代码。支持 HTTP 轮询、WebSocket 与全局筛选变量动态刷新：
+
+```vue
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import { AstraPlayer } from 'big-screen-astra-pro/player';
+
+const playerRef = ref();
+const screenProject = ref(null);
+const assetUrls = ref<Record<string, string>>({});
+const globalVars = ref({ region: '浦东新区', period: '24h' });
+
+onMounted(async () => {
+  // 从业务接口获取大屏 JSON 及素材映射
+  const res = await fetch('/api/astra/projects/demo').then((r) => r.json());
+  screenProject.value = res.project;
+  assetUrls.value = res.assetUrls || {};
+});
+
+// 接收大屏内部配置的「通知宿主事件」(action: 'emit')
+function onWidgetAction(payload) {
+  console.log('收到大屏交互事件：', payload.event?.key, payload.value, payload.row);
+  // 例如弹出业务工单详情抽屉或跳转路由
+}
+</script>
+
+<template>
+  <div style="width: 100vw; height: 100vh; background: #06141f">
+    <AstraPlayer
+      v-if="screenProject"
+      ref="playerRef"
+      :project="screenProject"
+      :assets="assetUrls"
+      :variables="globalVars"
+      :playing="true"
+      @widget-action="onWidgetAction"
+    />
+  </div>
+</template>
+```
+
+#### `AstraPlayer` 核心 API
+
+- **Props**：`project`、`assets`、`playing`（默认 `true`）、`mode`（`'contain' | 'cover' | 'width' | 'stretch'`）、`variables`（响应式全局变量对象，变化时自动触发对应 HTTP 组件刷新）、`request`、`transformResponse`、`assetBaseUrl`、`storage`、`registry`、`components`、`resolveComponent`。
+- **Emits**：`widget-action`（携带 `{ node, on, row, event, value }`）、`ready`。
+- **Ref 实例方法（`defineExpose`）**：
+  - `refresh(nodeId?)`：手动刷新指定组件或全部动态组件；
+  - `setVariables(vars)`：增量更新大屏全局变量；
+  - `getRuntime()`：获取底层 `useDataRuntime` 实例。
+
+### 6. 代码组件：直接按组件地址导入宿主项目组件（推荐）
+
+业务项目里已经开发好的 Vue 3 组件，无需改造成本、也无需在中间件里逐个手拼，直接把组件库通过 `components`（支持 Vite `import.meta.glob()`）或自定义 `resolveComponent` 注入，即可在设计器拖入「代码组件」后直接填写组件路径并配置 JSON Props：
+
+```ts
+// main.ts — 一次扫描宿主项目的大屏组件目录
+app.use(
+  createAstra({
+    components: import.meta.glob('@/components/screen/**/*.vue'),
+    // 或者自定义动态加载解析器（支持任意路径规则 / 远端模块）
+    // resolveComponent: (path) => () => import(/* @vite-ignore */ path),
+  })
+);
+```
+
+在设计器选中「代码组件」后：
+1. 在右侧属性栏 **「组件引入方式 → 导入项目组件」** 中，直接填写组件地址（例如 `@/components/screen/SalesCard.vue`、`screen/SalesCard` 或 `SalesCard` 智能匹配，也支持从下方「从项目组件库选择」下拉框一键选中；或填写浏览器可直接加载的 ESM `.js/.mjs` 模块 URL）。
+2. 在 **「组件 Props 参数 (JSON)」** 中填入业务属性（例如 `{ "title": "华东区销量", "departmentId": 12 }`）并点击「应用组件参数」。
+3. 宿主组件除了接收你填入的所有业务 Props 外，还会自动获得标准上下文 Props，并可通过 `@action` 向大屏联动或向外派发事件：
+
+```vue
+<!-- @/components/screen/SalesCard.vue -->
+<script setup lang="ts">
+const props = defineProps<{
+  title?: string;          // 来自 JSON Props 参数
+  departmentId?: number;   // 来自 JSON Props 参数
+  astraNode?: any;         // 当前画布节点元信息
+  astraTheme?: any;        // 当前大屏主题配色
+  astraRows?: any[];       // 当前节点数据源返回行
+  playing?: boolean;
+  interactive?: boolean;
+  width?: number;
+  height?: number;
+}>();
+
+const emit = defineEmits<{
+  (e: 'action', name: 'click' | 'hover', payload?: Record<string, any>): void;
+}>();
+</script>
+
+<template>
+  <div
+    style="width: 100%; height: 100%"
+    @click="emit('action', 'click', { name: title, departmentId })"
+  >
+    <h4 :style="{ color: astraTheme?.accent }">{{ title || astraNode?.name }}</h4>
+    <!-- 宿主项目自己的复杂业务逻辑、Pinia 状态、接口请求均可自由编写 -->
+  </div>
+</template>
+```
+
+> 若需要脱离宿主代码直接在沙箱里临时写片段，可将「组件引入方式」切换为 **「在线代码工作区」**。
+
+### 7. 注册带专属配置面板的自定义业务组件（`registerWidget`）
+
+通过 `registerWidget`（或 `createAstra({ widgets })`）可随时注册业务项目自己的 `.vue` 组件与右侧配置面板，无需修改 Astra 源码：
+
+```vue
+<!-- BizVideoWidget.vue -->
+<script setup lang="ts">
+const props = defineProps<{
+  node: any;
+  rows: Array<Record<string, any>>;
+  theme: any;
+  playing: boolean;
+  assets: Record<string, string>;
+  interactive: boolean;
+}>();
+const emit = defineEmits(['action']);
+</script>
+
+<template>
+  <div
+    style="width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center"
+    @click="emit('action', 'click', rows[0] || { streamUrl: node.props.streamUrl })"
+  >
+    <strong :style="{ color: theme.accent }">{{ node.props.title }}</strong>
+    <span>流地址：{{ node.props.streamUrl || '未配置' }}</span>
+  </div>
+</template>
+```
+
+可选自定义属性面板 `inspector` 组件：
+
+```vue
+<!-- BizVideoInspector.vue -->
+<script setup lang="ts">
+defineProps<{ node: any; project: any }>();
+const emit = defineEmits(['record', 'notify']);
+</script>
+
+<template>
+  <label style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+    <span>视频流地址</span>
+    <input
+      v-model="node.props.streamUrl"
+      placeholder="wss://..."
+      @change="emit('record')"
+    />
+  </label>
+</template>
+```
+
+也可以在模块加载时动态注册或卸载：
+
+```js
+import { registerWidget, unregisterWidget } from 'big-screen-astra-pro/core';
+
+registerWidget({
+  type: 'biz-video-stream',
+  name: '实时监控流',
+  category: '业务组件',
+  defaultSize: { w: 480, h: 300 },
+  defaultProps: { streamUrl: '' },
+  component: BizVideoWidget,
+  inspector: BizVideoInspector,
+});
+```
+
+### 7. 对接自研后端存储（`AstraStorageAdapter`）
+
+如果内置的 `createHttpStorageAdapter` 路由格式与你现有后端接口不一致，可实现 `AstraStorageAdapter` 接口传入 `createAstra({ storage })` 或 `<AstraWorkbench :storage="...">`：
+
+```ts
+import type { AstraStorageAdapter } from 'big-screen-astra-pro/types';
+
+export const myStorageAdapter: AstraStorageAdapter = {
+  async getActiveProjectId() { return null; },
+  async setActiveProjectId(id) {},
+  async getProject(id) { /* GET /my-api/screens/:id */ },
+  async saveProject(project) { /* PUT /my-api/screens/:id */ },
+  async listProjects() { /* GET /my-api/screens */ },
+  async deleteProject(id) { /* DELETE /my-api/screens/:id */ },
+  async listSnapshots(projectId) { return []; },
+  async saveSnapshot(snapshot) {},
+  async deleteSnapshot(id) {},
+  async listAssets() { /* GET /my-api/assets */ },
+  async uploadAsset(file) { /* 上传至 OSS/MinIO 并返回 { id, name, type, size, createdAt, url } */ },
+  async deleteAsset(id) {},
+  async resolveAssets(assets) {
+    // 返回 { [assetId]: 'https://cdn.example.com/...' }
+    return Object.fromEntries(assets.filter((a) => a.url).map((a) => [a.id, a.url!]));
+  },
+};
+```
+
+---
+
+## 更多文档
+
+- [开发与部署](docs/development.md) · [编程接口](docs/frontend-code-agent.md) · [智能体架构与审计](docs/agent-workflow-audit.md)
+
+<sub>编辑态界面为中文；内置 30 种基础/图表/空间/媒体组件，并支持通过 Vue 3 注册中心无限扩展业务组件。</sub>
 
 ---
 
