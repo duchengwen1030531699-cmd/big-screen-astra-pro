@@ -738,7 +738,6 @@ button .lucide {
 .city-image {
   position: absolute;
   inset: 0 -27%;
-  background-image: url('/assets/shanghai-night.png');
   background-size: cover;
   background-position: 50% 60%;
   opacity: 0.94;

@@ -1,5 +1,6 @@
 import { texturePresets } from './environment-config.js';
 import { randomId } from '../../utils/browser.js';
+import { basePath } from '../../paths.js';
 export const scenePresets = [
   {
     id: 'ground',
@@ -327,6 +328,9 @@ export function normalizeSceneObjects(value) {
           materialPresets.find((p) => p.id === 'original'),
         l = v.label || {};
       let url = text(v.url, '', 2048);
+      if (basePath !== '/' && url.startsWith(`${basePath}assets/`)) {
+        url = url.slice(basePath.length - 1);
+      }
       if (url && !/^(https?:\/\/|\/assets\/)/i.test(url) && !url.startsWith('/api/')) url = '';
       let link = text(l.link, '', 2048);
       if (!/^https?:\/\//i.test(link)) link = '';

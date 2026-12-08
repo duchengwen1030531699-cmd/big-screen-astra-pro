@@ -26,6 +26,7 @@ import {
   loadSavedUiTheme,
   saveUiTheme,
 } from '../src/sdk/index.js';
+import { basePath } from '../src/paths.js';
 
 function mountHeadless(setupFn) {
   const noop = () => /** @type {any} */ ({});
@@ -227,7 +228,7 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
     );
 
     setAssetBaseUrl('');
-    expect(sitePath('/assets/factory-sample.glb')).toBe('/assets/factory-sample.glb');
+    expect(sitePath('/assets/factory-sample.glb')).toBe(`${basePath}assets/factory-sample.glb`);
   });
 
   it('createAstra 插件应向宿主 Vue 3 应用注入上下文与全局组件', () => {

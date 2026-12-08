@@ -65,9 +65,11 @@ function demoEntries() {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const apiProxyTarget = env.VITE_API_PROXY_TARGET || 'http://127.0.0.1:8787';
+  const rawBase = env.VITE_BASE_PATH || '/bigscreen/';
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
 
   return {
-    base: env.VITE_BASE_PATH || '/',
+    base,
     plugins: [vue(), demoEntries()],
     server: {
       // 前后端分离模式下，仅当联调独立后端时把 /api 代理到 big-screen-astra-pro-server

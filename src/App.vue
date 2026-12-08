@@ -380,7 +380,10 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="map-area" :class="{ 'digital-mode': digital }">
-          <div class="city-image"></div>
+          <div
+            class="city-image"
+            :style="{ backgroundImage: `url(${sitePath('/assets/shanghai-night.png')})` }"
+          ></div>
           <div class="city-shade"></div>
           <CityScene
             @unavailable="

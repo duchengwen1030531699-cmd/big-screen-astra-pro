@@ -5,7 +5,8 @@
  * - 当在 `.env.local` 中设置 `VITE_ENABLE_BACKEND=true` 后，可无缝连接独立后端 `big-screen-astra-pro-server`。
  */
 
-export const basePath = import.meta.env?.BASE_URL || '/';
+const rawBasePath = import.meta.env?.BASE_URL || '/';
+export const basePath = rawBasePath.endsWith('/') ? rawBasePath : `${rawBasePath}/`;
 export const isStaticHosting = import.meta.env?.VITE_STATIC_MODE === 'true';
 
 /** 独立后端 API 根地址（同域部署或开发走 Vite Proxy 时为空字符串） */
@@ -72,9 +73,10 @@ export function sitePath(value = '/') {
 }
 
 export function routePath(pathname = window.location.pathname) {
+  const normalizedBase = basePath.replace(/\/+$/, '');
   const path =
-    basePath !== '/' && pathname.startsWith(basePath)
-      ? '/' + pathname.slice(basePath.length)
+    normalizedBase && (pathname === normalizedBase || pathname.startsWith(`${normalizedBase}/`))
+      ? '/' + pathname.slice(normalizedBase.length).replace(/^\/+/, '')
       : pathname;
   return path.replace(/\/+$/, '') || '/';
 }
