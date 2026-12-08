@@ -151,7 +151,7 @@ export function makeProject(templateId = 'city') {
       matrix: [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0],
     },
     fit: 'contain',
-    grid: true,
+    grid: false,
     snap: true,
     nodes: [],
     assets: [],

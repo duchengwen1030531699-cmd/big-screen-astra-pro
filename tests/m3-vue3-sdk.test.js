@@ -252,13 +252,13 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
   });
 
   it('工作台 UI 主题配置应包含 3 套高对比度配色且 workbench.css 完整定义各主题变量', () => {
-    expect(DEFAULT_UI_THEME).toBe('claude-light');
+    expect(DEFAULT_UI_THEME).toBe('slate-light');
     expect(uiThemes.map((t) => t.id)).toEqual(['claude-light', 'claude-dark', 'slate-light']);
     for (const theme of uiThemes) {
       expect(theme.name).toBeTruthy();
       expect(theme.swatches).toHaveLength(3);
     }
-    expect(resolveUiTheme('unknown-theme')).toBe('claude-light');
+    expect(resolveUiTheme('unknown-theme')).toBe('slate-light');
     expect(resolveUiTheme('claude-dark')).toBe('claude-dark');
 
     const storageMap = new Map();
@@ -268,7 +268,7 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
       setItem: (k, v) => storageMap.set(k, String(v)),
     });
     try {
-      expect(loadSavedUiTheme()).toBe('claude-light');
+      expect(loadSavedUiTheme()).toBe('slate-light');
       saveUiTheme('claude-dark');
       expect(storageMap.get(UI_THEME_STORAGE_KEY)).toBe('claude-dark');
       expect(loadSavedUiTheme()).toBe('claude-dark');
@@ -283,5 +283,12 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
     expect(workbenchCss).toContain(".astra-workbench[data-ui-theme='claude-light']");
     expect(workbenchCss).toContain(".astra-workbench[data-ui-theme='claude-dark']");
     expect(workbenchCss).toContain(".astra-workbench[data-ui-theme='slate-light']");
+  });
+
+  it('新建模板项目与校验默认项目应默认不开启智能网格', () => {
+    expect(makeProject('city').grid).toBe(false);
+    expect(makeProject('blank').grid).toBe(false);
+    expect(validateProject({ schema: 2, nodes: [] }).grid).toBe(false);
+    expect(validateProject({ schema: 2, grid: true, nodes: [] }).grid).toBe(true);
   });
 });

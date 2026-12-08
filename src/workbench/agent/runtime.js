@@ -1,4 +1,5 @@
 import { apiUrl } from '../../paths.js';
+import { randomId } from '../../utils/browser.js';
 import { replyLanguage } from './language.js';
 import { themeById } from '../catalog.js';
 import { readAgentStream } from './stream.js';
@@ -551,7 +552,7 @@ export async function runDesignAgent({
         });
         continue;
       }
-      for (const call of calls) if (!call.id) call.id = 'tool-' + crypto.randomUUID();
+      for (const call of calls) if (!call.id) call.id = 'tool-' + randomId();
       messages.push({ ...message, ...(!calls.length ? { tool_calls: undefined } : {}) });
       lastText = message.content || '';
       if (message.content) {

@@ -344,7 +344,7 @@ async function load() {
       const loader = new GLTFLoader();
       if (p.draco) {
         draco ||= new DRACOLoader();
-        draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+        draco.setDecoderPath(sitePath('/assets/draco/'));
         loader.setDRACOLoader(draco);
       }
       const gltf = await loader.loadAsync(sitePath(props.assets[p.assetId] || p.url));

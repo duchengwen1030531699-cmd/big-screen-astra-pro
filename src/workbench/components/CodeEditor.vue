@@ -26,6 +26,7 @@ import {
 import { bundleCode } from '../code/compiler.js';
 import { SCENE_API, FRONTEND_API } from '../code/api.js';
 import { downloadBlob, makeZip } from '../../studio/export.js';
+import { randomId } from '../../utils/browser.js';
 const SpatialScene = defineAsyncComponent(() => import('./SpatialScene.vue')),
   FrontendCode = defineAsyncComponent(() => import('./FrontendCode.vue'));
 const props = defineProps({ node: Object, theme: Object, assets: Object });
@@ -99,7 +100,7 @@ async function run() {
       workspace.value.checkpoints = [
         ...workspace.value.checkpoints,
         {
-          id: crypto.randomUUID(),
+          id: randomId(),
           label: '上次成功运行',
           files: JSON.parse(JSON.stringify(workspace.value.activeFiles)),
           entry: workspace.value.activeEntry || workspace.value.entry,
@@ -113,7 +114,7 @@ async function run() {
       target: scene.value ? 'scene' : 'frontend',
       instrument: true,
     });
-    next.activation = crypto.randomUUID();
+    next.activation = randomId();
     next.activeFiles = JSON.parse(JSON.stringify(next.files));
     next.activeEntry = next.entry;
     next.activeMode = next.mode;

@@ -1,0 +1,135 @@
+{
+  "model": "Vestas V52-850 kW reference, stage 1 white blockout",
+  "units": "m",
+  "axes": {
+    "up": "+Z",
+    "rotor_axis": "+/-X",
+    "nacelle_rear": "+X",
+    "rotor_front": "-X"
+  },
+  "parameters": [
+    {
+      "name": "rated_power",
+      "value": 850,
+      "unit": "kW",
+      "status": "reference_model_class_from_user_brief"
+    },
+    {
+      "name": "rotor_diameter",
+      "value": 52,
+      "unit": "m",
+      "status": "provided_in_AGENTS.md"
+    },
+    {
+      "name": "hub_height",
+      "value": 55,
+      "unit": "m",
+      "status": "provided_in_AGENTS.md"
+    },
+    {
+      "name": "tower_height_to_rotor_axis",
+      "value": 55,
+      "unit": "m",
+      "status": "estimated_alignment_to_hub_height"
+    },
+    {
+      "name": "tower_base_diameter",
+      "value": 4.1,
+      "unit": "m",
+      "status": "estimated"
+    },
+    {
+      "name": "tower_top_diameter",
+      "value": 1.56,
+      "unit": "m",
+      "status": "estimated"
+    },
+    {
+      "name": "tower_wall_thickness",
+      "value": 0.032,
+      "unit": "m",
+      "status": "estimated"
+    },
+    {
+      "name": "nacelle_envelope",
+      "value": [
+        10.2,
+        3.35,
+        3.0
+      ],
+      "unit": "m",
+      "status": "estimated"
+    },
+    {
+      "name": "blade_count",
+      "value": 3,
+      "unit": "count",
+      "status": "reference_model_class"
+    },
+    {
+      "name": "blade_pitch_angles",
+      "value": [
+        0,
+        120,
+        240
+      ],
+      "unit": "deg",
+      "status": "assembly_requirement"
+    },
+    {
+      "name": "blade_sections",
+      "value": [
+        [
+          1.55,
+          3.2,
+          0.18,
+          14
+        ],
+        [
+          3.0,
+          3.15,
+          0.17,
+          13
+        ],
+        [
+          6,
+          2.95,
+          0.15,
+          10
+        ],
+        [
+          10,
+          2.55,
+          0.13,
+          7
+        ],
+        [
+          15,
+          2.0,
+          0.11,
+          4
+        ],
+        [
+          20,
+          1.35,
+          0.095,
+          1
+        ],
+        [
+          24,
+          0.78,
+          0.08,
+          -1
+        ],
+        [
+          26,
+          0.2,
+          0.07,
+          -2
+        ]
+      ],
+      "unit": "m/chord/thickness_ratio/twist_deg",
+      "status": "estimated_airfoil_loft"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 <script setup>
 import { isStaticHosting, isBackendEnabled, sitePath, apiUrl } from '../paths.js';
+import { randomId, copyText } from '../utils/browser.js';
 import {
   provideAstraContext,
   DEFAULT_EMBEDDED_FEATURES,
@@ -97,7 +98,13 @@ import {
   Palette,
 } from 'lucide-vue-next';
 import { useWorkbench } from './useWorkbench.js';
-import { uiThemes, resolveUiTheme, loadSavedUiTheme, saveUiTheme } from './ui-themes.js';
+import {
+  uiThemes,
+  DEFAULT_UI_THEME,
+  resolveUiTheme,
+  loadSavedUiTheme,
+  saveUiTheme,
+} from './ui-themes.js';
 import { catalog, getCatalog, chartTypes, themeById, createNode } from './catalog.js';
 import { templates } from './templates.js';
 import { importPackage } from './package.js';
@@ -153,7 +160,10 @@ const ctx = provideAstraContext({
 });
 const activeUiTheme = ref(resolveUiTheme(props.uiTheme || ctx.uiTheme || loadSavedUiTheme()));
 const currentUiTheme = computed(
-  () => uiThemes.find((t) => t.id === activeUiTheme.value) || uiThemes[0]
+  () =>
+    uiThemes.find((t) => t.id === activeUiTheme.value) ||
+    uiThemes.find((t) => t.id === DEFAULT_UI_THEME) ||
+    uiThemes[0]
 );
 const showThemeMenu = ref(false);
 watch(
@@ -170,7 +180,13 @@ function selectUiTheme(id) {
   showThemeMenu.value = false;
 }
 const resolvedFeatures = computed(() => ({
-  ...(props.embedded ? DEFAULT_EMBEDDED_FEATURES : DEFAULT_STANDALONE_FEATURES),
+  ...(props.embedded
+    ? DEFAULT_EMBEDDED_FEATURES
+    : {
+        ...DEFAULT_STANDALONE_FEATURES,
+        ai: isBackendEnabled,
+        publish: isBackendEnabled,
+      }),
   ...(ctx.features || {}),
   ...(props.features || {}),
 }));
@@ -181,7 +197,9 @@ try {
   panelPreferences = JSON.parse(localStorage.getItem('astra:workbench-panels') || '{}') || {};
 } catch {}
 const explicitAssistant =
-  !props.embedded && new URLSearchParams(location.search).get('assistant') === '1';
+  !props.embedded &&
+  resolvedFeatures.value.ai &&
+  new URLSearchParams(location.search).get('assistant') === '1';
 const libraryOpen = ref(
     typeof panelPreferences.left === 'boolean' ? panelPreferences.left : window.innerWidth > 800
   ),
@@ -191,7 +209,11 @@ const libraryOpen = ref(
         ? panelPreferences.right
         : window.innerWidth > 980)
   ),
-  rightPanel = ref(explicitAssistant || panelPreferences.panel === 'agent' ? 'agent' : 'inspector');
+  rightPanel = ref(
+    resolvedFeatures.value.ai && (explicitAssistant || panelPreferences.panel === 'agent')
+      ? 'agent'
+      : 'inspector'
+  );
 const agentOpen = computed(() => rightOpen.value && rightPanel.value === 'agent'),
   inspectorOpen = computed(() => rightOpen.value && rightPanel.value === 'inspector'),
   focusMode = computed(() => !libraryOpen.value && !rightOpen.value),
@@ -210,6 +232,7 @@ let stopBridge = () => {},
         : window.innerWidth > 980,
   };
 function openAgent() {
+  if (!resolvedFeatures.value.ai) return;
   agentLoaded.value = true;
   rightPanel.value = 'agent';
   rightOpen.value = true;
@@ -803,7 +826,7 @@ async function publish() {
 }
 async function copyShare() {
   try {
-    await navigator.clipboard.writeText(shareUrl.value);
+    await copyText(shareUrl.value);
     w.notify('分享链接已复制');
   } catch {
     w.notify('请选中链接复制');
@@ -814,6 +837,7 @@ function openPreview() {
   modal.value = 'preview';
 }
 function openPublish() {
+  if (!resolvedFeatures.value.publish) return;
   emit('publish', w.raw());
   modal.value = 'publish';
   shareUrl.value = '';
@@ -888,11 +912,11 @@ function keydown(e) {
     const groupMap = new Map();
     const nodes = clipboard.map((n) => {
       const c = structuredClone(n);
-      c.id = crypto.randomUUID();
+      c.id = randomId();
       c.x += 30;
       c.y += 30;
       if (c.group) {
-        if (!groupMap.has(c.group)) groupMap.set(c.group, crypto.randomUUID());
+        if (!groupMap.has(c.group)) groupMap.set(c.group, randomId());
         c.group = groupMap.get(c.group);
       }
       return c;
@@ -1467,7 +1491,13 @@ defineExpose({
             <button class="aw-secondary wide" @click="jsonInput.click()">
               <Upload :size="13" />导入项目配置
             </button>
-            <p>本机草稿保存在当前浏览器。发布后获得跨设备分享链接。</p>
+            <p>
+              {{
+                isBackendEnabled
+                  ? '本机草稿保存在当前浏览器。发布后获得跨设备分享链接。'
+                  : '项目草稿保存在当前浏览器，支持导出 JSON / 项目包进行备份或迁移。'
+              }}
+            </p>
           </div></template
         >
         <template v-else-if="nav === 'history'"
@@ -1487,6 +1517,7 @@ defineExpose({
               </button>
             </div>
             <button
+              v-if="isBackendEnabled"
               class="aw-secondary wide"
               :disabled="busy || !isBackendEnabled"
               :title="isBackendEnabled ? '保存云端版本' : '纯前端本地模式未连接云端后端'"
@@ -1913,7 +1944,7 @@ defineExpose({
         </button>
         <footer class="aw-statusbar">
           <span
-            ><i></i>{{ isBackendEnabled ? '云端联调模式' : '纯前端本地模式' }}
+            ><i></i>{{ isBackendEnabled ? '云端联调模式' : '纯前端展示模式' }}
             <b>{{
               dynamicDataCount > 0 ? '已接入 ' + dynamicDataCount + ' 个动态数据源' : '本地演示数据'
             }}</b></span
@@ -2072,7 +2103,11 @@ defineExpose({
         </footer>
       </section>
     </div>
-    <div v-if="modal === 'publish'" class="aw-modal-backdrop" @click.self="!busy && (modal = null)">
+    <div
+      v-if="resolvedFeatures.publish && modal === 'publish'"
+      class="aw-modal-backdrop"
+      @click.self="!busy && (modal = null)"
+    >
       <section
         class="aw-dialog aw-publish-dialog"
         role="dialog"
@@ -2205,7 +2240,13 @@ defineExpose({
           <button aria-label="关闭帮助" @click="modal = null"><X :size="18" /></button>
         </header>
         <div>
-          <p>拖入组件 → 配置样式与数据 → 实时预览 → 发布分享</p>
+          <p>
+            {{
+              isBackendEnabled
+                ? '拖入组件 → 配置样式与数据 → 实时预览 → 发布分享'
+                : '拖入组件 → 配置样式与数据 → 实时预览 → 导出配置'
+            }}
+          </p>
           <dl>
             <template
               v-for="[name, key] in [

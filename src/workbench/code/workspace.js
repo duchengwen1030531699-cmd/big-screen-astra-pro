@@ -1,3 +1,5 @@
+import { randomId } from '../../utils/browser.js';
+
 export const CODE_LIMITS = Object.freeze({
   files: 20,
   fileSize: 60000,
@@ -109,7 +111,7 @@ export function snapshotCode(w, label = '编辑前') {
   w.checkpoints = [
     ...(w.checkpoints || []),
     {
-      id: crypto.randomUUID(),
+      id: randomId(),
       label,
       files: JSON.parse(JSON.stringify(w.files)),
       entry: w.entry,

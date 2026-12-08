@@ -4,6 +4,7 @@ import { frontendDocument } from '../code/frontend.js';
 import { codeHash } from '../code/workspace.js';
 import { useAstraContext } from '../../sdk/context.js';
 import { resolveHostComponent, parseComponentProps } from '../component-loader.js';
+import { randomId } from '../../utils/browser.js';
 const props = defineProps({
   node: Object,
   rows: Array,
@@ -162,7 +163,7 @@ watch(
     }
     state.value = 'building';
     currentHash.value = signature.value.split('|')[0];
-    const token = crypto.randomUUID();
+    const token = randomId();
     requested.value = token;
     currentActivation.value = workspace.value?.activation || '';
     try {

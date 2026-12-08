@@ -11,6 +11,7 @@ import { normalizeSceneEnvironment } from './scene/environment-config.js';
 import { normalizeSceneObjects } from './scene/config.js';
 import { catalog, themes, createNode } from './catalog.js';
 import { defaultRegistry } from './registry.js';
+import { randomId } from '../utils/browser.js';
 
 /** @typedef {import('../types/astra.d.ts').AstraProject} AstraProject */
 /** @typedef {import('../types/astra.d.ts').AstraWidgetRegistry} AstraWidgetRegistry */
@@ -74,7 +75,7 @@ export function validateProject(raw, options = {}) {
     ]),
     ids = new Set();
   const p = copyConfig(migrated);
-  p.id = typeof p.id === 'string' ? p.id : crypto.randomUUID();
+  p.id = typeof p.id === 'string' ? p.id : randomId();
   p.name = String(p.name || '未命名大屏').slice(0, 80);
   p.width = finite(p.width, 320, 15360, 1920);
   p.height = finite(p.height, 240, 8640, 1080);
@@ -116,7 +117,7 @@ export function validateProject(raw, options = {}) {
     Array.isArray(p.filters.matrix) && p.filters.matrix.length === 20
       ? p.filters.matrix.map((v, i) => finite(v, -3, 3, identity[i]))
       : identity;
-  p.grid = p.grid !== false;
+  p.grid = p.grid === true;
   p.snap = p.snap !== false;
   p.assets = Array.isArray(p.assets)
     ? p.assets
@@ -127,7 +128,7 @@ export function validateProject(raw, options = {}) {
   p.nodes = p.nodes.map((n) => {
     if (!known.has(n.type)) throw Error('配置包含不支持的组件类型：' + n.type);
     const base = createNode(n.type, {}, registry);
-    if (typeof n.id !== 'string' || ids.has(n.id)) n.id = crypto.randomUUID();
+    if (typeof n.id !== 'string' || ids.has(n.id)) n.id = randomId();
     ids.add(n.id);
     const item = {
       ...base,

@@ -5,6 +5,8 @@
  * 并对用户上传的 SVG 与媒体文件进行体积校验及 XSS 标签清洗。
  */
 
+import { randomId } from '../utils/browser.js';
+
 /** @typedef {import('../types/astra.d.ts').AstraAssetMeta} AstraAssetMeta */
 /** @typedef {import('../types/astra.d.ts').AstraStoredAsset} AstraStoredAsset */
 
@@ -140,7 +142,7 @@ export async function uploadAsset(file) {
         : 'image';
   /** @type {AstraStoredAsset} */
   const asset = {
-    id: crypto.randomUUID(),
+    id: randomId(),
     name: file.name,
     type,
     size: blob.size,

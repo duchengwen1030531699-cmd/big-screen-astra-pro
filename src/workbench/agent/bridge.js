@@ -1,9 +1,10 @@
 import { projectForExport, validateProject } from '../schema.js';
 import { storeGet, storePut } from '../storage.js';
+import { randomId } from '../../utils/browser.js';
 export const SERVICE_URL = 'https://shanghai-city-observatory.brainy-pony-0848.chatgpt.site';
 const PAGES_ORIGIN = 'https://yinweinidongle.github.io';
 export async function openAgentService(project, intent = {}) {
-  const nonce = crypto.randomUUID(),
+  const nonce = randomId(),
     child = window.open(SERVICE_URL + '/?assistant=1&bridge=' + nonce, '_blank');
   if (!child) throw Error('请允许打开完整服务版窗口后重试');
   const assets = (await Promise.all(project.assets.map((a) => storeGet('assets', a.id)))).filter(

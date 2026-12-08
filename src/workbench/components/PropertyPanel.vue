@@ -33,6 +33,15 @@ import {
   parseComponentProps,
 } from '../component-loader.js';
 import { useAstraContext } from '../../sdk/context.js';
+
+const dataSourceOptions = computed(() =>
+  [
+    { id: 'static', name: '静态 JSON' },
+    { id: 'http', name: 'HTTP API' },
+    { id: 'sql', name: 'SQL 数据库' },
+    { id: 'websocket', name: 'WebSocket' },
+  ].filter((s) => isBackendEnabled || s.id !== 'sql')
+);
 const props = defineProps({
   project: Object,
   node: Object,
@@ -1331,12 +1340,7 @@ function resetMatrix() {
             <h3>数据来源 <Database :size="13" /></h3>
             <div class="aw-data-source-picker">
               <button
-                v-for="s in [
-                  { id: 'static', name: '静态 JSON' },
-                  { id: 'http', name: 'HTTP API' },
-                  { id: 'sql', name: 'SQL 数据库' },
-                  { id: 'websocket', name: 'WebSocket' },
-                ]"
+                v-for="s in dataSourceOptions"
                 :key="s.id"
                 :class="{ active: node.data.kind === s.id }"
                 @click="
@@ -1359,8 +1363,7 @@ function resetMatrix() {
               <button class="aw-primary wide" @click="applyJson">应用数据</button></template
             ><template v-else-if="node.data.kind === 'sql'"
               ><p v-if="!isBackendEnabled" class="aw-form-error">
-                SQL 数据查询与写入功能依赖独立后端（请在 .env.local 启用 VITE_ENABLE_BACKEND=true
-                并启动 big-screen-astra-pro-server）。
+                当前为纯前端展示模式，暂未接入 SQL 后端服务。
               </p>
               <p class="aw-field-note">
                 通过服务端安全查询你自己的 screen_metrics 数据表，支持
@@ -1380,6 +1383,7 @@ function resetMatrix() {
                 type="text"
                 @commit="emit('record')"
               /><button
+                v-if="isBackendEnabled"
                 class="aw-secondary wide"
                 :disabled="syncing || !isBackendEnabled"
                 @click="syncSql"

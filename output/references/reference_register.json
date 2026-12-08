@@ -1,0 +1,53 @@
+{
+  "local_references_found": false,
+  "retrieval_note": "No project references/ directory or reference image/document files were present. Reference URLs were attempted but could not be loaded from this environment.",
+  "v52_prototype_sources": [
+    {
+      "url": "https://manuals.plus/m/2ca29fb2c8c374a2cc4b6256619864fb728b1e183de8336fb87ee2228703bc47",
+      "type": "V52 product manual mirror",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://media.mwps.world/static/2020/10/vestas-v52-productbrochurev52_uk.pdf",
+      "type": "V52 brochure PDF mirror",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://en.wind-turbine-models.com/turbines/71-vestas-v52",
+      "type": "V52 specifications and exterior",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://www.scribd.com/document/524089466/v52",
+      "type": "V52 technical specification scan",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://www.kaptery.com/files/galleries2/0063/v52-850%2Bkw%2Bnacelle%2Blayout%2Boil%2B%26%2Bwater%2Bcoolers%2Banemometer%2Bhub.jpg",
+      "type": "claimed V52 nacelle layout; direct image unverified",
+      "status": "not_retrieved"
+    }
+  ],
+  "generic_mechanical_references": [
+    {
+      "url": "https://www.energy.gov/documents/wvchapter2windpowerintheunitedstatespdf-0#page=41",
+      "type": "DOE wind turbine cross-section",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://www.nist.gov/system/files/documents/iaao/5Wiedenhoefer.pdf#page=5",
+      "type": "NIST wind turbine cross-section",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://www.stle.org/images/pdf/STLE_ORG/TF/2015/windturbine/Wind_Turbine_Lubrication_TFC_2015__Brazen.pdf#page=23",
+      "type": "NREL drivetrain overview via STLE",
+      "status": "not_retrieved"
+    },
+    {
+      "url": "https://patents.google.com/patent/WO2024193776A1/en",
+      "type": "generic gearbox patent figures",
+      "status": "not_retrieved"
+    }
+  ]
+}

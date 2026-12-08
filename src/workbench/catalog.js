@@ -6,6 +6,7 @@
 
 import { sitePath } from '../paths.js';
 import { defaultRegistry } from './registry.js';
+import { randomId } from '../utils/browser.js';
 
 /** @typedef {import('../types/astra.d.ts').AstraTheme} AstraTheme */
 /** @typedef {import('../types/astra.d.ts').AstraBorderStyle} AstraBorderStyle */
@@ -171,7 +172,7 @@ export const listData = [
   { name: '虹桥综合交通枢纽', value: 92.5, status: '运行正常', time: '14:28:17' },
 ];
 /** 生成随机组件或分组 UUID */
-export const id = () => crypto.randomUUID();
+export const id = () => randomId();
 
 /**
  * 合并内置组件目录与注册表中的自定义组件目录。

@@ -1,4 +1,5 @@
 import { texturePresets } from './environment-config.js';
+import { randomId } from '../../utils/browser.js';
 export const scenePresets = [
   {
     id: 'ground',
@@ -299,7 +300,7 @@ export function makeSceneObject(preset = 'tower', extra = {}) {
         : {};
   return normalizeSceneObjects([
     {
-      id: crypto.randomUUID(),
+      id: randomId(),
       kind: preset === 'label' ? 'label' : preset === 'glb' ? 'model' : 'preset',
       preset: p.id,
       name: preset === 'label' ? '空间标签' : preset === 'glb' ? 'GLB 模型' : p.name,
@@ -316,7 +317,7 @@ export function normalizeSceneObjects(value) {
     .filter((v) => v && typeof v === 'object')
     .map((v) => {
       let id = typeof v.id === 'string' ? v.id.slice(0, 100) : '';
-      if (!id || ids.has(id)) id = crypto.randomUUID();
+      if (!id || ids.has(id)) id = randomId();
       ids.add(id);
       const preset = scenePresets.some((p) => p.id === v.preset) ? v.preset : 'tower',
         kind = ['preset', 'model', 'label'].includes(v.kind) ? v.kind : 'preset';
@@ -397,7 +398,7 @@ export function normalizeSceneObjects(value) {
 }
 export function cloneSceneObject(object) {
   const copy = JSON.parse(JSON.stringify(object));
-  copy.id = crypto.randomUUID();
+  copy.id = randomId();
   copy.name += ' 副本';
   copy.position[0] += 2;
   copy.position[2] += 2;

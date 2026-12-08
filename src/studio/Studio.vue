@@ -1,5 +1,6 @@
 <script setup>
 import { sitePath } from '../paths.js';
+import { randomId, copyText } from '../utils/browser.js';
 
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch, useSlots } from 'vue';
 import {
@@ -281,7 +282,7 @@ function finish() {
     if (draft.value.length) message('再添加一个节点即可完成线条');
     return;
   }
-  const id = 'line-' + crypto.randomUUID();
+  const id = 'line-' + randomId();
   config.value.lines.push({
     id,
     name: '自定义光轨 ' + (config.value.lines.length + 1),
@@ -486,7 +487,7 @@ async function exportFile(kind = 'zip') {
 }
 async function copyCode() {
   try {
-    await navigator.clipboard.writeText(code.value);
+    await copyText(code.value);
     copied.value = true;
     setTimeout(() => (copied.value = false), 2000);
   } catch {

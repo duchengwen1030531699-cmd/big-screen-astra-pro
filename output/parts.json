@@ -1,0 +1,985 @@
+{
+  "coordinate_system": "Blender world metres, Z up, rotor axis X; glTF exporter converts to Y up.",
+  "parts": [
+    {
+      "id": "Blade_1_Pitch_Pivot",
+      "parent": "Rotor_Pivot",
+      "object_type": "EMPTY",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Blade_1_Root_Bearing_Sleeve",
+      "parent": "Blade_1_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Blade_2_Pitch_Pivot",
+      "parent": "Rotor_Pivot",
+      "object_type": "EMPTY",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Blade_2_Root_Bearing_Sleeve",
+      "parent": "Blade_2_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Blade_3_Pitch_Pivot",
+      "parent": "Rotor_Pivot",
+      "object_type": "EMPTY",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Blade_3_Root_Bearing_Sleeve",
+      "parent": "Blade_3_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Display_Ground",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Presentation"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Foundation",
+      "parent": "WT_ROOT",
+      "object_type": "EMPTY",
+      "collections": [
+        "Foundation"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Foundation_Pad",
+      "parent": "Foundation",
+      "object_type": "MESH",
+      "collections": [
+        "Foundation"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Hub_Main_Body",
+      "parent": "Rotor_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Hub_Spinner_Envelope",
+      "parent": "Rotor_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Nacelle_Yaw_Pivot",
+      "parent": "WT_ROOT",
+      "object_type": "EMPTY",
+      "collections": [
+        "Yaw_System"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Rotor_Blade_1_Airfoil_Loft_Estimated",
+      "parent": "Blade_1_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Rotor_Blade_2_Airfoil_Loft_Estimated",
+      "parent": "Blade_2_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Rotor_Blade_3_Airfoil_Loft_Estimated",
+      "parent": "Blade_3_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Rotor_Pivot",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "EMPTY",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Base_Anchor_Ring",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Foundation"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Blade_1_Pitch_Bearing_Ring",
+      "parent": "Blade_1_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Blade_1_Root_Collar",
+      "parent": "Blade_1_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Blade_2_Pitch_Bearing_Ring",
+      "parent": "Blade_2_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Blade_2_Root_Collar",
+      "parent": "Blade_2_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Blade_3_Pitch_Bearing_Ring",
+      "parent": "Blade_3_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Blade_3_Root_Collar",
+      "parent": "Blade_3_Pitch_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Rotor"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_00",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_01",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_02",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_03",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_04",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_05",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_06",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_07",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Flange_Bolts_08",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Foundation_Anchor_Bolts",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Foundation"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Internal_Access_Ladder",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Internal_Service_Platform_14",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Internal_Service_Platform_28",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Internal_Service_Platform_42",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Internal_Service_Platform_52",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Cover_Latch",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Cover_Latch.001",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Cover_Latch.002",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Cover_Latch.003",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Floor_Plate",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Front_Bulkhead",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Nose_Cowl",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.001",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.002",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.003",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.004",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.005",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.006",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Panel_Seam.007",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Port_Removable_Shell",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Rear_Bulkhead",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Roof_Removable_Cover",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Nacelle_Starboard_Removable_Shell",
+      "parent": "Nacelle_Yaw_Pivot",
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Roof_Lift_Pad",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Roof_Lift_Pad.001",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Nacelle_Exterior"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_01",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_02",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_03",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_04",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_05",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_06",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_07",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Section_Stiffener_08",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Door_Frame",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Door_Handle",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Door_Panel",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Entry_Step",
+      "parent": null,
+      "object_type": "MESH",
+      "collections": [
+        "Foundation"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_00",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_01",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_02",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_03",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_04",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_05",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_06",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_07",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Joint_Flange_08",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_01",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_02",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_03",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_04",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_05",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_06",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_07",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "S2_Tower_Section_08",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower",
+      "parent": "WT_ROOT",
+      "object_type": "EMPTY",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Access_Door",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Internal_Service_Platform_08",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Internal_Service_Platform_18",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Internal_Service_Platform_28",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Internal_Service_Platform_38",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Internal_Service_Platform_48",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Tower_Internal_Service_Platform_53",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Tower"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Yaw_Bearing_Inner_Ring",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Yaw_System"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    },
+    {
+      "id": "Yaw_Bearing_Outer_Ring",
+      "parent": "Tower",
+      "object_type": "MESH",
+      "collections": [
+        "Yaw_System"
+      ],
+      "estimated": true,
+      "source": "V52 reference brief / generic wind turbine geometry"
+    }
+  ]
+}

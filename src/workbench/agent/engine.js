@@ -12,6 +12,7 @@ import { SCENE_API, FRONTEND_API } from '../code/api.js';
 import { bundleCode } from '../code/compiler.js';
 import { catalog, createNode, themes, chartTypes } from '../catalog.js';
 import { makeProject } from '../templates.js';
+import { randomId } from '../../utils/browser.js';
 import { validateProject } from '../schema.js';
 import { presets, validateConfig } from '../../studio/presets.js';
 import { lineEffects } from '../../studio/lineEffects.js';
@@ -758,7 +759,7 @@ export function createDesignEngine(
             if (!n) throw Error('组件不存在：' + id);
             return n;
           });
-          const ids = new Map(originals.map((n) => [n.id, crypto.randomUUID()])),
+          const ids = new Map(originals.map((n) => [n.id, randomId()])),
             groups = new Map();
           const copies = originals.map((n) => {
             const c = clone(n);
@@ -768,12 +769,12 @@ export function createDesignEngine(
             c.x = Math.max(0, Math.min(project.width - c.w, c.x + (args.offsetX ?? 24)));
             c.y = Math.max(0, Math.min(project.height - c.h, c.y + (args.offsetY ?? 24)));
             if (c.group) {
-              if (!groups.has(c.group)) groups.set(c.group, crypto.randomUUID());
+              if (!groups.has(c.group)) groups.set(c.group, randomId());
               c.group = groups.get(c.group);
             }
             c.events = c.events.map((e) => ({
               ...e,
-              id: crypto.randomUUID(),
+              id: randomId(),
               target: ids.get(e.target) || e.target,
             }));
             return c;
@@ -943,7 +944,7 @@ export function createDesignEngine(
           for (const e of args.events)
             if (e.target !== '*' && !project.nodes.some((n) => n.id === e.target))
               throw Error('联动目标不存在');
-          n.events = args.events.map((e) => ({ ...e, id: crypto.randomUUID() }));
+          n.events = args.events.map((e) => ({ ...e, id: randomId() }));
           result = { events: n.events.length };
           break;
         }
@@ -1052,7 +1053,7 @@ export function createDesignEngine(
           if (!w.files.length) throw Error('请先编写代码文件');
           const target = n.type === 'custom' ? 'frontend' : 'scene';
           bundleCode(w.files, w.entry, { target, instrument: true });
-          w.activation = crypto.randomUUID();
+          w.activation = randomId();
           w.activeFiles = clone(w.files);
           w.activeEntry = w.entry;
           w.activeMode = w.mode;

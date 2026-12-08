@@ -23,7 +23,7 @@ export class SceneComposer {
       ((url, draco) => {
         if (draco) {
           this.draco ||= new DRACOLoader();
-          this.draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+          this.draco.setDecoderPath(sitePath('/assets/draco/'));
           this.loader.setDRACOLoader(this.draco);
         } else this.loader.setDRACOLoader(null);
         return this.loader.loadAsync(url);

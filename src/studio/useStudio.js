@@ -1,5 +1,6 @@
 import { ref, computed, watch, onBeforeUnmount } from 'vue';
 import { makeConfig, validateConfig, presets } from './presets.js';
+import { randomId } from '../utils/browser.js';
 const KEY = 'header-studio:v1';
 export function useStudio({ initialConfig = null, persist = true, preserveContent = false } = {}) {
   let initial = initialConfig ? validateConfig(initialConfig) : makeConfig(),
@@ -17,7 +18,7 @@ export function useStudio({ initialConfig = null, persist = true, preserveConten
     if (b.url.startsWith('data:')) {
       let id = [...assets.entries()].find(([, url]) => url === b.url)?.[0];
       if (!id) {
-        id = '@image-' + crypto.randomUUID();
+        id = '@image-' + randomId();
         assets.set(id, b.url);
       }
       b.url = id;
@@ -101,7 +102,7 @@ export function useStudio({ initialConfig = null, persist = true, preserveConten
   function duplicate() {
     if (!selected.value) return;
     const copy = JSON.parse(JSON.stringify(selected.value));
-    copy.id = 'line-' + crypto.randomUUID();
+    copy.id = 'line-' + randomId();
     copy.name += ' 副本';
     copy.points = copy.points.map((p) => ({ x: p.x, y: Math.min(config.value.height, p.y + 10) }));
     config.value.lines.push(copy);

@@ -10,8 +10,8 @@
 /** 浏览器 localStorage 存储工作台主题偏好的键名 */
 export const UI_THEME_STORAGE_KEY = 'astra:ui-theme';
 
-/** 默认启用的工作台主题（暖纸陶土，高对比浅色） */
-export const DEFAULT_UI_THEME = /** @type {AstraUiThemeId} */ ('claude-light');
+/** 默认启用的工作台主题（极简明灰，纯白面板与墨黑靛蓝高对比浅色） */
+export const DEFAULT_UI_THEME = /** @type {AstraUiThemeId} */ ('slate-light');
 
 /** @type {AstraUiTheme[]} 内置高对比度工作台主题列表 */
 export const uiThemes = [
