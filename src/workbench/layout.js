@@ -394,3 +394,16 @@ export function fitScale(w, h, availableW, availableH, mode = 'contain') {
         : Math.min(availableW / w, availableH / h);
   return { x: s, y: s };
 }
+
+/** The dashboard scales the grid with its parent. Fixed viewports paint in screen pixels. */
+export function editorGridStyle(scale, fixedViewport = false) {
+  const inv = 1 / Math.max(0.06, scale);
+  const unit = fixedViewport ? scale : 1;
+  const major = 100 * unit;
+  const minor = (scale < 0.35 ? 50 : 20) * unit;
+  return {
+    '--grid-major-w': Math.max(1, +(1.25 * inv).toFixed(2)) * unit + 'px',
+    '--grid-minor-w': Math.max(1, +(0.9 * inv).toFixed(2)) * unit + 'px',
+    backgroundSize: [major, major, minor, minor].map((n) => n + 'px ' + n + 'px').join(', '),
+  };
+}

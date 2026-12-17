@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FieldPicker from "../components/FieldPicker.vue"
 import { computed } from 'vue'
 import type { DataSource, GaugeAction, GaugeEvent, ValueRange, tagOptions, View } from '../project'
 import { actionNames, eventActions, eventNames, key, supportedEvent, type Property } from '../library/rules'
@@ -98,22 +99,14 @@ function addRange() {
               :value="property.alarmSourceId || ''"
               @change="emit('patch', { alarmSourceId: value($event) || undefined })"
             >
-              <option value="">默认 / 宿主推送</option>
+              <option value="">固定值 / 本地字段</option>
               <option v-if="property.alarmSourceId && !dataSources?.some(s => s.id === property.alarmSourceId)" :value="property.alarmSourceId">{{ property.alarmSourceId }}</option>
               <option v-for="s in dataSources" :key="s.id" :value="s.id">{{ s.name }} ({{ s.id }})</option>
             </select>
           </template>
-          <input
-            class="native-input"
-            aria-label="报警业务字段"
-            list="alarm-field-suggestions"
-            :value="property.alarmField"
-            placeholder="报警字段，非零时变色"
-            @input="emit('patch', { alarmField: value($event).trim() })"
-          />
-          <datalist id="alarm-field-suggestions">
-            <option v-for="f in dataSources?.find(s => s.id === property.alarmSourceId)?.sampleFields ?? []" :key="f" :value="f" />
-          </datalist>
+          <FieldPicker id="alarm-field" label="报警业务字段" :value="property.alarmField" :source="property.alarmSourceId"
+                    :fields="dataSources?.find(s => s.id === property.alarmSourceId)?.sampleFields"
+                    @change="emit('patch', { alarmField: $event })" />
         </template>
 
         <small v-if="tbSymbolMeta(props.type)?.hasAlarmBadges">0 正常，1/true 显示红色严重告警标志，2/warning 显示黄色警告标志。</small>

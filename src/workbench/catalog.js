@@ -250,7 +250,6 @@ export function createNode(type, extra = {}, registry = defaultRegistry) {
       scadaProject: null,
       scadaViewId: '',
       scadaInteractive: true,
-      scadaTransparentBg: true,
       title: entry.name,
       subtitle: isChart ? '实时运行 · 近 24 小时' : '',
       showTitle: ![
@@ -345,13 +344,8 @@ export function createNode(type, extra = {}, registry = defaultRegistry) {
     data: {
       kind: 'static',
       rows: structuredClone(rows),
-      url: '',
-      method: 'GET',
-      headers: '{}',
+      sourceId: '',
       path: '',
-      poll: 30,
-      sql: 'SELECT name, value FROM screen_metrics ORDER BY value DESC LIMIT 20',
-      params: '[]',
       fields: { name: 'name', value: 'value', secondary: 'secondary' },
       maxRows: 500,
     },

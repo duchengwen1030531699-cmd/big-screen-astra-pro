@@ -197,8 +197,12 @@ export function useWorkbench(options = {}) {
         const activeId = await storage.getActiveProjectId?.();
         const saved = activeId ? await storage.getProject(activeId) : null;
         if (saved) {
-          project.value = validateProject(saved, { registry });
-          restored = true;
+          try {
+            project.value = validateProject(saved, { registry });
+            restored = true;
+          } catch (error) {
+            notify(error.message || '上次项目无法载入');
+          }
         }
       }
       const [assetsList, projectsList, snapshotsList] = await Promise.all([

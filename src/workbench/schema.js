@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * @fileoverview 大屏项目 Schema 校验、边界裁剪与安全导出模块。
- * @description 负责将外部导入或本地恢复的项目 JSON 规范化为合法的 `AstraProject`（schema = 2），
+ * @description 负责将外部导入或本地恢复的项目 JSON 规范化为合法的 `AstraProject`（schema = 3），
  * 并对敏感鉴权字段（如非公网地图 Token、动态请求头）与媒体 URL 进行安全过滤。
  */
 
@@ -43,7 +43,7 @@ const copyConfig = (value) =>
       : value;
 
 /**
- * 预留大屏项目 Schema 版本迁移入口（当前为 schema = 2 直通）。
+ * 预留大屏项目 Schema 版本迁移入口（当前为 schema = 3 直通）。
  * @param {any} raw
  * @returns {any}
  */
@@ -61,11 +61,11 @@ export function validateProject(raw, options = {}) {
   const migrated = migrateProject(raw);
   if (
     !migrated ||
-    migrated.schema !== 2 ||
+    migrated.schema !== 3 ||
     !Array.isArray(migrated.nodes) ||
     migrated.nodes.length > 200
   )
-    throw Error('请选择 Astra Studio 导出的项目配置，最多支持 200 个组件');
+    throw Error('请选择 schema 3 的 Astra 项目配置，最多支持 200 个组件。旧版项目不支持导入。');
   const json = JSON.stringify(migrated);
   if (json.length > 8 * 1024 * 1024) throw Error('项目配置过大，请将媒体素材放入素材库');
   const registry = options.registry || defaultRegistry;
@@ -124,7 +124,16 @@ export function validateProject(raw, options = {}) {
         .filter((a) => a && typeof a.id === 'string' && typeof a.name === 'string')
         .slice(0, 500)
     : [];
-  p.variables = p.variables && typeof p.variables === 'object' ? p.variables : {};
+  p.variables = p.variables && typeof p.variables === 'object' && !Array.isArray(p.variables) ? p.variables : {};
+  const sourceIds = new Set();
+  p.dataSources = (Array.isArray(p.dataSources) ? p.dataSources : []).map(source => {
+    if (!source || typeof source.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(source.id) ||
+      ['__proto__', 'constructor', 'prototype'].includes(source.id) || sourceIds.has(source.id) ||
+      !['static', 'http', 'websocket', 'sql', 'host'].includes(source.kind))
+      throw Error('数据源 ID 或类型无效，或 ID 重复');
+    sourceIds.add(source.id);
+    return { ...source, name: String(source.name || source.id).slice(0, 80) };
+  }).slice(0, 500);
   p.nodes = p.nodes.map((n) => {
     if (!known.has(n.type)) throw Error('配置包含不支持的组件类型：' + n.type);
     const base = createNode(n.type, {}, registry);
@@ -173,9 +182,15 @@ export function validateProject(raw, options = {}) {
       Array.isArray(rawScada.hmi.views)
         ? rawScada
         : null;
+    if (item.props.scadaProject) delete item.props.scadaProject.dataSources;
     item.props.scadaViewId = String(n.props?.scadaViewId || '').slice(0, 120);
     item.props.scadaInteractive = n.props?.scadaInteractive !== false;
-    item.props.scadaTransparentBg = n.props?.scadaTransparentBg !== false;
+    delete item.props.scadaTransparentBg;
+    for (const view of item.props.scadaProject?.hmi.views || []) {
+      if (!view?.profile || typeof view.profile !== 'object') continue;
+      for (const key of ['width', 'height', 'bkcolor', 'bgImage', 'bgImageFit']) delete view.profile[key];
+      if (!Object.keys(view.profile).length) delete view.profile;
+    }
     if (item.type === 'custom') {
       const explicitMode = n.props?.componentMode;
       const hasCodeFiles = Boolean(
@@ -205,9 +220,13 @@ export function validateProject(raw, options = {}) {
           )
           .slice(0, 20)
       : [];
-    item.data.kind = ['static', 'http', 'sql', 'websocket'].includes(item.data.kind)
+    item.data.kind = ['static', 'source'].includes(item.data.kind)
       ? item.data.kind
       : 'static';
+    item.data.sourceId = typeof item.data.sourceId === 'string' ? item.data.sourceId : '';
+    item.data.path = String(item.data.path || '').slice(0, 300);
+    item.data.maxRows = finite(item.data.maxRows, 1, 2000, 500);
+    for (const key of ['url', 'method', 'headers', 'poll', 'sql', 'params']) delete item.data[key];
     item.style.opacity = finite(item.style.opacity, 0, 1, 1);
     item.style.fontSize = finite(item.style.fontSize, 8, 160, 14);
     item.style.padding = finite(item.style.padding, 0, 100, 22);
@@ -234,12 +253,10 @@ export function projectForExport(project) {
   const p = copyConfig(project);
   for (const node of p.nodes) {
     if (node.props.mapToken && !node.props.mapToken.startsWith('pk.')) node.props.mapToken = '';
-    if (node.data.kind !== 'static') node.data.headers = '{}';
-    if (Array.isArray(node.props?.scadaProject?.dataSources)) {
-      for (const ds of node.props.scadaProject.dataSources) {
-        if (ds && ds.kind === 'http' && ds.headers) ds.headers = {};
-      }
-    }
+    if (node.props.scadaProject) delete node.props.scadaProject.dataSources;
+  }
+  for (const source of p.dataSources || []) {
+    if (source.kind === 'http') source.headers = {};
   }
   return p;
 }

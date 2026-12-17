@@ -1,27 +1,28 @@
-import { a as s } from "./chunks/ScreenPlayer-8OJsaJO-.js";
-import { _ as i, f as o, i as g, n, p as c, u as l } from "./chunks/ScreenPlayer-8OJsaJO-.js";
-import { c as p, l as d, p as u, r as f, s as x, t as P, u as W, w as A, x as C, C as h, J as R, K as v, L as w } from "./chunks/context-mhyp4Uo8.js";
-const e = s;
+import { a as s } from "./chunks/ScreenPlayer-DRfxYDa_.js";
+import { _ as i, f as o, i as c, n as g, p as n, t as l, u as m } from "./chunks/ScreenPlayer-DRfxYDa_.js";
+import { c as u, l as d, p as f, r as x, s as P, t as W, u as A, w as C, x as h, C as S, J as v, K as y, L as R } from "./chunks/context-BTsW59Bx.js";
+const a = s;
 export {
-  e as AstraPlayer,
+  a as AstraPlayer,
   i as ScreenCanvas,
   s as ScreenPlayer,
-  p as assetPath,
+  u as assetPath,
   d as createWidgetRegistry,
-  o as fetchRows,
-  u as getAssetBaseUrl,
-  f as getWidget,
-  x as hasWidget,
-  g as interpolate,
-  P as listCustomWidgets,
-  W as migrateProject,
-  n as normalizeRows,
-  c as pickPath,
-  A as provideAstraContext,
-  C as registerWidget,
-  h as setAssetBaseUrl,
-  R as unregisterWidget,
-  v as useAstraContext,
-  l as useDataRuntime,
-  w as validateProject
+  o as fetchSource,
+  f as getAssetBaseUrl,
+  x as getWidget,
+  P as hasWidget,
+  c as interpolate,
+  W as listCustomWidgets,
+  A as migrateProject,
+  g as normalizeRows,
+  n as pickPath,
+  C as provideAstraContext,
+  h as registerWidget,
+  S as setAssetBaseUrl,
+  l as testSource,
+  v as unregisterWidget,
+  y as useAstraContext,
+  m as useDataRuntime,
+  R as validateProject
 };

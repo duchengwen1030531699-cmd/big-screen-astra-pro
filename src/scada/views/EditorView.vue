@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { customSymbols, importCustom, loadCustom, removeCustom } from '../library/custom'
+import FieldPicker from "../components/FieldPicker.vue"
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import {
   Alert as AAlert,
@@ -23,13 +25,14 @@ import {
   SearchOutlined,
   SelectOutlined,
   TableOutlined,
+  AimOutlined,
   UndoOutlined,
   ZoomInOutlined,
   ZoomOutOutlined,
 } from '@ant-design/icons-vue'
 import { published, useScadaStore } from '../store'
 import { errorMessage, isSvgView, newView, tagOptions, type Gauge, type ValueTransform, type View } from '../project'
-import { mergeSvg, safeSvg, svgIds } from '../svg'
+import { fitSvgToComponent, mergeSvg, safeSvg, svgIds } from '../svg'
 import { labels, nativeKind, type Control } from '../controls'
 import {
   pipeDefaults,
@@ -41,61 +44,39 @@ import {
   resolveScadaAssetUrl,
 } from '../library/catalog'
 import { formatValueMapText, parseValueMapText } from '../library/datasource'
+import { previewControls } from '../library/live-preview'
+import { collectSourceIds, injectSources } from '../../data/runtime.js'
 import { tbSymbolMeta } from '../library/tb-scada'
 import { unsupported, type Property } from '../library/rules'
 import RuleEditor from '../components/RuleEditor.vue'
 import DisplayCanvas from '../components/DisplayCanvas.vue'
-import EditorCanvas, { type CanvasSurface } from '../components/EditorCanvas.vue'
+import EditorCanvas from '../components/EditorCanvas.vue'
 import ToolPreviewIcon from '../components/ToolPreviewIcon.vue'
-import type { BgImageFit, CanvasFrame, GeometryPatch, Selection, Tool } from '../canvas-types'
-import WorkbenchControl from '../../workbench/components/Control.vue'
-import { borderStyles } from '../../workbench/catalog.js'
+import type { CanvasFrame, GeometryPatch, Selection, Tool } from '../canvas-types'
 import { sitePath } from '../../paths.js'
 
 const props = defineProps<{
   viewId?: string
-  defaultCanvasSize?: { width: number; height: number }
+  componentSize: { width: number; height: number }
   panelStyle?: Record<string, any>
   hostTheme?: { id?: string; bg?: string; panel?: string; accent?: string; text?: string; muted?: string }
   screenBg?: string
-  transparentBg?: boolean
 }>()
 const emit = defineEmits<{
   'select-view': [id: string]
-  'open-sources': []
   'saved': []
   'dirty-change': [dirty: boolean]
-  'update:transparentBg': [value: boolean]
+  'source-ids': [ids: string[]]
 }>()
 
 const project = useScadaStore()
 const canvasComp = ref<CanvasFrame>()
 const zoom = ref(1)
 const autoFit = ref(true)
-const gridSnap = ref(false)
-const gridSize = ref(10)
-const canvasWidth = ref(1920)
-const canvasHeight = ref(1080)
-const canvasBgColor = ref('')
-const canvasBgImage = ref('')
-const canvasBgImageFit = ref<BgImageFit>('contain')
-const bgFileInput = ref<HTMLInputElement>()
-const bgPresets = computed(() =>
-  [
-    ...new Set(
-      [
-        props.hostTheme?.panel,
-        props.screenBg || props.hostTheme?.bg,
-        '#0b1929',
-        '#0f172a',
-        '#1e293b',
-        '#ffffff',
-      ].filter((c): c is string => Boolean(c)),
-    ),
-  ],
-)
-const isFollowingComponentBg = computed(() => props.transparentBg !== false && !canvasBgColor.value)
-const canvasSurface = computed<CanvasSurface>(() => {
+const showGrid = ref(true)
+const smartGuides = ref(true)
+
+const canvasSurface = computed(() => {
   const baseBg = props.screenBg || props.hostTheme?.bg || '#06141f'
   const panelColor = props.hostTheme?.panel || '#0d2330'
   const s = props.panelStyle
@@ -103,17 +84,6 @@ const canvasSurface = computed<CanvasSurface>(() => {
   const panelBg = s?.background !== false ? `color-mix(in srgb, ${panelColor} ${bgOpacity}%, ${baseBg})` : baseBg
   const accent = s?.accent || props.hostTheme?.accent || '#6ce5c0'
   const textColor = s?.color || props.hostTheme?.text || '#d8eced'
-  const borderType = s?.border || 'glass'
-  const border =
-    borderType === 'glass'
-      ? `1px solid color-mix(in srgb, ${accent} 18%, transparent)`
-      : borderType === 'line'
-        ? `1px solid color-mix(in srgb, ${accent} 24%, transparent)`
-        : borderType === 'gradient'
-          ? `1px solid color-mix(in srgb, ${accent} 38%, transparent)`
-          : borderType === 'solid'
-            ? `1px solid color-mix(in srgb, ${panelColor} 80%, #fff 12%)`
-            : undefined
   const backgroundImage = s?.backgroundImage
     ? `url(${sitePath(s.backgroundImage)})`
     : s?.texture === 'image'
@@ -123,13 +93,8 @@ const canvasSurface = computed<CanvasSurface>(() => {
     s?.texture === 'grid' ? 'aw-texture-grid' : s?.texture === 'diagonal' ? 'aw-texture-diagonal' : undefined
   const skinClass = s?.skin ? `aw-skin-${s.skin}` : undefined
   return {
-    usePanelBg: isFollowingComponentBg.value,
     background: panelBg,
     backgroundImage,
-    border,
-    borderRadius: `${s?.radius ?? 10}px`,
-    boxShadow: s?.shadow ? `0 ${s.shadow / 3}px ${s.shadow}px rgba(0, 0, 0, 0.35)` : undefined,
-    filter: s?.glow ? `drop-shadow(0 0 ${s.glow}px ${accent}55)` : undefined,
     textureClass,
     skinClass,
     cssVars: {
@@ -143,14 +108,6 @@ const canvasSurface = computed<CanvasSurface>(() => {
     },
   }
 })
-function toggleFollowComponentBg(follow: boolean) {
-  emit('update:transparentBg', follow)
-  if (follow) {
-    updateCanvasBg({ bkcolor: '' })
-  } else if (!canvasBgColor.value) {
-    updateCanvasBg({ bkcolor: props.hostTheme?.panel || '#0d2330' })
-  }
-}
 const draft = shallowRef<View>()
 const selection = shallowRef<Selection | null>(null)
 const tabItems = shallowRef<Record<string, Gauge>>({})
@@ -161,6 +118,13 @@ const draggingLayerId = ref<string | null>(null)
 const dropTarget = ref<{ id: string; pos: 'above' | 'below' } | null>(null)
 const leftTab = ref<'library' | 'layers'>('library')
 const preview = shallowRef<View>()
+const previewSize = shallowRef<{ width: number; height: number }>()
+watch(preview, () => { previewSize.value = undefined })
+const previewRatio = computed(() => {
+  const size = previewSize.value ?? props.componentSize
+  return size.width / size.height
+})
+
 const data = computed(() => controls.value[selection.value?.id ?? ''] ?? {})
 const isState = computed(() => ['rect', 'circle', 'ellipse', 'pump', 'valve', 'lamp'].includes(selection.value?.kind ?? ''))
 const name = ref('')
@@ -174,7 +138,16 @@ const canvasError = ref('')
 const selectedText = ref('')
 const currentId = computed(() => props.viewId || '')
 const tagList = computed(() => tagOptions(project.current.value))
-const dataSources = computed(() => project.current.value?.dataSources ?? [])
+const { catalog: sourceCatalog, runtime: sourceRuntime } = injectSources()
+const liveControls = computed(() => previewControls(controls.value, tabItems.value, sourceRuntime?.payloads ?? {}))
+watch([controls, tabItems, elements, ready, preview], () => {
+  const views = ready.value ? elements.value.map(({ id }) => [controls.value[id], tabItems.value[id]]) : []
+  const referenced = preview.value ? [...views, preview.value] : views
+  emit('source-ids', collectSourceIds({ nodes: [
+    { type: 'scada', props: { scadaProject: { hmi: { views: referenced } } } },
+  ] }))
+}, { immediate: true })
+const dataSources = computed(() => sourceCatalog?.sources.value ?? [])
 const svgViews = computed(() => project.current.value?.hmi.views.filter(isSvgView) ?? [])
 const targetViews = computed(() => svgViews.value.filter(v => v.id !== draft.value?.id))
 const unsupportedCount = computed(() => Object.values(tabItems.value).filter(unsupported).length)
@@ -310,10 +283,44 @@ function toggleLibraryGroup(key: string, event: MouseEvent) {
     }
   })
 }
+const importInput = ref<HTMLInputElement>()
+const importing = ref(false)
+const managing = ref(false)
+onMounted(() => {
+  try { loadCustom() } catch { error.value = '无法读取本地控件库，请检查浏览器存储。' }
+})
+async function importControls(event: Event) {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files || [])
+  input.value = ''
+  if (!files.length || importing.value) return
+  importing.value = true
+  error.value = message.value = ''
+  try {
+    const count = await importCustom(files)
+    search.value = ''
+    activeLibraryGroup.value = 'open:自定义控件'
+    managing.value = false
+    message.value = '已导入 ' + count + ' 个控件，可拖入画布。'
+    await nextTick()
+    libraryGroupsRef.value?.scrollTo(0, 0)
+  } catch (e) { error.value = errorMessage(e) }
+  finally { importing.value = false }
+}
+function deleteControl(id: string, title: string) {
+  if (!window.confirm('从本机控件库移除“' + title + '”？画布上的实例会保留。')) return
+  try {
+    if (mode.value === 'open:' + id) canvas?.tool('select')
+    removeCustom(id)
+    message.value = '已移除 ' + title
+    error.value = ''
+    if (!customSymbols.value.length) managing.value = false
+  } catch (e) { error.value = errorMessage(e) }
+}
 const openGroups = computed(() => {
   const q = search.value.trim().toLowerCase()
   const result = new Map<string, typeof openSymbols>()
-  for (const sym of openSymbols) {
+  for (const sym of [...customSymbols.value, ...openSymbols]) {
     if (q && !(sym.source + sym.title + sym.id).toLowerCase().includes(q)) continue
     if (!result.has(sym.source)) result.set(sym.source, [])
     result.get(sym.source)!.push(sym)
@@ -403,84 +410,10 @@ function detachCanvas() {
   ready.value = false
 }
 
-function toggleGridSnap() {
-  gridSnap.value = !gridSnap.value
-  canvas?.setGridSnap(gridSnap.value, gridSize.value)
-}
-
-function updateGridSize(size: number) {
-  gridSize.value = size
-  canvas?.setGridSnap(gridSnap.value, size)
-}
+watch([smartGuides, showGrid], () => canvas?.setGridSnap(smartGuides.value && showGrid.value, 20))
 
 function stepZoom(delta: number) {
   canvas?.setZoom(zoom.value + delta)
-}
-
-function updateCanvasSize(nextW: number, nextH: number) {
-  const w = Math.max(100, Math.min(4096, Math.round(nextW || 1920)))
-  const h = Math.max(100, Math.min(4096, Math.round(nextH || 1080)))
-  canvasWidth.value = w
-  canvasHeight.value = h
-  if (draft.value) draft.value = { ...draft.value, profile: { ...draft.value.profile, width: w, height: h } }
-  canvas?.setSize(w, h)
-  dirty.value = true
-}
-
-function updateCanvasBg(patch: { bkcolor?: string; bgImage?: string; bgImageFit?: BgImageFit }) {
-  if (patch.bkcolor !== undefined) {
-    canvasBgColor.value = patch.bkcolor && patch.bkcolor !== 'transparent' ? patch.bkcolor : ''
-    if (canvasBgColor.value && props.transparentBg !== false) {
-      emit('update:transparentBg', false)
-    }
-  }
-  if (patch.bgImage !== undefined) canvasBgImage.value = patch.bgImage
-  if (patch.bgImageFit !== undefined) canvasBgImageFit.value = patch.bgImageFit
-  if (draft.value) {
-    draft.value = {
-      ...draft.value,
-      profile: {
-        ...draft.value.profile,
-        bkcolor: canvasBgColor.value,
-        bgImage: canvasBgImage.value || undefined,
-        bgImageFit: canvasBgImage.value ? canvasBgImageFit.value : undefined,
-      },
-    }
-  }
-  canvas?.setBackground(canvasBgColor.value, canvasBgImage.value, canvasBgImageFit.value)
-  dirty.value = true
-}
-
-function onBgImageUpload(event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  input.value = ''
-  if (!file) return
-  if (!file.type.startsWith('image/')) {
-    error.value = '请选择图片格式的底图文件（PNG、JPG、SVG、WebP）。'
-    return
-  }
-  if (file.size > 3 * 1024 * 1024) {
-    error.value = '底图文件大小不能超过 3MB。'
-    return
-  }
-  error.value = ''
-  const reader = new FileReader()
-  reader.onload = () => {
-    if (typeof reader.result === 'string' && reader.result.startsWith('data:image/')) {
-      updateCanvasBg({ bgImage: reader.result })
-    } else {
-      error.value = '底图文件读取失败，请重试。'
-    }
-  }
-  reader.onerror = () => {
-    error.value = '底图文件读取失败，请重试。'
-  }
-  reader.readAsDataURL(file)
-}
-
-function clearBgImage() {
-  updateCanvasBg({ bgImage: '' })
 }
 
 function applyGeom(patch: GeometryPatch) {
@@ -508,25 +441,16 @@ function openView() {
   dirty.value = false
   selection.value = null
   if (!project.current.value || published) return
-  const defW = props.defaultCanvasSize?.width || 1920
-  const defH = props.defaultCanvasSize?.height || 1080
+  const { width, height } = props.componentSize
   const view = currentId.value
     ? project.current.value.hmi.views.find((entry) => entry.id === currentId.value)
-    : newView('主组态画面', defW, defH, '')
+    : newView('主组态画面', width, height)
   if (!view || !isSvgView(view)) {
     error.value = '找不到可编辑的 SVG 画面。'
     return
   }
   draft.value = view
   name.value = view.name
-  canvasWidth.value = view.profile?.width || defW
-  canvasHeight.value = view.profile?.height || defH
-  const rawBk = view.profile?.bkcolor || ''
-  canvasBgColor.value = rawBk && rawBk !== 'transparent' ? rawBk : ''
-  canvasBgImage.value = typeof view.profile?.bgImage === 'string' ? view.profile.bgImage : ''
-  canvasBgImageFit.value = view.profile?.bgImageFit === 'cover' || view.profile?.bgImageFit === 'stretch'
-    ? view.profile.bgImageFit
-    : 'contain'
   tabItems.value = { ...(view.items ?? {}) }
   controls.value = { ...(view.svgControls ?? {}) }
   elements.value = []
@@ -545,12 +469,8 @@ function loadCanvas() {
     return
   }
   try {
-    sourceSvg = view.svgcontent || newView('').svgcontent!
-    const background = canvasBgColor.value
-    const bgImage = typeof view.profile?.bgImage === 'string' ? view.profile.bgImage : ''
-    const bgFit: BgImageFit = view.profile?.bgImageFit === 'cover' || view.profile?.bgImageFit === 'stretch'
-      ? view.profile.bgImageFit
-      : 'contain'
+    const { width, height } = props.componentSize
+    sourceSvg = fitSvgToComponent(view.svgcontent || newView('', width, height).svgcontent!, width, height)
     canvas.onTool = (tool) => {
       mode.value = tool
     }
@@ -560,10 +480,10 @@ function loadCanvas() {
     canvas.onAutoFit = (active) => {
       autoFit.value = active
     }
-    baselineSvg = canvas.load(safeSvg(sourceSvg), view.profile?.width || 1920, view.profile?.height || 1080, background, bgImage, bgFit)
+    baselineSvg = canvas.load(safeSvg(sourceSvg), width, height)
     baselineIds = svgIds(baselineSvg)
     elements.value = canvas.elements()
-    canvas.setGridSnap(gridSnap.value, gridSize.value)
+    canvas.setGridSnap(smartGuides.value && showGrid.value, 20)
     canvas.onSelection = (item) => {
       selection.value = item
       selectedText.value = item?.text ?? ''
@@ -717,9 +637,9 @@ watch(dirty, (value) => {
 })
 watch([currentId, () => !!project.current.value], openView, { immediate: true })
 watch(
-  [ready, controls, tabItems, elements],
+  [ready, liveControls, tabItems, elements],
   () => {
-    if (ready.value) canvas?.syncPreviews(controls.value, tabItems.value)
+    if (ready.value) canvas?.syncPreviews(liveControls.value, tabItems.value)
   },
   { flush: 'post' },
 )
@@ -754,7 +674,6 @@ onUnmounted(() => {
       </div>
 
       <div class="heading-actions">
-        <a-button size="small" :disabled="!ready || saving" @click="emit('open-sources')">数据源</a-button>
         <a-button size="small" :disabled="!ready || saving" @click="showPreview">
           <template #icon><EyeOutlined aria-hidden="true" /></template>
           预览
@@ -774,7 +693,7 @@ onUnmounted(() => {
       :open="!!preview"
       wrap-class-name="preview-dialog aw-scada-scope"
       title="画面预览"
-      width="min(92vw, 1440px)"
+      :width="previewSize ? previewSize.width + 2 : `min(92vw, 1440px, calc((94dvh - 64px) * ${previewRatio} + 2px))`"
       :footer="null"
       :z-index="1350"
       centered
@@ -786,18 +705,18 @@ onUnmounted(() => {
         class="preview-stage-wrap"
         :class="[canvasSurface.textureClass, canvasSurface.skinClass]"
         :style="{
-          background: canvasSurface.usePanelBg ? canvasSurface.background : canvasBgColor || '#0b1929',
+          background: canvasSurface.background,
           backgroundImage: canvasSurface.backgroundImage,
           backgroundSize: canvasSurface.backgroundImage ? '100% 100%' : undefined,
-          borderRadius: canvasSurface.borderRadius,
-          border: canvasSurface.border,
+          '--preview-ratio': previewRatio,
           ...canvasSurface.cssVars,
         }"
       >
         <DisplayCanvas
           :view="preview"
+          fit-content
+          @frame="previewSize = $event"
           :project="project.current.value"
-          :transparent-bg="isFollowingComponentBg"
           @navigate="(id) => (preview = svgViews.find((v) => v.id === id))"
         />
       </div>
@@ -835,7 +754,13 @@ onUnmounted(() => {
           <div class="library-head">
             <div class="side-heading">
               <h2>控件库</h2>
-              <small>SVG · {{ shapes.length + openSymbols.length }}</small>
+              <small>SVG · {{ shapes.length + openSymbols.length + customSymbols.length }}</small>
+            </div>
+            <div class="custom-import">
+              <input ref="importInput" hidden type="file" multiple accept=".svg,.json" aria-label="选择控件文件" @change="importControls" />
+              <a-button size="small" :loading="importing" @click="importInput?.click()">导入控件</a-button>
+              <a-button v-if="customSymbols.length" size="small" @click="managing = !managing; activeLibraryGroup = 'open:自定义控件'">{{ managing ? '完成' : '管理' }}</a-button>
+              <small>SVG / JSON · 保存在本机浏览器</small>
             </div>
             <div class="search-box">
               <a-input
@@ -890,16 +815,16 @@ onUnmounted(() => {
                   class="tool-button"
                   type="button"
                   :disabled="!ready || saving"
-                  :draggable="ready && !saving"
-                  :aria-label="'插入' + sym.title"
+                  :draggable="ready && !saving && !(managing && sym.sourceKey === 'custom')"
+                  :aria-label="(managing && sym.sourceKey === 'custom' ? '移除' : '插入') + sym.title"
                   :title="sym.title + ' · ' + sym.id"
                   :aria-pressed="mode === 'open:' + sym.id"
                   @pointerenter="preloadOpenSymbol('open:' + sym.id)"
                   @dragstart="onToolDragStart($event, `open:${sym.id}`)"
-                  @click="canvas?.tool(`open:${sym.id}`)"
+                  @click="managing && sym.sourceKey === 'custom' ? deleteControl(sym.id, sym.title) : canvas?.tool(`open:${sym.id}`)"
                 >
                   <img :src="resolveScadaAssetUrl(sym.ico)" alt="" loading="lazy" draggable="false" />
-                  <span>{{ sym.title }}</span>
+                  <span><b v-if="managing && sym.sourceKey === 'custom'" style="color:#c62828">移除 </b>{{ sym.title }}</span>
                 </button>
               </div>
             </details>
@@ -1010,6 +935,7 @@ onUnmounted(() => {
             class="tool-button"
             type="button"
             :disabled="!ready || saving"
+            aria-label="选择" title="选择"
             :aria-pressed="mode === 'select'"
             @click="canvas?.tool('select')"
           >
@@ -1019,7 +945,7 @@ onUnmounted(() => {
           <button
             class="tool-button"
             type="button"
-            title="拖动画布"
+            aria-label="拖拽" title="拖动画布"
             :disabled="!ready || saving"
             :aria-pressed="mode === 'pan'"
             @click="canvas?.tool('pan')"
@@ -1037,32 +963,23 @@ onUnmounted(() => {
           </button>
 
           <span class="tool-divider" />
-          <button class="tool-button" type="button" :disabled="!ready || saving" :aria-pressed="gridSnap" @click="toggleGridSnap">
+          <button class="tool-button icon-only" type="button" title="显示网格" aria-label="显示网格"
+            :aria-pressed="showGrid" @click="showGrid = !showGrid">
             <TableOutlined aria-hidden="true" />
-            <span>网格吸附</span>
           </button>
-          <select
-            v-if="gridSnap"
-            class="toolbar-select"
-            aria-label="网格间距"
-            :value="gridSize"
-            :disabled="!ready || saving"
-            @change="updateGridSize(Number(($event.target as HTMLSelectElement).value))"
-          >
-            <option :value="8">8px</option>
-            <option :value="10">10px</option>
-            <option :value="20">20px</option>
-            <option :value="40">40px</option>
-          </select>
+          <button class="tool-button icon-only" type="button" title="智能吸附 · 边缘、中心和可见网格（Alt 临时关闭）" aria-label="智能吸附"
+            :aria-pressed="smartGuides" @click="smartGuides = !smartGuides">
+            <AimOutlined aria-hidden="true" />
+          </button>
 
           <span class="tool-divider" />
-          <button class="tool-button icon-only" type="button" aria-label="缩小画布" title="缩小画布" :disabled="!ready || saving || zoom <= 0.1" @click="stepZoom(-0.25)">
+          <button class="tool-button icon-only" type="button" aria-label="缩小画布" title="缩小画布" :disabled="!ready || saving || zoom <= 0.025" @click="stepZoom(-0.25)">
             <ZoomOutOutlined aria-hidden="true" />
           </button>
           <button class="tool-button zoom-readout" type="button" aria-label="重置缩放" title="重置缩放 100%" :disabled="!ready || saving" @click="canvas?.setZoom(1)">
             {{ Math.round(zoom * 100) }}%
           </button>
-          <button class="tool-button icon-only" type="button" aria-label="放大画布" title="放大画布" :disabled="!ready || saving || zoom >= 5" @click="stepZoom(0.25)">
+          <button class="tool-button icon-only" type="button" aria-label="放大画布" title="放大画布" :disabled="!ready || saving || zoom >= 32" @click="stepZoom(0.25)">
             <ZoomInOutlined aria-hidden="true" />
           </button>
           <button class="tool-button" type="button" aria-label="适应窗口" title="适应窗口大小" :disabled="!ready || saving" :aria-pressed="autoFit" @click="canvas?.fitToViewport()">
@@ -1072,7 +989,7 @@ onUnmounted(() => {
         </div>
 
         <a-spin :spinning="saving" wrapper-class-name="draw-spin">
-          <EditorCanvas :key="draft.id" ref="canvasComp" class="drawing-frame" :canvas-surface="canvasSurface" />
+          <EditorCanvas :show-grid="showGrid" :smart-guides="smartGuides" :key="draft.id" ref="canvasComp" class="drawing-frame" />
         </a-spin>
 
         <footer class="drawing-status">
@@ -1083,36 +1000,6 @@ onUnmounted(() => {
           <span v-if="mode === 'route'" class="toolbar-hint">单击添加折点，双击或回车完成，Esc 取消</span>
           <span v-else-if="mode === 'pan'" class="toolbar-hint">按住鼠标拖动画布平移，Esc 返回选择</span>
           <span v-else-if="mode !== 'select'" class="toolbar-hint">在画布上放置{{ shapeTitle(mode) || labels[mode] }}</span>
-          <div class="canvas-size-control" aria-label="画布尺寸">
-            <label>
-              宽
-              <input
-                type="number"
-                min="100"
-                max="4096"
-                step="10"
-                aria-label="画布宽度"
-                :value="canvasWidth"
-                :disabled="!ready || saving"
-                @change="updateCanvasSize(Number(($event.target as HTMLInputElement).value), canvasHeight)"
-              />
-            </label>
-            <span>×</span>
-            <label>
-              高
-              <input
-                type="number"
-                min="100"
-                max="4096"
-                step="10"
-                aria-label="画布高度"
-                :value="canvasHeight"
-                :disabled="!ready || saving"
-                @change="updateCanvasSize(canvasWidth, Number(($event.target as HTMLInputElement).value))"
-              />
-            </label>
-            <span>px</span>
-          </div>
         </footer>
       </div>
 
@@ -1136,7 +1023,7 @@ onUnmounted(() => {
           <h2>属性配置</h2>
         </div>
 
-        <div ref="inspectorBody" class="inspector-body" :class="{ 'is-canvas-style': !selection }">
+        <div ref="inspectorBody" class="inspector-body">
           <template v-if="selection?.editable && selection.id">
             <div v-show="inspectorTab === '属性'" id="inspector-panel-0" role="tabpanel" aria-labelledby="inspector-tab-0">
               <div class="inspector-section">
@@ -1321,25 +1208,16 @@ onUnmounted(() => {
                       :disabled="saving"
                       @change="configure({ sourceId: ($event.target as HTMLSelectElement).value || undefined })"
                     >
-                      <option value="">默认 / 宿主推送</option>
+                      <option value="">固定值 / 本地字段</option>
                       <option v-if="data.sourceId && !dataSources.some((s) => s.id === data.sourceId)" :value="data.sourceId">{{ data.sourceId }}</option>
                       <option v-for="s in dataSources" :key="s.id" :value="s.id">{{ s.name }} ({{ s.id }})</option>
                     </select>
                   </template>
 
                   <label for="field-name">业务数据字段（可选）</label>
-                  <input
-                    id="field-name"
-                    class="native-input"
-                    list="tb-field-suggestions"
-                    placeholder="例如 temperature 或 data.devices[id=P01].temp"
-                    :value="data.field ?? ''"
-                    :disabled="saving"
-                    @input="configure({ field: ($event.target as HTMLInputElement).value.trim() })"
-                  />
-                  <datalist id="tb-field-suggestions">
-                    <option v-for="f in dataSources.find((s) => s.id === data.sourceId)?.sampleFields ?? []" :key="f" :value="f" />
-                  </datalist>
+                  <FieldPicker id="field-name" label="业务数据字段" :value="data.field" :source="data.sourceId"
+                    :fields="dataSources?.find(s => s.id === data.sourceId)?.sampleFields"
+                    @change="configure({ field: $event })" />
 
                   <section
                     v-if="selection.kind !== 'text' || data.field || data.sourceId"
@@ -1471,7 +1349,7 @@ onUnmounted(() => {
                         :disabled="saving"
                         @change="configure({ powerSourceId: ($event.target as HTMLSelectElement).value || undefined })"
                       >
-                        <option value="">默认 / 宿主推送</option>
+                        <option value="">固定值 / 本地字段</option>
                         <option v-if="data.powerSourceId && !dataSources.some((s) => s.id === data.powerSourceId)" :value="data.powerSourceId">
                           {{ data.powerSourceId }}
                         </option>
@@ -1479,18 +1357,9 @@ onUnmounted(() => {
                       </select>
                     </template>
                     <label for="tb-power-field">开关业务字段（可选）</label>
-                    <input
-                      id="tb-power-field"
-                      class="native-input"
-                      list="tb-power-field-suggestions"
-                      placeholder="例如 hp_power，可与控制面板联动"
-                      :value="data.powerField ?? ''"
-                      :disabled="saving"
-                      @input="configure({ powerField: ($event.target as HTMLInputElement).value.trim() })"
-                    />
-                    <datalist id="tb-power-field-suggestions">
-                      <option v-for="f in dataSources.find((s) => s.id === data.powerSourceId)?.sampleFields ?? []" :key="f" :value="f" />
-                    </datalist>
+                    <FieldPicker id="tb-power-field" label="开关业务字段" :value="data.powerField" :source="data.powerSourceId"
+                    :fields="dataSources?.find(s => s.id === data.powerSourceId)?.sampleFields"
+                    @change="configure({ powerField: $event })" />
                   </template>
                   <template v-if="tbSupportsAlarm">
                     <label for="tb-alarm-fixed">告警标志状态</label>
@@ -1703,163 +1572,7 @@ onUnmounted(() => {
             </div>
           </template>
 
-          <template v-else-if="!selection">
-            <section class="aw-inspector-section">
-              <h3>画布尺寸与背景</h3>
-              <div class="aw-control-grid">
-                <WorkbenchControl
-                  :model-value="canvasWidth"
-                  label="宽"
-                  :min="100"
-                  :max="4096"
-                  :step="10"
-                  @update:model-value="(v) => updateCanvasSize(Number(v), canvasHeight)"
-                />
-                <WorkbenchControl
-                  :model-value="canvasHeight"
-                  label="高"
-                  :min="100"
-                  :max="4096"
-                  :step="10"
-                  @update:model-value="(v) => updateCanvasSize(canvasWidth, Number(v))"
-                />
-              </div>
-              <WorkbenchControl
-                :model-value="isFollowingComponentBg"
-                label="跟随组件背景色"
-                type="toggle"
-                @update:model-value="toggleFollowComponentBg"
-              />
-              <template v-if="!isFollowingComponentBg">
-                <WorkbenchControl
-                  :model-value="canvasBgColor || hostTheme?.panel || '#0d2330'"
-                  label="自定义画布色"
-                  type="color"
-                  @update:model-value="(v) => updateCanvasBg({ bkcolor: String(v) })"
-                />
-                <div class="bg-presets" role="group" aria-label="背景色预设">
-                  <button
-                    v-for="preset in bgPresets"
-                    :key="preset"
-                    type="button"
-                    class="bg-swatch"
-                    :class="{ active: (canvasBgColor || '').toLowerCase() === preset.toLowerCase() }"
-                    :style="{ backgroundColor: preset }"
-                    :aria-label="'背景色 ' + preset"
-                    :disabled="!ready || saving"
-                    @click="updateCanvasBg({ bkcolor: preset })"
-                  />
-                </div>
-              </template>
-              <div class="scada-bg-upload-row">
-                <span>画布底图</span>
-                <div class="scada-bg-upload-actions">
-                  <a-button size="small" :disabled="!ready || saving" @click="bgFileInput?.click()">上传底图</a-button>
-                  <a-button v-if="canvasBgImage" size="small" danger :disabled="!ready || saving" @click="clearBgImage">
-                    清除
-                  </a-button>
-                </div>
-              </div>
-              <input
-                ref="bgFileInput"
-                type="file"
-                hidden
-                aria-label="选择底图文件"
-                accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif"
-                @change="onBgImageUpload"
-              />
-              <template v-if="canvasBgImage">
-                <div class="bg-preview-box">
-                  <img :src="canvasBgImage" alt="画布底图预览" />
-                </div>
-                <WorkbenchControl
-                  :model-value="canvasBgImageFit"
-                  label="底图填充方式"
-                  type="select"
-                  :options="[
-                    { id: 'contain', name: '适应画布（保持比例）' },
-                    { id: 'cover', name: '铺满裁剪' },
-                    { id: 'stretch', name: '拉伸填充' },
-                  ]"
-                  @update:model-value="(v) => updateCanvasBg({ bgImageFit: v as BgImageFit })"
-                />
-              </template>
-            </section>
-
-            <section v-if="panelStyle" class="aw-inspector-section">
-              <h3>面板与边框</h3>
-              <WorkbenchControl
-                v-model="panelStyle.skin"
-                label="面板风格"
-                type="select"
-                :options="[
-                  { id: 'default', name: '简约通用' },
-                  { id: 'command', name: '全息指挥舱' },
-                  { id: 'precision', name: '精密生产控制台' },
-                  { id: 'botanical', name: '有机生态' },
-                  { id: 'orbital', name: '光学玻璃' },
-                ]"
-              />
-              <WorkbenchControl v-model="panelStyle.background" label="面板背景" type="toggle" />
-              <WorkbenchControl v-model="panelStyle.border" label="边框样式" type="select" :options="borderStyles" />
-              <WorkbenchControl
-                v-model="panelStyle.texture"
-                label="面板材质"
-                type="select"
-                :options="[
-                  { id: 'none', name: '纯净玻璃' },
-                  { id: 'grid', name: '精密网格' },
-                  { id: 'diagonal', name: '斜纹科技' },
-                  { id: 'image', name: '科技纹理图片' },
-                ]"
-              />
-              <WorkbenchControl v-model="panelStyle.backgroundImage" label="自定义面板背景 URL" type="text" />
-              <WorkbenchControl v-model="panelStyle.bgOpacity" label="背景强度" type="range" :min="0" :max="100" unit="%" />
-              <div class="aw-control-grid">
-                <WorkbenchControl v-model="panelStyle.radius" label="圆角" :min="0" :max="80" />
-                <WorkbenchControl v-model="panelStyle.padding" label="内边距" :min="0" :max="100" />
-              </div>
-              <WorkbenchControl
-                :model-value="panelStyle.accent || hostTheme?.accent || '#6ce5c0'"
-                label="强调颜色"
-                type="color"
-                @update:model-value="panelStyle.accent = $event"
-              />
-              <WorkbenchControl v-model="panelStyle.shadow" label="面板阴影" type="range" :min="0" :max="80" unit="px" />
-              <WorkbenchControl v-model="panelStyle.glow" label="局部辉光" type="range" :min="0" :max="15" unit="px" />
-            </section>
-
-            <details v-if="panelStyle" open class="aw-inspector-section">
-              <summary>字体与细节</summary>
-              <WorkbenchControl
-                v-model="panelStyle.fontFamily"
-                label="字体"
-                type="select"
-                :options="[
-                  { id: 'sans-serif', name: '系统无衬线' },
-                  { id: 'PingFang SC', name: '苹方' },
-                  { id: 'Microsoft YaHei', name: '微软雅黑' },
-                  { id: 'monospace', name: '等宽字体' },
-                  { id: 'serif', name: '衬线字体' },
-                ]"
-              />
-              <div class="aw-control-grid">
-                <WorkbenchControl v-model="panelStyle.fontSize" label="文字字号" :min="8" :max="160" />
-                <WorkbenchControl v-model="panelStyle.fontWeight" label="字重" type="select" :options="[300, 400, 500, 600, 700]" />
-              </div>
-              <WorkbenchControl
-                :model-value="panelStyle.color || hostTheme?.text || '#d8eced'"
-                label="文字颜色"
-                type="color"
-                @update:model-value="panelStyle.color = $event"
-              />
-            </details>
-
-            <p class="inspector-hint scada-canvas-tip">
-              画布背景默认同步大屏组件面板样式；点击「应用并返回」将同步更新组态画面与组件外观。
-            </p>
-          </template>
-
+          <p v-else-if="!selection" class="inspector-hint">选择画布中的控件以配置属性。</p>
           <p v-else class="inspector-hint">该旧控件暂不支持配置。</p>
           <p v-if="unsupportedCount" class="unsupported-note">已保留 {{ unsupportedCount }} 个旧版控件的配置。</p>
         </div>
@@ -2084,6 +1797,10 @@ onUnmounted(() => {
   overflow: hidden;
 }
 
+.custom-import { display:flex; flex-wrap:wrap; gap:6px; padding:0 10px 10px }
+.custom-import small { width:100%; font-size:11px; color:var(--scada-text-muted) }
+.custom-import input[hidden] { display:none }
+.open-symbol-group .tool-button span { overflow-wrap:anywhere; max-width:100% }
 .library-head {
   flex-shrink: 0;
   background: var(--scada-surface);
@@ -2345,6 +2062,7 @@ onUnmounted(() => {
 }
 
 .draw-workspace {
+  container-type: inline-size;
   min-width: 0;
   min-height: 0;
   display: flex;
@@ -2442,6 +2160,10 @@ onUnmounted(() => {
   flex-direction: column;
 }
 
+@container (max-width: 670px) {
+  .drawing-toolbar .tool-button > span:not(.anticon) { display: none }
+  .drawing-toolbar { padding-inline: 4px; gap: 2px }
+}
 .drawing-frame {
   flex: 1;
   min-height: 0;
@@ -2481,30 +2203,6 @@ onUnmounted(() => {
   background: var(--scada-success);
 }
 
-.canvas-size-control {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.canvas-size-control label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.canvas-size-control input {
-  width: 64px;
-  height: 24px;
-  padding: 0 6px;
-  font-size: 12px;
-  color: var(--scada-text);
-  background: var(--scada-surface);
-  border: 1px solid var(--scada-border);
-  border-radius: 4px;
-  text-align: right;
-}
-
 .inspector-tabs {
   display: flex;
   flex: none;
@@ -2536,49 +2234,6 @@ onUnmounted(() => {
 .inspector-body {
   padding: 10px;
   overflow-y: auto;
-}
-
-.inspector-body.is-canvas-style {
-  --ui-bg: #f1f5f9;
-  --ui-surface: #ffffff;
-  --ui-surface-2: #f7f9fc;
-  --ui-surface-muted: #eef2f7;
-  --ui-hover: #e5ecf4;
-  --ui-line: #d4dce6;
-  --ui-line-strong: #b4c2d4;
-  --ui-text: #0f172a;
-  --ui-text-secondary: #334155;
-  --ui-muted: #4b5a6e;
-  --ui-placeholder: #6b7a8f;
-  --ui-accent: #0f6cbd;
-  --ui-accent-hover: #0b5698;
-  padding: 0;
-  gap: 0;
-  background: #ffffff;
-}
-
-.inspector-body.is-canvas-style .bg-presets {
-  margin-top: 10px;
-}
-
-.scada-bg-upload-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 13px;
-  font-size: 11px;
-  color: #526773;
-}
-
-.scada-bg-upload-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.scada-canvas-tip {
-  padding: 14px 20px 18px;
 }
 
 .preview-stage-wrap {
@@ -2662,48 +2317,6 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-}
-
-.bg-presets {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.bg-swatch {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border-radius: 6px;
-  border: 1px solid var(--scada-border);
-  cursor: pointer;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.bg-swatch:hover:not(:disabled) {
-  transform: scale(1.08);
-}
-
-.bg-swatch.active {
-  border-color: var(--scada-primary);
-  box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.3);
-}
-
-.bg-preview-box {
-  height: 76px;
-  border-radius: 6px;
-  border: 1px solid var(--scada-border);
-  background: var(--scada-surface-soft);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: 4px;
-}
-
-.bg-preview-box img {
-  max-width: 100%;
-  max-height: 66px;
-  object-fit: contain;
 }
 
 .element-id {

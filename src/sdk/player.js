@@ -11,11 +11,11 @@ export const AstraPlayer = ScreenPlayer;
 export { ScreenPlayer, ScreenCanvas };
 export {
   useDataRuntime,
-  fetchRows,
   interpolate,
   pickPath,
   normalizeRows,
 } from '../workbench/runtime/data.js';
+export { fetchSource, testSource } from '../data/runtime.js';
 export {
   validateProject,
   migrateProject,

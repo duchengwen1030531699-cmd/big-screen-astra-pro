@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { createRenderer, h, ref } from 'vue';
-import { useDataRuntime, interpolate, testWebSocket } from '../src/workbench/runtime/data.js';
+import { useDataRuntime, interpolate } from '../src/workbench/runtime/data.js';
+import { testSource } from '../src/data/runtime.js';
 import { createNode } from '../src/workbench/catalog.js';
 import { createHistoryManager } from '../src/workbench/history.js';
 import { snapResize } from '../src/workbench/layout.js';
@@ -47,7 +48,7 @@ describe('M2 工作台交互缺陷修复验证', () => {
     const targetA = createNode('text');
     const targetB = createNode('bar');
     const project = ref({
-      schema: 2,
+      schema: 3,
       id: 'p1',
       name: 'Link Test',
       width: 1920,
@@ -105,9 +106,9 @@ describe('M2 工作台交互缺陷修复验证', () => {
     app.unmount();
   });
 
-  it('testWebSocket 应对非法协议立即拒绝并返回中文提示', async () => {
-    await expect(testWebSocket('http://127.0.0.1:8080/ws')).rejects.toThrow(
-      '请输入有效的 ws:// 或 wss:// 地址'
+  it('测试 WebSocket 应拒绝非法协议', async () => {
+    await expect(testSource({ kind: 'websocket', url: 'http://127.0.0.1:8080/ws' })).rejects.toThrow(
+      '请输入 ws:// 或 wss:// 地址'
     );
   });
 

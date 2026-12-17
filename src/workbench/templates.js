@@ -118,7 +118,8 @@ export function makeProject(templateId = 'city') {
   const t = templates.find((t) => t.id === templateId) || templates[0],
     skin = sectorSkin[t.id] || 'default';
   const project = {
-    schema: 2,
+    schema: 3,
+    dataSources: [],
     id: id(),
     name: t.name,
     templateId: t.id,

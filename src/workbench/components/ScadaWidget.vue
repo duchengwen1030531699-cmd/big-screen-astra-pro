@@ -46,37 +46,16 @@ const activeView = computed(() => {
 const hasSvgElements = computed(() => {
   const view = activeView.value;
   if (!view) return false;
-  if (view.profile?.bgImage) return true;
   if (view.items && Object.keys(view.items).length > 0) return true;
   if (view.svgControls && Object.keys(view.svgControls).length > 0) return true;
   const svg = String(view.svgcontent || '');
   return /<(rect|circle|ellipse|line|polyline|polygon|path|text|image|use)\b/i.test(svg);
 });
 
-const hostData = computed(() => {
-  const rows = Array.isArray(props.rows) ? props.rows : [];
-  if (!rows.length) return undefined;
-  const out = {};
-  const first = rows[0];
-  if (first && typeof first === 'object') {
-    for (const [k, v] of Object.entries(first)) {
-      if (v == null || ['string', 'number', 'boolean'].includes(typeof v)) {
-        out[k] = v;
-      }
-    }
-  }
-  for (const row of rows) {
-    if (row && typeof row.name === 'string' && row.name && 'value' in row) {
-      out[row.name] = row.value;
-    }
-  }
-  return out;
-});
-
 function handleNavigate(id) {
   if (svgViews.value.some((v) => v.id === id)) {
     localViewId.value = id;
-    emit('action', 'navigate', { viewId: id });
+    emit('action', 'scada', { name: 'navigate', viewId: id });
   }
 }
 </script>
@@ -88,10 +67,9 @@ function handleNavigate(id) {
         :view="activeView"
         :project="scadaProject"
         :fill="true"
-        :transparent-bg="Boolean(node?.props?.scadaTransparentBg)"
         :interactive="Boolean(interactive && node?.props?.scadaInteractive !== false)"
-        :host-data="hostData"
         @navigate="handleNavigate"
+        @action="emit('action', 'scada', $event)"
       />
       <div v-if="!hasSvgElements" class="aw-scada-empty-overlay">
         <Workflow :size="26" :stroke-width="1.6" />

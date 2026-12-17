@@ -393,12 +393,25 @@
   align-items: center;
 }
 
-.aw-scada-scope .preview-dialog .ant-modal-body {
-  padding: 14px 16px 16px;
-  background: #08121d;
-  border-radius: 0 0 12px 12px;
+.aw-scada-scope.preview-dialog .ant-modal-content {
+  padding: 0;
+  overflow: hidden;
 }
 
-.aw-scada-scope .preview-dialog .display-canvas {
-  --canvas-max-h: max(240px, calc(86dvh - 120px));
+.aw-scada-scope.preview-dialog .ant-modal-header {
+  margin: 0;
+  padding: 16px 48px 16px 20px;
+}
+
+.aw-scada-scope.preview-dialog .ant-modal-body {
+  padding: 0;
+  background: #08121d;
+}
+
+.aw-scada-scope.preview-dialog .preview-stage-wrap > .display-canvas > .rendered-svg {
+  width: 100%;
+  aspect-ratio: var(--preview-ratio);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }

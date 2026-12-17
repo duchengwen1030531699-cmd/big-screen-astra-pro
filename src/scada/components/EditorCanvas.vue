@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { editorGridStyle } from '../../workbench/layout.js'
+import { sceneExtent, alignMove, fitCanvas, zoomOffset } from '../canvas/layout'
+import type { PreviewControl } from '../library/live-preview'
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { elementId, SVG_NS, VALUE_TYPE, type Gauge } from '../project'
-import { canConfigure, colorPart, controlKind, validColor, type Control } from '../controls'
-import type { BgImageFit, CanvasFrame, Selection, Tool } from '../canvas-types'
+import { canConfigure, colorPart, controlKind, validColor } from '../controls'
+import type { CanvasFrame, Selection, Tool } from '../canvas-types'
 import { fetchOpenSymbolSvg, getCachedOpenSymbol, groupParts, openSymbolById, preloadOpenSymbol } from '../library/catalog'
 import { applyTransform } from '../library/datasource'
 import { masked, pipeStyle } from '../library/rules'
@@ -33,20 +36,7 @@ import {
   type OverlayGeometry,
 } from '../canvas/svg-transform'
 
-export interface CanvasSurface {
-  usePanelBg: boolean
-  background: string
-  backgroundImage?: string
-  border?: string
-  borderRadius?: string
-  boxShadow?: string
-  filter?: string
-  textureClass?: string
-  skinClass?: string
-  cssVars?: Record<string, string>
-}
-
-const props = defineProps<{ canvasSurface?: CanvasSurface }>()
+const props = defineProps<{ showGrid: boolean; smartGuides: boolean }>()
 
 const parser = new DOMParser()
 const serializer = new XMLSerializer()
@@ -75,28 +65,25 @@ const svgContent = ref<SVGSVGElement>()
 
 const contentW = ref(1920)
 const contentH = ref(1080)
-const bgColor = ref('')
-const bgImage = ref('')
-const bgImageFit = ref<BgImageFit>('contain')
-
 function round1(value: number): number {
   const rounded = Math.round(value * 10) / 10
   return Object.is(rounded, -0) ? 0 : rounded
 }
 
-function isSafeBgUrl(url?: string): boolean {
-  if (!url) return false
-  const s = url.trim()
-  return s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://') || s.startsWith('/')
-}
-
-function sanitizeBgImage(url?: string): string {
-  return url && isSafeBgUrl(url) ? url.trim() : ''
-}
 const zoom = ref(1)
 const autoFit = ref(true)
 const gridSnap = ref(false)
-const gridSize = ref(10)
+const gridSize = ref(20)
+const panX = ref(0)
+const panY = ref(0)
+const viewportW = ref(0)
+const viewportH = ref(0)
+const originX = computed(() => viewportW.value / 2 + panX.value - contentW.value * zoom.value / 2)
+const originY = computed(() => viewportH.value / 2 + panY.value - contentH.value * zoom.value / 2)
+const gridStyle = computed(() => ({
+  ...editorGridStyle(zoom.value, true),
+  backgroundPosition: `${originX.value}px ${originY.value}px`,
+}))
 const mode = ref<Tool>('select')
 const isPanning = ref(false)
 const dragOver = ref(false)
@@ -124,7 +111,9 @@ let historyIndex = -1
 let route: { element: SVGElement; points: DOMPoint[] } | undefined
 let drawing: { pointerId: number; start: DOMPoint; shape: SVGElement } | undefined
 let marquee: { pointerId: number; start: DOMPoint; additive: boolean } | undefined
+const moveGuides = shallowRef<ReturnType<typeof alignMove>['guides']>([])
 let dragging: {
+  peers: Box[]
   pointerId: number
   start: DOMPoint
   startBox: Box
@@ -135,8 +124,8 @@ let panState: {
   pointerId: number
   startX: number
   startY: number
-  startScrollLeft: number
-  startScrollTop: number
+  startPanX: number
+  startPanY: number
 } | undefined
 let resizing: {
   pointerId: number
@@ -167,7 +156,7 @@ interface PreviewSession {
 }
 
 const previewSessions = new Map<string, PreviewSession>()
-let lastPreviewArgs: { controls: Record<string, Control>; items: Record<string, Gauge> } | null = null
+let lastPreviewArgs: { controls: Record<string, PreviewControl>; items: Record<string, Gauge> } | null = null
 let pristineDepth = 0
 
 function withPristineDom<T>(fn: () => T): T {
@@ -205,7 +194,7 @@ function formatPreviewValue(raw: unknown, property?: Gauge['property']) {
   return unit != null && unit !== '' ? text + ' ' + String(unit) : text
 }
 
-function createPreviewSession(el: SVGElement, cfg: Control, property: Gauge['property'] | undefined, signature: string): PreviewSession | null {
+function createPreviewSession(el: SVGElement, cfg: PreviewControl, property: Gauge['property'] | undefined, signature: string): PreviewSession | null {
   const kind = controlKind(el)
   const hasFixed = cfg.fixed !== undefined && cfg.fixed !== ''
   const transformedFixed = hasFixed ? applyTransform(cfg.fixed, cfg.transform) : undefined
@@ -213,11 +202,12 @@ function createPreviewSession(el: SVGElement, cfg: Control, property: Gauge['pro
   const num = Number(raw)
   const ranges = Array.isArray(property?.ranges) ? property.ranges.filter(r => r && (r.min != null || r.max != null)) : []
   const match = ranges.filter(r => Number.isFinite(num) && num >= Number(r.min ?? -Infinity) && num <= Number(r.max ?? Infinity)).at(-1)
-  const matchColor = validColor(match?.color)
+  const alarmActive = property?.alarmField && Number(masked(cfg.alarmFixed))
+  const matchColor = alarmActive ? validColor(property?.alarmColor) || '#dc2626' : validColor(match?.color)
   const matchStroke = validColor(match?.stroke)
 
   const tbMeta = tbSymbolMeta(el.getAttribute('type') ?? undefined)
-  if (!tbMeta && !hasFixed) return null
+  if (!tbMeta && !hasFixed && !alarmActive) return null
   if (tbMeta) {
     const driver = createTbDriver(el, tbMeta.id)
     if (!driver) return null
@@ -228,7 +218,7 @@ function createPreviewSession(el: SVGElement, cfg: Control, property: Gauge['pro
     const ctx: TbUpdateContext = {
       raw,
       power: hasPowerFixed ? applyTransform(cfg.powerFixed, cfg.powerTransform) : undefined,
-      alarm: cfg.alarmFixed || undefined,
+      alarm: cfg.alarmFixed ?? undefined,
       alarmColor: validColor(property?.alarmColor),
       rangeColor: matchColor,
       title: cfg.title,
@@ -251,10 +241,10 @@ function createPreviewSession(el: SVGElement, cfg: Control, property: Gauge['pro
     return session
   }
 
-  if (kind === 'value') {
+  if (kind === 'value' || (kind === 'text' && cfg.sourceId && cfg.field)) {
     const text = el.localName === 'text' ? el : el.querySelector('text')
     if (!text) return null
-    const origText = text.textContent ?? ''
+    const originalNodes = Array.from(text.childNodes)
     const origFill = text instanceof SVGElement ? text.style.getPropertyValue('fill') : ''
     const formatted = formatPreviewValue(raw, property)
     const applyDom = () => {
@@ -262,7 +252,7 @@ function createPreviewSession(el: SVGElement, cfg: Control, property: Gauge['pro
       if (text instanceof SVGElement) text.style.fill = matchColor || origFill
     }
     const restoreDom = () => {
-      text.textContent = origText
+      text.replaceChildren(...originalNodes)
       if (text instanceof SVGElement) text.style.fill = origFill
     }
     return { el, signature, restoreDom, applyDom, dispose: restoreDom }
@@ -408,13 +398,14 @@ function createPreviewSession(el: SVGElement, cfg: Control, property: Gauge['pro
   return null
 }
 
-function syncPreviews(controls: Record<string, Control>, items: Record<string, Gauge>) {
+function syncPreviews(controls: Record<string, PreviewControl>, items: Record<string, Gauge>) {
   lastPreviewArgs = { controls, items }
   const ids = new Set([...Object.keys(controls), ...Object.keys(items), ...previewSessions.keys()])
+  const indexed = new Map(Array.from(svgContent.value?.querySelectorAll<SVGElement>('[id]') ?? [], el => [el.id, el] as const))
   let selectedUpdated = false
 
   for (const id of ids) {
-    const el = findById(id)
+    const el = indexed.get(id)
     const cfg = controls[id] ?? {}
     const property = items[id]?.property ?? cfg.rules
     const hasFixed = cfg.fixed !== undefined && cfg.fixed !== ''
@@ -441,6 +432,9 @@ function syncPreviews(controls: Record<string, Control>, items: Record<string, G
       powerTransform: cfg.powerTransform,
       title: cfg.title,
       alarmColor: property?.alarmColor,
+      alarmField: property?.alarmField,
+      sourceId: cfg.sourceId,
+      field: cfg.field,
       min: cfg.min,
       max: cfg.max,
       threshold: cfg.threshold,
@@ -467,7 +461,7 @@ function syncPreviews(controls: Record<string, Control>, items: Record<string, G
         existing.tbCtx = {
           raw,
           power: hasPowerFixed ? applyTransform(cfg.powerFixed, cfg.powerTransform) : undefined,
-          alarm: cfg.alarmFixed || undefined,
+          alarm: cfg.alarmFixed ?? undefined,
           alarmColor: validColor(property?.alarmColor),
           rangeColor: validColor(match?.color),
           title: cfg.title,
@@ -640,7 +634,16 @@ function reportSelection() {
   })
 }
 
-function serializeContent(): string {
+// The transparent bounds rect includes the original component in the scene.
+function sceneBounds() {
+  const w = contentW.value
+  const h = contentH.value
+  const box = svgContent.value?.getBBox()
+  if (!box) return { x: 0, y: 0, width: w, height: h }
+  return sceneExtent(box, w, h)
+}
+
+function serializeContent(forDisplay = false): string {
   const root = svgContent.value
   if (!root) return ''
   return withPristineDom(() => {
@@ -650,6 +653,13 @@ function serializeContent(): string {
     if (clone.id === 'svgcontent') clone.removeAttribute('id')
     clone.removeAttribute('x')
     clone.removeAttribute('y')
+    if (forDisplay) {
+      const { x, y, width, height } = sceneBounds()
+      if (x || y || width !== contentW.value || height !== contentH.value) {
+        clone.setAttribute('viewBox', [x, y, width, height].join(' '))
+        clone.setAttribute('data-auto-viewbox', 'true')
+      }
+    }
     clone.setAttribute('width', String(contentW.value))
     clone.setAttribute('height', String(contentH.value))
     return serializer.serializeToString(clone)
@@ -753,7 +763,7 @@ function setMode(tool: Tool) {
 function setZoom(scale: number) {
   autoFit.value = false
   frame.onAutoFit?.(false)
-  const clamped = Math.round(Math.max(0.1, Math.min(5, scale)) * 1000) / 1000
+  const clamped = Math.round(Math.max(0.025, Math.min(32, scale)) * 1000) / 1000
   if (zoom.value === clamped) return
   zoom.value = clamped
   updateOverlay()
@@ -765,10 +775,12 @@ function fitToViewport() {
   frame.onAutoFit?.(true)
   const vp = viewport.value
   if (!vp || !vp.clientWidth || !vp.clientHeight) return
-  const availW = Math.max(100, vp.clientWidth - 40)
-  const availH = Math.max(100, vp.clientHeight - 40)
-  const raw = Math.min(availW / contentW.value, availH / contentH.value, 1)
-  const scale = Math.round(Math.max(0.1, Math.min(5, raw)) * 1000) / 1000
+  viewportW.value = vp.clientWidth
+  viewportH.value = vp.clientHeight
+  const box = sceneBounds()
+  const scale = fitCanvas(vp.clientWidth, vp.clientHeight, box.width, box.height)
+  panX.value = ((contentW.value - box.width) / 2 - box.x) * scale
+  panY.value = ((contentH.value - box.height) / 2 - box.y) * scale
   if (zoom.value !== scale) zoom.value = scale
   updateOverlay()
   frame.onZoom?.(zoom.value)
@@ -785,7 +797,9 @@ function onWindowPointerDown(event: PointerEvent) {
 onMounted(() => {
   window.addEventListener('pointerdown', onWindowPointerDown, true)
   if (!viewport.value || typeof ResizeObserver === 'undefined') return
-  resizeObserver = new ResizeObserver(() => {
+  resizeObserver = new ResizeObserver(([entry]) => {
+    viewportW.value = entry.contentRect.width
+    viewportH.value = entry.contentRect.height
     if (autoFit.value) fitToViewport()
   })
   resizeObserver.observe(viewport.value)
@@ -804,27 +818,6 @@ function setGridSnap(enabled: boolean, size?: number) {
   }
 }
 
-function setSize(width: number, height: number) {
-  if (!Number.isFinite(width) || !Number.isFinite(height)) return
-  const w = Math.max(100, Math.min(4096, Math.round(width)))
-  const h = Math.max(100, Math.min(4096, Math.round(height)))
-  if (w === contentW.value && h === contentH.value) return
-  contentW.value = w
-  contentH.value = h
-  const root = svgContent.value
-  if (root) {
-    root.setAttribute('width', String(w))
-    root.setAttribute('height', String(h))
-    if (root.hasAttribute('viewBox')) root.setAttribute('viewBox', `0 0 ${w} ${h}`)
-    const bounds = root.querySelector('[data-editor-bounds]')
-    bounds?.setAttribute('width', String(w))
-    bounds?.setAttribute('height', String(h))
-  }
-  if (autoFit.value) fitToViewport()
-  else updateOverlay()
-  reportChange()
-}
-
 function mountOpenSymbolSvg(id: string, rawSvg: string, point: DOMPoint, center: boolean) {
   const root = svgContent.value
   const sym = openSymbolById(id)
@@ -841,6 +834,12 @@ function mountOpenSymbolSvg(id: string, rawSvg: string, point: DOMPoint, center:
   if (vx !== 0 || vy !== 0) transforms.push(`translate(${-vx} ${-vy})`)
   if (transforms.length) wrapAttr.transform = transforms.join(' ')
   const wrapper = createSvgElement('g', wrapAttr)
+  if (sym.sourceKey === 'custom') {
+    for (const name of ['style', 'color', 'opacity', 'fill-rule', 'fill-opacity', 'stroke-opacity', 'stroke-dasharray', 'font-size', 'font-family']) {
+      const value = parsed.getAttribute(name)
+      if (value) wrapper.setAttribute(name, value)
+    }
+  }
   for (const child of Array.from(parsed.children)) {
     wrapper.append(document.importNode(child, true))
   }
@@ -856,10 +855,10 @@ function mountOpenSymbolSvg(id: string, rawSvg: string, point: DOMPoint, center:
   outer.append(wrapper)
   const fresh = cloneWithFreshIds(outer).element
   const tx = center
-    ? snapValue(Math.max(0, point.x - (vw * scale) / 2), gridSize.value, gridSnap.value)
+    ? snapValue(point.x - (vw * scale) / 2, gridSize.value, gridSnap.value)
     : Math.round(point.x)
   const ty = center
-    ? snapValue(Math.max(0, point.y - (vh * scale) / 2), gridSize.value, gridSnap.value)
+    ? snapValue(point.y - (vh * scale) / 2, gridSize.value, gridSnap.value)
     : Math.round(point.y)
   fresh.setAttribute('transform', `translate(${Math.round(tx)} ${Math.round(ty)})`)
   activeLayer().append(fresh)
@@ -914,11 +913,7 @@ function insertAt(tool: Tool, clientX: number, clientY: number) {
   if (!root || tool === 'select') return
   const raw = clientToSvg(root, clientX, clientY)
   if (!raw) return
-  const clamped = new DOMPoint(
-    Math.max(0, Math.min(contentW.value, raw.x)),
-    Math.max(0, Math.min(contentH.value, raw.y)),
-  )
-  const point = snapPoint(clamped)
+  const point = snapPoint(raw)
   const layer = activeLayer()
   host.value?.focus({ preventScroll: true })
 
@@ -930,8 +925,8 @@ function insertAt(tool: Tool, clientX: number, clientY: number) {
       'stroke-width': 2,
     }
     if (tool === 'rect') {
-      attr.x = Math.round(snapValue(Math.max(0, point.x - 60), gridSize.value, gridSnap.value))
-      attr.y = Math.round(snapValue(Math.max(0, point.y - 35), gridSize.value, gridSnap.value))
+      attr.x = Math.round(snapValue(point.x - 60, gridSize.value, gridSnap.value))
+      attr.y = Math.round(snapValue(point.y - 35, gridSize.value, gridSnap.value))
       attr.width = 120
       attr.height = 70
     } else if (tool === 'circle') {
@@ -944,9 +939,9 @@ function insertAt(tool: Tool, clientX: number, clientY: number) {
       attr.rx = 48
       attr.ry = 28
     } else {
-      attr.x1 = Math.round(snapValue(Math.max(0, point.x - 50), gridSize.value, gridSnap.value))
+      attr.x1 = Math.round(snapValue(point.x - 50, gridSize.value, gridSnap.value))
       attr.y1 = Math.round(point.y)
-      attr.x2 = Math.round(Math.min(contentW.value, Number(attr.x1) + 100))
+      attr.x2 = Math.round(Number(attr.x1) + 100)
       attr.y2 = Math.round(point.y)
     }
     const shape = createSvgElement(tool, attr)
@@ -973,14 +968,14 @@ function insertAt(tool: Tool, clientX: number, clientY: number) {
     group.querySelectorAll('path').forEach(part => part.setAttribute('d', 'M0 0 H100 V60'))
   }
   const bbox = (group as unknown as SVGGraphicsElement).getBBox()
-  const tx = snapValue(Math.max(0, point.x - bbox.x - bbox.width / 2), gridSize.value, gridSnap.value)
-  const ty = snapValue(Math.max(0, point.y - bbox.y - bbox.height / 2), gridSize.value, gridSnap.value)
+  const tx = snapValue(point.x - bbox.x - bbox.width / 2, gridSize.value, gridSnap.value)
+  const ty = snapValue(point.y - bbox.y - bbox.height / 2, gridSize.value, gridSnap.value)
   group.setAttribute('transform', `translate(${Math.round(tx)} ${Math.round(ty)})`)
   finishInsert(group)
 }
 
 const frame: CanvasFrame = {
-  load(content, width, height, background, backgroundImage, backgroundImageFit) {
+  load(content, width, height) {
     loading = true
     try {
       route?.element.remove()
@@ -989,15 +984,13 @@ const frame: CanvasFrame = {
       marquee = undefined
       marqueeBox.value = null
       dragging = undefined
+      moveGuides.value = []
       resizing = undefined
       rotating = undefined
       panState = undefined
       isPanning.value = false
       contentW.value = width
       contentH.value = height
-      bgColor.value = background && background !== 'transparent' ? background : ''
-      bgImage.value = sanitizeBgImage(backgroundImage)
-      bgImageFit.value = backgroundImageFit || 'contain'
       mountSvg(content)
       selectedIds.value = []
       overlay.value = null
@@ -1019,7 +1012,7 @@ const frame: CanvasFrame = {
       loading = false
     }
   },
-  snapshot: serializeContent,
+  snapshot: () => serializeContent(true),
   tool: setMode,
   select(id) {
     const el = findById(id)
@@ -1076,11 +1069,6 @@ const frame: CanvasFrame = {
         reportChange()
       }
     })
-  },
-  setBackground(color, image, fit) {
-    bgColor.value = color && color !== 'transparent' ? color : ''
-    if (image !== undefined) bgImage.value = sanitizeBgImage(image)
-    if (fit !== undefined) bgImageFit.value = fit
   },
   setGeometry(patch) {
     const root = svgContent.value
@@ -1347,7 +1335,6 @@ const frame: CanvasFrame = {
   },
   setZoom,
   fitToViewport,
-  setSize,
   setGridSnap,
   insertAt,
   syncPreviews,
@@ -1680,7 +1667,18 @@ function onPointerDown(event: PointerEvent) {
     const union = getUnionBox(els as unknown as SVGGraphicsElement[], svgContent.value)
     if (!union) return
     event.preventDefault()
+    const root = svgContent.value
+    const peers: Box[] = []
+    if (props.smartGuides) {
+      for (const el of root.querySelectorAll<SVGGraphicsElement>('[id]')) {
+        if (!editable(el) || els.some(selected => selected.contains(el) || el.contains(selected))) continue
+        if (!el.getClientRects().length || getComputedStyle(el).visibility !== 'visible') continue
+        const box = getElementVisualBox(el, root)
+        if (box) peers.push(box)
+      }
+    }
     dragging = {
+      peers,
       pointerId: event.pointerId,
       start: rawPoint,
       startBox: union.union,
@@ -1695,7 +1693,6 @@ function onPointerDown(event: PointerEvent) {
     return
   }
 
-  if (rawPoint.x < 0 || rawPoint.y < 0 || rawPoint.x > contentW.value || rawPoint.y > contentH.value) return
   event.preventDefault()
   host.value?.focus({ preventScroll: true })
   const point = snapPoint(rawPoint)
@@ -1750,8 +1747,7 @@ function resizeDraft(event: PointerEvent) {
   const raw = svgPoint(event)
   if (!raw) return
   const { start, shape } = drawing
-  const cx = Math.max(0, Math.min(contentW.value, raw.x))
-  const cy = Math.max(0, Math.min(contentH.value, raw.y))
+  const { x: cx, y: cy } = raw
   const x = snapValue(cx, gridSize.value, gridSnap.value)
   const y = snapValue(cy, gridSize.value, gridSnap.value)
   const attributes = shape.localName === 'rect'
@@ -1792,10 +1788,13 @@ function onPointerMove(event: PointerEvent) {
     let dy = pt.y - dragging.start.y
     if (!dragging.moved && Math.hypot(dx, dy) < 0.5) return
     dragging.moved = true
-    if (gridSnap.value) {
-      dx = snapValue(dragging.startBox.x + dx, gridSize.value, true) - dragging.startBox.x
-      dy = snapValue(dragging.startBox.y + dy, gridSize.value, true) - dragging.startBox.y
-    }
+    const box = dragging.startBox
+    const aligned = alignMove({ ...box, x: box.x + dx, y: box.y + dy }, dragging.peers,
+      contentW.value, contentH.value, zoom.value, gridSnap.value,
+      props.smartGuides && !event.altKey)
+    dx = aligned.x - box.x
+    dy = aligned.y - box.y
+    moveGuides.value = aligned.guides
     for (const item of dragging.items) {
       applyTranslation(item.element, svgContent.value, dx, dy, item.startMatrix, item.startAttrs)
     }
@@ -1902,6 +1901,7 @@ function onPointerUp(event: PointerEvent) {
     releaseCapture(event.pointerId)
     const changed = dragging.moved
     dragging = undefined
+    moveGuides.value = []
     if (changed) reportChange()
     return
   }
@@ -1935,6 +1935,7 @@ function onPointerCancel(event: PointerEvent) {
       applyTranslation(item.element, svgContent.value, 0, 0, item.startMatrix, item.startAttrs)
     }
     dragging = undefined
+    moveGuides.value = []
     updateOverlay()
   }
   if (resizing && resizing.pointerId === event.pointerId && svgContent.value) {
@@ -2012,12 +2013,14 @@ function onViewportPointerDown(event: PointerEvent) {
   closeContextMenu()
   event.preventDefault()
   host.value?.focus({ preventScroll: true })
+  autoFit.value = false
+  frame.onAutoFit?.(false)
   panState = {
     pointerId: event.pointerId,
     startX: event.clientX,
     startY: event.clientY,
-    startScrollLeft: vp.scrollLeft,
-    startScrollTop: vp.scrollTop,
+    startPanX: panX.value,
+    startPanY: panY.value,
   }
   isPanning.value = true
   vp.setPointerCapture(event.pointerId)
@@ -2025,8 +2028,8 @@ function onViewportPointerDown(event: PointerEvent) {
 
 function onViewportPointerMove(event: PointerEvent) {
   if (!panState || panState.pointerId !== event.pointerId || !viewport.value) return
-  viewport.value.scrollLeft = panState.startScrollLeft - (event.clientX - panState.startX)
-  viewport.value.scrollTop = panState.startScrollTop - (event.clientY - panState.startY)
+  panX.value = panState.startPanX + (event.clientX - panState.startX)
+  panY.value = panState.startPanY + (event.clientY - panState.startY)
 }
 
 function onViewportPointerUp(event: PointerEvent) {
@@ -2069,26 +2072,13 @@ function onWheel(event: WheelEvent) {
   if (event.deltaY === 0) return
   event.preventDefault()
   const factor = Math.exp(-event.deltaY * 0.0018)
-  const nextZoom = Math.round(Math.max(0.1, Math.min(5, zoom.value * factor)) * 1000) / 1000
-  if (nextZoom === zoom.value) {
-    setZoom(nextZoom)
-    return
-  }
-  const vp = viewport.value
-  const root = svgContent.value
-  const anchorSvg = vp && root ? clientToSvg(root, event.clientX, event.clientY) : null
-  const clientX = event.clientX
-  const clientY = event.clientY
+  const nextZoom = Math.round(Math.max(0.025, Math.min(32, zoom.value * factor)) * 1000) / 1000
+  const bounds = host.value?.getBoundingClientRect()
+  if (!bounds || nextZoom === zoom.value) return
+  const ratio = nextZoom / zoom.value
+  panX.value = zoomOffset(panX.value, event.clientX - bounds.left - bounds.width / 2, ratio)
+  panY.value = zoomOffset(panY.value, event.clientY - bounds.top - bounds.height / 2, ratio)
   setZoom(nextZoom)
-  if (vp && root && anchorSvg) {
-    nextTick(() => {
-      const ctm = root.getScreenCTM()
-      if (!ctm) return
-      const after = new DOMPoint(anchorSvg.x, anchorSvg.y).matrixTransform(ctm)
-      vp.scrollLeft += after.x - clientX
-      vp.scrollTop += after.y - clientY
-    })
-  }
 }
 
 function onKeyDown(event: KeyboardEvent) {
@@ -2158,37 +2148,6 @@ function onKeyDown(event: KeyboardEvent) {
     frame.move(dx * step, dy * step)
   }
 }
-const canvasBoxStyle = computed(() => {
-  const s = props.canvasSurface
-  const usePanel = s?.usePanelBg !== false && !bgColor.value
-  const effectiveBg = usePanel && s?.background ? s.background : bgColor.value || '#0b1929'
-  const effectiveImg = bgImage.value ? `url(${JSON.stringify(bgImage.value)})` : s?.backgroundImage
-  const effectiveSize = bgImage.value
-    ? bgImageFit.value === 'stretch'
-      ? '100% 100%'
-      : bgImageFit.value
-    : s?.backgroundImage
-      ? '100% 100%'
-      : undefined
-  return {
-    width: Math.round(contentW.value * zoom.value) + 'px',
-    height: Math.round(contentH.value * zoom.value) + 'px',
-    background: effectiveBg,
-    ...(effectiveImg
-      ? {
-          backgroundImage: effectiveImg,
-          backgroundSize: effectiveSize,
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }
-      : {}),
-    border: s?.border,
-    borderRadius: s?.borderRadius,
-    boxShadow: s?.boxShadow,
-    filter: s?.filter,
-    ...(s?.cssVars ?? {}),
-  }
-})
 </script>
 
 <template>
@@ -2212,8 +2171,7 @@ const canvasBoxStyle = computed(() => {
         tabindex="-1"
         :data-tool="mode"
         :data-drag-over="dragOver || undefined"
-        :class="[canvasSurface?.textureClass, canvasSurface?.skinClass]"
-        :style="canvasBoxStyle"
+
         @dragover="onDragOver"
         @dragleave="onDragLeave"
         @drop="onDrop"
@@ -2224,33 +2182,13 @@ const canvasBoxStyle = computed(() => {
         @dblclick="onDblClick"
         @contextmenu.prevent="onContextMenu"
       >
-        <svg
-          id="svgroot"
-          xmlns="http://www.w3.org/2000/svg"
-          :width="Math.round(contentW * zoom)"
-          :height="Math.round(contentH * zoom)"
-          :viewBox="`0 0 ${contentW} ${contentH}`"
-        >
-          <defs v-if="gridSnap">
-            <pattern id="editor-grid-pattern" :width="gridSize" :height="gridSize" patternUnits="userSpaceOnUse">
-              <path
-                :d="`M ${gridSize} 0 L 0 0 0 ${gridSize}`"
-                fill="none"
-                stroke="#94a3b8"
-                stroke-opacity="0.32"
-                :stroke-width="1 / zoom"
-              />
-            </pattern>
-          </defs>
-          <rect
-            v-if="gridSnap"
-            x="0"
-            y="0"
-            :width="contentW"
-            :height="contentH"
-            fill="url(#editor-grid-pattern)"
-            pointer-events="none"
-          />
+        <div v-if="showGrid" class="aw-editor-grid" :style="gridStyle" />
+        <div v-for="guide in moveGuides" :key="guide.axis" class="aw-alignment-guide" :class="guide.axis"
+          :style="guide.axis === 'x'
+            ? { left: `${originX + guide.position * zoom}px` }
+            : { top: `${originY + guide.position * zoom}px` }" />
+        <svg id="svgroot" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          <g :transform="`translate(${originX} ${originY}) scale(${zoom})`">
           <svg
             ref="svgContent"
             id="svgcontent"
@@ -2337,6 +2275,7 @@ const canvasBoxStyle = computed(() => {
             :stroke-dasharray="`${4 / zoom} ${3 / zoom}`"
             pointer-events="none"
           />
+          </g>
         </svg>
       </div>
     </div>
@@ -2403,12 +2342,11 @@ const canvasBoxStyle = computed(() => {
 .editor-viewport {
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
   background: #071019;
-  background-image: radial-gradient(#1a314b 1px, transparent 1px);
-  background-size: 16px 16px;
+
 }
 .editor-viewport:focus {
   outline: none;
@@ -2429,18 +2367,15 @@ const canvasBoxStyle = computed(() => {
 .editor-viewport.is-panning #svgcanvas #selectorParentGroup {
   pointer-events: none;
 }
-.editor-workarea {
-  padding: 20px;
-  display: grid;
-  place-items: center;
-  width: max-content;
-  min-width: 100%;
-  min-height: 100%;
+.editor-workarea, #svgcanvas {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 #svgcanvas {
   position: relative;
+  isolation: isolate;
   background: #0b1929;
-  box-shadow: 0 1px 0 1px #1e344d, 0 12px 36px rgba(0, 0, 0, 0.45);
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -2462,9 +2397,14 @@ const canvasBoxStyle = computed(() => {
 #svgcanvas:focus {
   outline: none;
 }
-#svgroot {
-  display: block;
+#svgroot :deep(#svgcontent) {
   overflow: visible;
+}
+#svgroot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
 }
 </style>
 <style>

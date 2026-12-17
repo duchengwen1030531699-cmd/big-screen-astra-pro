@@ -44,6 +44,7 @@ export function designChanges(before, after) {
     'background',
     'filters',
     'variables',
+    'dataSources',
     'assets',
   ].filter((k) => !equal(before[k], after[k]));
   return {

@@ -2,6 +2,7 @@
 import { sitePath } from '../../paths.js';
 
 import { computed, defineAsyncComponent, ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { extractPath } from '../../data/values.js';
 import { chartTypes } from '../catalog.js';
 import { resolveHeaderConfig } from '../header.js';
 import { useAstraContext } from '../../sdk/context.js';
@@ -49,13 +50,13 @@ const media = computed(() =>
 );
 const value = computed(() =>
   props.node.data.kind !== 'static' || props.node.props.useDataValue
-    ? Number(props.rows?.[0]?.[props.node.data.fields.value]) || 0
+    ? Number(extractPath(props.rows?.[0], props.node.data.fields.value)) || 0
     : props.node.props.value
 );
 const list = computed(() => props.rows || []);
 const visibleRows = computed(() => Math.min(12, Math.max(1, props.node.props.rows || 5)));
 const rankMax = computed(() =>
-  Math.max(...list.value.map((r) => Number(r[props.node.data.fields.value]) || 0), 1)
+  Math.max(...list.value.map((r) => Number(extractPath(r, props.node.data.fields.value)) || 0), 1)
 );
 const dataPreview = computed(() =>
   (props.rows || []).slice(0, 2).map((row) =>
@@ -218,15 +219,15 @@ function action(on, row) {
               <template v-if="node.type === 'ranking'"
                 ><b>{{ String(i + 1).padStart(2, '0') }}</b>
                 <div>
-                  <span>{{ row[node.data.fields.name] }}</span><i
+                  <span>{{ extractPath(row, node.data.fields.name) }}</span><i
                     ><em
                       :style="{
-                        width: (Number(row[node.data.fields.value]) / rankMax) * 100 + '%',
+                        width: (Number(extractPath(row, node.data.fields.value)) / rankMax) * 100 + '%',
                       }"
                     ></em
                   ></i>
                 </div>
-                <strong>{{ row[node.data.fields.value] }}</strong></template
+                <strong>{{ extractPath(row, node.data.fields.value) }}</strong></template
               ><template v-else
                 ><span
                   class="aw-list-dot"
@@ -235,8 +236,8 @@ function action(on, row) {
                       String(row.status).includes('待') || String(row.status).includes('中'),
                   }"
                 ></span
-                ><span>{{ row[node.data.fields.name] }}</span
-                ><small>{{ row.status || row[node.data.fields.value] }}</small
+                ><span>{{ extractPath(row, node.data.fields.name) }}</span
+                ><small>{{ row.status || extractPath(row, node.data.fields.value) }}</small
                 ><time>{{ row.time }}</time></template
               >
             </button></template

@@ -1,11 +1,11 @@
-import { K as r, C as o, A as i } from "./chunks/context-mhyp4Uo8.js";
-import { D as E, a as f, b as h, c as U, d as u, e as T, f as y, g as C, h as b, i as x, j as S, k as P, l as _, m as v, n as D, o as R, p as W, q as k, r as B, s as F, t as H, u as M, v as N, w as j, x as w, y as I, z as L, B as z, E as K, F as O, G, H as V, I as Y, J as q, L as J } from "./chunks/context-mhyp4Uo8.js";
+import { K as r, C as o, A as i } from "./chunks/context-BTsW59Bx.js";
+import { D as E, a as f, b as h, c as U, d as u, e as T, f as y, g as S, h as C, i as b, j as x, k as P, l as _, m as v, n as D, o as W, p as R, q as k, r as B, s as F, t as H, u as M, v as N, w as j, x as I, y as L, z as w, B as z, E as K, F as O, G, H as V, I as Y, J as q, L as J } from "./chunks/context-BTsW59Bx.js";
 import { AstraPlayer as n } from "./player.js";
-import { A as l } from "./chunks/editor-BOEWnTaE.js";
-import { _ as Q, u as Z } from "./chunks/editor-BOEWnTaE.js";
-import { D as ee, U as ae, c as se, i as te, l as re, m as oe, r as ie, s as ne, t as le, u as me } from "./chunks/ui-themes-DsoKjBUi.js";
+import { A as l } from "./chunks/editor-Dp8H-WeZ.js";
+import { _ as Q, u as Z } from "./chunks/editor-Dp8H-WeZ.js";
+import { D as ee, U as ae, c as se, i as te, l as re, m as oe, r as ie, s as ne, t as le, u as me } from "./chunks/ui-themes-DyiAeB3X.js";
 import { e as de, i as pe, a as ge, l as Ae, b as Ee, m as fe, n as he, p as Ue, r as ue, s as Te } from "./chunks/component-loader-DghWXccx.js";
-import { _ as Ce, a as be, f as xe, i as Se, n as Pe, p as _e, u as ve } from "./chunks/ScreenPlayer-8OJsaJO-.js";
+import { _ as Se, a as Ce, f as be, i as xe, n as Pe, p as _e, t as ve, u as De } from "./chunks/ScreenPlayer-DRfxYDa_.js";
 function p(e = {}) {
   return {
     install(a) {
@@ -24,8 +24,8 @@ export {
   E as DEFAULT_EMBEDDED_FEATURES,
   f as DEFAULT_STANDALONE_FEATURES,
   ee as DEFAULT_UI_THEME,
-  Ce as ScreenCanvas,
-  be as ScreenPlayer,
+  Se as ScreenCanvas,
+  Ce as ScreenPlayer,
   ae as UI_THEME_STORAGE_KEY,
   Q as Workbench,
   h as alignNodes,
@@ -33,24 +33,24 @@ export {
   u as backgroundStyles,
   T as borderStyles,
   y as bounds,
-  C as catalog,
-  b as chartTypes,
+  S as catalog,
+  C as chartTypes,
   p as createAstra,
   se as createHistoryManager,
-  x as createHttpStorageAdapter,
-  S as createIndexedDbStorageAdapter,
+  b as createHttpStorageAdapter,
+  x as createIndexedDbStorageAdapter,
   P as createNode,
   _ as createWidgetRegistry,
   v as defaultRegistry,
   D as distributeNodes,
   de as extractComponentMeta,
-  xe as fetchRows,
-  R as fitScale,
-  W as getAssetBaseUrl,
+  be as fetchSource,
+  W as fitScale,
+  R as getAssetBaseUrl,
   k as getCatalog,
   B as getWidget,
   F as hasWidget,
-  Se as interpolate,
+  xe as interpolate,
   pe as isRemoteEsmUrl,
   ge as isUnsafeComponentPath,
   te as isValidUiTheme,
@@ -67,11 +67,11 @@ export {
   _e as pickPath,
   N as projectForExport,
   j as provideAstraContext,
-  w as registerWidget,
+  I as registerWidget,
   ue as resolveHostComponent,
   ie as resolveUiTheme,
-  I as revokeBlobUrls,
-  L as safeMediaUrl,
+  L as revokeBlobUrls,
+  w as safeMediaUrl,
   ne as saveUiTheme,
   z as scaleSelection,
   o as setAssetBaseUrl,
@@ -80,12 +80,13 @@ export {
   G as snapResize,
   Te as stripVueExt,
   le as templates,
+  ve as testSource,
   V as themeById,
   Y as themes,
   me as uiThemes,
   q as unregisterWidget,
   r as useAstraContext,
-  ve as useDataRuntime,
+  De as useDataRuntime,
   Z as useWorkbench,
   J as validateProject
 };

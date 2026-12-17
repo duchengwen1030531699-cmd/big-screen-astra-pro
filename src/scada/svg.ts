@@ -1,5 +1,5 @@
 import DOMPurify from 'dompurify'
-import { SVG_NS, type View } from './project'
+import { elementId, SVG_NS, type View } from './project'
 import { canConfigure } from './controls'
 
 const serializer = new XMLSerializer()
@@ -79,6 +79,10 @@ export function mergeSvg(source: string, baseline: string, changed: string) {
   const original = parse(source)
   const beforeRoot = parse(baseline)
   const afterRoot = parse(changed)
+  if (afterRoot.hasAttribute('data-auto-viewbox')) {
+    original.setAttribute('viewBox', afterRoot.getAttribute('viewBox')!)
+    original.setAttribute('data-auto-viewbox', 'true')
+  }
   for (const attr of ['width', 'height']) {
     const nextValue = afterRoot.getAttribute(attr)
     if (nextValue && beforeRoot.getAttribute(attr) !== nextValue) original.setAttribute(attr, nextValue)
@@ -163,13 +167,79 @@ export function svgIds(content: string) {
   return new Set(keyed(parse(content)).keys())
 }
 
+// Match the player's centered SVG fit while keeping editor coordinates in component pixels.
+export function fitSvgToComponent(content: string, width: number, height: number) {
+  const root = parse(content)
+  // The display framing must never rescale editable world coordinates on reopen.
+  if (root.hasAttribute('data-auto-viewbox')) {
+    root.removeAttribute('viewBox')
+    root.removeAttribute('data-auto-viewbox')
+    content = serializer.serializeToString(root)
+  }
+  const box = root.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number)
+  const [x, y, w, h] = box?.length === 4 ? box : [
+    0, 0, Number(root.getAttribute('width')), Number(root.getAttribute('height')),
+  ]
+  if (w === width && h === height && !x && !y && !box) return content
+  if (w > 0 && h > 0 && [x, y, w, h].every(Number.isFinite)) {
+    const scale = Math.min(width / w, height / h)
+    const dx = (width - w * scale) / 2 - x * scale
+    const dy = (height - h * scale) / 2 - y * scale
+    // Leave layers unscaled so newly inserted controls use the current component size.
+    function fitChildren(parent: Element) {
+      for (const child of parent.children) {
+        if (child.matches('defs, title, desc, metadata, style, symbol')) continue
+        if (child.matches('g') && child.querySelector(':scope > title') && !child.hasAttribute('transform')) {
+          fitChildren(child)
+          continue
+        }
+        const transform = child.getAttribute('transform') || ''
+        child.setAttribute('transform', `translate(${dx} ${dy}) scale(${scale}) ${transform}`.trim())
+      }
+    }
+    if (scale !== 1 || dx || dy) fitChildren(root)
+  }
+  root.removeAttribute('viewBox')
+  root.setAttribute('width', String(width))
+  root.setAttribute('height', String(height))
+  return serializer.serializeToString(root)
+}
+
+// Inline SVG fragments resolve across the whole document. The preview must animate
+// its own patterns even while the editor still displays the same saved view.
+function scopeDefinitions(svg: Element) {
+  const definitions = svg.querySelectorAll('defs [id], pattern[id]')
+  if (!definitions.length) return
+  const prefix = elementId('def_')
+  const ids = new Map<string, string>()
+  for (const node of definitions) {
+    const scoped = prefix + '_' + ids.size
+    ids.set(node.id, scoped)
+    node.id = scoped
+  }
+  for (const node of [svg, ...svg.querySelectorAll('*')]) {
+    for (const attr of node.attributes) {
+      const value = attr.value
+      if (!value.includes('#')) continue
+      if (attr.localName === 'href' && value.startsWith('#')) {
+        const id = ids.get(value.slice(1))
+        if (id) attr.value = '#' + id
+      } else {
+        const next = value.replace(/url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/gi,
+          (match, _, id) => ids.has(id) ? 'url(#' + ids.get(id) + ')' : match)
+        if (next !== value) attr.value = next
+      }
+    }
+  }
+}
+
 export function renderSvg(container: HTMLElement, view: View) {
   const root = parse(safeSvg(view.svgcontent ?? ''))
   const vb = (root.getAttribute('viewBox') ?? '').trim().split(/[\s,]+/).map(Number)
   const vbW = vb.length === 4 && vb[2] > 0 ? vb[2] : 0
   const vbH = vb.length === 4 && vb[3] > 0 ? vb[3] : 0
-  const width = Number(view.profile?.width) || Number.parseFloat(root.getAttribute('width') ?? '') || vbW
-  const height = Number(view.profile?.height) || Number.parseFloat(root.getAttribute('height') ?? '') || vbH
+  const width = Number.parseFloat(root.getAttribute('width') ?? '') || vbW
+  const height = Number.parseFloat(root.getAttribute('height') ?? '') || vbH
   if (width > 0 && height > 0) {
     if (!root.hasAttribute('viewBox')) root.setAttribute('viewBox', [0, 0, width, height].join(' '))
     container.style.setProperty('--canvas-w', String(width))
@@ -181,8 +251,10 @@ export function renderSvg(container: HTMLElement, view: View) {
   if (width > 0) root.setAttribute('width', String(width))
   if (height > 0) root.setAttribute('height', String(height))
   const svg = container.ownerDocument.importNode(root, true)
+  const nodes = keyed(svg)
+  scopeDefinitions(svg)
   svg.setAttribute('role', 'img')
   svg.setAttribute('aria-label', view.name)
   container.replaceChildren(svg)
-  return keyed(svg)
+  return nodes
 }

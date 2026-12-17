@@ -1,4 +1,4 @@
-import { P as C, k as x } from "./context-mhyp4Uo8.js";
+import { P as C, k as x } from "./context-BTsW59Bx.js";
 const O = [
   {
     id: "city",
@@ -113,7 +113,8 @@ const O = [
 }));
 function G(d = "city") {
   const t = O.find((n) => n.id === d) || O[0], m = D[t.id] || "default", s = {
-    schema: 2,
+    schema: 3,
+    dataSources: [],
     id: C(),
     name: t.name,
     templateId: t.id,

@@ -4,6 +4,7 @@ import { sitePath, setAssetBaseUrl } from '../../paths.js';
 import { computed, useId, watch } from 'vue';
 import { themeById, chartTypes } from '../catalog.js';
 import { useDataRuntime } from '../runtime/data.js';
+import { provideSources } from '../../data/runtime.js';
 import { provideAstraContext } from '../../sdk/context.js';
 import { toRef } from 'vue';
 import ParticleBackground from './ParticleBackground.vue';
@@ -47,6 +48,7 @@ const theme = computed(() => themeById(props.project.theme)),
       emit('widget-action', payload);
     },
   });
+provideSources(runtime.sourceRuntime, { sources: computed(() => props.project.dataSources || []) });
 const uid = 'screen-' + useId().replace(/[^a-z0-9]/gi, '');
 const matrix = computed(() =>
   props.project.filters.matrix?.length === 20

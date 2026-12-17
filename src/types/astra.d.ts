@@ -100,23 +100,31 @@ export interface AstraNodeStyle {
   [key: string]: unknown;
 }
 
-/** 组件动态数据源配置 */
+/** 项目级数据源。HTTP 和 WebSocket 返回 JSON。 */
+export interface AstraDataSource {
+  id: string;
+  name: string;
+  kind: 'static' | 'http' | 'websocket' | 'sql' | 'host';
+  value?: unknown;
+  url?: string;
+  method?: 'GET' | 'POST';
+  headers?: Record<string, string>;
+  body?: string;
+  path?: string;
+  interval?: number;
+  timeout?: number;
+  sql?: string;
+  params?: unknown[];
+  sampleFields?: string[];
+}
+
+/** 组件对项目数据源的绑定，或组件内静态数据 */
 export interface AstraNodeDataSource {
-  kind: 'static' | 'http' | 'sql' | 'websocket';
+  kind: 'static' | 'source';
   rows: Array<Record<string, unknown>>;
-  url: string;
-  method: string;
-  headers: string;
+  sourceId: string;
   path: string;
-  poll: number;
-  sql: string;
-  params: string;
-  fields: {
-    name: string;
-    value: string;
-    secondary: string;
-    [key: string]: string;
-  };
+  fields: { name: string; value: string; secondary: string; [key: string]: string };
   maxRows: number;
 }
 
@@ -147,7 +155,7 @@ export interface AstraNode {
   [key: string]: unknown;
 }
 
-/** 大屏项目顶层 Schema（schema = 2） */
+/** 大屏项目顶层 Schema（schema = 3） */
 export interface AstraProject {
   schema: number;
   id: string;
@@ -164,6 +172,7 @@ export interface AstraProject {
   assets: AstraAssetMeta[];
   variables: Record<string, unknown>;
   nodes: AstraNode[];
+  dataSources: AstraDataSource[];
   updatedAt?: number;
   [key: string]: unknown;
 }
@@ -275,7 +284,7 @@ export interface AstraRequestContext {
   headers: Record<string, string>;
   body?: unknown;
   signal?: AbortSignal;
-  node: AstraNode;
+  source: AstraDataSource;
   variables: Record<string, unknown>;
 }
 
@@ -283,7 +292,7 @@ export interface AstraRequestContext {
 export type AstraRequestAdapter = (ctx: AstraRequestContext) => Promise<unknown>;
 
 /** 响应转换函数 */
-export type AstraTransformResponse = (raw: unknown, node: AstraNode) => unknown;
+export type AstraTransformResponse = (raw: unknown, source: AstraDataSource) => unknown;
 
 /** 工作台功能开关配置 */
 export interface AstraFeatureFlags {

@@ -28,18 +28,15 @@ provideAstraContext({
   components: props.components,
   resolveComponent: props.resolveComponent,
 });
+const localVariables = ref({});
 const host = ref(),
   canvas = ref(),
   size = ref({ w: 1920, h: 1080 });
 let observer;
-const mergedProject = computed(() =>
-  props.variables && props.project
-    ? {
-        ...props.project,
-        variables: { ...(props.project.variables || {}), ...props.variables },
-      }
-    : props.project
-);
+const mergedProject = computed(() => props.project ? {
+  ...props.project,
+  variables: { ...(props.project.variables || {}), ...(props.variables || {}), ...localVariables.value },
+} : props.project);
 const scale = computed(() =>
   fitScale(
     mergedProject.value.width,
@@ -57,23 +54,25 @@ function refresh(nodeId) {
     if (target) rt.refresh(target);
     return;
   }
-  mergedProject.value.nodes
-    ?.filter((n) => !['static', 'websocket'].includes(n.data?.kind))
-    .forEach((n) => rt.refresh(n));
+  rt.sourceRuntime.refreshAll();
 }
 function setVariables(vars) {
-  canvas.value?.runtime?.setVariables(vars);
+  if (vars && typeof vars === 'object') localVariables.value = { ...localVariables.value, ...vars };
+}
+function refreshSource(id) { canvas.value?.runtime?.sourceRuntime.refresh(id); }
+function setSourceData(id, payload) {
+  return canvas.value?.runtime?.publish(id, payload) ?? false;
 }
 function getRuntime() {
   return canvas.value?.runtime;
 }
-defineExpose({ refresh, setVariables, getRuntime });
+defineExpose({ refresh, refreshSource, setVariables, setSourceData, getRuntime });
 onMounted(() => {
   observer = new ResizeObserver(
     ([entry]) => (size.value = { w: entry.contentRect.width, h: entry.contentRect.height })
   );
   observer.observe(host.value);
-  emit('ready', { refresh, setVariables, getRuntime });
+  emit('ready', { refresh, refreshSource, setVariables, setSourceData, getRuntime });
 });
 onBeforeUnmount(() => observer?.disconnect());
 </script>

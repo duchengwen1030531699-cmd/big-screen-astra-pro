@@ -107,6 +107,8 @@ import { storeGet } from './storage.js';
 import { downloadBlob, makeZip } from '../studio/export.js';
 import CanvasEditor from './components/CanvasEditor.vue';
 import PropertyPanel from './components/PropertyPanel.vue';
+import DataSourcesPanel from './components/DataSourcesPanel.vue';
+import { collectSourceIds } from '../data/runtime.js';
 import MiniPreview from './components/MiniPreview.vue';
 import TemplatePreview from './components/TemplatePreview.vue';
 import ScreenPlayer from './components/ScreenPlayer.vue';
@@ -402,11 +404,7 @@ function editScada(node = scadaTarget.value) {
 async function applyScada(value, closeModal = true) {
   const target = scadaEditingNode.value;
   if (!target) return;
-  const { nodeStyle, ...propPatch } = value || {};
-  Object.assign(target.props, propPatch);
-  if (nodeStyle && typeof nodeStyle === 'object') {
-    Object.assign(target.style, nodeStyle);
-  }
+  Object.assign(target.props, value);
   selectedIds.value = [target.id];
   w.record();
   await w.save();
@@ -532,8 +530,14 @@ const filtered = computed(() =>
   )
 );
 const dynamicDataCount = computed(
-  () => project.value.nodes.filter((n) => n.data?.kind && n.data.kind !== 'static').length
+  () => (project.value.dataSources || []).filter(s => s.kind !== 'static').length
 );
+const usedSourceIds = computed(() => collectSourceIds(project.value));
+async function saveSources(sources) {
+  project.value.dataSources = sources;
+  w.record('更新数据源');
+  await w.save();
+}
 const currentTemplate = computed(() => templates.find((t) => t.id === project.value.templateId));
 const currentTheme = computed(() => themeById(project.value.theme));
 const objectCount = computed(() => project.value.nodes.length);
@@ -816,7 +820,7 @@ async function publish() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        project: w.raw(),
+        project: projectForExport(w.raw()),
         mode: publishMode.value,
         password: publishMode.value === 'password' ? password.value : undefined,
       }),
@@ -1088,12 +1092,6 @@ defineExpose({
           @click="openAgent"
         >
           <Sparkles :size="14" /><span>智能创作</span></button
-        ><button
-          v-if="resolvedFeatures.templates"
-          class="aw-template-explore"
-          @click="openNav('templates')"
-        >
-          <LayoutTemplate :size="13" />行业模板 <i>NEW</i></button
         ><span class="aw-save-status"><i></i>{{ saveStatus }}</span>
         <button class="aw-secondary" @click="openPreview"><Eye :size="14" />预览</button
         ><button v-if="resolvedFeatures.publish" class="aw-primary" @click="openPublish">
@@ -1127,6 +1125,15 @@ defineExpose({
             @click="openNav(item.id, true)"
           >
             <component :is="item.icon" :size="19" :stroke-width="1.6" /><span>{{ item.name }}</span>
+          </button>
+          <button
+            type="button"
+            :disabled="readonly || !!agentDraft"
+            :class="{ active: modal === 'sources' }"
+            aria-haspopup="dialog"
+            @click="modal = 'sources'"
+          >
+            <Database :size="19" :stroke-width="1.6" /><span>数据源</span>
           </button>
         </div>
         <div>
@@ -1936,6 +1943,7 @@ defineExpose({
         @header-edit="editHeader(selection)"
         @scene-edit="editScene(selection)"
         @scada-edit="editScada(selection)"
+        @open-sources="modal = 'sources'"
         @clear-bg="w.clearBackgroundImage"
         v-if="inspectorLoaded"
         v-show="inspectorOpen"
@@ -2025,11 +2033,22 @@ defineExpose({
       @apply="applyScene"
       @cancel="modal = null"
     />
+    <div v-if="modal === 'sources'" class="aw-modal-backdrop" role="dialog" aria-modal="true" aria-label="数据源管理" @click.self="modal = null">
+      <DataSourcesPanel
+        :sources="project.dataSources"
+        :variables="{ ...project.variables, projectId: project.id }"
+        :used-ids="usedSourceIds"
+        @close="modal = null"
+        @save="async (sources) => { await saveSources(sources); modal = null; }"
+      />
+    </div>
     <ScadaEditorModal
       v-if="modal === 'scada' && scadaEditingNode"
       :node="scadaEditingNode"
       :theme="currentTheme"
       :screen-bg="project.background?.color || currentTheme.bg"
+      :sources="project.dataSources"
+      :variables="{ ...project.variables, projectId: project.id }"
       @apply="applyScada($event, true)"
       @save="applyScada($event, false)"
       @cancel="modal = null"

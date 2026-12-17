@@ -126,3 +126,15 @@ export function groupParts(mode: string): { type: string; attr: Attr; parts: Par
     parts: [{ element: 'ellipse', attr: { id: elementId('GSE_'), cx: 15, cy: 15, rx: 14, ry: 14, stroke: '#254465', 'stroke-width': 2, fill: '#16a37c' } }] }
   return { ...symbolParts(mode as SymbolKind), attr: { id: elementId('ctl_') } }
 }
+
+// Imported symbols are already sanitized and never require a remote fetch.
+export function registerLocalSymbol(symbol: OpenSymbol, svg: string) {
+  openIndex.set(symbol.id, symbol)
+  openSvgCache.set(symbol.id, svg)
+}
+
+export function unregisterLocalSymbol(id: string) {
+  if (!id.startsWith('custom-')) return
+  openIndex.delete(id)
+  openSvgCache.delete(id)
+}

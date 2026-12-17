@@ -17,7 +17,7 @@ describe('SCADA 组态组件集成校验', () => {
     expect(node.props.scadaProject).toBeNull();
     expect(node.props.scadaViewId).toBe('');
     expect(node.props.scadaInteractive).toBe(true);
-    expect(node.props.scadaTransparentBg).toBe(true);
+    expect(node.props.scadaTransparentBg).toBeUndefined();
   });
 
   it('validateProject 应保留合法 scadaProject 并过滤异常结构', () => {
@@ -49,33 +49,19 @@ describe('SCADA 组态组件集成校验', () => {
     const validated = validateProject({ ...base, nodes: [validNode, invalidNode] });
     expect(validated.nodes[0].props.scadaProject?.name).toBe('泵站组态');
     expect(validated.nodes[0].props.scadaViewId).toBe('v_main');
-    expect(validated.nodes[0].props.scadaTransparentBg).toBe(false);
+    expect(validated.nodes[0].props.scadaTransparentBg).toBeUndefined();
+    expect(validated.nodes[0].props.scadaProject.hmi.views[0].profile).toBeUndefined();
     expect(validated.nodes[0].props.scadaInteractive).toBe(false);
     expect(validated.nodes[1].props.scadaProject).toBeNull();
   });
 
-  it('projectForExport 应脱敏组态内 HTTP 数据源的敏感请求头', () => {
+  it('projectForExport 应脱敏项目级 HTTP 数据源的请求头', () => {
     const base = makeProject('blank');
-    const node = createNode('scada');
-    node.props.scadaProject = {
-      name: '导出脱敏测试',
-      hmi: { views: [] },
-      dataSources: [
-        {
-          id: 'api_1',
-          name: '泵站接口',
-          kind: 'http',
-          method: 'GET',
-          url: 'https://api.example.com/pumps',
-          headers: { Authorization: 'Bearer secret-token' },
-        },
-      ],
-    };
-
-    const exported = projectForExport({ ...base, nodes: [node] });
-    expect(exported.nodes[0].props.scadaProject.dataSources[0].headers).toEqual({});
-    expect(node.props.scadaProject.dataSources[0].headers).toEqual({
-      Authorization: 'Bearer secret-token',
-    });
+    const source = { id: 'api_1', name: '泵站接口', kind: 'http', url: 'https://api.example.com/pumps',
+      headers: { Authorization: 'Bearer secret-token' } };
+    base.dataSources = [source];
+    const exported = projectForExport(base);
+    expect(exported.dataSources[0].headers).toEqual({});
+    expect(base.dataSources[0].headers).toEqual({ Authorization: 'Bearer secret-token' });
   });
 });

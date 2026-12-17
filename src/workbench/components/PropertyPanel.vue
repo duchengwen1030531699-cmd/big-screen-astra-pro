@@ -1,6 +1,5 @@
 <script setup>
 import { loadRegions, provinceNames } from '../scene/geography.js';
-import { sitePath, apiUrl, isBackendEnabled } from '../../paths.js';
 
 import { ref, watch, computed } from 'vue';
 import {
@@ -16,16 +15,12 @@ import {
   RotateCcw,
   Check,
   Link2,
-  Play,
   Upload,
-  CheckCircle2,
-  AlertCircle,
   LockKeyhole,
 } from 'lucide-vue-next';
 import Control from './Control.vue';
 import { themes, borderStyles, backgroundStyles, chartTypes, id } from '../catalog.js';
 import HeaderSettings from './HeaderSettings.vue';
-import { fetchRows, interpolate, testWebSocket } from '../runtime/data.js';
 import {
   listAvailableComponents,
   loadAvailableComponents,
@@ -34,14 +29,6 @@ import {
 } from '../component-loader.js';
 import { useAstraContext } from '../../sdk/context.js';
 
-const dataSourceOptions = computed(() =>
-  [
-    { id: 'static', name: '静态 JSON' },
-    { id: 'http', name: 'HTTP API' },
-    { id: 'sql', name: 'SQL 数据库' },
-    { id: 'websocket', name: 'WebSocket' },
-  ].filter((s) => isBackendEnabled || s.id !== 'sql')
-);
 const props = defineProps({
   project: Object,
   node: Object,
@@ -55,6 +42,7 @@ const emit = defineEmits([
   'close',
   'scene-edit',
   'scada-edit',
+  'open-sources',
   'header-edit',
   'code-edit',
   'clear-bg',
@@ -64,9 +52,6 @@ const customWidget = computed(() => (props.node ? ctx.registry?.getWidget(props.
 const tab = ref('style'),
   jsonDraft = ref(''),
   jsonError = ref(''),
-  testing = ref(false),
-  syncing = ref(false),
-  testResult = ref(null),
   poiDraft = ref(''),
   componentPropsDraft = ref('{}'),
   componentPropsError = ref(''),
@@ -195,7 +180,7 @@ const inspectorTabs = computed(() => {
     { id: 'data', name: '数据', icon: Database },
     { id: 'events', name: '交互', icon: Workflow },
   ];
-  return props.node?.type === 'custom' ? base.filter((t) => t.id !== 'data') : base;
+  return ['custom', 'scada'].includes(props.node?.type) ? base.filter((t) => t.id !== 'data') : base;
 });
 const hostComponents = ref([]);
 let hostCompSeq = 0;
@@ -276,33 +261,9 @@ watch(
     componentPropsDraft.value = props.node?.props?.componentProps || '{}';
     jsonError.value = '';
     componentPropsError.value = '';
-    testResult.value = null;
   },
   { immediate: true }
 );
-function demoSource() {
-  const d = props.node.data;
-  if (!isBackendEnabled) {
-    if (d.kind === 'websocket') {
-      emit('notify', '纯前端本地模式下示例 WebSocket 不可用，请填写外部 ws:// 地址或启用后端');
-      return;
-    }
-    d.url = location.origin + sitePath('/assets/scene/sources.json');
-    d.path = '';
-    d.headers = '{}';
-    d.method = 'GET';
-    emit('record');
-    emit('notify', '已填入本地静态 JSON 示例地址');
-    return;
-  }
-  d.url =
-    location.origin.replace(/^http/, d.kind === 'websocket' ? 'ws' : 'http') +
-    (d.kind === 'websocket' ? '/api/examples/ws' : '/api/examples/metrics');
-  d.path = 'rows';
-  d.headers = '{}';
-  d.method = 'GET';
-  emit('record');
-}
 function applyJson() {
   try {
     const value = JSON.parse(jsonDraft.value);
@@ -317,58 +278,7 @@ function applyJson() {
     jsonError.value = e.message;
   }
 }
-async function test() {
-  testing.value = true;
-  testResult.value = null;
-  try {
-    if (props.node.data.kind === 'websocket') {
-      const targetUrl = interpolate(props.node.data.url, props.project.variables);
-      const res = await testWebSocket(targetUrl);
-      testResult.value = { ok: true, message: res.message };
-      return;
-    }
-    const data = await fetchRows(
-      props.node,
-      { ...props.project.variables, projectId: props.project.id },
-      AbortSignal.timeout(10000),
-      undefined,
-      {
-        request: ctx.request,
-        transformResponse: ctx.transformResponse,
-      }
-    );
-    testResult.value = {
-      ok: true,
-      message: `连接成功 · 返回 ${data.length} 行`,
-      data: data.slice(0, 4),
-    };
-  } catch (e) {
-    testResult.value = { ok: false, message: e.message };
-  } finally {
-    testing.value = false;
-  }
-}
-async function syncSql() {
-  syncing.value = true;
-  try {
-    const response = await fetch(apiUrl('/api/metrics'), {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        projectId: props.project.id,
-        rows: props.node.data.rows,
-        fields: props.node.data.fields,
-      }),
-    });
-    const result = await response.json();
-    if (!response.ok) throw Error(result.error);
-    emit('notify', '演示数据已写入你的 SQL 数据表');
-  } catch (e) {
-    emit('notify', e.message || '数据库同步失败，请检查服务连接');
-  } finally {
-    syncing.value = false;
-  }
-}
+
 function addEvent() {
   props.node.events.push({
     id: id(),
@@ -796,8 +706,8 @@ function resetMatrix() {
               </button>
               <p class="aw-field-note">
                 在弹窗内绘制 SVG 工艺流程图、配置图元绑定与数据源。已配置
-                {{ node.props.scadaProject?.dataSources?.length || 0 }}
-                个数据源。
+                {{ project.dataSources?.length || 0 }}
+                个项目数据源。
               </p>
               <Control
                 v-if="scadaViewOptions.length > 1"
@@ -805,11 +715,6 @@ function resetMatrix() {
                 label="展示画面"
                 type="select"
                 :options="scadaViewOptions"
-                @commit="emit('record')"
-              /><Control
-                v-model="node.props.scadaTransparentBg"
-                label="透明画布背景"
-                type="toggle"
                 @commit="emit('record')"
               /><Control
                 v-model="node.props.scadaInteractive"
@@ -1387,125 +1292,39 @@ function resetMatrix() {
             />
           </details>
         </template>
-        <template v-if="tab === 'data' && node.type !== 'custom'"
-          ><section class="aw-inspector-section">
-            <h3>数据来源 <Database :size="13" /></h3>
-            <div class="aw-data-source-picker">
-              <button
-                v-for="s in dataSourceOptions"
-                :key="s.id"
-                :class="{ active: node.data.kind === s.id }"
-                @click="
-                  node.data.kind = s.id;
-                  emit('record');
-                "
-              >
-                {{ s.name }}
+        <template v-if="tab === 'data' && !['custom', 'scada'].includes(node.type)">
+          <section class="aw-inspector-section">
+            <h3>数据来源
+              <button type="button" class="aw-source-manage" @click="emit('open-sources')">
+                <Database :size="13" />管理数据源
               </button>
+            </h3>
+            <div class="aw-data-source-picker aw-source-modes">
+              <button :class="{ active: node.data.kind === 'static' }" @click="node.data.kind = 'static'; node.data.sourceId = ''; node.data.path = ''; emit('record')">组件静态数据</button>
+              <button :class="{ active: node.data.kind === 'source' }" @click="node.data.kind = 'source'; emit('record')">项目数据源</button>
             </div>
             <template v-if="node.data.kind === 'static'">
-              <textarea
-                v-model="jsonDraft"
-                class="aw-code-input"
-                rows="15"
-                spellcheck="false"
-                aria-label="静态数据 JSON"
-              ></textarea>
+              <textarea v-model="jsonDraft" class="aw-code-input" rows="12" spellcheck="false" aria-label="静态数据 JSON"></textarea>
               <p v-if="jsonError" class="aw-form-error">{{ jsonError }}</p>
-              <button class="aw-primary wide" @click="applyJson">应用数据</button></template
-            ><template v-else-if="node.data.kind === 'sql'"
-              ><p v-if="!isBackendEnabled" class="aw-form-error">
-                当前为纯前端展示模式，暂未接入 SQL 后端服务。
-              </p>
-              <p class="aw-field-note">
-                通过服务端安全查询你自己的 screen_metrics 数据表，支持
-                SELECT、筛选、聚合与排序。外部数据库可经 HTTP SQL 网关接入。
-              </p>
-              <textarea
-                v-model="node.data.sql"
-                class="aw-code-input"
-                rows="6"
-                spellcheck="false"
-                aria-label="SQL 查询"
-                @change="emit('record')"
-              ></textarea
-              ><Control
-                v-model="node.data.params"
-                label="查询参数 JSON"
-                type="text"
-                @commit="emit('record')"
-              /><button
-                v-if="isBackendEnabled"
-                class="aw-secondary wide"
-                :disabled="syncing || !isBackendEnabled"
-                @click="syncSql"
-              >
-                {{
-                  !isBackendEnabled
-                    ? '未连接后端（仅云端/联调模式可用）'
-                    : syncing
-                      ? '正在写入 SQL 数据…'
-                      : '将当前静态数据写入 SQL 表'
-                }}
-              </button></template
-            ><template v-else
-              ><Control
-                v-model="node.data.url"
-                :label="node.data.kind === 'websocket' ? 'WebSocket 地址' : '接口 URL'"
-                type="text"
-                @commit="emit('record')"
-              /><button class="aw-inspector-link" @click="demoSource">
-                使用本地演示数据源 <Play :size="12" />
-              </button>
-              <p class="aw-field-note">
-                支持变量：&#123;&#123;region&#125;&#125;、&#123;&#123;period&#125;&#125;。私有服务凭证请放在自己的
-                API 代理。
-              </p>
-              <template v-if="node.data.kind === 'http'"
-                ><Control
-                  v-model="node.data.method"
-                  label="请求方法"
-                  type="select"
-                  :options="['GET', 'POST']"
-                  @commit="emit('record')" /><Control
-                  v-model="node.data.headers"
-                  label="请求头 JSON"
-                  type="text"
-                  @commit="emit('record')" /></template
-              ><Control
-                v-model="node.data.path"
-                label="响应数组路径"
-                type="text"
-                @commit="emit('record')"
-              />
-              <p class="aw-field-note">
-                例如 data.items；留空表示根数组。WebSocket 每条推送应为 JSON。
-              </p></template
-            ><template v-if="node.data.kind !== 'static'"
-              ><Control
-                v-if="node.data.kind !== 'websocket'"
-                v-model="node.data.poll"
-                label="自动刷新周期"
-                :min="5"
-                :max="86400"
-                unit="s"
-                @commit="emit('record')"
-              /><button class="aw-primary wide" :disabled="testing || syncing" @click="test">
-                <Play :size="13" />{{
-                  testing
-                    ? '正在测试…'
-                    : node.data.kind === 'websocket'
-                      ? '测试 WebSocket 握手'
-                      : '测试连接'
-                }}
-              </button>
-              <div v-if="testResult" class="aw-test-result" :class="{ error: !testResult.ok }">
-                <component :is="testResult.ok ? CheckCircle2 : AlertCircle" :size="13" />{{
-                  testResult.message
-                }}
-                <pre v-if="testResult.data">{{ JSON.stringify(testResult.data, null, 2) }}</pre>
-              </div></template
-            >
+              <button class="aw-primary wide" @click="applyJson">应用数据</button>
+            </template>
+            <template v-else>
+              <div class="aw-source-binding">
+                <label>选择数据源
+                  <select v-model="node.data.sourceId" :disabled="!project.dataSources?.length" @change="emit('record')">
+                    <option value="">{{ project.dataSources?.length ? '请选择数据源' : '暂无项目数据源' }}</option>
+                    <option v-for="s in project.dataSources" :key="s.id" :value="s.id">{{ s.name }}</option>
+                  </select>
+                </label>
+                <button v-if="!project.dataSources?.length" type="button" class="aw-secondary wide" @click="emit('open-sources')">新增数据源</button>
+                <template v-else>
+                  <label>组件数据路径（可选）
+                    <input v-model.trim="node.data.path" type="text" placeholder="例如 devices 或 data.rows" @change="emit('record')" />
+                  </label>
+                  <small>留空使用整个结果，填写路径可选取其中的数组或对象。</small>
+                </template>
+              </div>
+            </template>
           </section>
           <section class="aw-inspector-section">
             <h3>字段映射</h3>

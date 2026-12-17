@@ -1,5 +1,5 @@
 import { shallowRef as ge, getCurrentInstance as me, provide as ye, inject as be } from "vue";
-const se = {}, K = "/", B = K.endsWith("/") ? K : `${K}/`, we = se?.VITE_STATIC_MODE === "true", ce = String(se?.VITE_API_BASE_URL || "").trim().replace(/\/+$/, ""), ct = !we && se?.VITE_ENABLE_BACKEND === "true";
+const se = {}, K = "/", D = K.endsWith("/") ? K : `${K}/`, we = se?.VITE_STATIC_MODE === "true", ce = String(se?.VITE_API_BASE_URL || "").trim().replace(/\/+$/, ""), ct = !we && se?.VITE_ENABLE_BACKEND === "true";
 let S = "";
 function xe(e = "") {
   return S = typeof e == "string" ? e.trim().replace(/\/+$/, "") : "", S;
@@ -11,7 +11,7 @@ function lt(e = "") {
   return typeof e != "string" || !e ? e : S ? /^(https?:|blob:|data:|\/\/)/i.test(e) ? e : e.startsWith("/assets/") ? S.endsWith("/assets") ? `${S}${e.slice(7)}` : `${S}${e}` : e.startsWith("assets/") ? S.endsWith("/assets") ? `${S}/${e.slice(7)}` : `${S}/${e}` : k(e) : k(e);
 }
 function k(e = "/") {
-  return typeof e != "string" || !e.startsWith("/") || e.startsWith("//") ? e : S && e.startsWith("/assets/") ? S.endsWith("/assets") ? `${S}${e.slice(7)}` : `${S}${e}` : B === "/" || e.startsWith(B) ? e : B + e.slice(1);
+  return typeof e != "string" || !e.startsWith("/") || e.startsWith("//") ? e : S && e.startsWith("/assets/") ? S.endsWith("/assets") ? `${S}${e.slice(7)}` : `${S}${e}` : D === "/" || e.startsWith(D) ? e : D + e.slice(1);
 }
 function dt(e) {
   return typeof e != "string" || !e.startsWith("/") ? e : ce ? `${ce}${e}` : e;
@@ -169,19 +169,19 @@ const Ae = [
   }
 ], Ee = Ae.map((e) => e.id), ut = ["comet", "trail", "phantom", "particles", "scan", "dual"];
 function ve(e) {
-  const t = Math.min(400, Math.max(15, e.tail || 100)), s = (r, i = 1, c = 1, n = {}) => ({
+  const t = Math.min(400, Math.max(15, e.tail || 100)), s = (r, i = 1, l = 1, o = {}) => ({
     length: r,
     width: i,
-    opacity: c,
+    opacity: l,
     motion: "travel",
-    ...n
+    ...o
   }), a = (r = 1.3, i = {}) => s(2, r, 1, { white: !0, ...i });
   switch (e.effect) {
     case "trail": {
       let r = 0;
-      return [...Array.from({ length: 28 }, (c, n) => {
-        const l = 0.9 * Math.pow((n + 1) / 28, 1.7), m = (l - r) / (1 - r);
-        return r = l, s(t * (1 - n / 28), 0.3 + Math.pow(n / 28, 0.8), m, { travel: 1e3 + t });
+      return [...Array.from({ length: 28 }, (l, o) => {
+        const d = 0.9 * Math.pow((o + 1) / 28, 1.7), f = (d - r) / (1 - r);
+        return r = d, s(t * (1 - o / 28), 0.3 + Math.pow(o / 28, 0.8), f, { travel: 1e3 + t });
       }), s(0.7, 1.1, 0.65, { white: !0, travel: 1e3 + t })];
     }
     case "phantom":
@@ -257,12 +257,12 @@ function ht(e) {
   );
   return Math.max(t, e.effect === "ripple" ? 20 + e.width * 0.325 : 0) + Math.min((e.glow || 0) * 0.5, 4);
 }
-const ke = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 103.602], [53.039, 87.391], [77.348, 81.733], [103.867, 76.795], [148.066, 73.133], [167.956, 72.784], [194.475, 74.176], [198.895, 71.242], [203.315, 70.902], [243.094, 80.534], [247.514, 83.529], [256.354, 86.03], [274.033, 93.236], [287.293, 102.708], [309.392, 128.077], [320.442, 136.647], [340.331, 144.863], [351.381, 151.908], [373.481, 161.603], [397.79, 174.395], [415.47, 181.154], [453.039, 192.99], [470.718, 196.849], [472.928, 196.513], [512.707, 203.008], [552.486, 207.751], [585.635, 210.622], [685.083, 215.943], [740.331, 217.43], [800, 217.888]], samples: 370, meanRimBrightness: 225.04, minRimBrightness: 68.85, maxDeviation: 0.5144 }, "rim-right": { points: [[1599.263, 103.588], [1546.225, 87.474], [1519.705, 81.075], [1495.396, 76.617], [1479.926, 74.726], [1477.716, 75.254], [1437.937, 72.774], [1402.578, 74.233], [1398.158, 71.942], [1391.529, 71.969], [1371.639, 76.332], [1353.959, 81.322], [1349.54, 82.735], [1345.12, 85.638], [1325.23, 92.652], [1314.18, 102.093], [1294.291, 125.569], [1287.661, 131.655], [1281.031, 135.974], [1265.562, 142.335], [1239.042, 156.497], [1225.783, 161.603], [1214.733, 167.893], [1192.634, 178.31], [1168.324, 186.937], [1144.015, 193.695], [1088.766, 203.111], [1051.197, 207.402], [1004.788, 211.32], [896.501, 216.655], [799.263, 217.888]], samples: 370, meanRimBrightness: 226.83, minRimBrightness: 66.35, maxDeviation: 0.5483 } } }, Re = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 32.586], [103.867, 85.624], [106.077, 87.808], [202.578, 88.141], [251.934, 110.037], [320.442, 138.403], [324.862, 137.182], [327.072, 138.139], [340.331, 144.241], [342.541, 146.477], [360.221, 153.907], [362.431, 155.613], [366.851, 162.501], [404.42, 177.989], [426.519, 188.689], [428.729, 188.645], [433.149, 190.516], [640.884, 190.163]], samples: 293, meanRimBrightness: 231.89, minRimBrightness: 16.37, maxDeviation: 0.5331 }, "rim-right": { points: [[1599.263, 32.479], [1586.004, 39.965], [1526.335, 70.208], [1495.396, 84.671], [1493.186, 87.804], [1396.685, 88.165], [1327.44, 117.932], [1243.462, 151.437], [1236.832, 155.263], [1232.413, 162.18], [1166.114, 190.161], [958.379, 190.172]], samples: 293, meanRimBrightness: 232.61, minRimBrightness: 11.27, maxDeviation: 0.4108 } } }, je = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 32.18], [143.646, 87.093], [156.906, 88.492], [159.116, 90.466], [163.536, 91.037], [243.094, 99.193], [249.724, 98.271], [342.541, 109.227], [344.751, 110.663], [348.435, 111.225], [386.74, 141.092], [468.508, 156.382], [511.971, 165.848]], samples: 236, meanRimBrightness: 216.61, minRimBrightness: 152.92, maxDeviation: 0.4955 }, "rim-right": { points: [[1599.263, 32.41], [1455.617, 87.329], [1448.987, 88.022], [1444.567, 90.041], [1440.147, 90.652], [1329.65, 101.854], [1252.302, 111.035], [1243.462, 116.947], [1212.523, 141.306], [1141.805, 154.265], [1087.293, 166.049]], samples: 236, meanRimBrightness: 219.06, minRimBrightness: 148.38, maxDeviation: 0.5025 }, "base-left": { points: [[0, 199.493], [33.149, 199.492], [37.569, 198.637], [156.906, 199.053], [172.376, 206.283], [176.796, 206.643], [681.4, 205.231]], samples: 311, meanRimBrightness: 218.94, minRimBrightness: 145.58, maxDeviation: 0.509 }, "base-right": { points: [[1599.263, 198.408], [1583.794, 198.495], [1579.374, 199.52], [1566.114, 199.493], [1563.904, 198.72], [1442.357, 199.104], [1426.888, 206.319], [1422.468, 206.673], [917.864, 205.278]], samples: 311, meanRimBrightness: 222.23, minRimBrightness: 141.52, maxDeviation: 0.5082 } } }, Ce = { width: 2172, height: 724, rails: { "rim-left": { points: [[29.466, 22.062], [47.145, 37.532], [51.565, 46.195], [53.775, 47.943], [177.532, 117.938], [328.545, 144.198], [457.459, 205.844]], samples: 198, meanRimBrightness: 249.41, minRimBrightness: 138.87, maxDeviation: 0.4163 }, "rim-right": { points: [[1569.797, 21.775], [1554.328, 35.064], [1552.118, 37.462], [1547.698, 45.834], [1545.488, 47.585], [1421.731, 117.569], [1271.455, 143.831], [1141.805, 205.548]], samples: 198, meanRimBrightness: 249.15, minRimBrightness: 137.93, maxDeviation: 0.4518 } } }, Ie = { width: 2172, height: 724, rails: { "rim-left": { points: [[130.387, 127.696], [132.597, 132.028], [134.807, 134.16], [141.436, 138.024], [154.696, 143.108], [181.215, 149.513], [243.094, 159.994], [309.392, 167.536], [388.95, 172.901], [395.58, 174.002], [528.177, 179.385], [632.044, 181.976], [800, 183.32]], samples: 308, meanRimBrightness: 242.33, minRimBrightness: 185.82, maxDeviation: 0.5066 }, "rim-right": { points: [[1468.877, 128.009], [1466.667, 131.657], [1462.983, 135.071], [1453.407, 139.879], [1435.727, 145.638], [1422.468, 148.821], [1369.429, 158.205], [1309.761, 165.378], [1274.401, 168.568], [1205.893, 173.663], [1068.877, 179.347], [918.6, 182.617], [799.263, 183.32]], samples: 308, meanRimBrightness: 241.52, minRimBrightness: 175.22, maxDeviation: 0.4949 } } }, Oe = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 124.069], [19.89, 122.632], [33.149, 119.735], [46.409, 115.44], [57.459, 110.751], [92.818, 92.11], [108.287, 87.885], [121.547, 87.821], [132.597, 90.733], [141.436, 95.698], [150.276, 103.572], [163.536, 119.051], [170.166, 125.498], [183.425, 135.093], [194.475, 140.196], [224.678, 149.928], [251.934, 162.83], [262.983, 166.723], [280.663, 170.718], [293.923, 171.537], [304.972, 170.982], [329.282, 167.152], [342.541, 167.168], [355.801, 170.088], [388.95, 184.289], [406.63, 189.404], [433.149, 193.663], [468.508, 196.57]], samples: 227, meanRimBrightness: 237.69, minRimBrightness: 199.02, maxDeviation: 0.4546 }, "rim-right": { points: [[1599.263, 124.469], [1590.424, 124.768], [1577.164, 123.604], [1559.484, 119.636], [1539.595, 111.568], [1510.866, 95.775], [1502.026, 91.799], [1495.396, 89.665], [1486.556, 88.182], [1474.77, 88.573], [1464.457, 91.435], [1455.617, 96.416], [1447.514, 103.644], [1431.308, 122.548], [1424.678, 128.274], [1413.628, 135.552], [1398.158, 142.329], [1376.059, 148.924], [1347.33, 162.105], [1331.86, 167.486], [1314.18, 170.735], [1303.131, 171.405], [1292.081, 170.722], [1263.352, 166.085], [1252.302, 166.092], [1236.832, 169.345], [1210.313, 180.422], [1190.424, 186.161], [1166.114, 189.363], [1130.755, 189.781]], samples: 227, meanRimBrightness: 241.73, minRimBrightness: 205.7, maxDeviation: 0.429 } } }, Te = {
+const ke = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 103.602], [53.039, 87.391], [77.348, 81.733], [103.867, 76.795], [148.066, 73.133], [167.956, 72.784], [194.475, 74.176], [198.895, 71.242], [203.315, 70.902], [243.094, 80.534], [247.514, 83.529], [256.354, 86.03], [274.033, 93.236], [287.293, 102.708], [309.392, 128.077], [320.442, 136.647], [340.331, 144.863], [351.381, 151.908], [373.481, 161.603], [397.79, 174.395], [415.47, 181.154], [453.039, 192.99], [470.718, 196.849], [472.928, 196.513], [512.707, 203.008], [552.486, 207.751], [585.635, 210.622], [685.083, 215.943], [740.331, 217.43], [800, 217.888]], samples: 370, meanRimBrightness: 225.04, minRimBrightness: 68.85, maxDeviation: 0.5144 }, "rim-right": { points: [[1599.263, 103.588], [1546.225, 87.474], [1519.705, 81.075], [1495.396, 76.617], [1479.926, 74.726], [1477.716, 75.254], [1437.937, 72.774], [1402.578, 74.233], [1398.158, 71.942], [1391.529, 71.969], [1371.639, 76.332], [1353.959, 81.322], [1349.54, 82.735], [1345.12, 85.638], [1325.23, 92.652], [1314.18, 102.093], [1294.291, 125.569], [1287.661, 131.655], [1281.031, 135.974], [1265.562, 142.335], [1239.042, 156.497], [1225.783, 161.603], [1214.733, 167.893], [1192.634, 178.31], [1168.324, 186.937], [1144.015, 193.695], [1088.766, 203.111], [1051.197, 207.402], [1004.788, 211.32], [896.501, 216.655], [799.263, 217.888]], samples: 370, meanRimBrightness: 226.83, minRimBrightness: 66.35, maxDeviation: 0.5483 } } }, Re = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 32.586], [103.867, 85.624], [106.077, 87.808], [202.578, 88.141], [251.934, 110.037], [320.442, 138.403], [324.862, 137.182], [327.072, 138.139], [340.331, 144.241], [342.541, 146.477], [360.221, 153.907], [362.431, 155.613], [366.851, 162.501], [404.42, 177.989], [426.519, 188.689], [428.729, 188.645], [433.149, 190.516], [640.884, 190.163]], samples: 293, meanRimBrightness: 231.89, minRimBrightness: 16.37, maxDeviation: 0.5331 }, "rim-right": { points: [[1599.263, 32.479], [1586.004, 39.965], [1526.335, 70.208], [1495.396, 84.671], [1493.186, 87.804], [1396.685, 88.165], [1327.44, 117.932], [1243.462, 151.437], [1236.832, 155.263], [1232.413, 162.18], [1166.114, 190.161], [958.379, 190.172]], samples: 293, meanRimBrightness: 232.61, minRimBrightness: 11.27, maxDeviation: 0.4108 } } }, je = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 32.18], [143.646, 87.093], [156.906, 88.492], [159.116, 90.466], [163.536, 91.037], [243.094, 99.193], [249.724, 98.271], [342.541, 109.227], [344.751, 110.663], [348.435, 111.225], [386.74, 141.092], [468.508, 156.382], [511.971, 165.848]], samples: 236, meanRimBrightness: 216.61, minRimBrightness: 152.92, maxDeviation: 0.4955 }, "rim-right": { points: [[1599.263, 32.41], [1455.617, 87.329], [1448.987, 88.022], [1444.567, 90.041], [1440.147, 90.652], [1329.65, 101.854], [1252.302, 111.035], [1243.462, 116.947], [1212.523, 141.306], [1141.805, 154.265], [1087.293, 166.049]], samples: 236, meanRimBrightness: 219.06, minRimBrightness: 148.38, maxDeviation: 0.5025 }, "base-left": { points: [[0, 199.493], [33.149, 199.492], [37.569, 198.637], [156.906, 199.053], [172.376, 206.283], [176.796, 206.643], [681.4, 205.231]], samples: 311, meanRimBrightness: 218.94, minRimBrightness: 145.58, maxDeviation: 0.509 }, "base-right": { points: [[1599.263, 198.408], [1583.794, 198.495], [1579.374, 199.52], [1566.114, 199.493], [1563.904, 198.72], [1442.357, 199.104], [1426.888, 206.319], [1422.468, 206.673], [917.864, 205.278]], samples: 311, meanRimBrightness: 222.23, minRimBrightness: 141.52, maxDeviation: 0.5082 } } }, Ie = { width: 2172, height: 724, rails: { "rim-left": { points: [[29.466, 22.062], [47.145, 37.532], [51.565, 46.195], [53.775, 47.943], [177.532, 117.938], [328.545, 144.198], [457.459, 205.844]], samples: 198, meanRimBrightness: 249.41, minRimBrightness: 138.87, maxDeviation: 0.4163 }, "rim-right": { points: [[1569.797, 21.775], [1554.328, 35.064], [1552.118, 37.462], [1547.698, 45.834], [1545.488, 47.585], [1421.731, 117.569], [1271.455, 143.831], [1141.805, 205.548]], samples: 198, meanRimBrightness: 249.15, minRimBrightness: 137.93, maxDeviation: 0.4518 } } }, Ce = { width: 2172, height: 724, rails: { "rim-left": { points: [[130.387, 127.696], [132.597, 132.028], [134.807, 134.16], [141.436, 138.024], [154.696, 143.108], [181.215, 149.513], [243.094, 159.994], [309.392, 167.536], [388.95, 172.901], [395.58, 174.002], [528.177, 179.385], [632.044, 181.976], [800, 183.32]], samples: 308, meanRimBrightness: 242.33, minRimBrightness: 185.82, maxDeviation: 0.5066 }, "rim-right": { points: [[1468.877, 128.009], [1466.667, 131.657], [1462.983, 135.071], [1453.407, 139.879], [1435.727, 145.638], [1422.468, 148.821], [1369.429, 158.205], [1309.761, 165.378], [1274.401, 168.568], [1205.893, 173.663], [1068.877, 179.347], [918.6, 182.617], [799.263, 183.32]], samples: 308, meanRimBrightness: 241.52, minRimBrightness: 175.22, maxDeviation: 0.4949 } } }, Oe = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 124.069], [19.89, 122.632], [33.149, 119.735], [46.409, 115.44], [57.459, 110.751], [92.818, 92.11], [108.287, 87.885], [121.547, 87.821], [132.597, 90.733], [141.436, 95.698], [150.276, 103.572], [163.536, 119.051], [170.166, 125.498], [183.425, 135.093], [194.475, 140.196], [224.678, 149.928], [251.934, 162.83], [262.983, 166.723], [280.663, 170.718], [293.923, 171.537], [304.972, 170.982], [329.282, 167.152], [342.541, 167.168], [355.801, 170.088], [388.95, 184.289], [406.63, 189.404], [433.149, 193.663], [468.508, 196.57]], samples: 227, meanRimBrightness: 237.69, minRimBrightness: 199.02, maxDeviation: 0.4546 }, "rim-right": { points: [[1599.263, 124.469], [1590.424, 124.768], [1577.164, 123.604], [1559.484, 119.636], [1539.595, 111.568], [1510.866, 95.775], [1502.026, 91.799], [1495.396, 89.665], [1486.556, 88.182], [1474.77, 88.573], [1464.457, 91.435], [1455.617, 96.416], [1447.514, 103.644], [1431.308, 122.548], [1424.678, 128.274], [1413.628, 135.552], [1398.158, 142.329], [1376.059, 148.924], [1347.33, 162.105], [1331.86, 167.486], [1314.18, 170.735], [1303.131, 171.405], [1292.081, 170.722], [1263.352, 166.085], [1252.302, 166.092], [1236.832, 169.345], [1210.313, 180.422], [1190.424, 186.161], [1166.114, 189.363], [1130.755, 189.781]], samples: 227, meanRimBrightness: 241.73, minRimBrightness: 205.7, maxDeviation: 0.429 } } }, Te = {
   aurora: ke,
   gold: Re,
   scarlet: je,
-  glacier: Ce,
-  orbit: Ie,
+  glacier: Ie,
+  orbit: Ce,
   jade: Oe
 }, Ne = [
   {
@@ -400,7 +400,7 @@ const ke = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 103.6
 }), j = (e, t, s, a, r = {}) => ({
   id: e,
   name: t,
-  points: s.map(([i, c]) => ({ x: i, y: c })),
+  points: s.map(([i, l]) => ({ x: i, y: l })),
   color: a,
   width: 1.8,
   duration: 5.5,
@@ -640,7 +640,7 @@ const ke = { width: 2172, height: 724, rails: { "rim-left": { points: [[0, 103.6
     ]
   }
 ];
-function Be(e = G[0]) {
+function De(e = G[0]) {
   return structuredClone({
     version: 1,
     width: 1600,
@@ -675,13 +675,13 @@ function Be(e = G[0]) {
     ...e.settings
   });
 }
-function De(e) {
+function Be(e) {
   if (!e || typeof e != "object" || e.version !== 1 || !Array.isArray(e.lines) || e.lines.length > 80)
     throw Error("配置格式不正确，请导入由本编辑器导出的 JSON");
-  const t = Be(G.find((i) => i.id === e.presetId) || G[0]);
+  const t = De(G.find((i) => i.id === e.presetId) || G[0]);
   e.presetId === "custom" && (t.presetId = "custom");
-  const s = (i, c, n) => typeof i == "number" && Number.isFinite(i) && i >= c && i <= n, a = (i) => typeof i == "string" && /^#[0-9a-f]{6}$/i.test(i);
-  for (const [i, c, n] of [
+  const s = (i, l, o) => typeof i == "number" && Number.isFinite(i) && i >= l && i <= o, a = (i) => typeof i == "string" && /^#[0-9a-f]{6}$/i.test(i);
+  for (const [i, l, o] of [
     ["height", 120, 600],
     ["fontSize", 16, 80],
     ["letterSpacing", 0, 24],
@@ -694,7 +694,7 @@ function De(e) {
     ["textGlow", 0, 20],
     ["bgOpacity", 0, 1]
   ])
-    s(e[i], c, n) && (t[i] = e[i]);
+    s(e[i], l, o) && (t[i] = e[i]);
   for (const i of ["title", "subtitle"])
     typeof e[i] == "string" && (t[i] = e[i].slice(0, 160));
   for (const i of ["titleColor", "accent", "bgColor", "titleGradientTo"])
@@ -703,7 +703,7 @@ function De(e) {
     const i = e.background;
     if (!(/^\/(?:[a-z0-9_-]+\/)*assets\/[a-z0-9-]+\.png$/i.test(i.url) || /^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(i.url)))
       throw Error("背景地址不受支持，请在编辑器内上传图片");
-    if (!s(i.width, 1, 12e3) || !s(i.height, 1, 12e3) || !i.crop || !["x", "y", "w", "h"].every((c) => s(i.crop[c], c === "w" || c === "h" ? 1 : 0, 12e3)))
+    if (!s(i.width, 1, 12e3) || !s(i.height, 1, 12e3) || !i.crop || !["x", "y", "w", "h"].every((l) => s(i.crop[l], l === "w" || l === "h" ? 1 : 0, 12e3)))
       throw Error("背景裁切参数不正确");
     t.background = {
       url: i.url.startsWith("data:") ? i.url : i.url.slice(i.url.indexOf("/assets/")),
@@ -711,17 +711,17 @@ function De(e) {
       height: i.height,
       crop: { ...i.crop },
       opacity: s(i.opacity, 0, 1) ? i.opacity : 0.9
-    }, typeof i.filter == "string" && G.some((c) => c.background.filter === i.filter) && (t.background.filter = i.filter);
+    }, typeof i.filter == "string" && G.some((l) => l.background.filter === i.filter) && (t.background.filter = i.filter);
   }
   const r = /* @__PURE__ */ new Set();
-  return t.lines = e.lines.map((i, c) => {
-    if (!i || !Array.isArray(i.points) || i.points.length < 2 || i.points.length > 200 || !i.points.every((l) => s(l.x, 0, 1600) && s(l.y, 0, 600)))
+  return t.lines = e.lines.map((i, l) => {
+    if (!i || !Array.isArray(i.points) || i.points.length < 2 || i.points.length > 200 || !i.points.every((d) => s(d.x, 0, 1600) && s(d.y, 0, 600)))
       throw Error("线条节点数据不正确");
-    const n = typeof i.id == "string" && /^[a-z0-9_-]{1,80}$/i.test(i.id) && !r.has(i.id) ? i.id : "import-" + c;
-    return r.add(n), {
-      id: n,
-      name: typeof i.name == "string" ? i.name.slice(0, 40) : "光轨 " + (c + 1),
-      points: i.points.map((l) => ({ x: l.x, y: l.y })),
+    const o = typeof i.id == "string" && /^[a-z0-9_-]{1,80}$/i.test(i.id) && !r.has(i.id) ? i.id : "import-" + l;
+    return r.add(o), {
+      id: o,
+      name: typeof i.name == "string" ? i.name.slice(0, 40) : "光轨 " + (l + 1),
+      points: i.points.map((d) => ({ x: d.x, y: d.y })),
       color: a(i.color) ? i.color : t.accent,
       width: s(i.width, 0.3, 8) ? i.width : 1.8,
       duration: s(i.duration, 1, 20) ? i.duration : 5.5,
@@ -736,7 +736,7 @@ function De(e) {
     };
   }), t;
 }
-function I() {
+function C() {
   const e = globalThis.crypto;
   if (e && typeof e.randomUUID == "function")
     return e.randomUUID();
@@ -852,7 +852,7 @@ function ze(e, t = "编辑前") {
   e.files.length && (e.checkpoints = [
     ...e.checkpoints || [],
     {
-      id: I(),
+      id: C(),
       label: t,
       files: JSON.parse(JSON.stringify(e.files)),
       entry: e.entry,
@@ -929,7 +929,7 @@ function $e(e) {
     rain: L(t.rain, 0, 1, 0.5)
   };
 }
-const V = [
+const _ = [
   {
     id: "ground",
     name: "可编辑地面",
@@ -1220,12 +1220,12 @@ function Ge(e) {
     if (!r || !a || typeof a != "object" || Array.isArray(a)) continue;
     const i = {};
     if (typeof a.isShell == "boolean" && (i.isShell = a.isShell), typeof a.partLabel == "string") {
-      const c = E(a.partLabel, "", 60);
-      c && (i.partLabel = c);
+      const l = E(a.partLabel, "", 60);
+      l && (i.partLabel = l);
     }
     if (Array.isArray(a.explodeOffset) && a.explodeOffset.length === 3 && (i.explodeOffset = M(a.explodeOffset, [0, 0, 0], -50, 50)), typeof a.spinAxis == "string") {
-      const c = a.spinAxis.toUpperCase();
-      ["", "X", "Y", "Z"].includes(c) && (i.spinAxis = c);
+      const l = a.spinAxis.toUpperCase();
+      ["", "X", "Y", "Z"].includes(l) && (i.spinAxis = l);
     }
     a.spinSpeed !== void 0 && (i.spinSpeed = v(a.spinSpeed, -20, 20, 0)), Object.keys(i).length && (t[r] = i);
   }
@@ -1251,11 +1251,11 @@ function Fe(e) {
     overrides: Ge(t.overrides)
   };
 }
-function Ve(e = "tower", t = {}) {
-  const s = V.find((r) => r.id === e) || V.find((r) => r.id === "tower"), a = e === "ground" ? { material: { preset: "concrete", textureRepeat: [16, 16] }, label: { enabled: !1 } } : e === "mountains" ? { label: { enabled: !1 } } : {};
+function _e(e = "tower", t = {}) {
+  const s = _.find((r) => r.id === e) || _.find((r) => r.id === "tower"), a = e === "ground" ? { material: { preset: "concrete", textureRepeat: [16, 16] }, label: { enabled: !1 } } : e === "mountains" ? { label: { enabled: !1 } } : {};
   return ie([
     {
-      id: I(),
+      id: C(),
       kind: e === "label" ? "label" : e === "glb" ? "model" : "preset",
       preset: s.id,
       name: e === "label" ? "空间标签" : e === "glb" ? "GLB 模型" : s.name,
@@ -1269,23 +1269,23 @@ function ie(e) {
   const t = /* @__PURE__ */ new Set();
   return e.slice(0, 64).filter((s) => s && typeof s == "object").map((s) => {
     let a = typeof s.id == "string" ? s.id.slice(0, 100) : "";
-    (!a || t.has(a)) && (a = I()), t.add(a);
-    const r = V.some((o) => o.id === s.preset) ? s.preset : "tower", i = ["preset", "model", "label"].includes(s.kind) ? s.kind : "preset", c = s.material || {}, n = de.find((o) => o.id === c.preset) || de.find((o) => o.id === "original"), l = s.label || {};
-    let m = E(s.url, "", 2048);
-    B !== "/" && m.startsWith(`${B}assets/`) && (m = m.slice(B.length - 1)), m && !/^(https?:\/\/|\/assets\/)/i.test(m) && !m.startsWith("/api/") && (m = "");
-    let d = E(l.link, "", 2048);
-    /^https?:\/\//i.test(d) || (d = "");
-    const g = E(
+    (!a || t.has(a)) && (a = C()), t.add(a);
+    const r = _.some((m) => m.id === s.preset) ? s.preset : "tower", i = ["preset", "model", "label"].includes(s.kind) ? s.kind : "preset", l = s.material || {}, o = de.find((m) => m.id === l.preset) || de.find((m) => m.id === "original"), d = s.label || {};
+    let f = E(s.url, "", 2048);
+    D !== "/" && f.startsWith(`${D}assets/`) && (f = f.slice(D.length - 1)), f && !/^(https?:\/\/|\/assets\/)/i.test(f) && !f.startsWith("/api/") && (f = "");
+    let w = E(d.link, "", 2048);
+    /^https?:\/\//i.test(w) || (w = "");
+    const c = E(
       s.name,
-      i === "label" ? "空间标签" : V.find((o) => o.id === r).name,
+      i === "label" ? "空间标签" : _.find((m) => m.id === r).name,
       60
     );
     return {
       id: a,
       kind: i,
       preset: r,
-      name: g,
-      url: m,
+      name: c,
+      url: f,
       assetId: E(s.assetId, "", 100),
       draco: s.draco === !0,
       fitSize: v(s.fitSize, 0.1, 80, 8),
@@ -1295,15 +1295,15 @@ function ie(e) {
       visible: s.visible !== !1,
       locked: s.locked === !0,
       material: {
-        preset: n.id,
-        color: ue(c.color, n.color),
-        metalness: v(c.metalness, 0, 1, n.metalness),
-        roughness: v(c.roughness, 0, 1, n.roughness),
-        opacity: v(c.opacity, 0.05, 1, n.opacity),
-        emissive: v(c.emissive, 0, 3, n.emissive),
-        texture: Ue.some((o) => o.id === c.texture) ? c.texture : n.texture || "none",
-        textureRepeat: M(c.textureRepeat, [2, 2], 0.1, 64),
-        textureRotation: v(c.textureRotation, -180, 180, 0)
+        preset: o.id,
+        color: ue(l.color, o.color),
+        metalness: v(l.metalness, 0, 1, o.metalness),
+        roughness: v(l.roughness, 0, 1, o.roughness),
+        opacity: v(l.opacity, 0.05, 1, o.opacity),
+        emissive: v(l.emissive, 0, 3, o.emissive),
+        texture: Ue.some((m) => m.id === l.texture) ? l.texture : o.texture || "none",
+        textureRepeat: M(l.textureRepeat, [2, 2], 0.1, 64),
+        textureRotation: v(l.textureRotation, -180, 180, 0)
       },
       animation: {
         type: ["none", "rotate", "float", "pulse"].includes(s.animation?.type) ? s.animation.type : "none",
@@ -1312,22 +1312,22 @@ function ie(e) {
       },
       cutaway: Fe(s.cutaway),
       label: {
-        enabled: l.enabled !== !1,
-        title: E(l.title, g, 60),
-        description: E(l.description, "在这里填写设备说明或空间介绍。", 500),
-        status: ["normal", "warning", "offline"].includes(l.status) ? l.status : "normal",
-        color: ue(l.color, "#8cc9e8"),
-        offset: M(l.offset, [0, 0.7, 0], -100, 100),
-        style: ["glass", "solid"].includes(l.style) ? l.style : "glass",
-        link: d,
-        linkText: E(l.linkText, "查看详情", 24),
-        rows: (Array.isArray(l.rows) ? l.rows : [
+        enabled: d.enabled !== !1,
+        title: E(d.title, c, 60),
+        description: E(d.description, "在这里填写设备说明或空间介绍。", 500),
+        status: ["normal", "warning", "offline"].includes(d.status) ? d.status : "normal",
+        color: ue(d.color, "#8cc9e8"),
+        offset: M(d.offset, [0, 0.7, 0], -100, 100),
+        style: ["glass", "solid"].includes(d.style) ? d.style : "glass",
+        link: w,
+        linkText: E(d.linkText, "查看详情", 24),
+        rows: (Array.isArray(d.rows) ? d.rows : [
           { label: "运行状态", value: "正常", unit: "" },
           { label: "所属区域", value: "示范区域", unit: "" }
-        ]).slice(0, 8).map((o) => ({
-          label: E(o?.label, "指标", 30),
-          value: E(o?.value, "—", 100),
-          unit: E(o?.unit, "", 16)
+        ]).slice(0, 8).map((m) => ({
+          label: E(m?.label, "指标", 30),
+          value: E(m?.value, "—", 100),
+          unit: E(m?.unit, "", 16)
         }))
       }
     };
@@ -1335,7 +1335,7 @@ function ie(e) {
 }
 function St(e) {
   const t = JSON.parse(JSON.stringify(e));
-  return t.id = I(), t.name += " 副本", t.position[0] += 2, t.position[2] += 2, t;
+  return t.id = C(), t.name += " 副本", t.position[0] += 2, t.position[2] += 2, t;
 }
 function At(e, t = {}) {
   if (!e || typeof e != "object")
@@ -1349,49 +1349,49 @@ function At(e, t = {}) {
   if (s)
     a = s.id;
   else {
-    const r = Number(e.modelScale) || 1, i = Math.max(0.5, Math.min(80, Math.round(8 * r * 100) / 100)), c = Ve("glb", {
+    const r = Number(e.modelScale) || 1, i = Math.max(0.5, Math.min(80, Math.round(8 * r * 100) / 100)), l = _e("glb", {
       name: t.assetName || t.name || "自定义模型",
       assetId: e.assetId,
       draco: e.draco === !0,
       position: [0, 0, 0],
       fitSize: i
     });
-    e.sceneObjects.unshift(c), a = c.id;
+    e.sceneObjects.unshift(l), a = l.id;
   }
   return e.assetId = "", e.url = "", Array.isArray(e.poi) && e.poi.length === 1 && e.poi[0]?.id === "poi-1" && e.poi[0]?.name === "运营中心" && (e.poi = []), Array.isArray(e.camera) && e.camera.join(",") === "42,34,46" && Array.isArray(e.target) && e.target.join(",") === "0,3,0" && (e.camera = [14, 10, 16], e.target = [0, 2.5, 0]), { migrated: !0, objectId: a };
 }
-function _e() {
+function Ve() {
   const e = /* @__PURE__ */ new Map(), t = ge(0);
-  function s(l) {
-    if (!l || typeof l.type != "string" || !l.type.trim())
+  function s(d) {
+    if (!d || typeof d.type != "string" || !d.type.trim())
       throw Error("自定义组件必须提供有效的 type 标识");
-    if (!l.name || typeof l.name != "string")
-      throw Error(`自定义组件 "${l.type}" 必须提供 name 显示名称`);
-    if (!l.component)
-      throw Error(`自定义组件 "${l.type}" 必须提供 component Vue 组件`);
-    const m = {
+    if (!d.name || typeof d.name != "string")
+      throw Error(`自定义组件 "${d.type}" 必须提供 name 显示名称`);
+    if (!d.component)
+      throw Error(`自定义组件 "${d.type}" 必须提供 component Vue 组件`);
+    const f = {
       category: "业务组件",
       icon: "Box",
       description: "宿主项目自定义组件",
-      ...l,
-      type: l.type.trim()
+      ...d,
+      type: d.type.trim()
     };
-    return e.set(m.type, m), t.value += 1, m;
+    return e.set(f.type, f), t.value += 1, f;
   }
-  function a(l) {
-    const m = e.delete(l);
-    return m && (t.value += 1), m;
+  function a(d) {
+    const f = e.delete(d);
+    return f && (t.value += 1), f;
   }
-  function r(l) {
-    return t.value, e.get(l);
+  function r(d) {
+    return t.value, e.get(d);
   }
-  function i(l) {
-    return t.value, e.has(l);
+  function i(d) {
+    return t.value, e.has(d);
   }
-  function c() {
+  function l() {
     return t.value, [...e.values()];
   }
-  function n() {
+  function o() {
     e.size && (e.clear(), t.value += 1);
   }
   return {
@@ -1399,25 +1399,25 @@ function _e() {
     unregisterWidget: a,
     getWidget: r,
     hasWidget: i,
-    listWidgets: c,
-    clear: n
+    listWidgets: l,
+    clear: o
   };
 }
-const C = _e();
+const I = Ve();
 function Et(e) {
-  return C.registerWidget(e);
+  return I.registerWidget(e);
 }
 function vt(e) {
-  return C.unregisterWidget(e);
+  return I.unregisterWidget(e);
 }
 function kt(e) {
-  return C.getWidget(e);
+  return I.getWidget(e);
 }
 function Rt(e) {
-  return C.hasWidget(e);
+  return I.hasWidget(e);
 }
 function jt() {
-  return C.listWidgets();
+  return I.listWidgets();
 }
 const ee = [
   {
@@ -1480,7 +1480,7 @@ const ee = [
     muted: "#8b9ca4",
     palette: ["#448f84", "#5d81bf", "#b59257", "#a18abb", "#5d9ead"]
   }
-], Ct = [
+], It = [
   { id: "glass", name: "微光玻璃" },
   { id: "corners", name: "四角定位" },
   { id: "sweep", name: "流光边框" },
@@ -1489,7 +1489,7 @@ const ee = [
   { id: "gradient", name: "渐变描边" },
   { id: "solid", name: "纯色面板" },
   { id: "none", name: "无边框" }
-], It = [
+], Ct = [
   { id: "mesh", name: "连线粒子" },
   { id: "stars", name: "星空粒子" },
   { id: "bokeh", name: "柔光光斑" },
@@ -1554,8 +1554,8 @@ const ee = [
   { name: "张江科学城片区", value: 94.8, status: "待复核", time: "14:30:12" },
   { name: "临港新城示范区", value: 97.3, status: "运行正常", time: "14:29:55" },
   { name: "虹桥综合交通枢纽", value: 92.5, status: "运行正常", time: "14:28:17" }
-], Ke = () => I();
-function Ot(e = C) {
+], Ke = () => C();
+function Ot(e = I) {
   const t = (e?.listWidgets() || []).map((s) => ({
     type: s.type,
     name: s.name,
@@ -1566,8 +1566,8 @@ function Ot(e = C) {
   }));
   return [...P, ...t];
 }
-function Xe(e, t = {}, s = C) {
-  const a = s?.getWidget(e), r = a || P.find((l) => l.type === e) || P[0], i = Je.includes(e), c = ["table", "ranking"].includes(e) ? Ye : ["donut", "pie", "hbar", "radar", "treemap", "funnel", "sankey"].includes(e) ? He : qe, n = (
+function Xe(e, t = {}, s = I) {
+  const a = s?.getWidget(e), r = a || P.find((d) => d.type === e) || P[0], i = Je.includes(e), l = ["table", "ranking"].includes(e) ? Ye : ["donut", "pie", "hbar", "radar", "treemap", "funnel", "sankey"].includes(e) ? He : qe, o = (
     /** @type {AstraNode} */
     {
       id: Ke(),
@@ -1611,7 +1611,6 @@ function Xe(e, t = {}, s = C) {
         scadaProject: null,
         scadaViewId: "",
         scadaInteractive: !0,
-        scadaTransparentBg: !0,
         title: r.name,
         subtitle: i ? "实时运行 · 近 24 小时" : "",
         showTitle: ![
@@ -1705,65 +1704,60 @@ function Xe(e, t = {}, s = C) {
       },
       data: {
         kind: "static",
-        rows: structuredClone(c),
-        url: "",
-        method: "GET",
-        headers: "{}",
+        rows: structuredClone(l),
+        sourceId: "",
         path: "",
-        poll: 30,
-        sql: "SELECT name, value FROM screen_metrics ORDER BY value DESC LIMIT 20",
-        params: "[]",
         fields: { name: "name", value: "value", secondary: "secondary" },
         maxRows: 500
       },
       events: []
     }
   );
-  return a && (a.defaultSize?.w && (n.w = a.defaultSize.w), a.defaultSize?.h && (n.h = a.defaultSize.h), a.defaultStyle && Object.assign(n.style, structuredClone(a.defaultStyle)), a.defaultProps && Object.assign(n.props, structuredClone(a.defaultProps)), a.defaultData && (Object.assign(n.data, structuredClone(a.defaultData)), a.defaultData.fields && (n.data.fields = { ...n.data.fields, ...a.defaultData.fields }))), {
-    ...n,
+  return a && (a.defaultSize?.w && (o.w = a.defaultSize.w), a.defaultSize?.h && (o.h = a.defaultSize.h), a.defaultStyle && Object.assign(o.style, structuredClone(a.defaultStyle)), a.defaultProps && Object.assign(o.props, structuredClone(a.defaultProps)), a.defaultData && (Object.assign(o.data, structuredClone(a.defaultData)), a.defaultData.fields && (o.data.fields = { ...o.data.fields, ...a.defaultData.fields }))), {
+    ...o,
     ...t
   };
 }
 function Tt(e) {
   return ee.find((t) => t.id === e) || ee[0];
 }
-const y = (e, t, s, a) => Number.isFinite(Number(e)) ? Math.min(s, Math.max(t, Number(e))) : a, _ = (e) => Array.isArray(e) ? (
+const g = (e, t, s, a) => Number.isFinite(Number(e)) ? Math.min(s, Math.max(t, Number(e))) : a, V = (e) => Array.isArray(e) ? (
   /** @type {any} */
-  e.map(_)
+  e.map(V)
 ) : e && typeof e == "object" ? (
   /** @type {any} */
-  Object.fromEntries(Object.entries(e).map(([t, s]) => [t, _(s)]))
+  Object.fromEntries(Object.entries(e).map(([t, s]) => [t, V(s)]))
 ) : e;
 function Nt(e) {
   return e;
 }
 function Mt(e, t = {}) {
   const s = e;
-  if (!s || s.schema !== 2 || !Array.isArray(s.nodes) || s.nodes.length > 200)
-    throw Error("请选择 Astra Studio 导出的项目配置，最多支持 200 个组件");
+  if (!s || s.schema !== 3 || !Array.isArray(s.nodes) || s.nodes.length > 200)
+    throw Error("请选择 schema 3 的 Astra 项目配置，最多支持 200 个组件。旧版项目不支持导入。");
   if (JSON.stringify(s).length > 8 * 1024 * 1024) throw Error("项目配置过大，请将媒体素材放入素材库");
-  const r = t.registry || C, i = /* @__PURE__ */ new Set([
-    ...P.map((d) => d.type),
-    ...(r?.listWidgets() || []).map((d) => d.type)
-  ]), c = /* @__PURE__ */ new Set(), n = _(s);
-  n.id = typeof n.id == "string" ? n.id : I(), n.name = String(n.name || "未命名大屏").slice(0, 80), n.width = y(n.width, 320, 15360, 1920), n.height = y(n.height, 240, 8640, 1080), n.theme = ee.some((d) => d.id === n.theme) ? n.theme : "midnight", n.fit = ["contain", "cover", "width", "stretch"].includes(n.fit) ? n.fit : "contain", n.background = {
+  const r = t.registry || I, i = /* @__PURE__ */ new Set([
+    ...P.map((c) => c.type),
+    ...(r?.listWidgets() || []).map((c) => c.type)
+  ]), l = /* @__PURE__ */ new Set(), o = V(s);
+  o.id = typeof o.id == "string" ? o.id : C(), o.name = String(o.name || "未命名大屏").slice(0, 80), o.width = g(o.width, 320, 15360, 1920), o.height = g(o.height, 240, 8640, 1080), o.theme = ee.some((c) => c.id === o.theme) ? o.theme : "midnight", o.fit = ["contain", "cover", "width", "stretch"].includes(o.fit) ? o.fit : "contain", o.background = {
     type: "mesh",
     color: "",
     image: "",
     opacity: 0.35,
     density: 50,
     speed: 0.5,
-    ...n.background
-  }, ["mesh", "stars", "bokeh", "grid", "lines", "plain"].includes(n.background.type) || (n.background.type = "mesh"), n.filters = {
+    ...o.background
+  }, ["mesh", "stars", "bokeh", "grid", "lines", "plain"].includes(o.background.type) || (o.background.type = "mesh"), o.filters = {
     glow: 0,
     vignette: 0.18,
     brightness: 1,
     contrast: 1,
     saturation: 1,
     hue: 0,
-    ...n.filters
+    ...o.filters
   };
-  const l = [
+  const d = [
     ["glow", 0, 10, 0],
     ["vignette", 0, 1, 0.18],
     ["brightness", 0.3, 2, 1],
@@ -1771,42 +1765,56 @@ function Mt(e, t = {}) {
     ["saturation", 0, 2, 1],
     ["hue", -180, 180, 0]
   ];
-  for (const [d, g, o, f] of l)
-    n.filters[d] = y(n.filters[d], g, o, f);
-  const m = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
-  return n.filters.matrix = Array.isArray(n.filters.matrix) && n.filters.matrix.length === 20 ? n.filters.matrix.map((d, g) => y(d, -3, 3, m[g])) : m, n.grid = n.grid === !0, n.snap = n.snap !== !1, n.assets = Array.isArray(n.assets) ? n.assets.filter((d) => d && typeof d.id == "string" && typeof d.name == "string").slice(0, 500) : [], n.variables = n.variables && typeof n.variables == "object" ? n.variables : {}, n.nodes = n.nodes.map((d) => {
-    if (!i.has(d.type)) throw Error("配置包含不支持的组件类型：" + d.type);
-    const g = Xe(d.type, {}, r);
-    (typeof d.id != "string" || c.has(d.id)) && (d.id = I()), c.add(d.id);
-    const o = {
-      ...g,
-      ...d,
-      props: { ...g.props, ...d.props },
-      style: { ...g.style, ...d.style },
-      data: { ...g.data, ...d.data, fields: { ...g.data.fields, ...d.data?.fields } }
+  for (const [c, m, n, h] of d)
+    o.filters[c] = g(o.filters[c], m, n, h);
+  const f = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+  o.filters.matrix = Array.isArray(o.filters.matrix) && o.filters.matrix.length === 20 ? o.filters.matrix.map((c, m) => g(c, -3, 3, f[m])) : f, o.grid = o.grid === !0, o.snap = o.snap !== !1, o.assets = Array.isArray(o.assets) ? o.assets.filter((c) => c && typeof c.id == "string" && typeof c.name == "string").slice(0, 500) : [], o.variables = o.variables && typeof o.variables == "object" && !Array.isArray(o.variables) ? o.variables : {};
+  const w = /* @__PURE__ */ new Set();
+  return o.dataSources = (Array.isArray(o.dataSources) ? o.dataSources : []).map((c) => {
+    if (!c || typeof c.id != "string" || !/^[a-zA-Z0-9_-]+$/.test(c.id) || ["__proto__", "constructor", "prototype"].includes(c.id) || w.has(c.id) || !["static", "http", "websocket", "sql", "host"].includes(c.kind))
+      throw Error("数据源 ID 或类型无效，或 ID 重复");
+    return w.add(c.id), { ...c, name: String(c.name || c.id).slice(0, 80) };
+  }).slice(0, 500), o.nodes = o.nodes.map((c) => {
+    if (!i.has(c.type)) throw Error("配置包含不支持的组件类型：" + c.type);
+    const m = Xe(c.type, {}, r);
+    (typeof c.id != "string" || l.has(c.id)) && (c.id = C()), l.add(c.id);
+    const n = {
+      ...m,
+      ...c,
+      props: { ...m.props, ...c.props },
+      style: { ...m.style, ...c.style },
+      data: { ...m.data, ...c.data, fields: { ...m.data.fields, ...c.data?.fields } }
     };
-    o.x = y(d.x, -n.width, n.width * 2, 0), o.y = y(d.y, -n.height, n.height * 2, 0), o.w = y(d.w, 20, n.width * 3, 400), o.h = y(d.h, 20, n.height * 3, 300), o.props.surfaceColor = /^#[0-9a-f]{6}$/i.test(o.props.surfaceColor || "") ? o.props.surfaceColor : "", o.props.geoCountry = ["china", "japan"].includes(o.props.geoCountry) ? o.props.geoCountry : "china", o.props.geoRegion = String(o.props.geoRegion || "all").slice(0, 100), o.props.geoDepth = y(o.props.geoDepth, 0.3, 5, 1.8), o.props.machineExplode = y(o.props.machineExplode, 0, 1, 0), o.props.mapEngine = o.props.mapEngine === "leaflet" ? "leaflet" : "mapbox", o.props.tileLayer = o.props.tileLayer === "street" ? "street" : "satellite", o.props.lat = y(o.props.lat, -85, 85, 31.23), o.props.lng = y(o.props.lng, -180, 180, 121.49), o.props.zoom = y(o.props.zoom, 1, 22, 15.2), o.props.exposure = y(o.props.exposure, 0.6, 1.8, 1.12), o.props.reflectionIntensity = y(o.props.reflectionIntensity, 0, 1.8, 0.6), o.props.quality = ["performance", "balanced", "high"].includes(o.props.quality) ? o.props.quality : "balanced", o.props.sceneObjects = ie(o.props.sceneObjects), o.props.sceneEnvironment = o.props.sceneEnvironment ? $e(o.props.sceneEnvironment) : null, o.props.codeWorkspace = Le(o.props.codeWorkspace);
-    const f = d.props?.scadaProject;
-    if (o.props.scadaProject = f && typeof f == "object" && f.hmi && Array.isArray(f.hmi.views) ? f : null, o.props.scadaViewId = String(d.props?.scadaViewId || "").slice(0, 120), o.props.scadaInteractive = d.props?.scadaInteractive !== !1, o.props.scadaTransparentBg = d.props?.scadaTransparentBg !== !1, o.type === "custom") {
-      const h = d.props?.componentMode, u = !!(o.props.codeWorkspace?.files?.length || o.props.codeWorkspace?.activeFiles?.length);
-      o.props.componentPath = String(d.props?.componentPath || "").trim().slice(0, 240), o.props.componentProps = typeof d.props?.componentProps == "string" ? d.props.componentProps.slice(0, 16e3) : "{}", o.props.componentMode = h === "component" || h === "code" ? h : u && !o.props.componentPath ? "code" : "component";
+    n.x = g(c.x, -o.width, o.width * 2, 0), n.y = g(c.y, -o.height, o.height * 2, 0), n.w = g(c.w, 20, o.width * 3, 400), n.h = g(c.h, 20, o.height * 3, 300), n.props.surfaceColor = /^#[0-9a-f]{6}$/i.test(n.props.surfaceColor || "") ? n.props.surfaceColor : "", n.props.geoCountry = ["china", "japan"].includes(n.props.geoCountry) ? n.props.geoCountry : "china", n.props.geoRegion = String(n.props.geoRegion || "all").slice(0, 100), n.props.geoDepth = g(n.props.geoDepth, 0.3, 5, 1.8), n.props.machineExplode = g(n.props.machineExplode, 0, 1, 0), n.props.mapEngine = n.props.mapEngine === "leaflet" ? "leaflet" : "mapbox", n.props.tileLayer = n.props.tileLayer === "street" ? "street" : "satellite", n.props.lat = g(n.props.lat, -85, 85, 31.23), n.props.lng = g(n.props.lng, -180, 180, 121.49), n.props.zoom = g(n.props.zoom, 1, 22, 15.2), n.props.exposure = g(n.props.exposure, 0.6, 1.8, 1.12), n.props.reflectionIntensity = g(n.props.reflectionIntensity, 0, 1.8, 0.6), n.props.quality = ["performance", "balanced", "high"].includes(n.props.quality) ? n.props.quality : "balanced", n.props.sceneObjects = ie(n.props.sceneObjects), n.props.sceneEnvironment = n.props.sceneEnvironment ? $e(n.props.sceneEnvironment) : null, n.props.codeWorkspace = Le(n.props.codeWorkspace);
+    const h = c.props?.scadaProject;
+    n.props.scadaProject = h && typeof h == "object" && h.hmi && Array.isArray(h.hmi.views) ? h : null, n.props.scadaProject && delete n.props.scadaProject.dataSources, n.props.scadaViewId = String(c.props?.scadaViewId || "").slice(0, 120), n.props.scadaInteractive = c.props?.scadaInteractive !== !1, delete n.props.scadaTransparentBg;
+    for (const u of n.props.scadaProject?.hmi.views || [])
+      if (!(!u?.profile || typeof u.profile != "object")) {
+        for (const y of ["width", "height", "bkcolor", "bgImage", "bgImageFit"]) delete u.profile[y];
+        Object.keys(u.profile).length || delete u.profile;
+      }
+    if (n.type === "custom") {
+      const u = c.props?.componentMode, y = !!(n.props.codeWorkspace?.files?.length || n.props.codeWorkspace?.activeFiles?.length);
+      n.props.componentPath = String(c.props?.componentPath || "").trim().slice(0, 240), n.props.componentProps = typeof c.props?.componentProps == "string" ? c.props.componentProps.slice(0, 16e3) : "{}", n.props.componentMode = u === "component" || u === "code" ? u : y && !n.props.componentPath ? "code" : "component";
     }
-    return o.type === "header" && o.props.headerConfig && (o.props.headerConfig = De(o.props.headerConfig)), o.rotation = y(d.rotation, -360, 360, 0), o.events = Array.isArray(d.events) ? d.events.filter(
-      (h) => ["click", "hover"].includes(h.on) && ["filter", "refresh", "toggle", "drill", "link", "emit"].includes(h.action)
-    ).slice(0, 20) : [], o.data.kind = ["static", "http", "sql", "websocket"].includes(o.data.kind) ? o.data.kind : "static", o.style.opacity = y(o.style.opacity, 0, 1, 1), o.style.fontSize = y(o.style.fontSize, 8, 160, 14), o.style.padding = y(o.style.padding, 0, 100, 22), o.style.radius = y(o.style.radius, 0, 80, 10), o.data.rows = Array.isArray(d.data?.rows) ? d.data.rows.slice(0, 2e3).map(
-      (h, u) => h && typeof h == "object" ? h : { name: String(u + 1), value: typeof h == "number" ? h : 0 }
-    ) : [], o;
-  }), n;
-}
-function Bt(e) {
-  const t = _(e);
-  for (const s of t.nodes)
-    if (s.props.mapToken && !s.props.mapToken.startsWith("pk.") && (s.props.mapToken = ""), s.data.kind !== "static" && (s.data.headers = "{}"), Array.isArray(s.props?.scadaProject?.dataSources))
-      for (const a of s.props.scadaProject.dataSources)
-        a && a.kind === "http" && a.headers && (a.headers = {});
-  return t;
+    n.type === "header" && n.props.headerConfig && (n.props.headerConfig = Be(n.props.headerConfig)), n.rotation = g(c.rotation, -360, 360, 0), n.events = Array.isArray(c.events) ? c.events.filter(
+      (u) => ["click", "hover"].includes(u.on) && ["filter", "refresh", "toggle", "drill", "link", "emit"].includes(u.action)
+    ).slice(0, 20) : [], n.data.kind = ["static", "source"].includes(n.data.kind) ? n.data.kind : "static", n.data.sourceId = typeof n.data.sourceId == "string" ? n.data.sourceId : "", n.data.path = String(n.data.path || "").slice(0, 300), n.data.maxRows = g(n.data.maxRows, 1, 2e3, 500);
+    for (const u of ["url", "method", "headers", "poll", "sql", "params"]) delete n.data[u];
+    return n.style.opacity = g(n.style.opacity, 0, 1, 1), n.style.fontSize = g(n.style.fontSize, 8, 160, 14), n.style.padding = g(n.style.padding, 0, 100, 22), n.style.radius = g(n.style.radius, 0, 80, 10), n.data.rows = Array.isArray(c.data?.rows) ? c.data.rows.slice(0, 2e3).map(
+      (u, y) => u && typeof u == "object" ? u : { name: String(y + 1), value: typeof u == "number" ? u : 0 }
+    ) : [], n;
+  }), o;
 }
 function Dt(e) {
+  const t = V(e);
+  for (const s of t.nodes)
+    s.props.mapToken && !s.props.mapToken.startsWith("pk.") && (s.props.mapToken = ""), s.props.scadaProject && delete s.props.scadaProject.dataSources;
+  for (const s of t.dataSources || [])
+    s.kind === "http" && (s.headers = {});
+  return t;
+}
+function Bt(e) {
   if (typeof e != "string") return "";
   try {
     const t = new URL(e, location.origin);
@@ -1826,21 +1834,21 @@ function Ze(e) {
   };
 }
 function Lt(e, t, s, a, r = !0, i = 7) {
-  const c = [], n = [0, s / 2, s], l = [0, a / 2, a];
-  for (const f of t)
-    f.visible && (n.push(f.x, f.x + f.w / 2, f.x + f.w), l.push(f.y, f.y + f.h / 2, f.y + f.h));
-  let m = r ? Math.round(e.x / 20) * 20 : e.x, d = r ? Math.round(e.y / 20) * 20 : e.y, g = i + 1, o = i + 1;
-  for (const f of [0, e.w / 2, e.w])
-    for (const h of n) {
-      const u = Math.abs(e.x + f - h);
-      u < g && u < i && (g = u, m = h - f, c[0] = { axis: "x", position: h });
+  const l = [], o = [0, s / 2, s], d = [0, a / 2, a];
+  for (const n of t)
+    n.visible && (o.push(n.x, n.x + n.w / 2, n.x + n.w), d.push(n.y, n.y + n.h / 2, n.y + n.h));
+  let f = r ? Math.round(e.x / 20) * 20 : e.x, w = r ? Math.round(e.y / 20) * 20 : e.y, c = i + 1, m = i + 1;
+  for (const n of [0, e.w / 2, e.w])
+    for (const h of o) {
+      const u = Math.abs(e.x + n - h);
+      u < c && u < i && (c = u, f = h - n, l[0] = { axis: "x", position: h });
     }
-  for (const f of [0, e.h / 2, e.h])
-    for (const h of l) {
-      const u = Math.abs(e.y + f - h);
-      u < o && u < i && (o = u, d = h - f, c[1] = { axis: "y", position: h });
+  for (const n of [0, e.h / 2, e.h])
+    for (const h of d) {
+      const u = Math.abs(e.y + n - h);
+      u < m && u < i && (m = u, w = h - n, l[1] = { axis: "y", position: h });
     }
-  return { x: m, y: d, guides: c.filter(Boolean) };
+  return { x: f, y: w, guides: l.filter(Boolean) };
 }
 function pe(e, t) {
   return Math.hypot(e.x + e.w / 2 - (t.x + t.w / 2), e.y + e.h / 2 - (t.y + t.h / 2));
@@ -1852,96 +1860,96 @@ function fe({
   anchorEnd: a,
   canvasSize: r,
   peers: i,
-  rect: c,
-  posKey: n,
-  sizeKey: l,
-  threshold: m,
-  minSize: d
+  rect: l,
+  posKey: o,
+  sizeKey: d,
+  threshold: f,
+  minSize: w
 }) {
   if (!s && !a)
     return { pos: e, size: t, diff: 1 / 0, kind: "none" };
-  const g = e + t, o = a ? e + t : e;
-  let f = null;
+  const c = e + t, m = a ? e + t : e;
+  let n = null;
   const h = (u) => {
-    u.diff >= m || u.size < d || (!f || u.diff + 0.5 < f.diff || Math.abs(u.diff - f.diff) <= 0.5 && u.dist < f.dist) && (f = u);
+    u.diff >= f || u.size < w || (!n || u.diff + 0.5 < n.diff || Math.abs(u.diff - n.diff) <= 0.5 && u.dist < n.dist) && (n = u);
   };
   for (const u of [0, r / 2, r]) {
-    const w = a ? u - e : g - u;
+    const y = a ? u - e : c - u;
     h({
       pos: a ? e : u,
-      size: w,
-      diff: Math.abs(o - u),
+      size: y,
+      diff: Math.abs(m - u),
       dist: 1 / 0,
       kind: "edge",
       guidePos: u
     });
   }
   for (const u of i) {
-    const w = pe(c, u), R = u[n], b = u[l];
+    const y = pe(l, u), R = u[o], b = u[d];
     for (const A of [R, R + b / 2, R + b]) {
-      const x = a ? A - e : g - A;
+      const x = a ? A - e : c - A;
       h({
         pos: a ? e : A,
         size: x,
-        diff: Math.abs(o - A),
-        dist: w,
+        diff: Math.abs(m - A),
+        dist: y,
         kind: "edge",
         guidePos: A
       });
     }
     h({
-      pos: a ? e : g - b,
+      pos: a ? e : c - b,
       size: b,
       diff: Math.abs(t - b),
-      dist: w,
+      dist: y,
       kind: "size",
       matchedPeer: u
     });
   }
-  return f || { pos: e, size: t, diff: 1 / 0, kind: "none" };
+  return n || { pos: e, size: t, diff: 1 / 0, kind: "none" };
 }
 function zt(e, t, s, a, r, i = {}) {
-  const c = i.threshold ?? 8, n = i.minSize ?? 24, l = !!i.keepAspect, m = i.aspectRatio || e.w / Math.max(1, e.h), d = s.filter((N) => N.visible !== !1), g = t.includes("w"), o = t.includes("e"), f = t.includes("n"), h = t.includes("s"), u = fe({
+  const l = i.threshold ?? 8, o = i.minSize ?? 24, d = !!i.keepAspect, f = i.aspectRatio || e.w / Math.max(1, e.h), w = s.filter((N) => N.visible !== !1), c = t.includes("w"), m = t.includes("e"), n = t.includes("n"), h = t.includes("s"), u = fe({
     pos: e.x,
     size: e.w,
-    anchorStart: g,
-    anchorEnd: o,
+    anchorStart: c,
+    anchorEnd: m,
     canvasSize: a,
-    peers: d,
+    peers: w,
     rect: e,
     posKey: "x",
     sizeKey: "w",
-    threshold: c,
-    minSize: n
-  }), w = fe({
+    threshold: l,
+    minSize: o
+  }), y = fe({
     pos: e.y,
     size: e.h,
-    anchorStart: f,
+    anchorStart: n,
     anchorEnd: h,
     canvasSize: r,
-    peers: d,
+    peers: w,
     rect: e,
     posKey: "y",
     sizeKey: "h",
-    threshold: c,
-    minSize: n
+    threshold: l,
+    minSize: o
   });
-  let R = u.pos, b = u.size, A = w.pos, x = w.size, U = u.kind !== "none", D = w.kind !== "none";
-  if (l && (g || o) && (f || h)) {
+  let R = u.pos, b = u.size, A = y.pos, x = y.size, U = u.kind !== "none", B = y.kind !== "none";
+  if (d && (c || m) && (n || h)) {
     const N = e.x + e.w, $ = e.y + e.h;
-    U && (!D || u.diff <= w.diff) ? (x = Math.max(n, b / m), b = x * m, R = g ? N - b : e.x, A = f ? $ - x : e.y, D = !1) : D && (b = Math.max(n, x * m), x = b / m, R = g ? N - b : e.x, A = f ? $ - x : e.y, U = !1);
+    U && (!B || u.diff <= y.diff) ? (x = Math.max(o, b / f), b = x * f, R = c ? N - b : e.x, A = n ? $ - x : e.y, B = !1) : B && (b = Math.max(o, x * f), x = b / f, R = c ? N - b : e.x, A = n ? $ - x : e.y, U = !1);
   }
   const q = [];
-  U && u.kind === "edge" && u.guidePos !== void 0 && q.push({ axis: "x", position: u.guidePos }), D && w.kind === "edge" && w.guidePos !== void 0 && q.push({ axis: "y", position: w.guidePos });
+  U && u.kind === "edge" && u.guidePos !== void 0 && q.push({ axis: "x", position: u.guidePos }), B && y.kind === "edge" && y.guidePos !== void 0 && q.push({ axis: "y", position: y.guidePos });
   const H = [], ae = (N, $) => {
     let re = null, ne = 1 / 0;
-    for (const Y of d)
+    for (const Y of w)
       if (Math.abs(Y[N] - $) < 0.5) {
         const oe = pe({ x: R, y: A, w: b, h: x }, Y);
         oe < ne && (ne = oe, re = Y);
       }
     return re;
-  }, O = U && u.kind === "size" ? u.matchedPeer : g || o ? ae("w", b) : null;
+  }, O = U && u.kind === "size" ? u.matchedPeer : c || m ? ae("w", b) : null;
   O && H.push(
     { axis: "w", x: R, y: A + x + 8, length: b, value: Math.round(b), source: "active" },
     {
@@ -1953,7 +1961,7 @@ function zt(e, t, s, a, r, i = {}) {
       source: "peer"
     }
   );
-  const T = D && w.kind === "size" ? w.matchedPeer : f || h ? ae("h", x) : null;
+  const T = B && y.kind === "size" ? y.matchedPeer : n || h ? ae("h", x) : null;
   return T && H.push(
     { axis: "h", x: R + b + 8, y: A, length: x, value: Math.round(x), source: "active" },
     {
@@ -1975,10 +1983,10 @@ function Wt(e, t, s) {
 }
 function Pt(e, t) {
   if (e.length < 3) return;
-  const s = [...e].sort((l, m) => l[t] - m[t]), a = t === "x" ? "w" : "h", r = s[0][t], i = s.at(-1)[t] + s.at(-1)[a], c = (i - r - s.reduce((l, m) => l + m[a], 0)) / (s.length - 1);
-  let n = r;
-  for (const l of s)
-    l[t] = n, n += l[a] + c;
+  const s = [...e].sort((d, f) => d[t] - f[t]), a = t === "x" ? "w" : "h", r = s[0][t], i = s.at(-1)[t] + s.at(-1)[a], l = (i - r - s.reduce((d, f) => d + f[a], 0)) / (s.length - 1);
+  let o = r;
+  for (const d of s)
+    d[t] = o, o += d[a] + l;
 }
 function Ut(e, t, s) {
   const a = s.w / t.w, r = s.h / t.h;
@@ -1989,6 +1997,14 @@ function $t(e, t, s, a, r = "contain") {
   if (r === "stretch") return { x: s / e, y: a / t };
   const i = r === "cover" ? Math.max(s / e, a / t) : r === "width" ? s / e : Math.min(s / e, a / t);
   return { x: i, y: i };
+}
+function Gt(e, t = !1) {
+  const s = 1 / Math.max(0.06, e), a = t ? e : 1, r = 100 * a, i = (e < 0.35 ? 50 : 20) * a;
+  return {
+    "--grid-major-w": Math.max(1, +(1.25 * s).toFixed(2)) * a + "px",
+    "--grid-minor-w": Math.max(1, +(0.9 * s).toFixed(2)) * a + "px",
+    backgroundSize: [r, r, i, i].map((l) => l + "px " + l + "px").join(", ")
+  };
 }
 let Qe;
 function J() {
@@ -2051,7 +2067,7 @@ async function tt(e) {
   let s = e;
   t === "svg" && (s = new Blob([et(await e.text())], { type: "image/svg+xml" }));
   const a = ["glb", "gltf"].includes(t) ? "model" : ["mp4", "webm"].includes(t) ? "video" : t === "svg" ? "svg" : "image", r = {
-    id: I(),
+    id: C(),
     name: e.name,
     type: a,
     size: s.size,
@@ -2073,7 +2089,7 @@ async function st(e) {
     throw Object.values(t).filter((a) => a.startsWith("blob:")).forEach(URL.revokeObjectURL), s;
   }
 }
-function Gt(e) {
+function Ft(e) {
   if (!e) return;
   const t = Array.isArray(e) ? e : Object.values(e);
   for (const s of t)
@@ -2123,16 +2139,16 @@ function it() {
     }
   };
 }
-function Ft(e = {}) {
+function _t(e = {}) {
   const t = String(e.baseUrl || "/api/astra").replace(/\/+$/, ""), s = () => typeof e.headers == "function" ? e.headers() : e.headers || {};
   async function a(r, i = {}) {
-    const c = r.startsWith("http") ? r : `${t}${r}`;
+    const l = r.startsWith("http") ? r : `${t}${r}`;
     if (typeof e.fetcher == "function")
-      return await e.fetcher(c, {
+      return await e.fetcher(l, {
         ...i,
         headers: { ...s(), ...i.headers || {} }
       });
-    const n = await fetch(c, {
+    const o = await fetch(l, {
       ...i,
       headers: {
         ...i.body instanceof FormData ? {} : { "Content-Type": "application/json" },
@@ -2140,8 +2156,8 @@ function Ft(e = {}) {
         ...i.headers || {}
       }
     });
-    if (!n.ok) throw Error(`存储接口请求失败 (${n.status})`);
-    return n.status === 204 ? null : await n.json();
+    if (!o.ok) throw Error(`存储接口请求失败 (${o.status})`);
+    return o.status === 204 ? null : await o.json();
   }
   return {
     async getActiveProjectId() {
@@ -2185,16 +2201,16 @@ function Ft(e = {}) {
     async uploadAsset(r) {
       const i = new FormData();
       i.append("file", r);
-      const c = e.uploadUrl || "/assets";
-      return await a(c, { method: "POST", body: i });
+      const l = e.uploadUrl || "/assets";
+      return await a(l, { method: "POST", body: i });
     },
     async deleteAsset(r) {
       await a(`/assets/${encodeURIComponent(r)}`, { method: "DELETE" });
     },
     async resolveAssets(r) {
       const i = {};
-      for (const c of r || [])
-        c?.id && c.url && (i[c.id] = c.url);
+      for (const l of r || [])
+        l?.id && l.url && (i[l.id] = l.url);
       return i;
     }
   };
@@ -2211,7 +2227,7 @@ const he = /* @__PURE__ */ Symbol("astra-context"), Vt = (
     snapshots: !0,
     export: !0
   }
-), _t = (
+), Jt = (
   /** @type {Required<AstraFeatureFlags>} */
   {
     ai: !0,
@@ -2235,7 +2251,7 @@ function nt(e = {}) {
     request: e.request || t?.request,
     transformResponse: e.transformResponse || t?.transformResponse,
     assetBaseUrl: s,
-    registry: e.registry || t?.registry || C,
+    registry: e.registry || t?.registry || I,
     components: a,
     resolveComponent: e.resolveComponent || t?.resolveComponent,
     features: {
@@ -2246,7 +2262,7 @@ function nt(e = {}) {
     onAction: e.onAction || t?.onAction
   };
 }
-function Jt(e = {}) {
+function qt(e = {}) {
   const t = nt(e);
   if (typeof e.assetBaseUrl == "string" && e.assetBaseUrl && xe(e.assetBaseUrl), Array.isArray(e.widgets))
     for (const s of e.widgets)
@@ -2272,7 +2288,7 @@ export {
   z as O,
   Ke as P,
   le as Q,
-  I as R,
+  C as R,
   Le as S,
   yt as T,
   We as U,
@@ -2280,16 +2296,16 @@ export {
   ve as W,
   mt as X,
   ft as Y,
-  De as Z,
-  Be as _,
-  _t as a,
+  Be as Z,
+  De as _,
+  Jt as a,
   G as a0,
   ut as a1,
   ht as a2,
   gt as a3,
   dt as a4,
   pt as a5,
-  V as a6,
+  _ as a6,
   xt as a7,
   Pe as a8,
   Ue as a9,
@@ -2297,7 +2313,7 @@ export {
   bt as ab,
   wt as ac,
   ie as ad,
-  Ve as ae,
+  _e as ae,
   $e as af,
   te as ag,
   F as ah,
@@ -2305,19 +2321,20 @@ export {
   ct as aj,
   At as ak,
   St as al,
-  et as am,
+  Gt as am,
+  et as an,
   Wt as b,
   lt as c,
-  It as d,
-  Ct as e,
+  Ct as d,
+  It as e,
   Ze as f,
   P as g,
   Je as h,
-  Ft as i,
+  _t as i,
   it as j,
   Xe as k,
-  _e as l,
-  C as m,
+  Ve as l,
+  I as m,
   Pt as n,
   $t as o,
   Se as p,
@@ -2326,9 +2343,9 @@ export {
   Rt as s,
   jt as t,
   Nt as u,
-  Bt as v,
-  Jt as w,
+  Dt as v,
+  qt as w,
   Et as x,
-  Gt as y,
-  Dt as z
+  Ft as y,
+  Bt as z
 };

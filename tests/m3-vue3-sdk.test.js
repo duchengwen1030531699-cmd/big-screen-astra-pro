@@ -138,8 +138,8 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
 
   it('useDataRuntime 应支持自定义 request 与 emit 外部交互回调', async () => {
     const httpNode = createNode('bar');
-    httpNode.data.kind = 'http';
-    httpNode.data.url = '/api/custom-metrics?r={{region}}';
+    httpNode.data.kind = 'source';
+    httpNode.data.sourceId = 'metrics';
 
     const emitNode = createNode('number');
     emitNode.events = [
@@ -149,6 +149,7 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
     const project = ref({
       ...makeProject('blank'),
       variables: { region: 'east' },
+      dataSources: [{ id: 'metrics', name: '指标', kind: 'http', url: '/api/custom-metrics?r={{region}}', interval: 0 }],
       nodes: [httpNode, emitNode],
     });
     const playing = ref(true);
@@ -290,7 +291,7 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
   it('新建模板项目与校验默认项目应默认不开启智能网格', () => {
     expect(makeProject('city').grid).toBe(false);
     expect(makeProject('blank').grid).toBe(false);
-    expect(validateProject({ schema: 2, nodes: [] }).grid).toBe(false);
-    expect(validateProject({ schema: 2, grid: true, nodes: [] }).grid).toBe(true);
+    expect(validateProject({ schema: 3, nodes: [] }).grid).toBe(false);
+    expect(validateProject({ schema: 3, grid: true, nodes: [] }).grid).toBe(true);
   });
 });

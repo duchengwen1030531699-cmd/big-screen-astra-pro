@@ -79,20 +79,14 @@ const p = makeProject('blank');
 p.nodes = catalog.map((c) => createNode(c.type));
 assert.equal(validateProject(p).nodes.length, catalog.length);
 p.nodes[0].props.mapToken = 'sk.private';
-p.nodes[0].data.headers = '{"Authorization":"secret"}';
+p.dataSources = [{ id: 'api_1', name: '接口', kind: 'http', headers: { Authorization: 'secret' } }];
 const exported = projectForExport(p);
 assert.equal(exported.nodes[0].props.mapToken, '');
-assert.equal(
-  exported.nodes[0].data.headers,
-  '{"Authorization":"secret"}',
-  'Static source does not require stripping unused headers'
-);
-p.nodes[0].data.kind = 'http';
-assert.equal(projectForExport(p).nodes[0].data.headers, '{}');
-assert.equal(p.nodes[0].data.headers, '{"Authorization":"secret"}');
+assert.deepEqual(exported.dataSources[0].headers, {});
+assert.equal(p.dataSources[0].headers.Authorization, 'secret');
 assert.throws(() => validateProject({ schema: 1, nodes: [] }));
 assert.throws(() => validateProject({ ...p, nodes: [...p.nodes, { type: 'unsupported' }] }));
-const minimal = validateProject({ schema: 2, nodes: [] });
+const minimal = validateProject({ schema: 3, nodes: [] });
 assert(minimal.filters && minimal.background);
 const clamped = validateProject({
   ...p,

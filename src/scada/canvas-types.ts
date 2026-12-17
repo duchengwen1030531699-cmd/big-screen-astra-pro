@@ -1,11 +1,11 @@
-import type { Control, SymbolKind } from './controls'
+import type { PreviewControl } from './library/live-preview'
+import type { SymbolKind } from './controls'
 import type { Gauge } from './project'
 
 export type Tool = 'select' | 'pan' | 'rect' | 'circle' | 'ellipse' | 'line' | 'text' | 'value' | 'progress' | 'semaphore' | 'pipe' | 'route' | `library:${string}` | `open:${string}` | SymbolKind
 
 export type AlignAction = 'left' | 'center-x' | 'right' | 'top' | 'center-y' | 'bottom'
 export type DistributeAction = 'horizontal' | 'vertical'
-export type BgImageFit = 'contain' | 'cover' | 'stretch'
 
 export interface GeometryPatch {
   x?: number
@@ -38,7 +38,7 @@ export interface Selection {
 }
 
 export interface CanvasFrame {
-  load(content: string, width: number, height: number, background: string, bgImage?: string, bgImageFit?: BgImageFit): string
+  load(content: string, width: number, height: number): string
   snapshot(): string
   tool(mode: Tool): void
   setText(text: string): void
@@ -50,7 +50,6 @@ export interface CanvasFrame {
   distribute(action: DistributeAction): void
   groupSelected(): void
   ungroupSelected(): void
-  setBackground(color: string, bgImage?: string, bgImageFit?: BgImageFit): void
   elements(): { id: string; kind: string; type?: string; text?: string; locked?: boolean }[]
   select(id: string): void
   reorderLayer(id: string, action: 'front' | 'back' | 'forward' | 'backward'): void
@@ -61,10 +60,9 @@ export interface CanvasFrame {
   redo(): void
   setZoom(scale: number): void
   fitToViewport(): void
-  setSize(width: number, height: number): void
   setGridSnap(enabled: boolean, size?: number): void
   insertAt(tool: Tool, clientX: number, clientY: number): void
-  syncPreviews(controls: Record<string, Control>, items: Record<string, Gauge>): void
+  syncPreviews(controls: Record<string, PreviewControl>, items: Record<string, Gauge>): void
   onSelection?: (selection: Selection | null) => void
   onChange?: () => void
   onTool?: (tool: Tool) => void

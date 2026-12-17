@@ -1,5 +1,7 @@
 <script setup>
-import { computed, reactive, ref } from 'vue';
+import { computed, ref, shallowRef } from 'vue';
+import { provideSources, useSourceRuntime } from '../../data/runtime.js';
+import { useAstraContext } from '../../sdk/context.js';
 import { ConfigProvider as AConfigProvider } from 'ant-design-vue';
 import zhCN from 'ant-design-vue/es/locale/zh_CN';
 import {
@@ -11,7 +13,6 @@ import {
 import { createDefaultScadaProject, isSvgView } from '../../scada/project.ts';
 import { createScadaStore, provideScadaStore } from '../../scada/store.ts';
 import EditorView from '../../scada/views/EditorView.vue';
-import DataSourceView from '../../scada/views/DataSourceView.vue';
 import '../../scada/styles/scada-scope.css';
 import './scada-editor-modal.css';
 
@@ -19,24 +20,29 @@ const props = defineProps({
   node: Object,
   theme: Object,
   screenBg: String,
+  sources: { type: Array, default: () => [] },
+  variables: { type: Object, default: () => ({}) },
 });
 
 const emit = defineEmits(['apply', 'save', 'cancel']);
 
-const defaultW = Math.max(800, Math.round(props.node?.w || 1920));
-const defaultH = Math.max(480, Math.round(props.node?.h || 1080));
-const defaultBg = '';
+const defaultW = Math.max(1, Math.round(props.node?.w || 1920));
+const defaultH = Math.max(1, Math.round(props.node?.h || 1080));
 
-const styleDraft = reactive(JSON.parse(JSON.stringify(props.node?.style || {})));
-const transparentBg = ref(props.node?.props?.scadaTransparentBg !== false);
 const resolvedScreenBg = computed(() => props.screenBg || props.theme?.bg || '#06141f');
 
 const initialProject =
   props.node?.props?.scadaProject?.hmi?.views?.length
     ? props.node.props.scadaProject
-    : createDefaultScadaProject(defaultW, defaultH, defaultBg);
+    : createDefaultScadaProject(defaultW, defaultH);
 
 const store = createScadaStore(initialProject);
+const sourceList = computed(() => props.sources);
+const usedIds = shallowRef([]);
+const ctx = useAstraContext();
+const sourceRuntime = useSourceRuntime(sourceList, computed(() => props.variables),
+  computed(() => usedIds.value.length > 0), { usedIds, request: ctx.request, transformResponse: ctx.transformResponse });
+provideSources(sourceRuntime, { sources: sourceList });
 provideScadaStore(store);
 
 const views = computed(() => store.current.value.hmi.views.filter(isSvgView));
@@ -48,11 +54,9 @@ const initialViewId = (() => {
   return views.value[0]?.id || '';
 })();
 
-const activeTab = ref('editor');
 const activeViewId = ref(initialViewId);
 const applying = ref(false);
 const editorRef = ref(null);
-const sourcesRef = ref(null);
 const modalRoot = ref(null);
 
 const antdLightTheme = {
@@ -70,8 +74,6 @@ function buildPayload() {
   return {
     scadaProject: store.getSnapshot(),
     scadaViewId: activeViewId.value,
-    scadaTransparentBg: transparentBg.value,
-    nodeStyle: JSON.parse(JSON.stringify(styleDraft)),
   };
 }
 
@@ -79,34 +81,12 @@ function syncToHost() {
   emit('save', buildPayload());
 }
 
-async function flushCurrentTab() {
-  if (activeTab.value === 'editor' && editorRef.value?.commitCurrentView) {
-    const saved = await editorRef.value.commitCurrentView();
-    if (saved?.id) activeViewId.value = saved.id;
-  } else if (activeTab.value === 'sources' && sourcesRef.value?.commitSources) {
-    const ok = await sourcesRef.value.commitSources();
-    if (!ok) return false;
-  }
-  return true;
-}
-
-async function switchTab(nextTab) {
-  if (nextTab === activeTab.value || applying.value) return;
-  const fromTab = activeTab.value;
-  const ok = await flushCurrentTab();
-  if (!ok) return;
-  if (fromTab === 'sources' && nextTab === 'editor') {
-    syncToHost();
-  }
-  activeTab.value = nextTab;
-}
-
 async function apply() {
   if (applying.value) return;
   applying.value = true;
   try {
-    const ok = await flushCurrentTab();
-    if (!ok) return;
+    const saved = await editorRef.value?.commitCurrentView?.();
+    if (saved?.id) activeViewId.value = saved.id;
     emit('apply', buildPayload());
   } finally {
     applying.value = false;
@@ -152,7 +132,7 @@ async function apply() {
               <strong>SCADA Studio <i>SVG</i></strong>
               <small
                 >组态工作区<ChevronRight :size="10" />{{
-                  activeTab === 'sources' ? '数据源管理' : node?.name || '工业组态'
+                  node?.name || '工业组态'
                 }}</small
               >
             </div>
@@ -161,22 +141,14 @@ async function apply() {
 
         <div class="asce-body">
           <EditorView
-            v-if="activeTab === 'editor'"
             ref="editorRef"
             :view-id="activeViewId"
-            :default-canvas-size="{ width: defaultW, height: defaultH }"
-            :panel-style="styleDraft"
+            :component-size="{ width: defaultW, height: defaultH }"
+            :panel-style="node.style"
             :host-theme="theme"
             :screen-bg="resolvedScreenBg"
-            v-model:transparent-bg="transparentBg"
             @select-view="activeViewId = $event"
-            @open-sources="switchTab('sources')"
-            @saved="syncToHost"
-          />
-          <DataSourceView
-            v-else-if="activeTab === 'sources'"
-            ref="sourcesRef"
-            @back-to-editor="switchTab('editor')"
+            @source-ids="usedIds = $event"
             @saved="syncToHost"
           />
         </div>

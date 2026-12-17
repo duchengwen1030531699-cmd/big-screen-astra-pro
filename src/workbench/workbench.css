@@ -271,6 +271,9 @@
   overflow: hidden;
 }
 .aw-rail {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
   background: #fcfdfd;
   border-right: 1px solid var(--ui-line);
   padding: 20px 7px 13px;
@@ -3564,33 +3567,6 @@ details.aw-inspector-section[open] > summary:after {
   filter: brightness(1.15);
 }
 
-.aw-template-explore {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  color: #78998a;
-  padding: 7px 9px;
-  border: 1px solid #e3ece6;
-  border-radius: 5px;
-}
-.aw-template-explore > i {
-  font: 6px monospace;
-  font-style: normal;
-  color: #78a386;
-  background: #eff5ef;
-  padding: 2px 3px;
-  border-radius: 2px;
-}
-.aw-template-explore:hover {
-  background: #f2f7f2;
-}
-@media (max-width: 1050px) {
-  .aw-template-explore {
-    display: none;
-  }
-}
-
 .aw-edit-toolbar button.aw-scene-edit-launch {
   display: flex;
   align-items: center;
@@ -4152,15 +4128,13 @@ details.aw-inspector-section[open] > summary:after {
   border-color: var(--ui-accent-hover);
 }
 .astra-workbench .aw-secondary,
-.astra-workbench .aw-avatar,
-.astra-workbench .aw-template-explore {
+.astra-workbench .aw-avatar {
   background: var(--ui-surface-2);
   color: var(--ui-text);
   border-color: var(--ui-line-strong);
 }
 .astra-workbench .aw-secondary:hover:not(:disabled),
-.astra-workbench .aw-avatar:hover,
-.astra-workbench .aw-template-explore:hover {
+.astra-workbench .aw-avatar:hover {
   background: var(--ui-hover);
   border-color: var(--ui-accent);
   color: var(--ui-text);
@@ -4169,10 +4143,6 @@ details.aw-inspector-section[open] > summary:after {
   background: var(--ui-soft);
   color: var(--ui-accent);
   border-color: var(--ui-accent);
-}
-.astra-workbench .aw-template-explore > i {
-  background: var(--ui-soft);
-  color: var(--ui-accent);
 }
 .astra-workbench .aw-rail button,
 .astra-workbench .aw-rail a,
@@ -4471,4 +4441,58 @@ details.aw-inspector-section[open] > summary:after {
   background: var(--ui-brand-bg);
   color: var(--ui-brand-fg);
   border: 1px solid var(--ui-line-strong);
+}
+
+/* Shared data bindings in the component inspector */
+.astra-workbench .aw-source-manage {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 0;
+  color: var(--ui-accent);
+  font-size: 12px;
+  font-weight: 500;
+}
+.astra-workbench .aw-source-manage:hover {
+  color: var(--ui-accent-hover);
+  text-decoration: underline;
+}
+.astra-workbench .aw-source-modes > button {
+  border: 1px solid var(--ui-line);
+  font-size: 12px;
+  padding: 8px 2px;
+}
+.astra-workbench .aw-source-binding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--ui-text-secondary);
+}
+.aw-source-binding label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.astra-workbench .aw-source-binding :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  height: 33px;
+  padding: 5px 8px;
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-line-strong);
+  border-radius: 5px;
+  text-overflow: ellipsis;
+}
+.aw-source-binding select:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: var(--ui-muted);
+}
+.aw-source-binding small {
+  margin-top: -7px;
+  font-size: 11px;
+  color: var(--ui-muted);
+  line-height: 1.65;
 }

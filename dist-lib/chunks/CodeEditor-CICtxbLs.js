@@ -1,9 +1,9 @@
 import { defineAsyncComponent as B, ref as v, computed as j, onBeforeUnmount as pe, openBlock as n, createElementBlock as r, createElementVNode as a, withKeys as K, withModifiers as D, createVNode as c, unref as o, createTextVNode as p, toDisplayString as u, createBlock as I, resolveDynamicComponent as G, normalizeClass as J, Fragment as U, renderList as $, createCommentVNode as h, withDirectives as x, vModelText as R, vModelSelect as me, nextTick as X, normalizeStyle as fe } from "vue";
-import { S as Q, T as ye, Q as W, R as Y, O as ke, U as be, V as Z } from "./context-mhyp4Uo8.js";
-import { b as ge } from "./compiler-BPHbC3bY.js";
-import { S as Se, F as he } from "./api-B3V_1lJx.js";
-import { C as Ce, D as Ne, L as Oe, P as _, a as we, b as Ee, R as Je, c as xe, d as Te, m as Fe } from "./editor-BOEWnTaE.js";
-import { X as ee } from "./geography-B944MqV7.js";
+import { S as Q, T as ye, Q as W, R as Y, O as ke, U as be, V as Z } from "./context-BTsW59Bx.js";
+import { b as ge } from "./compiler-DCXVgAJP.js";
+import { S as Se, F as he } from "./api-B8rAjr4O.js";
+import { C as Ce, D as Ne, L as Oe, P as _, a as we, b as Ee, R as Je, c as xe, d as Te, m as Fe } from "./editor-Dp8H-WeZ.js";
+import { X as ee } from "./geography-B0ky-1NP.js";
 import { c as ae } from "./createLucideIcon-CtAN6t5w.js";
 const te = ae("FileCode2Icon", [
   ["path", { d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4", key: "1pf5j1" }],
@@ -28,7 +28,7 @@ const ze = ae("TerminalIcon", [
   props: { node: Object, theme: Object, assets: Object },
   emits: ["apply", "cancel"],
   setup(b, { emit: le }) {
-    const se = B(() => import("./SpatialScene-D49z2yti.js").then((s) => s.S)), ne = B(() => import("./FrontendCode-MbUlr2d3.js")), T = b, L = le, C = v(JSON.parse(JSON.stringify(T.node))), l = v(
+    const se = B(() => import("./SpatialScene-CLisiDSM.js").then((s) => s.S)), ne = B(() => import("./FrontendCode-cQLdWmOC.js")), T = b, L = le, C = v(JSON.parse(JSON.stringify(T.node))), l = v(
       Q(T.node.props.codeWorkspace) || ye(T.node.type === "custom" ? "frontend" : "scene")
     );
     C.value.props.codeWorkspace = l.value, C.value.props.showHUD = !1;

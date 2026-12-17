@@ -1,0 +1,12 @@
+{
+  "controls": [
+    {
+      "title": "泵站叶轮",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='#123454' stroke='#55cee8' stroke-width='5'/><path fill='#51ded0' d='M50 46Q16 24 50 12ZM54 50Q76 16 88 50ZM50 54Q84 76 50 88ZM46 50Q24 84 12 50Z'/><circle cx='50' cy='50' r='7' fill='white'/></svg>"
+    },
+    {
+      "title": "压力表盘",
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='#132d46' stroke='#77c9ee' stroke-width='5'/><path fill='none' stroke='#67e8c8' stroke-width='7' d='M20 62A32 32 0 1 1 80 62'/><path stroke='#fff' stroke-width='5' d='M50 50L69 31'/><circle cx='50' cy='50' r='6' fill='#fff'/></svg>"
+    }
+  ]
+}

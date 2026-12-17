@@ -1,5 +1,5 @@
 import { computed, inject, provide, shallowRef, type ComputedRef, type InjectionKey, type ShallowRef } from 'vue'
-import { createDefaultScadaProject, newView, readProject, withView, type DataSource, type Project, type View } from './project'
+import { createDefaultScadaProject, newView, readProject, withView, type Project, type View } from './project'
 
 export const published = false
 
@@ -10,7 +10,6 @@ export interface ScadaStore {
   importFile: (text: string) => void
   saveView: (view: View) => Promise<void>
   deleteView: (viewId: string) => void
-  saveDataSources: (dataSources: DataSource[]) => Promise<void>
   applyImport: () => Promise<void>
   discardImport: () => void
   exportFile: () => void
@@ -79,16 +78,6 @@ export function createScadaStore(initialProject?: Project | null): ScadaStore {
     local.value = next
   }
 
-  async function saveDataSources(dataSources: DataSource[]) {
-    const project = current.value
-    const next: Project = { ...project, dataSources: JSON.parse(JSON.stringify(dataSources)) }
-    if (imported.value) {
-      imported.value = next
-      return
-    }
-    local.value = next
-  }
-
   async function applyImport() {
     if (!imported.value) return
     local.value = imported.value
@@ -121,7 +110,6 @@ export function createScadaStore(initialProject?: Project | null): ScadaStore {
     importFile,
     saveView,
     deleteView,
-    saveDataSources,
     applyImport,
     discardImport,
     exportFile,

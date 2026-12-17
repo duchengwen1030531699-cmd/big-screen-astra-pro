@@ -1,22 +1,14 @@
 <script setup lang="ts">
-import { computed, onScopeDispose, ref, shallowRef, watch, watchEffect } from 'vue'
+import { computed, nextTick, ref, shallowRef, watch, watchEffect } from 'vue'
 import { useScadaStore } from '../store'
 import { isSvgView, tagOptions, type GaugeEvent, type Gauge, type Project, type View, type ValueTransform } from '../project'
 import { colorPart, controlKind, labels, canConfigure, type Control } from '../controls'
 import { effects, key, masked, supportedEvent, unsupported as hasUnsupported } from '../library/rules'
-import { applyTransform, createDataSourceRunner, extractPath, type DataSourceStatus } from '../library/datasource'
+import { applyTransform, extractPath, hasSourcePayload } from '../library/datasource'
+import { injectSources } from '../../data/runtime.js'
 import { tbSymbolMeta } from '../library/tb-scada'
+import { previewFrame } from '../canvas/layout'
 import { renderSvg } from '../svg'
-
-function isPlainObj(v: unknown): v is Record<string, unknown> {
-  return typeof v === 'object' && v !== null && !Array.isArray(v)
-}
-
-function readInitialEnv(): Record<string, string> {
-  const raw = (window as unknown as { __SVG_STUDIO_ENV__?: unknown }).__SVG_STUDIO_ENV__
-  if (!isPlainObj(raw)) return {}
-  return Object.fromEntries(Object.entries(raw).filter((e): e is [string, string] => typeof e[1] === 'string'))
-}
 
 const props = withDefaults(
   defineProps<{
@@ -24,133 +16,40 @@ const props = withDefaults(
     project?: Project | null
     present?: boolean
     nested?: boolean
+    fitContent?: boolean
     fill?: boolean
-    transparentBg?: boolean
     interactive?: boolean
-    hostData?: Record<string, unknown>
     sharedFields?: Map<string, unknown>
   }>(),
   {
     interactive: true,
   },
 )
-const emit = defineEmits<{ navigate: [id: string]; close: []; field: [id: string, value: unknown] }>()
+const emit = defineEmits<{ frame: [size: { width: number; height: number }]; navigate: [id: string]; close: []; field: [id: string, value: unknown]; action: [detail: Record<string, unknown>] }>()
 const view = computed(() => props.view)
 
-function safeBgUrl(url?: unknown): string {
-  if (typeof url !== 'string') return ''
-  const s = url.trim()
-  return s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://') || s.startsWith('/') ? s : ''
-}
-
-const stageStyle = computed(() => {
-  const profile = view.value?.profile
-  const img = safeBgUrl(profile?.bgImage)
-  const fit = profile?.bgImageFit === 'cover' ? 'cover' : profile?.bgImageFit === 'stretch' ? '100% 100%' : 'contain'
-  const bk = profile?.bkcolor
-  const backgroundColor =
-    props.transparentBg || !bk || bk === 'transparent' ? 'transparent' : bk
-  return {
-    backgroundColor,
-    ...(img
-      ? {
-          backgroundImage: `url(${JSON.stringify(img)})`,
-          backgroundSize: fit,
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }
-      : {}),
-  }
-})
 const store = useScadaStore()
 const activeProject = computed(() => props.project ?? store.current.value)
 const fields = shallowRef(new Map<string, unknown>())
-const sourcePayloads = shallowRef(new Map<string, unknown>())
 const sourceOverrides = shallowRef(new Map<string, unknown>())
-const sourceStatuses = shallowRef(new Map<string, DataSourceStatus>())
-const runtimeEnv = shallowRef<Record<string, string>>(readInitialEnv())
+const { runtime: sourceRuntime, catalog: sourceCatalog } = injectSources()
+watch(() => Object.entries(sourceRuntime?.payloads || {}), (next, previous = []) => {
+  const changed = new Set(next.filter(([id, value]) => previous.find(([oldId]) => oldId === id)?.[1] !== value).map(([id]) => id))
+  if (!changed.size) return
+  const overrides = new Map(sourceOverrides.value)
+  for (const key of overrides.keys()) if (changed.has(key.split('::')[0])) overrides.delete(key)
+  if (overrides.size !== sourceOverrides.value.size) sourceOverrides.value = overrides
+})
 const infoAlert = ref<{ title: string; content: string } | null>(null)
 
 function showInfoAlert(title: string, content: string) {
   infoAlert.value = { title, content }
 }
 
-watch(
-  () => props.hostData,
-  (detail) => {
-    if (!detail || !isPlainObj(detail)) return
-    const next = new Map(fields.value)
-    let changed = false
-    for (const [k, value] of Object.entries(detail)) {
-      if (value == null || ['boolean', 'number', 'string'].includes(typeof value)) {
-        if (next.get(k) !== value) {
-          next.set(k, value)
-          changed = true
-        }
-      } else if (isPlainObj(value) && activeProject.value?.dataSources?.some((s) => s.id === k)) {
-        setSourcePayload(k, value)
-      }
-    }
-    if (changed) fields.value = next
-  },
-  { immediate: true, deep: true },
-)
-
-function clearSourceOverrides(sourceId: string) {
-  const prefix = sourceId + '::'
-  if (!Array.from(sourceOverrides.value.keys()).some((k) => k.startsWith(prefix))) return
-  const next = new Map(sourceOverrides.value)
-  for (const k of next.keys()) if (k.startsWith(prefix)) next.delete(k)
-  sourceOverrides.value = next
+function sendAction(detail: Record<string, unknown>) {
+  emit('action', detail)
 }
 
-function setSourcePayload(sourceId: string, payload: unknown) {
-  const next = new Map(sourcePayloads.value)
-  const prev = next.get(sourceId)
-  if (isPlainObj(prev) && isPlainObj(payload)) {
-    next.set(sourceId, { ...prev, ...payload })
-  } else {
-    next.set(sourceId, payload)
-  }
-  sourcePayloads.value = next
-  clearSourceOverrides(sourceId)
-}
-
-function receive(event: Event) {
-  if (!(event instanceof CustomEvent) || !event.detail || typeof event.detail !== 'object') return
-  const detail = event.detail as Record<string, unknown>
-  if (typeof detail.source === 'string' && 'data' in detail) {
-    setSourcePayload(detail.source, detail.data)
-    return
-  }
-  const next = new Map(fields.value)
-  for (const [k, value] of Object.entries(detail)) {
-    if (value == null || ['boolean', 'number', 'string'].includes(typeof value)) {
-      next.set(k, value)
-    } else if (isPlainObj(value) && activeProject.value?.dataSources?.some((s) => s.id === k)) {
-      setSourcePayload(k, value)
-    }
-  }
-  fields.value = next
-}
-
-function receiveConfig(event: Event) {
-  if (!(event instanceof CustomEvent) || !isPlainObj(event.detail)) return
-  const env = event.detail.env
-  if (!isPlainObj(env)) return
-  const next = { ...runtimeEnv.value }
-  for (const [k, v] of Object.entries(env)) {
-    if (v != null && ['string', 'number', 'boolean'].includes(typeof v)) next[k] = String(v)
-  }
-  runtimeEnv.value = next
-}
-
-window.addEventListener('svg-data', receive)
-window.addEventListener('svg-config', receiveConfig)
-onScopeDispose(() => {
-  window.removeEventListener('svg-data', receive)
-  window.removeEventListener('svg-config', receiveConfig)
-})
 const dialog = shallowRef<View>()
 const floating = ref(false)
 const data = computed(() => props.sharedFields ?? fields.value)
@@ -237,13 +136,28 @@ function formatValue(value: unknown, property?: Gauge['property'], unitId?: stri
 
 watch(
   [stage, view],
-  ([container, entry]) => {
+  ([container, entry], _, onCleanup) => {
     dialog.value = undefined
     nodes.value = new Map()
     error.value = ''
     if (container && entry && isSvgView(entry)) {
       try {
         nodes.value = renderSvg(container, entry)
+        const svg = container.firstElementChild
+        if (props.fitContent && svg instanceof SVGSVGElement) {
+          // Measure after bindings render. Keep the frame stable during live data updates.
+          const fit = () => {
+            if (!svg.isConnected) return
+            const bounds = svg.getBBox()
+            if (!bounds.width && !bounds.height) return
+            const { width, height, viewBox } = previewFrame(bounds, window.innerWidth, window.innerHeight)
+            svg.setAttribute('viewBox', [viewBox.x, viewBox.y, viewBox.width, viewBox.height].join(' '))
+            emit('frame', { width, height })
+          }
+          nextTick(fit)
+          window.addEventListener('resize', fit)
+          onCleanup(() => window.removeEventListener('resize', fit))
+        }
       } catch {
         container.replaceChildren()
         error.value = '无法显示该画面的 SVG 内容。'
@@ -266,8 +180,8 @@ function readChannel(
     const oKey = `${sourceId}::${field}`
     if (sourceOverrides.value.has(oKey)) return sourceOverrides.value.get(oKey)
     let rawVal: unknown = undefined
-    if (sourcePayloads.value.has(sourceId)) {
-      rawVal = extractPath(sourcePayloads.value.get(sourceId), field)
+    if (hasSourcePayload(sourceRuntime?.payloads, sourceId)) {
+      rawVal = extractPath(sourceRuntime.payloads[sourceId], field)
     } else if (data.value.has(oKey)) {
       rawVal = data.value.get(oKey)
     } else if (data.value.has(`${sourceId}.${field}`)) {
@@ -319,7 +233,9 @@ watchEffect(() => {
     const { kind, cfg, part, original, el, property, unit, digits, value } = binding
     const source = read(binding)
     const raw = property.bitmask ? masked(source, property.bitmask) : source
-    if (kind === 'value' || (kind === 'text' && (value || (cfg.field && (data.value.has(cfg.field) || (cfg.sourceId && sourcePayloads.value.has(cfg.sourceId))))))) {
+    const boundText = kind === 'text' && (value || (cfg.field &&
+      (data.value.has(cfg.field) || (cfg.sourceId && hasSourcePayload(sourceRuntime?.payloads, cfg.sourceId)))))
+    if (kind === 'value' || boundText) {
       const text = el.localName === 'text' ? el : el.querySelector('text')
       if (text) text.textContent = formatValue(raw, property, unit, digits)
     } else if (kind === 'bar' && part) {
@@ -348,7 +264,10 @@ watchEffect(() => {
       alarm,
       (action) => {
         const id = resolveTag(action.variableId, action.variableSrc)
-        return id ? tagValue(id) : action.field ? data.value.get(action.field) : raw
+        if (id) return tagValue(id)
+        if (!action.field) return raw
+        if (data.value.has(action.field)) return data.value.get(action.field)
+        return readChannel(cfg.sourceId, action.field, undefined)
       },
       {
         raw,
@@ -401,15 +320,13 @@ function dispatch(binding: Binding, event: GaugeEvent) {
   } else if (action === 'onclose') emit('close')
   else if (action === 'message') alert((param || '{value}').replaceAll('{value}', () => formatValue(current)))
   else if (action === 'emit') {
-    window.dispatchEvent(new CustomEvent('svg-action', {
-      detail: {
+    sendAction({
         viewId: view.value.id,
         id,
         name: param,
         trigger: key(event.type),
         value: current,
-      },
-    }))
+    })
   } else if (action === 'onSetValue' || action === 'onToggleValue') {
     const field = options?.field || options?.variable?.variableId || options?.variableId || cfg.field || binding.value
     if (!field) return alert('请为事件配置本地字段。')
@@ -453,8 +370,7 @@ watch(bindings, (list, _, cleanup) => {
             const fieldKey = cfg.powerField || ('__el_power__:' + binding.id)
             setField(fieldKey, next)
           }
-          window.dispatchEvent(new CustomEvent('svg-action', {
-            detail: {
+          sendAction({
               viewId: view.value.id,
               id: binding.id,
               name: target.actionName ?? 'tb-power',
@@ -462,8 +378,7 @@ watch(bindings, (list, _, cleanup) => {
               sourceId: cfg.powerSourceId || undefined,
               field: cfg.powerField || undefined,
               value: next,
-            },
-          }))
+          })
           return
         }
         const next = target.resolveNext(read(binding))
@@ -473,8 +388,7 @@ watch(bindings, (list, _, cleanup) => {
           const fieldKey = binding.value || cfg.field || ('__el__:' + binding.id)
           setField(fieldKey, next)
         }
-        window.dispatchEvent(new CustomEvent('svg-action', {
-          detail: {
+        sendAction({
             viewId: view.value.id,
             id: binding.id,
             name: target.actionName ?? 'tb-switch',
@@ -482,8 +396,7 @@ watch(bindings, (list, _, cleanup) => {
             sourceId: !binding.value ? (cfg.sourceId || undefined) : undefined,
             field: binding.value || cfg.field || undefined,
             value: next,
-          },
-        }))
+        })
       }
       target.el.addEventListener('click', triggerTarget, { signal })
       target.el.addEventListener('keydown', (ev) => {
@@ -523,37 +436,7 @@ const usedNetworkSources = computed(() => {
     if (b.cfg.powerSourceId) needed.add(b.cfg.powerSourceId)
     if (b.property.alarmSourceId) needed.add(b.property.alarmSourceId)
   }
-  const all = activeProject.value?.dataSources ?? []
-  return all.filter((s) => s.kind !== 'host' && needed.has(s.id))
-})
-
-watch([bindings, () => activeProject.value?.dataSources], ([list, sources], _, cleanup) => {
-  const needed = new Set<string>()
-  for (const b of list) {
-    if (b.cfg.sourceId) needed.add(b.cfg.sourceId)
-    if (b.cfg.powerSourceId) needed.add(b.cfg.powerSourceId)
-    if (b.property.alarmSourceId) needed.add(b.property.alarmSourceId)
-  }
-  const listSources = sources ?? []
-  if (!needed.size || !listSources.some((s) => s.kind !== 'host' && needed.has(s.id))) {
-    sourceStatuses.value = new Map()
-    return
-  }
-  const runner = createDataSourceRunner(
-    listSources,
-    needed,
-    () => runtimeEnv.value,
-    (sourceId, payload) => {
-      const next = new Map(sourcePayloads.value)
-      next.set(sourceId, payload)
-      sourcePayloads.value = next
-      clearSourceOverrides(sourceId)
-    },
-    (sourceId, status) => {
-      sourceStatuses.value = new Map(sourceStatuses.value).set(sourceId, status)
-    },
-  )
-  cleanup(() => runner.dispose())
+  return (sourceCatalog?.sources.value ?? []).filter((s: { id: string }) => needed.has(s.id))
 })
 </script>
 
@@ -564,7 +447,6 @@ watch([bindings, () => activeProject.value?.dataSources], ([list, sources], _, c
       ref="stage"
       class="rendered-svg"
       :class="{ 'is-noninteractive': interactive === false }"
-      :style="stageStyle"
     />
 
     <div v-if="dialog" class="scada-native-backdrop" @click.self="dialog = undefined">
@@ -587,6 +469,7 @@ watch([bindings, () => activeProject.value?.dataSources], ([list, sources], _, c
             :interactive="interactive"
             :shared-fields="data"
             @field="setField"
+            @action="sendAction"
             @close="dialog = undefined"
             @navigate="(id) => { dialog = undefined; emit('navigate', id) }"
           />
@@ -612,13 +495,13 @@ watch([bindings, () => activeProject.value?.dataSources], ([list, sources], _, c
         v-for="src in usedNetworkSources"
         :key="src.id"
         class="source-status"
-        :data-state="sourceStatuses.get(src.id)?.state || 'idle'"
+        :data-state="sourceRuntime?.statuses[src.id]?.state || 'waiting'"
       >
         {{ src.name || src.id }}：{{
-          sourceStatuses.get(src.id)?.state === 'online'
+          sourceRuntime?.statuses[src.id]?.state === 'ready'
             ? '正常'
-            : sourceStatuses.get(src.id)?.state === 'error'
-              ? '异常 (' + sourceStatuses.get(src.id)?.error + ')'
+            : sourceRuntime?.statuses[src.id]?.state === 'error'
+              ? '异常 (' + sourceRuntime?.statuses[src.id]?.message + ')'
               : '连接中'
         }}
       </span>

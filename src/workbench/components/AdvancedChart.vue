@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue';
+import { extractPath } from '../../data/values.js';
 import * as echarts from 'echarts/core';
 import {
   LineChart,
@@ -52,9 +53,9 @@ function option() {
     design = p.chartDesign || 'default',
     fields = n.data.fields,
     r = props.rows || [],
-    names = r.map((v) => String(v[fields.name] ?? '')),
-    values = r.map((v) => Number(v[fields.value]) || 0),
-    secondary = r.map((v) => Number(v[fields.secondary]) || 0),
+    names = r.map((v) => String(extractPath(v, fields.name) ?? '')),
+    values = r.map((v) => Number(extractPath(v, fields.value)) || 0),
+    secondary = r.map((v) => Number(extractPath(v, fields.secondary)) || 0),
     color = n.style.accent || props.theme.accent,
     palette = p.chartPalette === 'mono' ? [color] : props.theme.palette,
     text = props.theme.muted,
@@ -282,7 +283,7 @@ function option() {
         type: 'scatter',
         symbolSize: (v) => Math.max(8, Math.min(32, v[1] / 10)),
         itemStyle: { opacity: 0.7 },
-        data: r.map((v, i) => [Number(v.x ?? i * 16 + 4), Number(v[fields.value]) || 0]),
+        data: r.map((v, i) => [Number(v.x ?? i * 16 + 4), Number(extractPath(v, fields.value)) || 0]),
       },
     ];
     base.legend.show = false;
@@ -310,7 +311,7 @@ function option() {
       {
         type: 'heatmap',
         data: r.some((v) => v.x !== undefined && v.y !== undefined)
-          ? r.map((v) => [Number(v.x), Number(v.y), Number(v[fields.value]) || 0])
+          ? r.map((v) => [Number(v.x), Number(v.y), Number(extractPath(v, fields.value)) || 0])
           : Array.from({ length: 35 }, (_, i) => [
               i % 7,
               Math.floor(i / 7),
@@ -351,8 +352,8 @@ function option() {
         label: { color: props.theme.text, fontSize: 12 },
         itemStyle: { borderColor: props.theme.bg, borderWidth: 3, gapWidth: 3 },
         data: r.map((v) => ({
-          name: String(v[fields.name]),
-          value: Number(v[fields.value]),
+          name: String(extractPath(v, fields.name)),
+          value: Number(extractPath(v, fields.value)),
           children: v.children,
         })),
       },
@@ -366,7 +367,7 @@ function option() {
       .map((v) => ({
         source: String(v.source),
         target: String(v.target),
-        value: Number(v[fields.value]) || 1,
+        value: Number(extractPath(v, fields.value)) || 1,
       }));
     const actual = links.length
       ? links

@@ -13,6 +13,7 @@ import { bundleCode } from '../code/compiler.js';
 import { catalog, createNode, themes, chartTypes } from '../catalog.js';
 import { makeProject } from '../templates.js';
 import { randomId } from '../../utils/browser.js';
+import { createSource } from '../../data/runtime.js';
 import { validateProject } from '../schema.js';
 import { presets, validateConfig } from '../../studio/presets.js';
 import { lineEffects } from '../../studio/lineEffects.js';
@@ -131,6 +132,7 @@ export function projectContext(
       height: project.height,
       template: project.templateId,
     },
+    dataSources: (project.dataSources || []).map(({ id, name, kind }) => ({ id, name, kind })),
     version,
     mode,
     scope,
@@ -158,6 +160,7 @@ export function projectContext(
               ])
             ),
             source: n.data.kind,
+            sourceId: n.data.sourceId,
           }
         : {}),
       title: String(n.type === 'header' ? resolveHeaderConfig(n).title : n.props.title || '').slice(
@@ -802,6 +805,8 @@ export function createDesignEngine(
         case 'set_static_data': {
           const n = editable(args.id);
           n.data.kind = 'static';
+          n.data.sourceId = '';
+          n.data.path = '';
           n.data.rows = clone(args.rows);
           if (args.fields) Object.assign(n.data.fields, args.fields);
           if (['number', 'progress'].includes(n.type)) n.props.useDataValue = true;
@@ -812,17 +817,19 @@ export function createDesignEngine(
           const n = editable(args.id);
           if (!safeUrl(args.url, args.kind === 'websocket'))
             throw Error('仅支持公开 HTTPS / WSS 地址');
-          Object.assign(n.data, {
-            kind: args.kind,
-            url: args.url,
-            headers: '{}',
-            path: args.path || '',
-            poll: args.poll || 30,
-            method: args.method || 'GET',
-            maxRows: args.maxRows || 500,
-          });
+          project.dataSources ||= [];
+          const interval = (args.poll || 30) * 1000;
+          let source = project.dataSources.find(s => s.kind === args.kind && s.url === args.url &&
+            (s.path || '') === (args.path || '') && (s.method || 'GET') === (args.method || 'GET') &&
+            s.interval === interval && !Object.keys(s.headers || {}).length && !s.body);
+          if (!source) {
+            source = { ...createSource(args.kind, 'source_' + randomId()), name: n.name + '数据源',
+              url: args.url, path: args.path || '', interval, method: args.method || 'GET' };
+            project.dataSources.push(source);
+          }
+          Object.assign(n.data, { kind: 'source', sourceId: source.id, path: '', maxRows: args.maxRows || 500 });
           if (args.fields) Object.assign(n.data.fields, args.fields);
-          result = { configured: true, connectionTested: false };
+          result = { configured: true, sourceId: source.id, connectionTested: false };
           break;
         }
         case 'configure_header': {

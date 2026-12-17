@@ -8,19 +8,7 @@ export interface ValueTransform {
   valueMap?: Record<string, string>
 }
 
-export interface DataSource {
-  id: string
-  name: string
-  kind: 'http' | 'ws' | 'host'
-  method?: 'GET' | 'POST'
-  url?: string
-  headers?: Record<string, string>
-  body?: string
-  interval?: number
-  timeout?: number
-  rootPath?: string
-  sampleFields?: string[]
-}
+export type DataSource = import('../types/astra').AstraDataSource
 
 export interface ValueRange {
   min?: number
@@ -82,14 +70,6 @@ export interface View {
   name: string
   type?: string
   svgcontent?: string
-  profile?: {
-    width?: number
-    height?: number
-    bkcolor?: string
-    bgImage?: string
-    bgImageFit?: 'contain' | 'cover' | 'stretch'
-    [key: string]: unknown
-  }
   items?: Record<string, Gauge>
   svgControls?: Record<string, Control>
   [key: string]: unknown
@@ -118,7 +98,6 @@ export interface Project {
   hmi: { views: View[]; layout?: { start?: string; [key: string]: unknown }; [key: string]: unknown }
   server?: Device
   devices?: Record<string, Device>
-  dataSources?: DataSource[]
   [key: string]: unknown
 }
 
@@ -156,25 +135,23 @@ export function elementId(prefix: string) {
   return prefix + hex
 }
 
-export function newView(name: string, width = 1920, height = 1080, bkcolor = ''): View {
+export function newView(name: string, width = 1920, height = 1080): View {
   const id = elementId('v_')
   return {
     id, name, type: 'svg',
-    profile: { width, height, bkcolor },
     items: {}, variables: {}, property: { events: [] },
     svgcontent: `<svg xmlns="${SVG_NS}" width="${width}" height="${height}"><g><title>Layer 1</title></g></svg>`,
   }
 }
 
-export function createDefaultScadaProject(width = 1920, height = 1080, bkcolor = ''): Project {
-  const view = newView('主组态画面', width, height, bkcolor)
+export function createDefaultScadaProject(width = 1920, height = 1080): Project {
+  const view = newView('主组态画面', width, height)
   return {
     name: '工业组态项目',
     hmi: {
       views: [view],
       layout: { start: view.id },
     },
-    dataSources: [],
   }
 }
 

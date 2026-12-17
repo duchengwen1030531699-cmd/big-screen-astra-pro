@@ -59,7 +59,7 @@
 | **3D 场景编辑** | 在已有场景添加 GLB/glTF、设备与建筑；编辑材质、Shader、动画和交互 POI。 |
 | **前端编程** | 智能体编写 JS / HTML / CSS / GLSL；真实编译、运行反馈、多文件与源码导出。 |
 | **Header Studio** | 12 款背景、15 种光轨效果；绘制 SVG 路径、同步镜像、交点裁剪与 Vue 组件导出。 |
-| **数据与交付** | JSON、HTTP、WebSocket、D1 SQL 与组件联动；项目包、快照、密码 / Token 分享。 |
+| **数据与交付** | 项目级 JSON、HTTP、WebSocket、SQL、宿主推送数据源供大屏组件与组态共用；项目包、快照、密码 / Token 分享。 |
 
 <table>
 <tr>
@@ -186,7 +186,7 @@ app.use(
       }),
     }),
 
-    // 3. 统一 HTTP 数据源请求适配器（大屏组件内配置的 HTTP 接口将走此函数）
+    // 3. 项目级 HTTP 数据源共用请求适配器
     request: async ({ url, method, headers, body, signal }) => {
       const res = await axios.request({ url, method, headers, data: body, signal });
       return res.data;
@@ -339,9 +339,34 @@ function onWidgetAction(payload) {
 - **Props**：`project`、`assets`、`playing`（默认 `true`）、`mode`（`'contain' | 'cover' | 'width' | 'stretch'`）、`variables`（响应式全局变量对象，变化时自动触发对应 HTTP 组件刷新）、`request`、`transformResponse`、`assetBaseUrl`、`storage`、`registry`、`components`、`resolveComponent`。
 - **Emits**：`widget-action`（携带 `{ node, on, row, event, value }`）、`ready`。
 - **Ref 实例方法（`defineExpose`）**：
-  - `refresh(nodeId?)`：手动刷新指定组件或全部动态组件；
+  - `refresh(nodeId?)`：刷新指定组件的数据源，省略参数时刷新所有已引用的数据源；
+  - `refreshSource(sourceId)`：按数据源 ID 刷新或重连；
+  - `setSourceData(sourceId, payload)`：向宿主推送型数据源写入数据，返回是否找到该数据源；
   - `setVariables(vars)`：增量更新大屏全局变量；
   - `getRuntime()`：获取底层 `useDataRuntime` 实例。
+
+### 统一数据源
+
+在工作台左侧菜单点击「数据源」创建、测试并保存项目级数据源。大屏组件在「数据」中选择「项目数据源」，组态图元在属性中选择数据源并填写字段路径。数据源测试成功后会记录识别到的字段。
+
+- 支持静态 JSON、HTTP GET/POST、WebSocket JSON、SQL 和宿主推送。
+- 数据源的「数据根路径」先从响应中取值。组件的数据路径或图元字段再从结果中取值。例如 `data.devices` 和 `devices[id=P01].pressure`。
+- 同一画面中引用同一数据源的组件和组态图元共用连接。HTTP 与 SQL 的轮询间隔以毫秒计，设为 0 时仅请求一次。
+- HTTP 地址、请求头和请求体支持 `{{变量名}}`。播放器传入的 `variables` 更新后会重新连接。
+- 宿主推送型数据源通过 `playerRef.value.setSourceData('source_id', payload)` 更新，数据仅在当前播放器内共享。
+
+项目格式为 `schema: 3`。旧版项目不支持导入或自动迁移。导出和公开发布会清除 HTTP 请求头，敏感凭据请通过宿主请求适配器注入，避免写入地址或请求体。
+
+SQL 需要服务端实现 `POST /api/query`，接收 `{ projectId, query, params }`。公开分享的 SQL 使用 `POST /api/public/{slug}/query`，接收 `{ sourceId, variables }`。服务端须校验权限并根据已发布项目解析允许执行的查询。
+
+### 组态控件库与字段绑定
+
+在组态编辑器左侧「控件库」点击「导入控件」，可多选 SVG 或导入 [JSON 示例控件包](docs/examples/pump-controls.json)。导入后展开「自定义控件」，拖入画布，或先点控件再点画布放置。通过「管理」可以移除本机控件，已放置的实例不受影响。
+
+- 控件库保存在当前浏览器的当前站点中。放入画布的实例随项目保存，换站点时可重新导入原文件。
+- 使用带有 SVG 命名空间及 viewBox 或像素宽高的独立矢量图形。建议将样式写成元素属性，将引用的图形转为路径。仅导入静态 SVG，不执行脚本或加载外部资源。数据绑定、动画规则和交互在放置后设置。
+- JSON 包使用 `{"controls":[{"title":"名称","svg":"完整 SVG 字符串"}]}`。单次文件总量不超过 2 MB，单个 SVG 最多 30 万字符、1500 个元素。库内名称不得重复。
+- 数据源测试并保存后，业务、开关和报警字段下拉框每次都会列出全部已识别字段。未识别的路径可手动输入。
 
 ### 6. 代码组件：直接按组件地址导入宿主项目组件（推荐）
 
