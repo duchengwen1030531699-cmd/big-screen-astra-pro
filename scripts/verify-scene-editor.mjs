@@ -8,6 +8,7 @@ import {
   makeSceneObject,
   normalizeSceneObjects,
   cloneSceneObject,
+  promoteLegacyModelAsset,
   scenePresets,
   materialPresets,
   modelPresets,
@@ -307,8 +308,260 @@ assert(disposed);
 assert.equal(delayed.entries.size, 0);
 delayed.dispose();
 composer.dispose();
+
+function createContractFixtureScene() {
+  const sceneRoot = new THREE.Group();
+  const root = new THREE.Group();
+  root.name = 'Fixture_Root';
+  sceneRoot.add(root);
+  const addPart = (name, pos, size, extra) => {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(...size),
+      new THREE.MeshStandardMaterial({ color: '#9ab0c4', roughness: 0.4, metalness: 0.3 })
+    );
+    mesh.name = name;
+    mesh.position.set(...pos);
+    mesh.userData = { ...extra };
+    root.add(mesh);
+    return mesh;
+  };
+  addPart('SHELL_TopBody', [0, 0.05, 0], [0.06, 0.02, 0.1], {
+    is_shell: true,
+    explode_offset: [0, 0.06, 0],
+    part_label: '顶盖外壳',
+  });
+  addPart('SHELL_SideCap', [0.04, 0.02, 0], [0.015, 0.03, 0.08], {
+    is_shell: true,
+    explode_offset: [0.05, 0, 0],
+    part_label: '侧翼壳体',
+  });
+  addPart('SHELL_Base', [0, -0.02, 0], [0.06, 0.01, 0.1], {
+    is_shell: true,
+    explode_offset: [0, -0.04, 0],
+    part_label: '底壳',
+  });
+  addPart('PART_Core', [0, 0.01, 0], [0.04, 0.012, 0.07], {
+    is_shell: false,
+    explode_offset: [0, 0.02, 0],
+    part_label: '核心主板',
+  });
+  addPart('PART_Sensor', [0, 0.0, -0.02], [0.02, 0.01, 0.02], {
+    is_shell: false,
+    explode_offset: [0, -0.015, -0.03],
+    part_label: '光学传感器',
+  });
+  addPart('SPIN_Wheel', [0, 0.035, 0.03], [0.01, 0.02, 0.02], {
+    is_shell: false,
+    explode_offset: [0, 0.04, 0],
+    spin_axis: 'X',
+    spin_speed: 2.4,
+    part_label: '测试滚轮',
+  });
+  return sceneRoot;
+}
+
+// Cutaway & Exploded View verification on contract fixture & real GLB under non-identity parent transforms
+{
+  const inspected = [];
+  const cutawayComposer = new SceneComposer(scene, {
+    inspect: (id, meta) => inspected.push({ id, meta }),
+    loadModel: async (url) => {
+      if (url.includes('contract-fixture.glb')) {
+        return { scene: createContractFixtureScene(), animations: [] };
+      }
+      const cleanPath = 'public' + url.replace(/^\/bigscreen/, '');
+      const bytes = readFileSync(cleanPath);
+      return new GLTFLoader().parseAsync(
+        bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+        ''
+      );
+    },
+  });
+
+  // 1. Cutaway schema clamping & backward compatibility
+  const clampedCutaway = normalizeSceneObjects([
+    {
+      kind: 'model',
+      url: '/assets/models/contract-fixture.glb',
+      cutaway: {
+        enabled: true,
+        explode: 5,
+        shellOpacity: -2,
+        autoDistance: 99,
+        overrides: {
+          'SHELL_TopBody': { isShell: false, partLabel: '上壳测试', explodeOffset: [999, -999, 0.2], spinAxis: 'y', spinSpeed: 50 },
+        },
+      },
+    },
+  ])[0];
+  assert.equal(clampedCutaway.cutaway.enabled, true);
+  assert.equal(clampedCutaway.cutaway.explode, 1);
+  assert.equal(clampedCutaway.cutaway.shellOpacity, 0.05);
+  assert.equal(clampedCutaway.cutaway.autoDistance, 3);
+  assert.equal(clampedCutaway.cutaway.showRuntimeRunning, true);
+  assert.equal(clampedCutaway.cutaway.showRuntimeExplode, true);
+  assert.equal(clampedCutaway.cutaway.showRuntimeWire, true);
+  assert.deepEqual(clampedCutaway.cutaway.overrides.SHELL_TopBody.explodeOffset, [50, -50, 0.2]);
+  assert.equal(clampedCutaway.cutaway.overrides.SHELL_TopBody.spinAxis, 'Y');
+  assert.equal(clampedCutaway.cutaway.overrides.SHELL_TopBody.spinSpeed, 20);
+
+  const customButtons = normalizeSceneObjects([
+    {
+      kind: 'model',
+      url: '/assets/models/contract-fixture.glb',
+      cutaway: {
+        enabled: true,
+        showRuntimeRunning: false,
+        showRuntimeExplode: true,
+        showRuntimeWire: false,
+      },
+    },
+  ])[0];
+  assert.equal(customButtons.cutaway.showRuntimeRunning, false);
+  assert.equal(customButtons.cutaway.showRuntimeExplode, true);
+  assert.equal(customButtons.cutaway.showRuntimeWire, false);
+
+  // 2. Blender-contract fixture under non-identity position, rotation, scale, and fitSize
+  const fixtureObj = makeSceneObject('glb', {
+    name: 'ContractFixtureTest',
+    url: '/assets/models/contract-fixture.glb',
+    fitSize: 4,
+    position: [12, 3, -8],
+    rotation: [15, 45, 0],
+    scale: [1.5, 1.5, 1.5],
+    cutaway: { enabled: true, explode: 1, wire: true, cool: true, running: true },
+  });
+  cutawayComposer.sync([fixtureObj]);
+  await finish(cutawayComposer);
+
+  const fixtureEntry = cutawayComposer.entries.get(fixtureObj.id);
+  assert(fixtureEntry?.loaded, 'contract-fixture.glb must load in SceneComposer');
+  assert.equal(fixtureEntry.cutawayMeta?.hasContract, true);
+  assert.equal(fixtureEntry.cutawayMeta?.counts.shells, 3);
+  assert.equal(fixtureEntry.cutawayMeta?.counts.spinners, 1);
+
+  for (let i = 0; i < 60; i++) cutawayComposer.update(i * 0.05, 0.05, true);
+  assert(Math.abs(fixtureEntry.cutaway.explosion - 1) < 0.01, 'explosion should settle to 1');
+
+  // Assert blueprint wireframes align pixel-accurately with exploded & scaled internal meshes
+  fixtureEntry.anchor.updateMatrixWorld(true);
+  fixtureEntry.cutaway.wireGroup.updateMatrixWorld(true);
+  const wireGroupWorld = fixtureEntry.cutaway.wireGroup.matrixWorld;
+  const computedWorld = new THREE.Matrix4();
+  for (const { source, line } of fixtureEntry.cutaway.wireLinks) {
+    source.updateMatrixWorld(true);
+    computedWorld.multiplyMatrices(wireGroupWorld, line.matrix);
+    for (let k = 0; k < 16; k++) {
+      assert(
+        Math.abs(computedWorld.elements[k] - source.matrixWorld.elements[k]) < 1e-4,
+        `wireframe world matrix mismatch on ${source.name} element ${k}`
+      );
+    }
+  }
+
+  // Spin override followed by reset must restore node's exact initial rotation
+  const topShellNode = fixtureEntry.cutaway._keyMap.keyToNode.get('Fixture_Root/SHELL_TopBody');
+  assert(topShellNode, 'Fixture_Root/SHELL_TopBody node must exist');
+  const initialRotY = topShellNode.rotation.y;
+  fixtureObj.cutaway.overrides = {
+    'Fixture_Root/SHELL_TopBody': { spinAxis: 'Y', spinSpeed: 3.0 },
+  };
+  cutawayComposer.sync([fixtureObj]);
+  for (let i = 0; i < 20; i++) cutawayComposer.update(i * 0.05, 0.05, true);
+  assert(
+    Math.abs(topShellNode.rotation.y - initialRotY) > 0.5,
+    'spin override should rotate SHELL_TopBody when playing=true'
+  );
+  // Pause (playing=false) stops spin immediately
+  const pausedRotY = topShellNode.rotation.y;
+  cutawayComposer.update(1.0, 0.05, false);
+  assert.equal(topShellNode.rotation.y, pausedRotY, 'playing=false must pause cutaway spin');
+  // Removing override (恢复默认) restores initial rotation exactly
+  fixtureObj.cutaway.overrides = {};
+  cutawayComposer.sync([fixtureObj]);
+  assert(
+    Math.abs(topShellNode.rotation.y - initialRotY) < 1e-6,
+    `resetting spin override must restore initial rotation (got ${topShellNode.rotation.y}, expected ${initialRotY})`
+  );
+
+  // Deactivating cutaway must restore all original materials cleanly
+  const firstShellMesh = fixtureEntry.cutaway.shellMeshes[0];
+  const originalShellMat = fixtureEntry.originals.get(firstShellMesh);
+  assert.notEqual(firstShellMesh.material, originalShellMat);
+  fixtureObj.cutaway.enabled = false;
+  cutawayComposer.sync([fixtureObj]);
+  assert.equal(firstShellMesh.material, originalShellMat, 'original material must restore on deactivate');
+
+  // 3. Generic GLB (pump.glb without Blender cutaway extras) with autoExplode
+  const pumpObj = makeSceneObject('glb', {
+    name: 'GenericPump',
+    url: '/assets/models/pump.glb',
+    fitSize: 4,
+    cutaway: { enabled: true, autoExplode: true, autoDistance: 1.0, explode: 1 },
+  });
+  cutawayComposer.sync([pumpObj]);
+  await finish(cutawayComposer);
+  const pumpEntry = cutawayComposer.entries.get(pumpObj.id);
+  assert(pumpEntry?.loaded, 'pump.glb must load');
+  assert.equal(pumpEntry.cutawayMeta?.hasContract, false);
+  assert(pumpEntry.cutaway.exploded.length > 0, 'autoExplode must generate radial offsets for generic GLB');
+  for (let i = 0; i < 50; i++) cutawayComposer.update(i * 0.05, 0.05, false);
+  assert(
+    pumpEntry.cutaway.exploded.some((item) => item.offset.length() > 1e-4),
+    'generic GLB autoExplode offsets must be non-zero'
+  );
+
+  cutawayComposer.dispose();
+}
+
+// Legacy model assetId promotion into editable sceneObjects
+{
+  const legacyProps = {
+    assetId: 'asset-legacy',
+    url: '/assets/factory-sample.glb',
+    modelScale: 1,
+    draco: false,
+    camera: [42, 34, 46],
+    target: [0, 3, 0],
+    poi: [{ id: 'poi-1', name: '运营中心', x: 0, y: 10, z: 0, value: 98.6, unit: '运行指数' }],
+    sceneObjects: [],
+  };
+  const res = promoteLegacyModelAsset(legacyProps, { assetName: 'legacy-mouse.glb' });
+  assert.equal(res.migrated, true);
+  assert.ok(res.objectId);
+  assert.equal(legacyProps.assetId, '');
+  assert.equal(legacyProps.url, '');
+  assert.deepEqual(legacyProps.poi, []);
+  assert.deepEqual(legacyProps.camera, [14, 10, 16]);
+  assert.deepEqual(legacyProps.target, [0, 2.5, 0]);
+  assert.equal(legacyProps.sceneObjects.length, 1);
+  assert.equal(legacyProps.sceneObjects[0].kind, 'model');
+  assert.equal(legacyProps.sceneObjects[0].assetId, 'asset-legacy');
+  assert.equal(legacyProps.sceneObjects[0].fitSize, 8);
+
+  const dupProps = {
+    assetId: 'asset-legacy',
+    url: '/assets/factory-sample.glb',
+    sceneObjects: [makeSceneObject('glb', { name: 'existing', assetId: 'asset-legacy' })],
+  };
+  const resDup = promoteLegacyModelAsset(dupProps);
+  assert.equal(resDup.migrated, true);
+  assert.equal(dupProps.sceneObjects.length, 1);
+  assert.equal(dupProps.assetId, '');
+  assert.equal(dupProps.url, '');
+
+  const builtinProps = {
+    assetId: '',
+    url: '/assets/factory-sample.glb',
+    sceneObjects: [],
+  };
+  const resBuiltin = promoteLegacyModelAsset(builtinProps);
+  assert.equal(resBuiltin.migrated, false);
+  assert.equal(builtinProps.url, '/assets/factory-sample.glb');
+}
+
 assert.equal(scene.children.includes(base), true);
 disposeObject(base);
 console.log(
-  `Scene editor: ${scenePresets.length} batched prefabs, ${materialPresets.length} materials, same-scene GLB composition, proportional and independent scaling with rendered bounds, animation isolation, annotations, project round-trip, normalization and stale-load disposal passed.`
+  `Scene editor: ${scenePresets.length} batched prefabs, ${materialPresets.length} materials, same-scene GLB composition, proportional and independent scaling with rendered bounds, animation isolation, annotations, project round-trip, normalization, stale-load disposal, and generic/contract cutaway explosion & wireframe sync passed.`
 );

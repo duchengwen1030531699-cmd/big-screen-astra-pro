@@ -6,13 +6,15 @@ import { normalizeSceneObjects } from './config.js';
 import { SceneMaterials } from './materials.js';
 import { createPrefab } from './prefabs.js';
 import { MIN_OBJECT_SCALE, MAX_OBJECT_SCALE } from './scaling.js';
+import { IndustrialCutawayController, inspectCutawayAsset } from './cutaway.js';
 import { disposeObject } from '../runtime/world.js';
 
 export class SceneComposer {
-  constructor(scene, { changed = () => {}, status = () => {}, loadModel } = {}) {
+  constructor(scene, { changed = () => {}, status = () => {}, inspect = () => {}, loadModel } = {}) {
     this.scene = scene;
     this.changed = changed;
     this.status = status;
+    this.inspect = inspect;
     this.entries = new Map();
     this.dead = false;
     this.time = { value: 0 };
@@ -79,6 +81,8 @@ export class SceneComposer {
           disposeObject(visual);
           return;
         }
+        e.modelRoot = visual;
+        e.cutawayMeta = inspectCutawayAsset(visual);
         visual.updateWorldMatrix(true, true);
         const box = new THREE.Box3().setFromObject(visual),
           size = box.getSize(new THREE.Vector3()),
@@ -127,6 +131,7 @@ export class SceneComposer {
         }
       });
       e.loaded = true;
+      if (e.cutawayMeta) this.inspect(e.id, e.cutawayMeta);
       this.apply(e);
       this.status(e.id, 'ready', '');
       this.changed();
@@ -151,17 +156,42 @@ export class SceneComposer {
       e.materialKey = key;
       const previous = e.materialLease;
       if (c.material.preset === 'original') {
-        for (const [o, m] of e.originals) o.material = m;
+        for (const [o, m] of e.originals) {
+          if (e.cutaway) e.cutaway.setExternalMaterialOverride(o, null);
+          else o.material = m;
+        }
         e.override = null;
         e.materialLease = null;
       } else {
         e.materialLease = this.materials.acquire(c.material);
         e.override = e.materialLease.material;
-        for (const [o] of e.originals) o.material = e.override;
+        for (const [o] of e.originals) {
+          if (e.cutaway) e.cutaway.setExternalMaterialOverride(o, e.override);
+          else o.material = e.override;
+        }
       }
       previous?.release();
     }
     e.anchor.updateWorldMatrix(true, true);
+    if (c.kind === 'model' && e.modelRoot) {
+      const cutawayKey = JSON.stringify(c.cutaway || {});
+      if (cutawayKey !== e.cutawayKey) {
+        e.cutawayKey = cutawayKey;
+        e.runtimeCutaway = null;
+        if (c.cutaway?.enabled) {
+          e.cutaway ||= new IndustrialCutawayController(e.modelRoot, { autoInit: false });
+          for (const [o] of e.originals) {
+            e.cutaway.setExternalMaterialOverride(o, e.override || null);
+          }
+          e.cutaway.applyConfig(c.cutaway);
+        } else if (e.cutaway?.active) {
+          e.cutaway.deactivate();
+          for (const [o, m] of e.originals) o.material = e.override || m;
+        }
+      } else if (e.cutaway?.active && e.runtimeCutaway) {
+        e.cutaway.applyConfig({ ...c.cutaway, ...e.runtimeCutaway });
+      }
+    }
   }
   update(time, dt, playing) {
     this.time.value = time;
@@ -174,7 +204,33 @@ export class SceneComposer {
       e.visual.rotation.y = a.type === 'rotate' ? time * s * 0.3 : 0;
       e.visual.position.y = a.type === 'float' ? Math.sin(time * s) * 0.35 : 0;
       e.visual.scale.setScalar(a.type === 'pulse' ? 1 + Math.sin(time * s * 2) * 0.035 : 1);
+      if (e.cutaway?.active) {
+        const allowSpin = Boolean(playing && (e.runtimeCutaway?.running ?? true));
+        e.cutaway.update(dt, { allowSpin });
+      }
     }
+  }
+  get settling() {
+    return [...this.entries.values()].some((e) => e.loaded && e.anchor.visible && e.cutaway?.isSettling());
+  }
+  get cutawayEntries() {
+    return [...this.entries.values()].filter(
+      (e) => e.loaded && e.anchor.visible && e.config.kind === 'model' && e.config.cutaway?.enabled
+    );
+  }
+  pickCutawayPart(entry, clientX, clientY, camera, domElement) {
+    if (!entry?.cutaway?.active) return null;
+    return entry.cutaway.pick(clientX, clientY, camera, domElement);
+  }
+  setRuntimeCutaway(patch, targetId = '') {
+    let touched = false;
+    for (const e of this.cutawayEntries) {
+      if (targetId && e.id !== targetId) continue;
+      e.runtimeCutaway = { ...(e.runtimeCutaway || {}), ...patch };
+      e.cutaway?.applyConfig({ ...e.config.cutaway, ...e.runtimeCutaway });
+      touched = true;
+    }
+    if (touched) this.changed();
   }
   telemetry() {
     return [...this.entries.values()].map((e) => ({
@@ -196,7 +252,10 @@ export class SceneComposer {
   }
   get dynamicShadows() {
     return [...this.entries.values()].some(
-      (e) => e.loaded && e.anchor.visible && (e.dynamic || e.config.animation.type !== 'none')
+      (e) =>
+        e.loaded &&
+        e.anchor.visible &&
+        (e.dynamic || e.config.animation.type !== 'none' || e.cutaway?.isSettling() || e.cutaway?.hasActiveSpinners())
     );
   }
   poi(e) {
@@ -267,6 +326,8 @@ export class SceneComposer {
   }
   release(e) {
     e.removed = true;
+    e.cutaway?.dispose();
+    e.cutaway = null;
     e.mixer?.stopAllAction();
     e.mixer?.uncacheRoot(e.mixer.getRoot());
     for (const [o, m] of e.originals) o.material = m;

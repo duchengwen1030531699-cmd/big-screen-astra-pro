@@ -722,7 +722,7 @@
 .ase-stage-toast,
 .ase-placement-hint {
   position: absolute;
-  bottom: 64px;
+  bottom: 92px;
   left: 50%;
   transform: translateX(-50%);
   background: #1c3344e8;

@@ -7,6 +7,7 @@
 
 import { ref, computed, watch, onBeforeUnmount, toRaw } from 'vue';
 import { createNode, id } from './catalog.js';
+import { makeSceneObject } from './scene/config.js';
 import { makeProject } from './templates.js';
 import { validateProject } from './schema.js';
 import { bounds, alignNodes, distributeNodes } from './layout.js';
@@ -598,17 +599,29 @@ export function useWorkbench(options = {}) {
       project.value.assets.push(meta);
       refreshAssets();
     }
-    const node = add(
-      asset.type === 'model'
-        ? 'model'
-        : asset.type === 'video'
-          ? 'video'
-          : asset.type === 'svg'
-            ? 'svg'
-            : 'image'
-    );
-    node.props.assetId = asset.id;
-    node.name = asset.name;
+    if (asset.type === 'model') {
+      const node = add('model');
+      node.name = asset.name;
+      node.props.assetId = '';
+      node.props.url = '';
+      node.props.poi = [];
+      node.props.camera = [14, 10, 16];
+      node.props.target = [0, 2.5, 0];
+      node.props.sceneObjects = [
+        makeSceneObject('glb', {
+          name: asset.name,
+          assetId: asset.id,
+          position: [0, 0, 0],
+          fitSize: 8,
+        }),
+      ];
+    } else {
+      const node = add(
+        asset.type === 'video' ? 'video' : asset.type === 'svg' ? 'svg' : 'image'
+      );
+      node.props.assetId = asset.id;
+      node.name = asset.name;
+    }
     record();
   }
   async function deleteAsset(a) {

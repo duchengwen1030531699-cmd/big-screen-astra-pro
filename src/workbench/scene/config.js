@@ -291,6 +291,52 @@ const num = (v, min, max, f) =>
   Number.isFinite(Number(v)) ? Math.max(min, Math.min(max, Number(v))) : f;
 const vec = (v, def, min, max) => def.map((f, i) => num(v?.[i], min, max, f));
 const color = (v, f) => (/^#[\da-f]{6}$/i.test(v || '') ? v : f);
+function normalizeCutawayOverrides(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out = {};
+  for (const [rawKey, rawVal] of Object.entries(raw).slice(0, 64)) {
+    const key = text(rawKey, '', 120);
+    if (!key || !rawVal || typeof rawVal !== 'object' || Array.isArray(rawVal)) continue;
+    const entry = {};
+    if (typeof rawVal.isShell === 'boolean') entry.isShell = rawVal.isShell;
+    if (typeof rawVal.partLabel === 'string') {
+      const label = text(rawVal.partLabel, '', 60);
+      if (label) entry.partLabel = label;
+    }
+    if (Array.isArray(rawVal.explodeOffset) && rawVal.explodeOffset.length === 3) {
+      entry.explodeOffset = vec(rawVal.explodeOffset, [0, 0, 0], -50, 50);
+    }
+    if (typeof rawVal.spinAxis === 'string') {
+      const axis = rawVal.spinAxis.toUpperCase();
+      if (['', 'X', 'Y', 'Z'].includes(axis)) entry.spinAxis = axis;
+    }
+    if (rawVal.spinSpeed !== undefined) {
+      entry.spinSpeed = num(rawVal.spinSpeed, -20, 20, 0);
+    }
+    if (Object.keys(entry).length) out[key] = entry;
+  }
+  return out;
+}
+function normalizeCutawayConfig(raw) {
+  const c = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+  return {
+    enabled: c.enabled === true,
+    autoDetected: c.autoDetected === true,
+    explode: num(c.explode, 0, 1, 0),
+    wire: c.wire === true,
+    cool: c.cool === true,
+    shellOpacity: num(c.shellOpacity, 0.05, 0.75, 0.24),
+    useLocalGrid: c.useLocalGrid === true,
+    running: c.running !== false,
+    autoExplode: c.autoExplode === true,
+    autoDistance: num(c.autoDistance, 0.1, 3, 0.8),
+    showRuntimeControls: c.showRuntimeControls !== false,
+    showRuntimeRunning: c.showRuntimeRunning !== false,
+    showRuntimeExplode: c.showRuntimeExplode !== false,
+    showRuntimeWire: c.showRuntimeWire !== false,
+    overrides: normalizeCutawayOverrides(c.overrides),
+  };
+}
 export function makeSceneObject(preset = 'tower', extra = {}) {
   const p = scenePresets.find((p) => p.id === preset) || scenePresets.find((p) => p.id === 'tower');
   const defaults =
@@ -373,6 +419,7 @@ export function normalizeSceneObjects(value) {
           speed: num(v.animation?.speed, 0.1, 4, 1),
           clips: v.animation?.clips !== false,
         },
+        cutaway: normalizeCutawayConfig(v.cutaway),
         label: {
           enabled: l.enabled !== false,
           title: text(l.title, name, 60),
@@ -407,4 +454,60 @@ export function cloneSceneObject(object) {
   copy.position[0] += 2;
   copy.position[2] += 2;
   return copy;
+}
+
+/**
+ * Promote a legacy `model` node (which placed a custom asset on `node.props.assetId` as base model)
+ * into an editable `sceneObjects` entry so Scene Studio can pick, transform, and cutaway-edit it.
+ * @param {Record<string, any>} nodeProps
+ * @param {{ name?: string, assetName?: string }} [options]
+ * @returns {{ migrated: boolean, objectId: string }}
+ */
+export function promoteLegacyModelAsset(nodeProps, options = {}) {
+  if (!nodeProps || typeof nodeProps !== 'object') {
+    return { migrated: false, objectId: '' };
+  }
+  nodeProps.sceneObjects = normalizeSceneObjects(nodeProps.sceneObjects);
+  if (!nodeProps.assetId) {
+    return { migrated: false, objectId: '' };
+  }
+  const existing = nodeProps.sceneObjects.find(
+    (o) => o.kind === 'model' && o.assetId === nodeProps.assetId
+  );
+  let objectId = '';
+  if (existing) {
+    objectId = existing.id;
+  } else {
+    const rawScale = Number(nodeProps.modelScale) || 1;
+    const fitSize = Math.max(0.5, Math.min(80, Math.round(8 * rawScale * 100) / 100));
+    const obj = makeSceneObject('glb', {
+      name: options.assetName || options.name || '自定义模型',
+      assetId: nodeProps.assetId,
+      draco: nodeProps.draco === true,
+      position: [0, 0, 0],
+      fitSize,
+    });
+    nodeProps.sceneObjects.unshift(obj);
+    objectId = obj.id;
+  }
+  nodeProps.assetId = '';
+  nodeProps.url = '';
+  if (
+    Array.isArray(nodeProps.poi) &&
+    nodeProps.poi.length === 1 &&
+    nodeProps.poi[0]?.id === 'poi-1' &&
+    nodeProps.poi[0]?.name === '运营中心'
+  ) {
+    nodeProps.poi = [];
+  }
+  if (
+    Array.isArray(nodeProps.camera) &&
+    nodeProps.camera.join(',') === '42,34,46' &&
+    Array.isArray(nodeProps.target) &&
+    nodeProps.target.join(',') === '0,3,0'
+  ) {
+    nodeProps.camera = [14, 10, 16];
+    nodeProps.target = [0, 2.5, 0];
+  }
+  return { migrated: true, objectId };
 }

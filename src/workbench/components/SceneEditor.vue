@@ -42,6 +42,7 @@ import SceneAssetPreview from './SceneAssetPreview.vue';
 import { sitePath } from '../../paths.js';
 import SceneEnvironmentPanel from './SceneEnvironmentPanel.vue';
 import SceneScaleControls from './SceneScaleControls.vue';
+import SceneCutawayPanel from './SceneCutawayPanel.vue';
 import { normalizeSceneEnvironment, texturePresets } from '../scene/environment-config.js';
 import {
   scenePresets,
@@ -50,6 +51,7 @@ import {
   makeSceneObject,
   normalizeSceneObjects,
   cloneSceneObject,
+  promoteLegacyModelAsset,
 } from '../scene/config.js';
 import './scene-editor.css';
 const props = defineProps({
@@ -64,10 +66,29 @@ const emit = defineEmits(['apply', 'cancel']);
 const draft = ref(JSON.parse(JSON.stringify(props.node)));
 draft.value.props.sceneObjects = normalizeSceneObjects(draft.value.props.sceneObjects);
 draft.value.props.sceneEnvironment = normalizeSceneEnvironment(draft.value.props.sceneEnvironment);
+let initialSelectedId = '';
+let legacyMigrated = false;
+if (draft.value.type === 'model' && draft.value.props.assetId) {
+  const assetName =
+    (props.modelAssets || []).find((a) => a.id === draft.value.props.assetId)?.name || '';
+  const promoted = promoteLegacyModelAsset(draft.value.props, {
+    name: draft.value.name,
+    assetName,
+  });
+  legacyMigrated = promoted.migrated;
+  initialSelectedId = promoted.objectId;
+} else if (
+  draft.value.type === 'model' &&
+  !draft.value.props.assetId &&
+  !draft.value.props.url &&
+  draft.value.props.sceneObjects.length === 1
+) {
+  initialSelectedId = draft.value.props.sceneObjects[0].id;
+}
 const spatial = ref(),
   root = ref(),
   uploadInput = ref(),
-  selectedId = ref(''),
+  selectedId = ref(initialSelectedId),
   libraryTab = ref('assets'),
   category = ref('全部'),
   query = ref(''),
@@ -85,6 +106,9 @@ const spatial = ref(),
   toast = ref(''),
   applying = ref(false),
   statuses = ref({}),
+  cutawayMeta = ref({}),
+  cutawayInspect = ref(false),
+  pickedPartKey = ref(''),
   history = ref([]),
   historyIndex = ref(-1);
 const objects = computed(() => draft.value.props.sceneObjects),
@@ -106,11 +130,12 @@ const objects = computed(() => draft.value.props.sceneObjects),
     )
   ),
   models = computed(() => (props.modelAssets || []).filter((a) => a.type === 'model'));
-const stateName = computed(
-  () =>
-    ({ city: '数字城市', park: '智慧园区', industry: '工业产线', agriculture: '智慧农业' })[
-      props.node.props.variant
-    ] || '3D 场景'
+const stateName = computed(() =>
+  props.node.type === 'model'
+    ? '3D 模型'
+    : ({ city: '数字城市', park: '智慧园区', industry: '工业产线', agriculture: '智慧农业' })[
+        props.node.props.variant
+      ] || '3D 场景'
 );
 let recordPending = false,
   toastTimer;
@@ -163,6 +188,12 @@ function select(id) {
   selectedId.value = id;
   placing.value = false;
   placingObject.value = false;
+  cutawayInspect.value = false;
+  pickedPartKey.value = '';
+  const target = objects.value.find((o) => o.id === id);
+  if (inspectorTab.value === 'cutaway' && target?.kind !== 'model') {
+    inspectorTab.value = 'properties';
+  }
 }
 function add(kind, extra = {}) {
   if (objects.value.length >= 64) {
@@ -304,17 +335,42 @@ function apply() {
     camera: draft.value.props.camera,
     target: draft.value.props.target,
     sceneEnvironment: draft.value.props.sceneEnvironment,
+    ...(draft.value.type === 'model'
+      ? {
+          assetId: draft.value.props.assetId || '',
+          url: draft.value.props.url || '',
+          poi: draft.value.props.poi || [],
+        }
+      : {}),
   });
 }
 function togglePreview() {
   preview.value = !preview.value;
   placing.value = false;
   placingObject.value = false;
+  cutawayInspect.value = false;
   playing.value = preview.value;
   notify(preview.value ? '点击标签或模型，体验配置的信息面板' : '已返回场景编辑');
 }
 function status(value) {
   statuses.value = { ...statuses.value, [value.id]: value };
+}
+function onObjectInspect({ id, meta }) {
+  cutawayMeta.value = { ...cutawayMeta.value, [id]: meta };
+  const target = objects.value.find((o) => o.id === id);
+  if (target && target.kind === 'model' && meta?.hasContract && !target.cutaway?.autoDetected) {
+    target.cutaway.autoDetected = true;
+    if (!target.cutaway.enabled) {
+      target.cutaway.enabled = true;
+      record();
+      notify('已识别工业剖面 GLB，自动启用透视与爆炸拆解');
+    }
+  }
+}
+function onCutawayPartPick(part) {
+  if (!part?.key) return;
+  pickedPartKey.value = part.key;
+  notify(`已定位子部件：${part.label}`);
 }
 function keyboard(e) {
   if (e.key === 'Tab') {
@@ -363,7 +419,10 @@ function keyboard(e) {
 }
 onBeforeUnmount(() => clearTimeout(toastTimer));
 record();
-onMounted(() => nextTick(() => root.value?.querySelector('button')?.focus()));
+onMounted(() => {
+  if (legacyMigrated) notify('已将自定义模型转为可编辑对象，可直接点击编辑或配置剖面拆解');
+  nextTick(() => root.value?.querySelector('button')?.focus());
+});
 </script>
 <template>
   <div class="ase-backdrop">
@@ -500,6 +559,7 @@ onMounted(() => nextTick(() => root.value?.querySelector('button')?.focus()));
               class="ase-object-select"
               :aria-label="'选择场景对象 ' + o.name"
               @click="select(o.id)"
+              @dblclick="spatial?.focusObject(o.id)"
             >
               <component :is="o.kind === 'label' ? MapPin : Box" :size="14" /><span
                 >{{ o.name
@@ -567,11 +627,14 @@ onMounted(() => nextTick(() => root.value?.querySelector('button')?.focus()));
           :editor-grid="grid"
           :placing-label="placing"
           :placing-object="placingObject"
+          :cutaway-inspect="cutawayInspect && inspectorTab === 'cutaway' && !preview"
           @object-select="select"
           @object-change="transform"
           @object-commit="record"
           @place="place"
           @object-status="status"
+          @object-inspect="onObjectInspect"
+          @cutaway-part-pick="onCutawayPartPick"
         />
         <div class="ase-stage-caption">
           <span>SCENE / {{ node.props.variant?.toUpperCase() || 'CUSTOM' }}</span
@@ -692,7 +755,7 @@ onMounted(() => nextTick(() => root.value?.querySelector('button')?.focus()));
                   ? selected
                     ? '拖动轴端方块缩放 · 中心方块等比缩放'
                     : '先选择一个场景对象，再拖动方块缩放'
-                  : '拖动坐标轴编辑 · 拖动画面旋转 · 滚轮调整视距'
+                  : '拖动坐标轴编辑 · 双击模型聚焦 · 拖动画面旋转 · 滚轮调整视距'
             }}</span
           ><button @click="initialView"><Camera :size="13" />设为初始视角</button>
         </div>
@@ -756,6 +819,13 @@ onMounted(() => nextTick(() => root.value?.querySelector('button')?.focus()));
               @click="inspectorTab = 'properties'"
             >
               属性与材质</button
+            ><button
+              v-if="selected.kind === 'model'"
+              :class="{ active: inspectorTab === 'cutaway' }"
+              data-testid="tab-cutaway"
+              @click="inspectorTab = 'cutaway'"
+            >
+              剖面拆解<i v-if="selected.cutaway?.enabled"></i></button
             ><button :class="{ active: inspectorTab === 'label' }" @click="inspectorTab = 'label'">
               标签与面板<i v-if="selected.label.enabled"></i>
             </button>
@@ -948,6 +1018,17 @@ onMounted(() => nextTick(() => root.value?.querySelector('button')?.focus()));
                     @commit="record"
                   /></section
               ></template>
+              <template v-else-if="inspectorTab === 'cutaway' && selected.kind === 'model'">
+                <SceneCutawayPanel
+                  :object="selected"
+                  :meta="cutawayMeta[selectedId] || null"
+                  :inspect-pick="cutawayInspect"
+                  :picked-part-key="pickedPartKey"
+                  @update:inspect-pick="cutawayInspect = $event"
+                  @select-part="pickedPartKey = $event"
+                  @commit="record"
+                />
+              </template>
               <template v-else
                 ><section class="ase-section">
                   <h3>交互标签 <span>POI</span></h3>

@@ -1018,7 +1018,11 @@ function resetMatrix() {
                   { id: 'high', name: '细腻 · 最高 60fps / 2×' },
                 ]"
                 @commit="emit('record')" />
-              <template v-if="node.type === 'model'"
+              <template
+                v-if="
+                  node.type === 'model' &&
+                  (node.props.url || node.props.assetId || !node.props.sceneObjects?.length)
+                "
                 ><Control
                   v-model="node.props.url"
                   label="GLB / glTF 地址"
@@ -1049,6 +1053,12 @@ function resetMatrix() {
                   type="toggle"
                   @commit="emit('record')"
               /></template>
+              <p
+                v-else-if="node.type === 'model'"
+                class="aw-field-note"
+              >
+                该自定义 3D 模型由「3D 场景编辑」以可编辑对象托管，可在场景编辑器中调整变换、材质、交互标签与剖面拆解。
+              </p>
               <details class="aw-nested-details">
                 <summary>POI 标签与场景交互</summary>
                 <Control
@@ -1058,7 +1068,12 @@ function resetMatrix() {
                   @commit="emit('record')"
                 />
                 <p class="aw-field-note">预览中点击标签或模型区域，弹出数据卡片并平滑聚焦。</p>
-                <template v-if="node.type === 'model'">
+                <template
+                  v-if="
+                    node.type === 'model' &&
+                    (node.props.url || node.props.assetId || !node.props.sceneObjects?.length)
+                  "
+                >
                   <textarea
                     v-model="poiDraft"
                     class="aw-code-input"

@@ -31,6 +31,7 @@ const props = defineProps({
   editorGrid: Boolean,
   placingLabel: Boolean,
   placingObject: Boolean,
+  cutawayInspect: Boolean,
 });
 const emit = defineEmits([
   'action',
@@ -38,6 +39,8 @@ const emit = defineEmits([
   'object-change',
   'object-commit',
   'object-status',
+  'object-inspect',
+  'cutaway-part-pick',
   'place',
   'ready',
 ]);
@@ -190,6 +193,61 @@ function machineToggle(key) {
   machineView.value[key] =
     key === 'explode' ? (machineView.value.explode ? 0 : 1) : !machineView.value[key];
   model?.configure?.(machineView.value);
+  dirty = true;
+}
+const activeCutawayId = ref('');
+const runtimeCutaway = ref({
+  available: false,
+  showRunning: false,
+  showExplode: false,
+  showWire: false,
+  explode: 0,
+  wire: false,
+  running: true,
+  count: 0,
+});
+function syncRuntimeCutaway(forceDefaults = false) {
+  const entries =
+    composer?.cutawayEntries.filter((e) => e.config.cutaway?.showRuntimeControls !== false) || [];
+  const wasAvailable = runtimeCutaway.value.available;
+  runtimeCutaway.value.count = entries.length;
+  if (!entries.length) {
+    runtimeCutaway.value.available = false;
+    runtimeCutaway.value.showRunning = false;
+    runtimeCutaway.value.showExplode = false;
+    runtimeCutaway.value.showWire = false;
+    activeCutawayId.value = '';
+    return;
+  }
+  const matched = entries.find((e) => e.id === activeCutawayId.value);
+  if (!matched) {
+    activeCutawayId.value = '';
+  }
+  const scope = matched ? [matched] : entries;
+  const showRunning = scope.some((e) => e.config.cutaway?.showRuntimeRunning !== false);
+  const showExplode = scope.some((e) => e.config.cutaway?.showRuntimeExplode !== false);
+  const showWire = scope.some((e) => e.config.cutaway?.showRuntimeWire !== false);
+
+  runtimeCutaway.value.showRunning = showRunning;
+  runtimeCutaway.value.showExplode = showExplode;
+  runtimeCutaway.value.showWire = showWire;
+  runtimeCutaway.value.available = showRunning || showExplode || showWire;
+
+  const active = matched || entries[0];
+  if (!wasAvailable || forceDefaults) {
+    const c = active.runtimeCutaway || active.config.cutaway;
+    runtimeCutaway.value.explode = Number(c.explode ?? 0);
+    runtimeCutaway.value.wire = Boolean(c.wire);
+    runtimeCutaway.value.running = c.running !== false;
+  }
+}
+function cutawayToggle(key) {
+  if (key === 'explode') {
+    runtimeCutaway.value.explode = runtimeCutaway.value.explode > 0.5 ? 0 : 1;
+  } else {
+    runtimeCutaway.value[key] = !runtimeCutaway.value[key];
+  }
+  composer?.setRuntimeCutaway({ [key]: runtimeCutaway.value[key] }, activeCutawayId.value);
   dirty = true;
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -429,14 +487,24 @@ async function load() {
         mixer = new THREE.AnimationMixer(root);
         gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
       }
+    } else if (props.node.type === 'model') {
+      const group = new THREE.Group();
+      scene.add(group);
+      model = {
+        root: group,
+        labels: (p.poi || []).map((l, i) => ({
+          ...l,
+          id: l.id || 'custom-' + i,
+          position: new THREE.Vector3(l.x, l.y, l.z),
+        })),
+        home: [14, 10, 16],
+        target: [0, 2.5, 0],
+        update() {},
+      };
     } else {
       const built = await buildWorld(
         scene,
-        props.node.type === 'globe'
-          ? 'globe'
-          : props.node.type === 'model'
-            ? 'industry'
-            : p.variant,
+        props.node.type === 'globe' ? 'globe' : p.variant,
         props.node.type === 'globe' ? appearanceProps() : p,
         sceneTheme.value
       );
@@ -499,15 +567,18 @@ async function load() {
           composer?.telemetry() || []
         );
         renderer.domElement.dataset.sceneBuild = build;
-        if (selected.value?.objectId) {
+        syncRuntimeCutaway(false);
+        if (selected.value?.objectId && !String(selected.value.id || '').startsWith('cutaway-')) {
           const e = composer?.entries.get(selected.value.objectId);
           selected.value = e ? composer.poi(e) : null;
         }
         syncEditorSelection();
       },
       status: (id, status, message) => emit('object-status', { id, status, message }),
+      inspect: (id, meta) => emit('object-inspect', { id, meta }),
     });
     composer.sync(p.sceneObjects, props.assets);
+    syncRuntimeCutaway(true);
     await setupEditor(generation);
     syncCode();
     syncEnvironment();
@@ -522,6 +593,33 @@ async function load() {
 }
 function pointerDown(e) {
   pointerStart = { x: e.clientX, y: e.clientY };
+}
+function doubleClick(e) {
+  if (!props.interactive || transforming || props.placingLabel || props.placingObject) return;
+  const r = renderer.domElement.getBoundingClientRect(),
+    ray = new THREE.Raycaster();
+  ray.setFromCamera(
+    new THREE.Vector2(
+      ((e.clientX - r.left) / r.width) * 2 - 1,
+      (-(e.clientY - r.top) / r.height) * 2 + 1
+    ),
+    camera
+  );
+  const hits = ray.intersectObjects(scene.children, true).filter((h) => {
+    let o = h.object;
+    while (o) {
+      if (o.userData.editorHelper || !o.visible) return false;
+      o = o.parent;
+    }
+    return h.object !== ring;
+  });
+  const hit = hits.find((h) => h.object.isMesh);
+  if (!hit) return;
+  const entry = composer?.pick(hit.object);
+  if (entry?.loaded) {
+    if (props.editing) emit('object-select', entry.id);
+    focusObject(entry.id);
+  }
 }
 function pointerUp(e) {
   if (
@@ -562,6 +660,22 @@ function pointerUp(e) {
       if (point) emit('place', point.toArray());
       return;
     }
+    if (props.cutawayInspect && props.selectedObjectId) {
+      const activeEntry = composer?.entries.get(props.selectedObjectId);
+      if (activeEntry?.cutaway?.active) {
+        const part = composer.pickCutawayPart(
+          activeEntry,
+          e.clientX,
+          e.clientY,
+          camera,
+          renderer.domElement
+        );
+        if (part) {
+          emit('cutaway-part-pick', { objectId: activeEntry.id, ...part });
+          return;
+        }
+      }
+    }
     const hit = hits.find((h) => h.object.isMesh);
     emit('object-select', hit ? composer?.pick(hit.object)?.id || '' : '');
     return;
@@ -570,6 +684,40 @@ function pointerUp(e) {
   if (!hit) return;
   const added = composer?.pick(hit.object);
   if (added) {
+    if (added.config.cutaway?.enabled && added.cutaway?.active) {
+      activeCutawayId.value = added.id;
+      const part = composer.pickCutawayPart(
+        added,
+        e.clientX,
+        e.clientY,
+        camera,
+        renderer.domElement
+      );
+      if (part) {
+        const offsetText = part.explodeOffset
+          .map((n) => `${(Number(n) * 1000).toFixed(1)}mm`)
+          .join(', ');
+        const partPoi = {
+          id: `cutaway-${added.id}-${part.id}`,
+          objectId: added.id,
+          world: true,
+          name: part.label,
+          description: `${added.config.name} · 穿透拾取内部组件`,
+          status: added.config.label.status,
+          color: added.config.label.color,
+          style: added.config.label.style,
+          position: part.hitPoint,
+          rows: [
+            { label: '部件 ID', value: part.id, unit: '' },
+            { label: '节点名', value: part.nodeName, unit: '' },
+            { label: '爆炸偏移', value: offsetText, unit: '' },
+            ...added.config.label.rows.slice(0, 3),
+          ],
+        };
+        focus(partPoi);
+        return;
+      }
+    }
     if (added.config.preset === 'ground' && !added.config.label.enabled) return;
     const poi = composer.poi(added);
     if (poi) focus(poi);
@@ -701,7 +849,7 @@ function focusObject(id) {
   if (!entry?.loaded) return;
   const box = new THREE.Box3().setFromObject(entry.anchor),
     target = box.getCenter(new THREE.Vector3()),
-    r = Math.max(6, box.getSize(new THREE.Vector3()).length() * 1.2);
+    r = Math.max(3.6, box.getSize(new THREE.Vector3()).length() * 1.15);
   startFly(
     target
       .clone()
@@ -789,6 +937,7 @@ onMounted(async () => {
     controls.autoRotateSpeed = props.node.props.rotateSpeed;
     renderer.domElement.addEventListener('pointerdown', pointerDown);
     renderer.domElement.addEventListener('pointerup', pointerUp);
+    renderer.domElement.addEventListener('dblclick', doubleClick);
     renderer.domElement.addEventListener('webglcontextlost', lost);
     observer = new ResizeObserver(resize);
     observer.observe(host.value);
@@ -850,7 +999,8 @@ onMounted(async () => {
         ring.material.uniforms.time.value = clock;
       }
       controls.update();
-      if (!props.playing && !fly && !dirty) return;
+      const settling = Boolean(composer?.settling);
+      if (!props.playing && !fly && !dirty && !settling) return;
       dirty = false;
       if (
         renderer.shadowMap.enabled &&
@@ -1189,6 +1339,7 @@ onBeforeUnmount(() => {
   controls?.dispose();
   renderer?.domElement.removeEventListener('pointerdown', pointerDown);
   renderer?.domElement.removeEventListener('pointerup', pointerUp);
+  renderer?.domElement.removeEventListener('dblclick', doubleClick);
   renderer?.domElement.removeEventListener('webglcontextlost', lost);
   transform?.detach();
   transform?.dispose();
@@ -1273,6 +1424,37 @@ defineExpose({ reset, focus, startFly, focusObject, getView, groundObject, retry
         @click.stop="machineToggle(key)"
       >
         {{ label }}
+      </button>
+    </div>
+    <div
+      v-else-if="runtimeCutaway.available && interactive && !editing && !loading"
+      class="aw-machine-modes aw-cutaway-modes"
+      data-testid="runtime-cutaway-bar"
+      @pointerdown.stop
+    >
+      <button
+        v-if="runtimeCutaway.showRunning"
+        :aria-pressed="runtimeCutaway.running"
+        data-testid="runtime-cutaway-running"
+        @click.stop="cutawayToggle('running')"
+      >
+        运转
+      </button>
+      <button
+        v-if="runtimeCutaway.showExplode"
+        :aria-pressed="runtimeCutaway.explode > 0.5"
+        data-testid="runtime-cutaway-explode"
+        @click.stop="cutawayToggle('explode')"
+      >
+        拆解
+      </button>
+      <button
+        v-if="runtimeCutaway.showWire"
+        :aria-pressed="runtimeCutaway.wire"
+        data-testid="runtime-cutaway-wire"
+        @click.stop="cutawayToggle('wire')"
+      >
+        线框
       </button>
     </div>
     <ScenePoiConnector
