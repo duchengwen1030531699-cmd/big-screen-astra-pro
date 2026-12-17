@@ -252,15 +252,15 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
     expect(getAssetBaseUrl()).toBe('https://static.example.com/astra');
   });
 
-  it('工作台 UI 主题配置应包含 3 套高对比度配色且 workbench.css 完整定义各主题变量', () => {
+  it('工作台 UI 主题配置应仅保留默认蓝灰主题且 workbench.css 完整定义该主题变量', () => {
     expect(DEFAULT_UI_THEME).toBe('slate-light');
-    expect(uiThemes.map((t) => t.id)).toEqual(['claude-light', 'claude-dark', 'slate-light']);
+    expect(uiThemes.map((t) => t.id)).toEqual(['slate-light']);
     for (const theme of uiThemes) {
       expect(theme.name).toBeTruthy();
       expect(theme.swatches).toHaveLength(3);
     }
     expect(resolveUiTheme('unknown-theme')).toBe('slate-light');
-    expect(resolveUiTheme('claude-dark')).toBe('claude-dark');
+    expect(resolveUiTheme('claude-dark')).toBe('slate-light');
 
     const storageMap = new Map();
     const originalStorage = globalThis.localStorage;
@@ -270,9 +270,10 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
     });
     try {
       expect(loadSavedUiTheme()).toBe('slate-light');
-      saveUiTheme('claude-dark');
-      expect(storageMap.get(UI_THEME_STORAGE_KEY)).toBe('claude-dark');
-      expect(loadSavedUiTheme()).toBe('claude-dark');
+      storageMap.set(UI_THEME_STORAGE_KEY, 'claude-dark');
+      expect(loadSavedUiTheme()).toBe('slate-light');
+      saveUiTheme('slate-light');
+      expect(storageMap.get(UI_THEME_STORAGE_KEY)).toBe('slate-light');
     } finally {
       globalThis.localStorage = originalStorage;
     }
@@ -281,8 +282,8 @@ describe('M3 Vue 3 大屏中间件改造验证', () => {
       resolve(process.cwd(), 'src/workbench/workbench.css'),
       'utf8'
     );
-    expect(workbenchCss).toContain(".astra-workbench[data-ui-theme='claude-light']");
-    expect(workbenchCss).toContain(".astra-workbench[data-ui-theme='claude-dark']");
+    expect(workbenchCss).not.toContain(".astra-workbench[data-ui-theme='claude-light']");
+    expect(workbenchCss).not.toContain(".astra-workbench[data-ui-theme='claude-dark']");
     expect(workbenchCss).toContain(".astra-workbench[data-ui-theme='slate-light']");
   });
 

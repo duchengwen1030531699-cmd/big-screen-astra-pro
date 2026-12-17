@@ -48,8 +48,12 @@ export default defineConfig({
         'three',
         'leaflet',
         'mapbox-gl',
+        'ant-design-vue',
+        '@ant-design/icons-vue',
+        'dompurify',
         /^three\/.*/,
         /^echarts\/.*/,
+        /^ant-design-vue\/.*/,
       ],
       output: {
         chunkFileNames: 'chunks/[name]-[hash].js',

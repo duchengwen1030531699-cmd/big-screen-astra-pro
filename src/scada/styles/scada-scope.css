@@ -1,0 +1,404 @@
+/* Scoped SCADA Editor & Runtime styles (strictly isolated from host workbench global styles) */
+
+.aw-scada-scope {
+  --scada-primary: #0f6cbd;
+  --scada-primary-hover: #0b5698;
+  --scada-accent: #2563eb;
+  --scada-success: #16a34a;
+  --scada-warning: #d97706;
+  --scada-danger: #dc2626;
+  --scada-bg: #f1f5f9;
+  --scada-bg-content: #f7f9fc;
+  --scada-bg-strong: #e6f2fc;
+  --scada-surface: #ffffff;
+  --scada-surface-soft: #f7f9fc;
+  --scada-border: #d4dce6;
+  --scada-border-soft: #e6edf5;
+  --scada-text: #0f172a;
+  --scada-text-secondary: #334155;
+  --scada-text-muted: #64748b;
+  --scada-radius: 8px;
+  --scada-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --scada-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --scada-focus: 0 0 0 2px rgba(15, 108, 189, 0.2);
+  color: var(--scada-text);
+  color-scheme: light;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+
+.aw-scada-scope *,
+.aw-scada-scope *::before,
+.aw-scada-scope *::after {
+  box-sizing: border-box;
+}
+
+.aw-scada-scope button,
+.aw-scada-scope input,
+.aw-scada-scope textarea,
+.aw-scada-scope select {
+  font: inherit;
+}
+
+.aw-scada-scope a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.aw-scada-scope h1,
+.aw-scada-scope h2,
+.aw-scada-scope h3,
+.aw-scada-scope p {
+  margin: 0;
+}
+
+.aw-scada-scope ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.aw-scada-scope ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aw-scada-scope ::-webkit-scrollbar-thumb {
+  background: #d4dde2;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+.aw-scada-scope ::-webkit-scrollbar-thumb:hover {
+  background: #b4c3cc;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.aw-scada-scope ::selection {
+  color: #ffffff;
+  background: var(--scada-primary);
+}
+
+/* Ant Design Vue light alignment inside .aw-scada-scope */
+.aw-scada-scope .ant-btn {
+  border-radius: 6px;
+}
+
+.aw-scada-scope .ant-btn-primary {
+  color: #ffffff;
+  font-weight: 500;
+  background: var(--scada-primary);
+  border-color: var(--scada-primary);
+  box-shadow: 0 2px 4px rgba(15, 108, 189, 0.2);
+}
+
+.aw-scada-scope .ant-btn-primary:not(:disabled):hover {
+  color: #ffffff;
+  background: var(--scada-primary-hover);
+  border-color: var(--scada-primary-hover);
+}
+
+.aw-scada-scope .ant-btn-default {
+  color: var(--scada-text-secondary);
+  background: var(--scada-surface);
+  border-color: var(--scada-border);
+}
+
+.aw-scada-scope .ant-btn-default:not(:disabled):hover {
+  color: var(--scada-primary);
+  border-color: var(--scada-primary);
+  background: var(--scada-bg-strong);
+}
+
+.aw-scada-scope .ant-card {
+  background: var(--scada-surface);
+  border: 1px solid var(--scada-border);
+  border-radius: var(--scada-radius);
+  color: var(--scada-text);
+}
+
+.aw-scada-scope .ant-tag {
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.aw-scada-scope .ant-modal-content {
+  background: var(--scada-surface);
+  border: 1px solid var(--scada-border);
+  color: var(--scada-text);
+  border-radius: 12px;
+}
+
+.aw-scada-scope .ant-modal-header {
+  background: var(--scada-surface);
+  border-bottom: 1px solid var(--scada-border);
+}
+
+.aw-scada-scope .ant-modal-title,
+.aw-scada-scope .ant-modal-close {
+  color: var(--scada-text);
+}
+
+.aw-scada-scope .ant-modal-footer {
+  border-top: 1px solid var(--scada-border);
+}
+
+/* Native form controls inside .aw-scada-scope */
+.aw-scada-scope .native-input,
+.aw-scada-scope .native-textarea,
+.aw-scada-scope .native-select {
+  width: 100%;
+  border: 1px solid var(--scada-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--scada-text);
+  background: #ffffff;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.aw-scada-scope .native-input,
+.aw-scada-scope .native-select {
+  height: 32px;
+}
+
+.aw-scada-scope .native-textarea {
+  padding: 6px 10px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.aw-scada-scope .native-input:hover,
+.aw-scada-scope .native-textarea:hover,
+.aw-scada-scope .native-select:hover {
+  border-color: var(--scada-primary);
+}
+
+.aw-scada-scope .native-input:focus,
+.aw-scada-scope .native-textarea:focus,
+.aw-scada-scope .native-select:focus {
+  outline: none;
+  border-color: var(--scada-primary);
+  box-shadow: var(--scada-focus);
+}
+
+.aw-scada-scope .native-input:disabled,
+.aw-scada-scope .native-textarea:disabled,
+.aw-scada-scope .native-select:disabled {
+  background: #f2f5f7;
+  color: var(--scada-text-muted);
+  cursor: not-allowed;
+}
+
+.aw-scada-scope .action-primary,
+.aw-scada-scope .action-secondary {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.aw-scada-scope .action-primary {
+  color: #ffffff;
+  font-weight: 500;
+  background: var(--scada-primary);
+  box-shadow: 0 2px 6px rgba(15, 108, 189, 0.22);
+}
+
+.aw-scada-scope .action-primary:hover {
+  color: #ffffff;
+  background: var(--scada-primary-hover);
+}
+
+.aw-scada-scope .action-secondary {
+  color: var(--scada-text-secondary);
+  background: var(--scada-surface);
+  border-color: var(--scada-border);
+}
+
+.aw-scada-scope .action-secondary:hover {
+  color: var(--scada-primary);
+  border-color: var(--scada-primary);
+}
+
+.aw-scada-scope .text-action {
+  color: var(--scada-primary);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.aw-scada-scope .text-action:hover {
+  color: var(--scada-primary-hover);
+  background: var(--scada-bg-strong);
+}
+
+.aw-scada-scope .inspector-hint {
+  margin: 0;
+  color: var(--scada-text-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.aw-scada-scope .source-status {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e6f2fc;
+  color: var(--scada-text-secondary);
+  font-size: 12px;
+}
+
+.aw-scada-scope .source-status[data-state='online'] {
+  background: #e8f7f1;
+  color: #0f7a53;
+}
+
+.aw-scada-scope .source-status[data-state='error'] {
+  background: #fdecec;
+  color: #b92b27;
+}
+
+.aw-scada-scope .directory-empty {
+  min-height: 216px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: var(--scada-text-muted);
+}
+
+/* SVG Display & Runtime styles (shared by editor preview and big-screen DisplayCanvas) */
+.aw-scada-scope .display-canvas,
+.aw-scada-display .display-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.aw-scada-display,
+.aw-scada-display .display-canvas {
+  height: 100%;
+}
+
+.aw-scada-scope .rendered-svg,
+.aw-scada-display .rendered-svg {
+  width: min(
+    100%,
+    calc(var(--canvas-w, 1920) * 1px),
+    calc(var(--canvas-max-h, 75dvh) * var(--canvas-w, 1920) / var(--canvas-h, 1080))
+  );
+  max-width: 100%;
+  aspect-ratio: var(--canvas-w, 1920) / var(--canvas-h, 1080);
+  overflow: hidden;
+  border: 1px solid var(--scada-border, #1e344d);
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.aw-scada-display .display-canvas.is-fill .rendered-svg {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.aw-scada-scope .rendered-svg > svg,
+.aw-scada-display .rendered-svg > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.aw-scada-scope .studio-action,
+.aw-scada-display .studio-action {
+  cursor: pointer;
+}
+
+.aw-scada-scope .studio-action:hover,
+.aw-scada-scope .studio-action:focus-visible,
+.aw-scada-display .studio-action:hover,
+.aw-scada-display .studio-action:focus-visible {
+  filter: brightness(0.92);
+  outline: 2px solid #38bdf8;
+}
+
+.aw-scada-scope .tb-sub-action,
+.aw-scada-display .tb-sub-action {
+  cursor: pointer;
+}
+
+.aw-scada-scope .tb-sub-action:hover,
+.aw-scada-display .tb-sub-action:hover {
+  filter: brightness(0.92);
+}
+
+.aw-scada-scope .tb-sub-action:focus-visible,
+.aw-scada-display .tb-sub-action:focus-visible {
+  outline: 2px solid #38bdf8;
+}
+
+.aw-scada-scope .studio-hidden,
+.aw-scada-scope .rule-hidden,
+.aw-scada-display .studio-hidden,
+.aw-scada-display .rule-hidden {
+  display: none !important;
+}
+
+.aw-scada-scope .monitor-foot,
+.aw-scada-display .monitor-foot {
+  font-size: 12px;
+  padding: 10px 12px;
+  color: var(--scada-text-muted, #6f8ba6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.aw-scada-scope .preview-dialog .ant-modal-body {
+  padding: 14px 16px 16px;
+  background: #08121d;
+  border-radius: 0 0 12px 12px;
+}
+
+.aw-scada-scope .preview-dialog .display-canvas {
+  --canvas-max-h: max(240px, calc(86dvh - 120px));
+}

@@ -11,7 +11,8 @@ const LeafletScene = defineAsyncComponent(() => import('./LeafletScene.vue'));
 const FrontendCode = defineAsyncComponent(() => import('./FrontendCode.vue'));
 const AdvancedChart = defineAsyncComponent(() => import('./AdvancedChart.vue')),
   SpatialScene = defineAsyncComponent(() => import('./SpatialScene.vue')),
-  MapScene = defineAsyncComponent(() => import('./MapScene.vue'));
+  MapScene = defineAsyncComponent(() => import('./MapScene.vue')),
+  ScadaWidget = defineAsyncComponent(() => import('./ScadaWidget.vue'));
 const props = defineProps({
   node: Object,
   rows: Array,
@@ -277,6 +278,15 @@ function action(on, row) {
       :theme="theme"
       :playing="playing"
       :assets="assets"
+      :interactive="interactive"
+      @action="(...args) => emit('action', ...args)"
+    />
+    <ScadaWidget
+      v-else-if="node.type === 'scada'"
+      :node="node"
+      :rows="rows"
+      :theme="theme"
+      :playing="playing"
       :interactive="interactive"
       @action="(...args) => emit('action', ...args)"
     />

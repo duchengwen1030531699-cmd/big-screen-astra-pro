@@ -95,16 +95,10 @@ import {
   FolderPlus,
   LogIn,
   Cloud,
-  Palette,
+  Workflow,
 } from 'lucide-vue-next';
 import { useWorkbench } from './useWorkbench.js';
-import {
-  uiThemes,
-  DEFAULT_UI_THEME,
-  resolveUiTheme,
-  loadSavedUiTheme,
-  saveUiTheme,
-} from './ui-themes.js';
+import { DEFAULT_UI_THEME, resolveUiTheme } from './ui-themes.js';
 import { catalog, getCatalog, chartTypes, themeById, createNode } from './catalog.js';
 import { templates } from './templates.js';
 import { importPackage } from './package.js';
@@ -158,26 +152,9 @@ const ctx = provideAstraContext({
   uiTheme: props.uiTheme || undefined,
   onAction: (payload) => emit('widget-action', payload),
 });
-const activeUiTheme = ref(resolveUiTheme(props.uiTheme || ctx.uiTheme || loadSavedUiTheme()));
-const currentUiTheme = computed(
-  () =>
-    uiThemes.find((t) => t.id === activeUiTheme.value) ||
-    uiThemes.find((t) => t.id === DEFAULT_UI_THEME) ||
-    uiThemes[0]
-);
-const showThemeMenu = ref(false);
-watch(
-  () => props.uiTheme,
-  (next) => {
-    if (next) activeUiTheme.value = resolveUiTheme(next);
-  }
-);
-function selectUiTheme(id) {
-  const next = resolveUiTheme(id);
-  activeUiTheme.value = next;
-  saveUiTheme(next);
-  emit('update:ui-theme', next);
-  showThemeMenu.value = false;
+const activeUiTheme = ref(resolveUiTheme(props.uiTheme || ctx.uiTheme || DEFAULT_UI_THEME));
+function selectUiTheme() {
+  activeUiTheme.value = DEFAULT_UI_THEME;
 }
 const resolvedFeatures = computed(() => ({
   ...(props.embedded
@@ -337,6 +314,8 @@ async function applyCode(workspace) {
 }
 const SceneEditor = defineAsyncComponent(() => import('./components/SceneEditor.vue'));
 const sceneEditingId = ref('');
+const ScadaEditorModal = defineAsyncComponent(() => import('./components/ScadaEditorModal.vue'));
+const scadaEditingId = ref('');
 let lastEmittedJson = props.project ? JSON.stringify(props.project) : '';
 const w = useWorkbench({
   storage: ctx.storage,
@@ -404,6 +383,37 @@ async function applyScene(value) {
   await w.save();
   modal.value = null;
   w.notify('场景已更新，原场景与大屏布局已保留');
+}
+const scadaTarget = computed(() =>
+  selection.value
+    ? selection.value.type === 'scada'
+      ? selection.value
+      : null
+    : project.value.nodes.find((n) => n.type === 'scada')
+);
+const scadaEditingNode = computed(() =>
+  project.value.nodes.find((n) => n.id === scadaEditingId.value)
+);
+function editScada(node = scadaTarget.value) {
+  if (!node) return;
+  scadaEditingId.value = node.id;
+  modal.value = 'scada';
+}
+async function applyScada(value, closeModal = true) {
+  const target = scadaEditingNode.value;
+  if (!target) return;
+  const { nodeStyle, ...propPatch } = value || {};
+  Object.assign(target.props, propPatch);
+  if (nodeStyle && typeof nodeStyle === 'object') {
+    Object.assign(target.style, nodeStyle);
+  }
+  selectedIds.value = [target.id];
+  w.record();
+  await w.save();
+  if (closeModal) {
+    modal.value = null;
+    w.notify('组态已更新，大屏布局已保留');
+  }
 }
 const headerEditingNode = computed(() =>
   project.value.nodes.find((n) => n.id === headerEditingId.value)
@@ -508,7 +518,7 @@ const navItems = computed(() =>
 );
 const catalogList = computed(() => getCatalog(ctx.registry));
 const categories = computed(() => {
-  const base = ['全部', '基础', '图表', '空间', '信息', '装饰', '媒体'];
+  const base = ['全部', '基础', '图表', '空间', '组态', '信息', '装饰', '媒体'];
   const extra = [
     ...new Set(catalogList.value.map((c) => c.category).filter((c) => c && !base.includes(c))),
   ];
@@ -681,7 +691,6 @@ function closePopups() {
   showAlign.value = false;
   showMore.value = false;
   showDocMenu.value = false;
-  showThemeMenu.value = false;
   contextMenu.value = null;
 }
 function handleGlobalPointerDown(e) {
@@ -689,7 +698,6 @@ function handleGlobalPointerDown(e) {
   if (!target?.closest?.('.aw-more-wrap')) showMore.value = false;
   if (!target?.closest?.('.aw-align-wrap')) showAlign.value = false;
   if (!target?.closest?.('.aw-doc-wrap')) showDocMenu.value = false;
-  if (!target?.closest?.('.aw-theme-wrap')) showThemeMenu.value = false;
   if (!target?.closest?.('.aw-context-menu')) contextMenu.value = null;
 }
 function openContextMenu(payload) {
@@ -1087,44 +1095,6 @@ defineExpose({
         >
           <LayoutTemplate :size="13" />行业模板 <i>NEW</i></button
         ><span class="aw-save-status"><i></i>{{ saveStatus }}</span>
-        <div class="aw-theme-wrap">
-          <button
-            type="button"
-            class="aw-secondary aw-theme-trigger"
-            title="切换工作台主题配色"
-            aria-label="切换工作台主题配色"
-            aria-haspopup="menu"
-            :aria-expanded="showThemeMenu"
-            @click.stop="showThemeMenu = !showThemeMenu"
-          >
-            <Palette :size="14" />
-            <i class="aw-theme-swatch-dot" :style="{ background: currentUiTheme.swatches[2] }"></i>
-            <span>{{ currentUiTheme.name }}</span>
-            <ChevronDown :size="12" />
-          </button>
-          <div v-if="showThemeMenu" class="aw-popup-menu aw-theme-menu" role="menu">
-            <span class="aw-theme-menu-title">工作台主题配色</span>
-            <button
-              v-for="item in uiThemes"
-              :key="item.id"
-              type="button"
-              role="menuitemradio"
-              :aria-checked="activeUiTheme === item.id"
-              class="aw-theme-option"
-              :class="{ active: activeUiTheme === item.id }"
-              @click="selectUiTheme(item.id)"
-            >
-              <span class="aw-theme-dots">
-                <i v-for="(c, idx) in item.swatches" :key="idx" :style="{ background: c }"></i>
-              </span>
-              <span class="aw-theme-meta">
-                <strong>{{ item.name }}</strong>
-                <small>{{ item.description }}</small>
-              </span>
-              <Check v-if="activeUiTheme === item.id" :size="13" />
-            </button>
-          </div>
-        </div>
         <button class="aw-secondary" @click="openPreview"><Eye :size="14" />预览</button
         ><button v-if="resolvedFeatures.publish" class="aw-primary" @click="openPublish">
           <Share2 :size="14" />发布大屏</button
@@ -1880,6 +1850,13 @@ defineExpose({
               @click="editScene()"
             >
               <Box :size="14" />场景编辑</button
+            ><button
+              v-if="scadaTarget && !agentDraft"
+              class="aw-scene-edit-launch"
+              aria-label="进入当前组态编辑"
+              @click="editScada()"
+            >
+              <Workflow :size="14" />组态编辑</button
             ><span>{{
               selected.length ? selected.length + ' 个已选' : objectCount + ' 个组件'
             }}</span
@@ -1958,6 +1935,7 @@ defineExpose({
         @code-edit="editCode(selection)"
         @header-edit="editHeader(selection)"
         @scene-edit="editScene(selection)"
+        @scada-edit="editScada(selection)"
         @clear-bg="w.clearBackgroundImage"
         v-if="inspectorLoaded"
         v-show="inspectorOpen"
@@ -2045,6 +2023,15 @@ defineExpose({
       :upload-models="w.addAssets"
       :include-asset="w.includeAsset"
       @apply="applyScene"
+      @cancel="modal = null"
+    />
+    <ScadaEditorModal
+      v-if="modal === 'scada' && scadaEditingNode"
+      :node="scadaEditingNode"
+      :theme="currentTheme"
+      :screen-bg="project.background?.color || currentTheme.bg"
+      @apply="applyScada($event, true)"
+      @save="applyScada($event, false)"
       @cancel="modal = null"
     />
     <div

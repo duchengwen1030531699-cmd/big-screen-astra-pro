@@ -10,6 +10,11 @@
   color: #28394b;
 }
 .aw-dialog.ase-editor {
+  --ui-accent: #0f6cbd;
+  --ui-accent-hover: #0b5698;
+  --ui-soft: #e6f2fc;
+  --ui-line: #d4dce6;
+  --ui-line-strong: #b4c2d4;
   width: 100%;
   height: 100%;
   max-width: none;
@@ -46,7 +51,7 @@
 .ase-editor input:focus-visible,
 .ase-editor select:focus-visible,
 .ase-editor textarea:focus-visible {
-  outline: 2px solid #72b3a9;
+  outline: 2px solid #0f6cbd;
   outline-offset: 2px;
 }
 .ase-editor > header.ase-topbar {
@@ -83,15 +88,15 @@
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: #183d3b;
-  color: #d1f0e7;
+  background: #0f172a;
+  color: #e2e8f0;
   box-shadow: inset 0 1px #ffffff24;
 }
 .ase-brand strong {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.5px;
-  color: #223b42;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -129,7 +134,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #85b4a8;
+  background: #0f6cbd;
 }
 .ase-top-actions {
   display: flex;
@@ -148,18 +153,23 @@
   font-size: 11px;
 }
 .ase-secondary {
-  border: 1px solid #dfe5e8;
+  border: 1px solid #d4dce6;
   background: #fff;
-  color: #71818d;
+  color: #334155;
+}
+.ase-secondary:hover:not(:disabled) {
+  border-color: #0f6cbd;
+  color: #0f6cbd;
+  background: #e6f2fc;
 }
 .ase-apply {
-  border: 1px solid #2a665c;
-  background: #2d6c61;
-  color: #f3faf7;
-  box-shadow: 0 2px 4px #215a4c10;
+  border: 1px solid #0f6cbd;
+  background: #0f6cbd;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(15, 108, 189, 0.18);
 }
 .ase-apply:hover {
-  background: #245c53;
+  background: #0b5698;
 }
 .ase-library {
   border-right: 1px solid #e5eaed;
@@ -188,14 +198,14 @@
   padding: 8px 4px;
 }
 .ase-library-tabs > button.active {
-  background: #edf4f1;
-  color: #477569;
+  background: #e6f2fc;
+  color: #0f6cbd;
 }
 .ase-library-tabs i {
   font-size: 9px;
   font-style: normal;
   border-radius: 4px;
-  background: #dfeae5;
+  background: #d4e6fa;
   padding: 1px 4px;
 }
 .ase-library-scroll,
@@ -212,14 +222,14 @@
 .ase-library-intro > span {
   font-size: 8px;
   letter-spacing: 1.8px;
-  color: #8ba39c;
+  color: #64748b;
 }
 .ase-library-intro h2 {
   font-size: 17px;
   font-weight: 550;
   margin: 9px 0 7px;
   letter-spacing: -0.3px;
-  color: #334d4b;
+  color: #0f172a;
 }
 .ase-library-intro p {
   font-size: 10px;
@@ -263,8 +273,8 @@
   color: #91a0a6;
 }
 .ase-categories > button.active {
-  background: #edf4ef;
-  color: #5c8474;
+  background: #e6f2fc;
+  color: #0f6cbd;
 }
 .ase-preset-grid {
   display: grid;
@@ -303,7 +313,7 @@
   transition: opacity 0.15s;
 }
 .ase-preset-grid > button:hover > div {
-  border-color: #8cafb5;
+  border-color: #38bdf8;
 }
 .ase-preset-grid > button:hover > div > i {
   opacity: 1;
@@ -354,9 +364,9 @@
 }
 .ase-upload {
   width: 100%;
-  border: 1px dashed #cfddda;
-  background: #f7faf8;
-  color: #78938a;
+  border: 1px dashed #b8d7f5;
+  background: #f7f9fc;
+  color: #0f6cbd;
   border-radius: 7px;
   display: flex;
   flex-direction: column;
@@ -365,7 +375,7 @@
   gap: 7px;
 }
 .ase-upload:hover {
-  background: #eff6f1;
+  background: #e6f2fc;
 }
 .ase-upload strong {
   font-size: 11px;
@@ -373,7 +383,7 @@
 }
 .ase-upload small {
   font-size: 8px;
-  color: #9cafaa;
+  color: #64748b;
 }
 .ase-custom-model {
   display: flex;
@@ -404,8 +414,8 @@
   margin-top: 4px;
 }
 .ase-custom-model:hover {
-  border-color: #b9d3ca;
-  background: #f8fbfa;
+  border-color: #93c5fd;
+  background: #f0f7ff;
 }
 .ase-library-note,
 .ase-field-note {
@@ -427,7 +437,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #8eb7a3;
+  background: #0f6cbd;
 }
 .ase-scene-root {
   display: flex;
@@ -483,8 +493,8 @@
   border-radius: 6px;
 }
 .ase-object-row.active {
-  background: #eef5f2;
-  border-color: #d3e2db;
+  background: #e6f2fc;
+  border-color: #b8d7f5;
 }
 .ase-object-row.hidden {
   opacity: 0.52;
@@ -534,8 +544,8 @@
 }
 .ase-object-empty button {
   font-size: 10px;
-  color: #679487;
-  background: #f0f6f3;
+  color: #0f6cbd;
+  background: #e6f2fc;
   border: 0;
   border-radius: 5px;
   padding: 8px 10px;
@@ -631,8 +641,8 @@
   color: #6f8ba0;
 }
 .ase-toolbar button.active {
-  background: #294b53;
-  color: #a9dfcf;
+  background: #163b63;
+  color: #93c5fd;
 }
 .ase-toolbar button:not(:disabled):hover {
   background: #29404e;
@@ -672,9 +682,9 @@
   color: #819cb3;
 }
 .ase-stage-actions > button.active {
-  border-color: #8ec2b670;
-  color: #b7ded3;
-  background: #21463f80;
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #dbeafe;
+  background: rgba(15, 108, 189, 0.35);
 }
 .ase-stage-bottom {
   position: absolute;
@@ -700,7 +710,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #71a994;
+  background: #38bdf8;
 }
 .ase-stage-bottom b {
   font-weight: 400;
@@ -753,8 +763,8 @@
   font-size: 9px;
 }
 .ase-placement-hint {
-  border-color: #8fd0bd50;
-  color: #c2e8d8;
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #dbeafe;
 }
 .ase-placement-hint kbd {
   font: 8px inherit;
@@ -827,8 +837,8 @@
   place-items: center;
 }
 .ase-selected-heading button:hover {
-  background: #edf5f1;
-  color: #5a8c7a;
+  background: #e6f2fc;
+  color: #0f6cbd;
 }
 .ase-property-tabs {
   display: flex;
@@ -850,14 +860,14 @@
   border-radius: 5px;
 }
 .ase-property-tabs > button.active {
-  background: #f0f5f3;
-  color: #5c8878;
+  background: #e6f2fc;
+  color: #0f6cbd;
 }
 .ase-property-tabs i {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #8fbb9e;
+  background: #0f6cbd;
 }
 .ase-inspector-scroll {
   min-height: 0;
@@ -973,9 +983,9 @@
   min-width: 0;
 }
 .ase-material-grid > button.active {
-  border-color: #b7cfc1;
-  background: #f4f8f5;
-  color: #648772;
+  border-color: #93c5fd;
+  background: #e6f2fc;
+  color: #0f6cbd;
 }
 .ase-material-grid > button > span {
   font-size: 9px;
@@ -1087,17 +1097,17 @@
   justify-content: center;
   width: 100%;
   padding: 8px;
-  border: 1px dashed #d8e5df;
+  border: 1px dashed #b8d7f5;
   border-radius: 5px;
-  background: #f9fcfa;
-  color: #8aa494;
+  background: #f7f9fc;
+  color: #0f6cbd;
   font-size: 10px;
   margin: 9px 0 20px;
 }
 .ase-test-label {
   border-style: solid;
   margin: 14px 0 0;
-  color: #709688;
+  color: #0f6cbd;
 }
 .ase-load-error {
   display: flex;
@@ -1138,7 +1148,7 @@
 }
 .ase-lock-note button {
   margin-left: auto;
-  color: #7b9c89;
+  color: #0f6cbd;
   border: 0;
   background: none;
   font-size: 10px;
@@ -1190,9 +1200,9 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid #dce9e2;
-  background: #f8fbf9;
-  color: #809e8c;
+  border: 1px solid #b8d7f5;
+  background: #f7f9fc;
+  color: #0f6cbd;
   font-size: 10px;
   border-radius: 5px;
   padding: 10px 17px;
@@ -1212,7 +1222,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #a3c9ad;
+  background: #0f6cbd;
 }
 @media (min-width: 1700px) {
   .aw-dialog.ase-editor {
@@ -1463,23 +1473,28 @@
   white-space: nowrap;
 }
 .ase-editor > header.ase-topbar .ase-top-actions > .ase-apply {
-  background: #2d6c61;
-  border: 1px solid #2a665c;
-  color: #f3faf7;
+  background: #0f6cbd;
+  border: 1px solid #0f6cbd;
+  color: #ffffff;
 }
 .ase-editor > header.ase-topbar .ase-top-actions > .ase-apply:hover {
-  background: #245c53;
+  background: #0b5698;
   color: #fff;
 }
 .ase-editor > header.ase-topbar .ase-top-actions > .ase-secondary {
-  border: 1px solid #dfe5e8;
-  color: #71818d;
+  border: 1px solid #d4dce6;
+  color: #334155;
+}
+.ase-editor > header.ase-topbar .ase-top-actions > .ase-secondary:hover:not(:disabled) {
+  border-color: #0f6cbd;
+  color: #0f6cbd;
+  background: #e6f2fc;
 }
 .ase-editor .ase-brand strong {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.5px;
-  color: #223b42;
+  color: #0f172a;
 }
 .ase-stage .aw-poi-card.ase-info-card {
   max-height: calc(100% - 168px);
@@ -1553,17 +1568,17 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  border: 1px solid #e0e9e5;
-  background: #f7faf8;
-  color: #839c91;
+  border: 1px solid #d4dce6;
+  background: #f7f9fc;
+  color: #4b5a6e;
   border-radius: 4px;
   padding: 4px 6px;
   font-size: 9px;
 }
 .ase-scale-heading > button[aria-pressed='true'] {
-  color: #407b66;
-  background: #edf6f0;
-  border-color: #cfdfd6;
+  color: #0f6cbd;
+  background: #e6f2fc;
+  border-color: #b8d7f5;
 }
 .ase-scale-presets {
   display: flex;
@@ -1585,9 +1600,9 @@
   font-variant-numeric: tabular-nums;
 }
 .ase-scale-presets > button:hover {
-  color: #3d7c65;
-  background: #edf6f0;
-  border-color: #ccdfd4;
+  color: #0f6cbd;
+  background: #e6f2fc;
+  border-color: #b8d7f5;
 }
 .ase-scale-note {
   margin: 8px 0 0;

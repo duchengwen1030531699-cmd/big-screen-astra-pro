@@ -332,7 +332,7 @@ export interface AstraWidgetActionPayload {
 }
 
 /** 工作台 UI 主题标识 */
-export type AstraUiThemeId = 'claude-light' | 'claude-dark' | 'slate-light';
+export type AstraUiThemeId = 'slate-light';
 
 /** 工作台 UI 主题定义 */
 export interface AstraUiTheme {

@@ -1,0 +1,139 @@
+.asce-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: #101a25a6;
+  display: flex;
+  align-items: stretch;
+  padding: 12px;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #0f172a;
+}
+
+.asce-editor {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 1px solid #d4dce6;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f7f9fc;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 100px #0004;
+  text-align: left;
+}
+
+.asce-editor > header.asce-topbar {
+  height: 60px;
+  flex: 0 0 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 20px 0 12px;
+  background: #ffffff;
+  border-bottom: 1px solid #d4dce6;
+  color: #0f172a;
+}
+
+.asce-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.asce-back-btn {
+  width: 30px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-right: 1px solid #e5eaee;
+  background: none;
+  color: #78909e;
+  padding-right: 11px;
+  cursor: pointer;
+}
+
+.asce-back-btn:hover:not(:disabled) {
+  color: #0f172a;
+}
+
+.asce-brand-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow: inset 0 1px #ffffff24;
+  flex-shrink: 0;
+}
+
+.asce-brand strong {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asce-brand strong i {
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  font-style: normal;
+  font-weight: 500;
+  border: 1px solid #dfe6e8;
+  border-radius: 3px;
+  color: #85969b;
+  padding: 2px 4px;
+}
+
+.asce-brand small {
+  font-size: 10px;
+  color: #8b98a2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  white-space: nowrap;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.asce-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f9fafb;
+}
+
+.asce-editor .spin {
+  animation: asce-spin 0.9s linear infinite;
+}
+
+@keyframes asce-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 820px) {
+  .asce-editor > header.asce-topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+}

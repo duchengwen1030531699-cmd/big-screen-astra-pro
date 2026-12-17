@@ -96,6 +96,22 @@ defineProps({ type: String, color: { default: '#448f85' } });
       <path d="M60 9L78 27L72 48L43 51L39 26Z" fill="currentColor" fill-opacity=".13" />
     </g>
     <g
+      v-else-if="type === 'scada'"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect x="12" y="14" width="22" height="32" rx="3" fill="currentColor" fill-opacity=".14" />
+      <path d="M34 30H54M66 30H86" />
+      <circle cx="60" cy="30" r="8" fill="currentColor" fill-opacity=".16" />
+      <path d="M57 26L64 30L57 34Z" fill="currentColor" stroke="none" />
+      <path d="M86 30V18H102" />
+      <rect x="96" y="12" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".22" />
+      <circle cx="23" cy="23" r="3" fill="currentColor" stroke="none" />
+    </g>
+    <g
       v-else-if="['image', 'video', 'svg'].includes(type)"
       fill="none"
       stroke="currentColor"

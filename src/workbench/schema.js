@@ -165,6 +165,17 @@ export function validateProject(raw, options = {}) {
       ? normalizeSceneEnvironment(item.props.sceneEnvironment)
       : null;
     item.props.codeWorkspace = normalizeWorkspace(item.props.codeWorkspace);
+    const rawScada = n.props?.scadaProject;
+    item.props.scadaProject =
+      rawScada &&
+      typeof rawScada === 'object' &&
+      rawScada.hmi &&
+      Array.isArray(rawScada.hmi.views)
+        ? rawScada
+        : null;
+    item.props.scadaViewId = String(n.props?.scadaViewId || '').slice(0, 120);
+    item.props.scadaInteractive = n.props?.scadaInteractive !== false;
+    item.props.scadaTransparentBg = n.props?.scadaTransparentBg !== false;
     if (item.type === 'custom') {
       const explicitMode = n.props?.componentMode;
       const hasCodeFiles = Boolean(
@@ -224,6 +235,11 @@ export function projectForExport(project) {
   for (const node of p.nodes) {
     if (node.props.mapToken && !node.props.mapToken.startsWith('pk.')) node.props.mapToken = '';
     if (node.data.kind !== 'static') node.data.headers = '{}';
+    if (Array.isArray(node.props?.scadaProject?.dataSources)) {
+      for (const ds of node.props.scadaProject.dataSources) {
+        if (ds && ds.kind === 'http' && ds.headers) ds.headers = {};
+      }
+    }
   }
   return p;
 }

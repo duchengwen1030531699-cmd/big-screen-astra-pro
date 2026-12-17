@@ -750,6 +750,14 @@
 .aw-screen.is-editing .aw-tech-border {
   pointer-events: none;
 }
+.aw-screen.is-editing,
+.aw-screen.is-editing * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.aw-screen.is-editing img {
+  -webkit-user-drag: none;
+}
 .aw-screen.paused * {
   animation-play-state: paused !important;
 }

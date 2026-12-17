@@ -54,6 +54,7 @@ const emit = defineEmits([
   'assets',
   'close',
   'scene-edit',
+  'scada-edit',
   'header-edit',
   'code-edit',
   'clear-bg',
@@ -182,6 +183,12 @@ function variantView(value) {
   }
 }
 const isSpatial = computed(() => ['scene', 'globe', 'model', 'map'].includes(props.node?.type));
+const scadaViewOptions = computed(() => {
+  const views = props.node?.props?.scadaProject?.hmi?.views || [];
+  return views
+    .filter((v) => v && (v.type === 'svg' || (!v.type && typeof v.svgcontent === 'string')))
+    .map((v) => ({ id: v.id, name: v.name || v.id }));
+});
 const inspectorTabs = computed(() => {
   const base = [
     { id: 'style', name: '样式', icon: Paintbrush },
@@ -780,6 +787,36 @@ function resetMatrix() {
               ]"
               @commit="emit('record')"
             />
+            <template v-if="node.type === 'scada'"
+              ><button
+                class="aw-secondary wide aw-scene-editor-entry"
+                @click="emit('scada-edit')"
+              >
+                进入组态编辑 <ChevronRight :size="13" />
+              </button>
+              <p class="aw-field-note">
+                在弹窗内绘制 SVG 工艺流程图、配置图元绑定与数据源。已配置
+                {{ node.props.scadaProject?.dataSources?.length || 0 }}
+                个数据源。
+              </p>
+              <Control
+                v-if="scadaViewOptions.length > 1"
+                v-model="node.props.scadaViewId"
+                label="展示画面"
+                type="select"
+                :options="scadaViewOptions"
+                @commit="emit('record')"
+              /><Control
+                v-model="node.props.scadaTransparentBg"
+                label="透明画布背景"
+                type="toggle"
+                @commit="emit('record')"
+              /><Control
+                v-model="node.props.scadaInteractive"
+                label="预览态允许交互"
+                type="toggle"
+                @commit="emit('record')"
+            /></template>
             <template v-if="isSpatial"
               ><button
                 v-if="['scene', 'model'].includes(node.type)"

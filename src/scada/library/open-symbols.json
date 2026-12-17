@@ -1,0 +1,2381 @@
+[
+  {
+    "id": "tb-bottom-flow-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "底部流量计",
+    "ico": "/open-symbols/thingsboard/bottom-flow-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "id": "tb-bottom-right-elbow-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右下弯头接头(HP)",
+    "ico": "/open-symbols/thingsboard/bottom-right-elbow-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-bottom-right-elbow-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右下弯管",
+    "ico": "/open-symbols/thingsboard/bottom-right-elbow-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-bottom-tee-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "下三通接头(HP)",
+    "ico": "/open-symbols/thingsboard/bottom-tee-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-bottom-tee-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "下三通管",
+    "ico": "/open-symbols/thingsboard/bottom-tee-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-centrifugal-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "离心泵",
+    "ico": "/open-symbols/thingsboard/centrifugal-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "id": "tb-conical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "锥底储罐",
+    "ico": "/open-symbols/thingsboard/conical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1000
+    ]
+  },
+  {
+    "id": "tb-control-panel-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "控制面板(HP)",
+    "ico": "/open-symbols/thingsboard/control-panel-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-cross-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "四通接头(HP)",
+    "ico": "/open-symbols/thingsboard/cross-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-cross-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "四通管道",
+    "ico": "/open-symbols/thingsboard/cross-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-cylindrical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "卧式圆柱罐",
+    "ico": "/open-symbols/thingsboard/cylindrical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1000
+    ]
+  },
+  {
+    "id": "tb-dynamic-horizontal-scale-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平动态刻度尺(HP)",
+    "ico": "/open-symbols/thingsboard/dynamic-horizontal-scale-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      400
+    ]
+  },
+  {
+    "id": "tb-dynamic-vertical-scale-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直动态刻度尺(HP)",
+    "ico": "/open-symbols/thingsboard/dynamic-vertical-scale-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      800
+    ]
+  },
+  {
+    "id": "tb-elevated-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "高位水箱",
+    "ico": "/open-symbols/thingsboard/elevated-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1400,
+      2000
+    ]
+  },
+  {
+    "id": "tb-extra-long-horizontal-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "超长水平管",
+    "ico": "/open-symbols/thingsboard/extra-long-horizontal-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      200
+    ]
+  },
+  {
+    "id": "tb-extra-long-vertical-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "超长垂直管",
+    "ico": "/open-symbols/thingsboard/extra-long-vertical-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      800
+    ]
+  },
+  {
+    "id": "tb-filter-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "过滤器(HP)",
+    "ico": "/open-symbols/thingsboard/filter-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-heat-pump-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "热泵(HP)",
+    "ico": "/open-symbols/thingsboard/heat-pump-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      600
+    ]
+  },
+  {
+    "id": "tb-horizontal-ball-valve",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平球阀",
+    "ico": "/open-symbols/thingsboard/horizontal-ball-valve.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-horizontal-broken-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平断口管",
+    "ico": "/open-symbols/thingsboard/horizontal-broken-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-horizontal-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平连接管(HP)",
+    "ico": "/open-symbols/thingsboard/horizontal-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-horizontal-inline-flow-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平管道流量计",
+    "ico": "/open-symbols/thingsboard/horizontal-inline-flow-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-horizontal-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平管道",
+    "ico": "/open-symbols/thingsboard/horizontal-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-horizontal-tank-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "卧式储罐(HP)",
+    "ico": "/open-symbols/thingsboard/horizontal-tank-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      600
+    ]
+  },
+  {
+    "id": "tb-horizontal-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "卧式储罐",
+    "ico": "/open-symbols/thingsboard/horizontal-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      600
+    ]
+  },
+  {
+    "id": "tb-horizontal-valve-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平阀门(HP)",
+    "ico": "/open-symbols/thingsboard/horizontal-valve-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-horizontal-wheel-valve",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水平手轮阀",
+    "ico": "/open-symbols/thingsboard/horizontal-wheel-valve.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-large-conical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "大型锥底罐",
+    "ico": "/open-symbols/thingsboard/large-conical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1400
+    ]
+  },
+  {
+    "id": "tb-large-cylindrical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "大型圆柱罐",
+    "ico": "/open-symbols/thingsboard/large-cylindrical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1000
+    ]
+  },
+  {
+    "id": "tb-large-stand-cylindrical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "大型立架圆柱罐",
+    "ico": "/open-symbols/thingsboard/large-stand-cylindrical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1200
+    ]
+  },
+  {
+    "id": "tb-large-stand-vertical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "大型立架立罐",
+    "ico": "/open-symbols/thingsboard/large-stand-vertical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1200
+    ]
+  },
+  {
+    "id": "tb-large-vertical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "大型立式储罐",
+    "ico": "/open-symbols/thingsboard/large-vertical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1000
+    ]
+  },
+  {
+    "id": "tb-leak-sensor",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "泄漏传感器",
+    "ico": "/open-symbols/thingsboard/leak-sensor.svg",
+    "viewBox": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  {
+    "id": "tb-left-analog-water-level-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左侧模拟液位计",
+    "ico": "/open-symbols/thingsboard/left-analog-water-level-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-bottom-elbow-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左下弯头接头(HP)",
+    "ico": "/open-symbols/thingsboard/left-bottom-elbow-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-bottom-elbow-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左下弯管",
+    "ico": "/open-symbols/thingsboard/left-bottom-elbow-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-drain-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左排水管",
+    "ico": "/open-symbols/thingsboard/left-drain-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-elbow-drain-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左弯头排水管",
+    "ico": "/open-symbols/thingsboard/left-elbow-drain-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-flow-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左侧流量计",
+    "ico": "/open-symbols/thingsboard/left-flow-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "id": "tb-left-heat-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左向热泵",
+    "ico": "/open-symbols/thingsboard/left-heat-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      600
+    ]
+  },
+  {
+    "id": "tb-left-motor-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左向电机泵",
+    "ico": "/open-symbols/thingsboard/left-motor-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      600
+    ]
+  },
+  {
+    "id": "tb-left-tee-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左三通接头(HP)",
+    "ico": "/open-symbols/thingsboard/left-tee-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-tee-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左三通管",
+    "ico": "/open-symbols/thingsboard/left-tee-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-top-elbow-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左上弯头接头(HP)",
+    "ico": "/open-symbols/thingsboard/left-top-elbow-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-left-top-elbow-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "左上弯管",
+    "ico": "/open-symbols/thingsboard/left-top-elbow-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-long-bottom-filter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长底过滤器",
+    "ico": "/open-symbols/thingsboard/long-bottom-filter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      600
+    ]
+  },
+  {
+    "id": "tb-long-horizontal-broken-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长水平断口管",
+    "ico": "/open-symbols/thingsboard/long-horizontal-broken-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-long-horizontal-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长水平连接管(HP)",
+    "ico": "/open-symbols/thingsboard/long-horizontal-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-long-horizontal-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长水平管道",
+    "ico": "/open-symbols/thingsboard/long-horizontal-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-long-top-filter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长顶过滤器",
+    "ico": "/open-symbols/thingsboard/long-top-filter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      600
+    ]
+  },
+  {
+    "id": "tb-long-vertical-broken-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长垂直断口管",
+    "ico": "/open-symbols/thingsboard/long-vertical-broken-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-long-vertical-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长垂直连接管(HP)",
+    "ico": "/open-symbols/thingsboard/long-vertical-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-long-vertical-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "长垂直管道",
+    "ico": "/open-symbols/thingsboard/long-vertical-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-pool-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水池(HP)",
+    "ico": "/open-symbols/thingsboard/pool-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      2400,
+      800
+    ]
+  },
+  {
+    "id": "tb-pool",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水池",
+    "ico": "/open-symbols/thingsboard/pool.svg",
+    "viewBox": [
+      0,
+      0,
+      2400,
+      800
+    ]
+  },
+  {
+    "id": "tb-pump-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "水泵(HP)",
+    "ico": "/open-symbols/thingsboard/pump-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "id": "tb-right-analog-water-level-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右侧模拟液位计",
+    "ico": "/open-symbols/thingsboard/right-analog-water-level-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-right-drain-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右排水管",
+    "ico": "/open-symbols/thingsboard/right-drain-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-right-elbow-drain-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右弯头排水管",
+    "ico": "/open-symbols/thingsboard/right-elbow-drain-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      200
+    ]
+  },
+  {
+    "id": "tb-right-flow-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右侧流量计",
+    "ico": "/open-symbols/thingsboard/right-flow-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "id": "tb-right-heat-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右向热泵",
+    "ico": "/open-symbols/thingsboard/right-heat-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      600
+    ]
+  },
+  {
+    "id": "tb-right-motor-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右向电机泵",
+    "ico": "/open-symbols/thingsboard/right-motor-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      600
+    ]
+  },
+  {
+    "id": "tb-right-tee-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右三通接头(HP)",
+    "ico": "/open-symbols/thingsboard/right-tee-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-right-tee-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右三通管",
+    "ico": "/open-symbols/thingsboard/right-tee-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-sand-filter-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "砂滤器(HP)",
+    "ico": "/open-symbols/thingsboard/sand-filter-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1000
+    ]
+  },
+  {
+    "id": "tb-sand-filter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "砂滤器",
+    "ico": "/open-symbols/thingsboard/sand-filter.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1000
+    ]
+  },
+  {
+    "id": "tb-short-bottom-filter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "短底过滤器",
+    "ico": "/open-symbols/thingsboard/short-bottom-filter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-short-left-drain-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "短左排水管",
+    "ico": "/open-symbols/thingsboard/short-left-drain-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-short-right-drain-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "短右排水管",
+    "ico": "/open-symbols/thingsboard/short-right-drain-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-short-top-filter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "短顶过滤器",
+    "ico": "/open-symbols/thingsboard/short-top-filter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-short-vertical-tank-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "矮立式储罐(HP)",
+    "ico": "/open-symbols/thingsboard/short-vertical-tank-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      600
+    ]
+  },
+  {
+    "id": "tb-simple-horizontal-scale-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "简洁水平刻度(HP)",
+    "ico": "/open-symbols/thingsboard/simple-horizontal-scale-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      400
+    ]
+  },
+  {
+    "id": "tb-simple-vertical-scale-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "简洁垂直刻度(HP)",
+    "ico": "/open-symbols/thingsboard/simple-vertical-scale-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      800
+    ]
+  },
+  {
+    "id": "tb-small-cylindrical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "小型圆柱罐",
+    "ico": "/open-symbols/thingsboard/small-cylindrical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      600
+    ]
+  },
+  {
+    "id": "tb-small-left-motor-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "小型左电机泵",
+    "ico": "/open-symbols/thingsboard/small-left-motor-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      400
+    ]
+  },
+  {
+    "id": "tb-small-right-motor-pump",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "小型右电机泵",
+    "ico": "/open-symbols/thingsboard/small-right-motor-pump.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      400
+    ]
+  },
+  {
+    "id": "tb-small-spherical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "小型球罐",
+    "ico": "/open-symbols/thingsboard/small-spherical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      600
+    ]
+  },
+  {
+    "id": "tb-spherical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "球形储罐",
+    "ico": "/open-symbols/thingsboard/spherical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      1000
+    ]
+  },
+  {
+    "id": "tb-stand-cylindrical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "立架圆柱罐",
+    "ico": "/open-symbols/thingsboard/stand-cylindrical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1200
+    ]
+  },
+  {
+    "id": "tb-stand-horizontal-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "立架卧罐",
+    "ico": "/open-symbols/thingsboard/stand-horizontal-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      1000,
+      800
+    ]
+  },
+  {
+    "id": "tb-stand-vertical-short-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "立架矮立罐",
+    "ico": "/open-symbols/thingsboard/stand-vertical-short-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      800
+    ]
+  },
+  {
+    "id": "tb-stand-vertical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "立架立罐",
+    "ico": "/open-symbols/thingsboard/stand-vertical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1200
+    ]
+  },
+  {
+    "id": "tb-top-flow-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "顶部流量计",
+    "ico": "/open-symbols/thingsboard/top-flow-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      400,
+      400
+    ]
+  },
+  {
+    "id": "tb-top-right-elbow-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右上弯头接头(HP)",
+    "ico": "/open-symbols/thingsboard/top-right-elbow-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-top-right-elbow-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "右上弯管",
+    "ico": "/open-symbols/thingsboard/top-right-elbow-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-top-tee-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "上三通接头(HP)",
+    "ico": "/open-symbols/thingsboard/top-tee-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-top-tee-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "上三通管",
+    "ico": "/open-symbols/thingsboard/top-tee-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-vertical-ball-valve",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直球阀",
+    "ico": "/open-symbols/thingsboard/vertical-ball-valve.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-vertical-broken-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直断口管",
+    "ico": "/open-symbols/thingsboard/vertical-broken-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-vertical-connector-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直连接管(HP)",
+    "ico": "/open-symbols/thingsboard/vertical-connector-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-vertical-inline-flow-meter",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直管道流量计",
+    "ico": "/open-symbols/thingsboard/vertical-inline-flow-meter.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-vertical-pipe",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直管道",
+    "ico": "/open-symbols/thingsboard/vertical-pipe.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-vertical-short-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "矮立式储罐",
+    "ico": "/open-symbols/thingsboard/vertical-short-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      800,
+      600
+    ]
+  },
+  {
+    "id": "tb-vertical-tank-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "立式储罐(HP)",
+    "ico": "/open-symbols/thingsboard/vertical-tank-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1000
+    ]
+  },
+  {
+    "id": "tb-vertical-tank",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "立式储罐",
+    "ico": "/open-symbols/thingsboard/vertical-tank.svg",
+    "viewBox": [
+      0,
+      0,
+      600,
+      1000
+    ]
+  },
+  {
+    "id": "tb-vertical-valve-hp",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直阀门(HP)",
+    "ico": "/open-symbols/thingsboard/vertical-valve-hp.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "tb-vertical-wheel-valve",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "垂直手轮阀",
+    "ico": "/open-symbols/thingsboard/vertical-wheel-valve.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      400
+    ]
+  },
+  {
+    "id": "tb-waterstop",
+    "sourceKey": "thingsboard",
+    "source": "ThingsBoard SCADA",
+    "title": "止水装置",
+    "ico": "/open-symbols/thingsboard/waterstop.svg",
+    "viewBox": [
+      0,
+      0,
+      200,
+      200
+    ]
+  },
+  {
+    "id": "eq-im005a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "仪表/电机 IM005A",
+    "ico": "/open-symbols/equinor/im005a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-im017a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "仪表/电机 IM017A",
+    "ico": "/open-symbols/equinor/im017a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-im017b",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "仪表/电机 IM017B",
+    "ico": "/open-symbols/equinor/im017b.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-im017c",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "仪表/电机 IM017C",
+    "ico": "/open-symbols/equinor/im017c.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-lz009a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "液位测量 LZ009A",
+    "ico": "/open-symbols/equinor/lz009a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-nd0001",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0001",
+    "ico": "/open-symbols/equinor/nd0001.svg",
+    "viewBox": [
+      0,
+      0,
+      72,
+      24
+    ]
+  },
+  {
+    "id": "eq-nd0002",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0002",
+    "ico": "/open-symbols/equinor/nd0002.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ]
+  },
+  {
+    "id": "eq-nd0005",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0005",
+    "ico": "/open-symbols/equinor/nd0005.svg",
+    "viewBox": [
+      0,
+      0,
+      168,
+      96
+    ]
+  },
+  {
+    "id": "eq-nd0005option1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0005Option1",
+    "ico": "/open-symbols/equinor/nd0005option1.svg",
+    "viewBox": [
+      0,
+      0,
+      168,
+      96
+    ]
+  },
+  {
+    "id": "eq-nd0011",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0011",
+    "ico": "/open-symbols/equinor/nd0011.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-nd0011option1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0011Option1",
+    "ico": "/open-symbols/equinor/nd0011option1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-nd0012",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0012",
+    "ico": "/open-symbols/equinor/nd0012.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-nd0012option1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0012Option1",
+    "ico": "/open-symbols/equinor/nd0012option1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-nd0014",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0014",
+    "ico": "/open-symbols/equinor/nd0014.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-nd0015",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0015",
+    "ico": "/open-symbols/equinor/nd0015.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      96
+    ]
+  },
+  {
+    "id": "eq-nd0016",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0016",
+    "ico": "/open-symbols/equinor/nd0016.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-nd0020",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0020",
+    "ico": "/open-symbols/equinor/nd0020.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      72
+    ]
+  },
+  {
+    "id": "eq-nd0020option1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0020Option1",
+    "ico": "/open-symbols/equinor/nd0020option1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      72
+    ]
+  },
+  {
+    "id": "eq-nd0023",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0023",
+    "ico": "/open-symbols/equinor/nd0023.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-nd0024",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0024",
+    "ico": "/open-symbols/equinor/nd0024.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-nd0025",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "管件/节点 ND0025",
+    "ico": "/open-symbols/equinor/nd0025.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pa007a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "执行器/驱动 PA007A",
+    "ico": "/open-symbols/equinor/pa007a.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      48
+    ]
+  },
+  {
+    "id": "eq-pa008a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "执行器/驱动 PA008A",
+    "ico": "/open-symbols/equinor/pa008a.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      48
+    ]
+  },
+  {
+    "id": "eq-pd001a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "阻尼/挡板 PD001A",
+    "ico": "/open-symbols/equinor/pd001a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      168
+    ]
+  },
+  {
+    "id": "eq-pp001a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP001A",
+    "ico": "/open-symbols/equinor/pp001a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-pp002a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP002A",
+    "ico": "/open-symbols/equinor/pp002a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-pp003a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP003A",
+    "ico": "/open-symbols/equinor/pp003a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-pp004a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP004A",
+    "ico": "/open-symbols/equinor/pp004a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-pp005a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP005A",
+    "ico": "/open-symbols/equinor/pp005a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-pp006a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP006A",
+    "ico": "/open-symbols/equinor/pp006a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-pp007a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺泵 PP007A",
+    "ico": "/open-symbols/equinor/pp007a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      96
+    ]
+  },
+  {
+    "id": "eq-ps005a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "过滤/分离器 PS005A",
+    "ico": "/open-symbols/equinor/ps005a.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ]
+  },
+  {
+    "id": "eq-ps006a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "过滤/分离器 PS006A",
+    "ico": "/open-symbols/equinor/ps006a.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ]
+  },
+  {
+    "id": "eq-ps007a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "过滤/分离器 PS007A",
+    "ico": "/open-symbols/equinor/ps007a.svg",
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ]
+  },
+  {
+    "id": "eq-pt002a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺容器/罐 PT002A",
+    "ico": "/open-symbols/equinor/pt002a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      216
+    ]
+  },
+  {
+    "id": "eq-pt002aoption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺容器/罐 PT002AOption1",
+    "ico": "/open-symbols/equinor/pt002aoption1.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      216
+    ]
+  },
+  {
+    "id": "eq-pt005a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺容器/罐 PT005A",
+    "ico": "/open-symbols/equinor/pt005a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      144
+    ]
+  },
+  {
+    "id": "eq-pt006a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺容器/罐 PT006A",
+    "ico": "/open-symbols/equinor/pt006a.svg",
+    "viewBox": [
+      0,
+      0,
+      96,
+      144
+    ]
+  },
+  {
+    "id": "eq-pv005a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV005A",
+    "ico": "/open-symbols/equinor/pv005a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv005aoption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV005AOption1",
+    "ico": "/open-symbols/equinor/pv005aoption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv005aumbrella",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV005AUmbrella",
+    "ico": "/open-symbols/equinor/pv005aumbrella.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv005aumbrellaoption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV005AUmbrellaOption1",
+    "ico": "/open-symbols/equinor/pv005aumbrellaoption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv007b",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV007B",
+    "ico": "/open-symbols/equinor/pv007b.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv007boption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV007BOption1",
+    "ico": "/open-symbols/equinor/pv007boption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv016a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV016A",
+    "ico": "/open-symbols/equinor/pv016a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv016aoption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV016AOption1",
+    "ico": "/open-symbols/equinor/pv016aoption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv018a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV018A",
+    "ico": "/open-symbols/equinor/pv018a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv018aoption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV018AOption1",
+    "ico": "/open-symbols/equinor/pv018aoption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv019b",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV019B",
+    "ico": "/open-symbols/equinor/pv019b.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv019boption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV019BOption1",
+    "ico": "/open-symbols/equinor/pv019boption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "eq-pv021a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV021A",
+    "ico": "/open-symbols/equinor/pv021a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv022a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV022A",
+    "ico": "/open-symbols/equinor/pv022a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv023a",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV023A",
+    "ico": "/open-symbols/equinor/pv023a.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-pv023aoption1",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工艺阀门 PV023AOption1",
+    "ico": "/open-symbols/equinor/pv023aoption1.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "eq-stpl008",
+    "sourceKey": "equinor",
+    "source": "Equinor 工程符号",
+    "title": "工程符号 STPL008",
+    "ico": "/open-symbols/equinor/stpl008.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      24
+    ]
+  },
+  {
+    "id": "cs-column",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "精馏/吸收塔",
+    "ico": "/open-symbols/consigne/column.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-compressor",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "压缩机",
+    "ico": "/open-symbols/consigne/compressor.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-fan",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "风机",
+    "ico": "/open-symbols/consigne/fan.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-filter",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "过滤器",
+    "ico": "/open-symbols/consigne/filter.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-flange",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "法兰",
+    "ico": "/open-symbols/consigne/flange.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-heat-exchanger-plate",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "板式换热器",
+    "ico": "/open-symbols/consigne/heat-exchanger-plate.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-heat-exchanger",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "管壳换热器",
+    "ico": "/open-symbols/consigne/heat-exchanger.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-instrument-field",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "现场仪表",
+    "ico": "/open-symbols/consigne/instrument-field.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-line-electric",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "信号/电气线",
+    "ico": "/open-symbols/consigne/line-electric.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-line-process",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "工艺管线",
+    "ico": "/open-symbols/consigne/line-process.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-motor",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "电动机",
+    "ico": "/open-symbols/consigne/motor.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-pump-centrifugal",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "离心泵",
+    "ico": "/open-symbols/consigne/pump-centrifugal.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-pump-metering",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "计量泵",
+    "ico": "/open-symbols/consigne/pump-metering.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-reducer",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "异径管",
+    "ico": "/open-symbols/consigne/reducer.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-strainer-y",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "Y型过滤器",
+    "ico": "/open-symbols/consigne/strainer-y.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tag-ft",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "流量变送器(FT)",
+    "ico": "/open-symbols/consigne/tag-ft.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tag-lt",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "液位变送器(LT)",
+    "ico": "/open-symbols/consigne/tag-lt.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tag-pt",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "压力变送器(PT)",
+    "ico": "/open-symbols/consigne/tag-pt.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tag-tt",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "温度变送器(TT)",
+    "ico": "/open-symbols/consigne/tag-tt.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tank-horizontal",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "卧式储罐",
+    "ico": "/open-symbols/consigne/tank-horizontal.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tank-open",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "敞口容器",
+    "ico": "/open-symbols/consigne/tank-open.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-tank-vertical",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "立式储罐",
+    "ico": "/open-symbols/consigne/tank-vertical.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-ball",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "球阀",
+    "ico": "/open-symbols/consigne/valve-ball.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-butterfly",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "蝶阀",
+    "ico": "/open-symbols/consigne/valve-butterfly.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-check",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "止回阀",
+    "ico": "/open-symbols/consigne/valve-check.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-control",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "调节阀",
+    "ico": "/open-symbols/consigne/valve-control.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-gate",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "闸阀",
+    "ico": "/open-symbols/consigne/valve-gate.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-globe",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "截止阀",
+    "ico": "/open-symbols/consigne/valve-globe.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-relief",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "安全泄压阀",
+    "ico": "/open-symbols/consigne/valve-relief.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  },
+  {
+    "id": "cs-valve-three-way",
+    "sourceKey": "consigne",
+    "source": "Consigne P&ID",
+    "title": "三通阀",
+    "ico": "/open-symbols/consigne/valve-three-way.svg",
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ]
+  }
+]

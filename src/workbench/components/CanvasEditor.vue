@@ -35,8 +35,21 @@ let observer,
   raf,
   pending,
   clickCanvas = false,
+  pendingMovePointerId = null,
   /** 标记是否已开启拖拽/缩放历史事务，防止跨节点拖拽或中途卸载泄漏事务状态 */
   transactionActive = false;
+
+function clearTextSelection() {
+  try {
+    window.getSelection?.()?.removeAllRanges?.();
+  } catch {}
+}
+
+function setCanvasDragging(active) {
+  if (typeof document !== 'undefined') {
+    document.body?.classList?.toggle('aw-canvas-dragging', !!active);
+  }
+}
 
 function startDragTransaction(label) {
   if (transactionActive) return;
@@ -98,6 +111,8 @@ function at(e) {
 function panDown(e) {
   if (e.button === 1 || space.value || hand.value) {
     e.preventDefault();
+    clearTextSelection();
+    setCanvasDragging(true);
     drag = {
       kind: 'pan',
       x: e.clientX,
@@ -116,8 +131,12 @@ function nodeDown(node, e) {
   if (props.readonly) return;
   e.stopPropagation();
   if (node.locked) return;
+  clearTextSelection();
+  pendingMovePointerId = e.pointerId;
   emit('select', node, e.shiftKey || e.metaKey || e.ctrlKey);
   nextTick(() => {
+    if (pendingMovePointerId !== e.pointerId) return;
+    pendingMovePointerId = null;
     const group = props.project.nodes.filter((n) => props.selectedIds.includes(n.id) && !n.locked),
       rect = bounds(group);
     if (!rect) return;
@@ -128,13 +147,18 @@ function nodeDown(node, e) {
       original: group.map((n) => ({ id: n.id, x: n.x, y: n.y, w: n.w, h: n.h })),
     };
     startDragTransaction('移动组件');
-    viewport.value.setPointerCapture(e.pointerId);
+    setCanvasDragging(true);
+    try {
+      viewport.value?.setPointerCapture(e.pointerId);
+    } catch {}
   });
 }
 function canvasDown(e) {
   if (panDown(e) || e.button !== 0) return;
   if (props.readonly) return;
   if (e.target.closest('.aw-screen-widget,.aw-selection')) return;
+  clearTextSelection();
+  setCanvasDragging(true);
   const p = at(e);
   clickCanvas = true;
   drag = { kind: 'marquee', point: p, extend: e.shiftKey, previous: [...props.selectedIds] };
@@ -147,6 +171,8 @@ function resizeDown(e, handle) {
   e.preventDefault();
   e.stopPropagation();
   if (!box.value) return;
+  clearTextSelection();
+  setCanvasDragging(true);
   drag = {
     kind: 'resize',
     handle,
@@ -167,6 +193,8 @@ function rotateDown(e) {
   if (node.locked) return;
   e.preventDefault();
   e.stopPropagation();
+  clearTextSelection();
+  setCanvasDragging(true);
   const cx = node.x + node.w / 2;
   const cy = node.y + node.h / 2;
   const p = at(e);
@@ -322,6 +350,8 @@ function move(e) {
     });
 }
 function finish(e) {
+  pendingMovePointerId = null;
+  setCanvasDragging(false);
   if (!drag) return;
   if (raf) {
     cancelAnimationFrame(raf);
@@ -392,6 +422,8 @@ watch(
   }
 );
 onBeforeUnmount(() => {
+  pendingMovePointerId = null;
+  setCanvasDragging(false);
   cancelDragTransaction();
   cancelAnimationFrame(raf);
   observer?.disconnect();
@@ -431,6 +463,7 @@ defineExpose({
       @pointermove="move"
       @pointerup="finish"
       @pointercancel="finish"
+      @selectstart.prevent
       @dragover.prevent
       @drop="drop"
     >

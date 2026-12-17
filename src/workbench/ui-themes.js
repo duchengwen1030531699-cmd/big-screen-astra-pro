@@ -10,30 +10,16 @@
 /** 浏览器 localStorage 存储工作台主题偏好的键名 */
 export const UI_THEME_STORAGE_KEY = 'astra:ui-theme';
 
-/** 默认启用的工作台主题（极简明灰，纯白面板与墨黑靛蓝高对比浅色） */
+/** 默认启用的工作台主题（默认蓝灰，纯白面板与墨黑湛蓝高对比浅色） */
 export const DEFAULT_UI_THEME = /** @type {AstraUiThemeId} */ ('slate-light');
 
-/** @type {AstraUiTheme[]} 内置高对比度工作台主题列表 */
+/** @type {AstraUiTheme[]} 内置默认工作台主题列表 */
 export const uiThemes = [
   {
-    id: 'claude-light',
-    name: '暖纸陶土',
-    mode: 'light',
-    description: '暖米纸底 · 炭黑高对比文字',
-    swatches: ['#FAF9F5', '#141413', '#C45D3A'],
-  },
-  {
-    id: 'claude-dark',
-    name: '暗夜陶土',
-    mode: 'dark',
-    description: '暖炭暗底 · 专注深色大屏画布',
-    swatches: ['#21211E', '#F3F2EC', '#D97757'],
-  },
-  {
     id: 'slate-light',
-    name: '极简明灰',
+    name: '默认蓝灰',
     mode: 'light',
-    description: '纯白面板 · 墨黑靛蓝高清晰',
+    description: '纯白面板 · 墨黑湛蓝高清晰',
     swatches: ['#FFFFFF', '#0F172A', '#0F6CBD'],
   },
 ];
