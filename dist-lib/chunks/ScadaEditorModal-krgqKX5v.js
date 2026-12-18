@@ -1,11 +1,11 @@
-import { shallowRef as Be, defineComponent as un, ref as B, watch as ht, openBlock as r, createElementBlock as d, createElementVNode as l, toDisplayString as H, createCommentVNode as j, Fragment as Y, renderList as de, computed as re, createTextVNode as ee, createVNode as W, unref as b, onMounted as ul, onUnmounted as dl, normalizeClass as St, withModifiers as pt, normalizeStyle as on, createBlock as vt, Teleport as Fl, nextTick as wn, withCtx as Se, withDirectives as _t, vShow as en, withKeys as Yn, resolveDynamicComponent as Vl } from "vue";
+import { shallowRef as Be, defineComponent as un, ref as B, watch as gt, openBlock as r, createElementBlock as d, createElementVNode as l, toDisplayString as K, createCommentVNode as R, Fragment as Y, renderList as ve, computed as re, createTextVNode as _, createVNode as W, unref as b, onMounted as ul, onUnmounted as dl, normalizeClass as St, withModifiers as ft, normalizeStyle as on, createBlock as ht, Teleport as Fl, nextTick as wn, withCtx as Se, withDirectives as _t, vShow as en, withKeys as Yn, resolveDynamicComponent as Vl } from "vue";
 import { b as dn, e as zl, h as hn, g as Ll, o as Gl, q as Rl, s as jl, v as Kl, w as Hl } from "./ScreenPlayer-DRfxYDa_.js";
 import { am as ql, E as Wn, K as Ul } from "./context-BTsW59Bx.js";
-import { Input as Ge, Tag as Xn, Button as et, Alert as Yl, Modal as Wl, Spin as Xl, Select as Zn, SelectOption as Pn, Textarea as Zl, ConfigProvider as Jl } from "ant-design-vue";
+import { Tag as Xn, Button as _e, Alert as Yl, Modal as Wl, Input as qe, Spin as Xl, Select as Zn, SelectOption as Pn, Textarea as Zl, ConfigProvider as Jl } from "ant-design-vue";
 import Bl from "ant-design-vue/es/locale/zh_CN";
-import { u as Ql, r as _l, s as cl, e as st, t as Cn, a as Tn, k as Ye, b as eo, c as to, d as no, m as On, v as at, f as lo, p as En, g as oo, h as Dt, S as Kt, j as io, z as Jn, l as ao, n as kt, o as so, V as ro, q as uo, w as co, x as vo, y as fo, A as po, B as mo, C as yo, i as Fn, E as bo, F as tn, G as go, H as Bn, I as Qn, D as ho, J as _n, K as xn, L as nn, M as ln, N as xo, O as el, P as wo, Q as tl, R as ko, T as So, U as Co, W as Mo, X as Ao } from "./scada-scope-I5VamiIE.js";
-import { EyeOutlined as Io, SaveOutlined as $o, SearchOutlined as No, HolderOutlined as Do, ArrowUpOutlined as Po, ArrowDownOutlined as To, SelectOutlined as Oo, DragOutlined as Eo, UndoOutlined as Fo, RedoOutlined as Vo, TableOutlined as zo, AimOutlined as Lo, ZoomOutOutlined as Go, ZoomInOutlined as Ro, FullscreenOutlined as jo } from "@ant-design/icons-vue";
-import { L as Ko, g as Ho } from "./editor-Dp8H-WeZ.js";
+import { u as Ql, r as _l, s as cl, e as st, t as Cn, a as Tn, k as Ue, b as eo, c as to, d as no, m as On, v as at, f as lo, p as En, g as oo, h as Dt, S as Kt, j as io, z as Jn, l as ao, n as kt, o as so, V as ro, q as uo, w as co, x as vo, y as fo, A as po, B as mo, C as yo, i as Fn, E as bo, F as tn, G as go, H as Bn, I as Qn, D as ho, J as _n, K as xn, L as nn, M as ln, N as xo, O as el, P as wo, Q as tl, R as ko, T as So, U as Co, W as Mo, X as Ao } from "./scada-scope-I5VamiIE.js";
+import { EyeOutlined as Io, CheckOutlined as $o, SearchOutlined as No, HolderOutlined as Do, ArrowUpOutlined as Po, ArrowDownOutlined as To, SelectOutlined as Oo, DragOutlined as Eo, UndoOutlined as Fo, RedoOutlined as Vo, TableOutlined as zo, AimOutlined as Lo, ZoomOutOutlined as Go, ZoomInOutlined as Ro, FullscreenOutlined as jo } from "@ant-design/icons-vue";
+import { L as Ko, g as Ho } from "./editor-BR9yGmK_.js";
 import { A as qo } from "./arrow-left-DtaowkWz.js";
 import { W as Uo } from "./workflow-Bb9RuY1G.js";
 const vl = "astra.scada.custom-controls.v1", Yo = "自定义控件", an = Be([]);
@@ -89,7 +89,7 @@ const Jo = { class: "field-picker" }, Bo = ["id", "aria-label", "value", "title"
   emits: ["change"],
   setup(a, { emit: c }) {
     const p = a, v = c, C = B(!1);
-    ht([() => p.source, () => p.id], () => {
+    gt([() => p.source, () => p.id], () => {
       C.value = !1;
     });
     function w(I) {
@@ -109,18 +109,18 @@ const Jo = { class: "field-picker" }, Bo = ["id", "aria-label", "value", "title"
         a.value && !a.fields.includes(a.value) ? (r(), d("option", {
           key: 0,
           value: a.value
-        }, H(a.value), 9, Qo)) : j("", !0),
-        (r(!0), d(Y, null, de(a.fields, (T) => (r(), d("option", {
+        }, K(a.value), 9, Qo)) : R("", !0),
+        (r(!0), d(Y, null, ve(a.fields, (T) => (r(), d("option", {
           key: T,
           value: T
-        }, H(T), 9, _o))), 128))
-      ], 40, Bo)) : j("", !0),
+        }, K(T), 9, _o))), 128))
+      ], 40, Bo)) : R("", !0),
       a.fields?.length ? (r(), d("button", {
         key: 1,
         type: "button",
         "aria-expanded": C.value,
         onClick: M[0] || (M[0] = (T) => C.value = !C.value)
-      }, H(C.value ? "收起手动输入" : "手动输入路径"), 9, ei)) : j("", !0),
+      }, K(C.value ? "收起手动输入" : "手动输入路径"), 9, ei)) : R("", !0),
       C.value || !a.fields?.length ? (r(), d("input", {
         key: 2,
         id: a.fields?.length ? a.id + "-manual" : a.id,
@@ -129,8 +129,8 @@ const Jo = { class: "field-picker" }, Bo = ["id", "aria-label", "value", "title"
         value: a.value || "",
         placeholder: "例如 devices[id=P01].rpm",
         onInput: M[1] || (M[1] = (T) => v("change", T.target.value.trim()))
-      }, null, 40, ti)) : j("", !0),
-      a.source && !a.fields?.length ? (r(), d("small", ni, "可手动填写，或在数据源中测试并识别字段。")) : j("", !0)
+      }, null, 40, ti)) : R("", !0),
+      a.source && !a.fields?.length ? (r(), d("small", ni, "可手动填写，或在数据源中测试并识别字段。")) : R("", !0)
     ]));
   }
 }), zn = /* @__PURE__ */ dn(li, [["__scopeId", "data-v-05eb95f9"]]);
@@ -197,9 +197,9 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
       const m = [...I.value];
       m[D] = { followControl: !m[D]?.variableId && !m[D]?.field, ...m[D], ...k }, C("patch", { actions: m });
     }
-    function h(D, k) {
+    function x(D, k) {
       const m = [...M.value];
-      k.action === "onSetValue" && (k.action = "studioSet"), k.action === "onToggleValue" && (k.action = "studioToggle"), m[D] = { ...m[D], ...k }, Ye(m[D].type) === "onLoad" && Ye(m[D].action) === "onpage" && (m[D] = { ...m[D], action: "emit", actparam: "" }), C("patch", { events: m });
+      k.action === "onSetValue" && (k.action = "studioSet"), k.action === "onToggleValue" && (k.action = "studioToggle"), m[D] = { ...m[D], ...k }, Ue(m[D].type) === "onLoad" && Ue(m[D].action) === "onpage" && (m[D] = { ...m[D], action: "emit", actparam: "" }), C("patch", { events: m });
     }
     function X() {
       const D = [...w.value];
@@ -209,7 +209,7 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
       l("section", ai, [
         k[8] || (k[8] = l("h3", null, "位掩码", -1)),
         l("label", null, [
-          k[7] || (k[7] = ee("按位与，0 表示原值", -1)),
+          k[7] || (k[7] = _("按位与，0 表示原值", -1)),
           l("input", {
             class: "native-input",
             type: "number",
@@ -233,13 +233,13 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
             a.property.alarmId && !a.tags.some((m) => m.id === a.property.alarmId) ? (r(), d("option", {
               key: 0,
               value: a.property.alarmId
-            }, H(a.property.alarmId), 9, ci)) : j("", !0),
-            (r(!0), d(Y, null, de(a.tags, (m) => (r(), d("option", {
+            }, K(a.property.alarmId), 9, ci)) : R("", !0),
+            (r(!0), d(Y, null, ve(a.tags, (m) => (r(), d("option", {
               key: m.id,
               value: m.id
-            }, H(m.device) + " / " + H(m.name), 9, vi))), 128))
-          ], 40, di)) : j("", !0),
-          a.property.alarmId ? j("", !0) : (r(), d(Y, { key: 1 }, [
+            }, K(m.device) + " / " + K(m.name), 9, vi))), 128))
+          ], 40, di)) : R("", !0),
+          a.property.alarmId ? R("", !0) : (r(), d(Y, { key: 1 }, [
             a.dataSources?.length || a.property.alarmSourceId ? (r(), d(Y, { key: 0 }, [
               k[11] || (k[11] = l("label", { for: "alarm-source" }, "报警数据源", -1)),
               l("select", {
@@ -252,13 +252,13 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
                 a.property.alarmSourceId && !a.dataSources?.some((m) => m.id === a.property.alarmSourceId) ? (r(), d("option", {
                   key: 0,
                   value: a.property.alarmSourceId
-                }, H(a.property.alarmSourceId), 9, pi)) : j("", !0),
-                (r(!0), d(Y, null, de(a.dataSources, (m) => (r(), d("option", {
+                }, K(a.property.alarmSourceId), 9, pi)) : R("", !0),
+                (r(!0), d(Y, null, ve(a.dataSources, (m) => (r(), d("option", {
                   key: m.id,
                   value: m.id
-                }, H(m.name) + " (" + H(m.id) + ")", 9, mi))), 128))
+                }, K(m.name) + " (" + K(m.id) + ")", 9, mi))), 128))
               ], 40, fi)
-            ], 64)) : j("", !0),
+            ], 64)) : R("", !0),
             W(zn, {
               id: "alarm-field",
               label: "报警业务字段",
@@ -268,9 +268,9 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
               onChange: k[3] || (k[3] = (m) => C("patch", { alarmField: m }))
             }, null, 8, ["value", "source", "fields"])
           ], 64)),
-          b(Cn)(v.type)?.hasAlarmBadges ? (r(), d("small", yi, "0 正常，1/true 显示红色严重告警标志，2/warning 显示黄色警告标志。")) : j("", !0),
+          b(Cn)(v.type)?.hasAlarmBadges ? (r(), d("small", yi, "0 正常，1/true 显示红色严重告警标志，2/warning 显示黄色警告标志。")) : R("", !0),
           l("label", bi, [
-            k[12] || (k[12] = ee("报警颜色", -1)),
+            k[12] || (k[12] = _("报警颜色", -1)),
             l("input", {
               type: "color",
               value: a.property.alarmColor || "#dc2626",
@@ -280,18 +280,18 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
         ])
       ]),
       l("h3", null, [
-        k[14] || (k[14] = ee(" 数值区间 ", -1)),
+        k[14] || (k[14] = _(" 数值区间 ", -1)),
         l("button", {
           type: "button",
           class: "link-btn",
           onClick: X
         }, "添加区间")
       ]),
-      (r(!0), d(Y, null, de(w.value, (m, Z) => (r(), d(Y, { key: Z }, [
+      (r(!0), d(Y, null, ve(w.value, (m, Z) => (r(), d(Y, { key: Z }, [
         m && (m.min != null || m.max != null) ? (r(), d("div", hi, [
           l("div", xi, [
             l("label", null, [
-              k[15] || (k[15] = ee("下限", -1)),
+              k[15] || (k[15] = _("下限", -1)),
               l("input", {
                 class: "native-input",
                 type: "number",
@@ -300,7 +300,7 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
               }, null, 40, wi)
             ]),
             l("label", null, [
-              k[16] || (k[16] = ee("上限", -1)),
+              k[16] || (k[16] = _("上限", -1)),
               l("input", {
                 class: "native-input",
                 type: "number",
@@ -309,7 +309,7 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
               }, null, 40, ki)
             ]),
             l("label", Si, [
-              ee(H(a.kind === "pipe" ? "管体" : "填充"), 1),
+              _(K(a.kind === "pipe" ? "管体" : "填充"), 1),
               l("input", {
                 type: "color",
                 value: m.color || "#16a37c",
@@ -317,7 +317,7 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
               }, null, 40, Ci)
             ]),
             l("label", Mi, [
-              ee(H(a.kind === "pipe" ? "流体" : "描边"), 1),
+              _(K(a.kind === "pipe" ? "流体" : "描边"), 1),
               l("input", {
                 type: "color",
                 value: m.stroke || "#254465",
@@ -326,44 +326,44 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
             ])
           ]),
           a.kind === "progress" ? (r(), d("label", Ii, [
-            k[17] || (k[17] = ee("单位", -1)),
+            k[17] || (k[17] = _("单位", -1)),
             l("input", {
               class: "native-input",
               value: m.text,
               onInput: ($) => U(Z, { text: F($) })
             }, null, 40, $i)
-          ])) : j("", !0),
-          Number(m.min) > Number(m.max) ? (r(), d("small", Ni, "下限应小于或等于上限")) : j("", !0),
+          ])) : R("", !0),
+          Number(m.min) > Number(m.max) ? (r(), d("small", Ni, "下限应小于或等于上限")) : R("", !0),
           l("button", {
             type: "button",
             class: "danger-link",
-            onClick: ($) => C("patch", { ranges: w.value.filter((ne, fe) => Z !== fe) })
+            onClick: ($) => C("patch", { ranges: w.value.filter((te, me) => Z !== me) })
           }, "移除区间", 8, Di)
-        ])) : j("", !0)
+        ])) : R("", !0)
       ], 64))), 128)),
       l("h3", null, [
-        k[18] || (k[18] = ee(" 动态效果 ", -1)),
+        k[18] || (k[18] = _(" 动态效果 ", -1)),
         l("button", {
           type: "button",
           class: "link-btn",
           onClick: k[5] || (k[5] = (m) => g(I.value.length, { type: "clockwise", range: { min: 1, max: 100 } }))
         }, "添加效果")
       ]),
-      (r(!0), d(Y, null, de(I.value, (m, Z) => (r(), d("div", {
+      (r(!0), d(Y, null, ve(I.value, (m, Z) => (r(), d("div", {
         key: Z,
         class: "rule"
       }, [
-        m && Object.hasOwn(b(Tn), b(Ye)(m.type)) ? (r(), d(Y, { key: 0 }, [
+        m && Object.hasOwn(b(Tn), b(Ue)(m.type)) ? (r(), d(Y, { key: 0 }, [
           l("select", {
             class: "native-select",
             "aria-label": "效果类型",
-            value: b(Ye)(m.type),
+            value: b(Ue)(m.type),
             onChange: ($) => g(Z, { type: F($), options: F($) === "blink" ? { fillA: "#16a37c", fillB: "#e05244" } : {} })
           }, [
-            (r(!0), d(Y, null, de(T.value, ($, ne) => (r(), d("option", {
-              key: ne,
-              value: ne
-            }, H($), 9, Ti))), 128))
+            (r(!0), d(Y, null, ve(T.value, ($, te) => (r(), d("option", {
+              key: te,
+              value: te
+            }, K($), 9, Ti))), 128))
           ], 40, Pi),
           a.tags.length || m.variableId ? (r(), d("select", {
             key: 0,
@@ -376,12 +376,12 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
             m.variableId && !a.tags.some(($) => $.id === m.variableId) ? (r(), d("option", {
               key: 0,
               value: m.variableId
-            }, H(m.variableId), 9, Ei)) : j("", !0),
-            (r(!0), d(Y, null, de(a.tags, ($) => (r(), d("option", {
+            }, K(m.variableId), 9, Ei)) : R("", !0),
+            (r(!0), d(Y, null, ve(a.tags, ($) => (r(), d("option", {
               key: $.id,
               value: $.id
-            }, H($.device) + " / " + H($.name), 9, Fi))), 128))
-          ], 40, Oi)) : j("", !0),
+            }, K($.device) + " / " + K($.name), 9, Fi))), 128))
+          ], 40, Oi)) : R("", !0),
           !m.variableId || m.followControl ? (r(), d("input", {
             key: 1,
             class: "native-input",
@@ -389,19 +389,19 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
             value: m.field,
             placeholder: "默认跟随控件数据",
             onInput: ($) => g(Z, { field: F($).trim(), followControl: !F($).trim(), variableId: void 0 })
-          }, null, 40, Vi)) : j("", !0),
-          b(Ye)(m.type) !== "moveByTags" ? (r(), d("div", zi, [
-            (r(), d(Y, null, de(["min", "max"], ($) => l("label", { key: $ }, [
-              ee(H($ === "min" ? "触发下限" : "触发上限") + " ", 1),
+          }, null, 40, Vi)) : R("", !0),
+          b(Ue)(m.type) !== "moveByTags" ? (r(), d("div", zi, [
+            (r(), d(Y, null, ve(["min", "max"], ($) => l("label", { key: $ }, [
+              _(K($ === "min" ? "触发下限" : "触发上限") + " ", 1),
               l("input", {
                 class: "native-input",
                 type: "number",
                 value: m.range?.[$],
-                onChange: (ne) => g(Z, { range: { ...m.range, [$]: +F(ne) } })
+                onChange: (te) => g(Z, { range: { ...m.range, [$]: +F(te) } })
               }, null, 40, Li)
             ])), 64))
-          ])) : j("", !0),
-          b(Ye)(m.type) === "moveByTags" ? (r(), d("select", {
+          ])) : R("", !0),
+          b(Ue)(m.type) === "moveByTags" ? (r(), d("select", {
             key: 3,
             class: "native-select",
             "aria-label": "移动方向",
@@ -410,32 +410,32 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
           }, [...k[20] || (k[20] = [
             l("option", { value: "x" }, "水平", -1),
             l("option", { value: "y" }, "垂直", -1)
-          ])], 40, Gi)) : j("", !0),
-          b(Ye)(m.type) === "blink" ? (r(), d("div", Ri, [
-            (r(), d(Y, null, de(A, ($, ne) => l("label", {
-              key: ne,
+          ])], 40, Gi)) : R("", !0),
+          b(Ue)(m.type) === "blink" ? (r(), d("div", Ri, [
+            (r(), d(Y, null, ve(A, ($, te) => l("label", {
+              key: te,
               class: "color-line"
             }, [
-              ee(H($) + " ", 1),
+              _(K($) + " ", 1),
               l("input", {
                 type: "color",
-                value: m.options?.[ne] || "#254465",
-                onInput: (fe) => g(Z, { options: { ...m.options, [ne]: F(fe) } })
+                value: m.options?.[te] || "#254465",
+                onInput: (me) => g(Z, { options: { ...m.options, [te]: F(me) } })
               }, null, 40, ji)
             ])), 64))
-          ])) : j("", !0),
+          ])) : R("", !0),
           l("div", Ki, [
-            (r(!0), d(Y, null, de(O[b(Ye)(m.type)], ([$, ne], fe) => (r(), d("label", { key: fe }, [
-              ee(H($) + " ", 1),
+            (r(!0), d(Y, null, ve(O[b(Ue)(m.type)], ([$, te], me) => (r(), d("label", { key: me }, [
+              _(K($) + " ", 1),
               l("input", {
                 class: "native-input",
                 type: "number",
-                value: m.options?.[fe] ?? ne,
-                onChange: (ye) => g(Z, { options: { ...m.options, [fe]: +F(ye) } })
+                value: m.options?.[me] ?? te,
+                onChange: (ge) => g(Z, { options: { ...m.options, [me]: +F(ge) } })
               }, null, 40, Hi)
             ]))), 128)),
             l("label", null, [
-              k[21] || (k[21] = ee("效果位掩码", -1)),
+              k[21] || (k[21] = _("效果位掩码", -1)),
               l("input", {
                 class: "native-input",
                 type: "number",
@@ -445,22 +445,22 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
               }, null, 40, qi)
             ])
           ])
-        ], 64)) : (r(), d("small", Ui, "保留旧效果 " + H(m?.type), 1)),
+        ], 64)) : (r(), d("small", Ui, "保留旧效果 " + K(m?.type), 1)),
         l("button", {
           type: "button",
           class: "danger-link",
-          onClick: ($) => C("patch", { actions: I.value.filter((ne, fe) => Z !== fe) })
+          onClick: ($) => C("patch", { actions: I.value.filter((te, me) => Z !== me) })
         }, "移除效果", 8, Yi)
       ]))), 128)),
       l("h3", null, [
-        k[22] || (k[22] = ee(" 事件 ", -1)),
+        k[22] || (k[22] = _(" 事件 ", -1)),
         l("button", {
           type: "button",
           class: "link-btn",
-          onClick: k[6] || (k[6] = (m) => h(M.value.length, { type: "click", action: a.views.length ? "onpage" : "message" }))
+          onClick: k[6] || (k[6] = (m) => x(M.value.length, { type: "click", action: a.views.length ? "onpage" : "message" }))
         }, "添加事件")
       ]),
-      (r(!0), d(Y, null, de(M.value, (m, Z) => (r(), d("div", {
+      (r(!0), d(Y, null, ve(M.value, (m, Z) => (r(), d("div", {
         key: Z,
         class: "rule"
       }, [
@@ -468,81 +468,81 @@ const ii = { class: "rules" }, ai = { class: "rule-section" }, si = ["value"], r
           l("select", {
             class: "native-select",
             "aria-label": "触发事件",
-            value: b(Ye)(m.type),
-            onChange: ($) => h(Z, { type: F($) })
+            value: b(Ue)(m.type),
+            onChange: ($) => x(Z, { type: F($) })
           }, [
-            (r(!0), d(Y, null, de(b(to), ($, ne) => (r(), d("option", {
-              key: ne,
-              value: ne
-            }, H($), 9, Xi))), 128))
+            (r(!0), d(Y, null, ve(b(to), ($, te) => (r(), d("option", {
+              key: te,
+              value: te
+            }, K($), 9, Xi))), 128))
           ], 40, Wi),
           l("select", {
             class: "native-select",
             "aria-label": "事件动作",
-            value: b(Ye)(m.action),
-            onChange: ($) => h(Z, { action: F($), actparam: "", actoptions: {} })
+            value: b(Ue)(m.action),
+            onChange: ($) => x(Z, { action: F($), actparam: "", actoptions: {} })
           }, [
-            (r(!0), d(Y, null, de(b(no), ($, ne) => (r(), d("option", {
-              key: ne,
-              disabled: b(Ye)(m.type) === "onLoad" && ne === "onpage" || !a.views.length && p.includes(ne),
-              value: ne
-            }, H($), 9, Ji))), 128))
+            (r(!0), d(Y, null, ve(b(no), ($, te) => (r(), d("option", {
+              key: te,
+              disabled: b(Ue)(m.type) === "onLoad" && te === "onpage" || !a.views.length && p.includes(te),
+              value: te
+            }, K($), 9, Ji))), 128))
           ], 40, Zi),
-          a.views.length ? j("", !0) : (r(), d("small", Bi, "当前组件为单画面模式，暂无可跳转的其他画面。")),
-          p.includes(b(Ye)(m.action)) ? (r(), d("select", {
+          a.views.length ? R("", !0) : (r(), d("small", Bi, "当前组件为单画面模式，暂无可跳转的其他画面。")),
+          p.includes(b(Ue)(m.action)) ? (r(), d("select", {
             key: 1,
             disabled: !a.views.length,
             class: "native-select",
             "aria-label": "事件目标画面",
             value: m.actparam || "",
-            onChange: ($) => h(Z, { actparam: F($) })
+            onChange: ($) => x(Z, { actparam: F($) })
           }, [
-            l("option", _i, H(a.views.length ? "请选择画面" : "暂无其他画面"), 1),
-            (r(!0), d(Y, null, de(a.views, ($) => (r(), d("option", {
+            l("option", _i, K(a.views.length ? "请选择画面" : "暂无其他画面"), 1),
+            (r(!0), d(Y, null, ve(a.views, ($) => (r(), d("option", {
               key: $.id,
               value: $.id
-            }, H($.name), 9, ea))), 128))
+            }, K($.name), 9, ea))), 128))
           ], 40, Qi)) : (r(), d(Y, { key: 2 }, [
-            ["onSetValue", "onToggleValue"].includes(b(Ye)(m.action)) ? (r(), d("label", ta, [
-              k[23] || (k[23] = ee(" 本地字段 ", -1)),
+            ["onSetValue", "onToggleValue"].includes(b(Ue)(m.action)) ? (r(), d("label", ta, [
+              k[23] || (k[23] = _(" 本地字段 ", -1)),
               l("input", {
                 class: "native-input",
                 value: m.actoptions?.field ?? m.actoptions?.variable?.variableId ?? m.actoptions?.variableId,
                 placeholder: "默认使用当前字段",
-                onInput: ($) => h(Z, { actoptions: { ...m.actoptions, field: F($).trim() } })
+                onInput: ($) => x(Z, { actoptions: { ...m.actoptions, field: F($).trim() } })
               }, null, 40, na)
-            ])) : j("", !0),
-            ["onToggleValue", "onclose"].includes(b(Ye)(m.action)) ? j("", !0) : (r(), d("label", la, [
-              ee(H(b(Ye)(m.action) === "message" ? "消息（支持 {value}）" : b(Ye)(m.action) === "emit" ? "业务事件名" : "设置值") + " ", 1),
+            ])) : R("", !0),
+            ["onToggleValue", "onclose"].includes(b(Ue)(m.action)) ? R("", !0) : (r(), d("label", la, [
+              _(K(b(Ue)(m.action) === "message" ? "消息（支持 {value}）" : b(Ue)(m.action) === "emit" ? "业务事件名" : "设置值") + " ", 1),
               l("input", {
                 class: "native-input",
                 value: m.actparam,
-                onInput: ($) => h(Z, { actparam: F($) })
+                onInput: ($) => x(Z, { actparam: F($) })
               }, null, 40, oa)
             ]))
           ], 64))
-        ], 64)) : (r(), d("small", ia, "保留旧事件 " + H(m?.action) + "，不执行", 1)),
+        ], 64)) : (r(), d("small", ia, "保留旧事件 " + K(m?.action) + "，不执行", 1)),
         l("button", {
           type: "button",
           class: "danger-link",
-          onClick: ($) => C("patch", { events: M.value.filter((ne, fe) => Z !== fe) })
+          onClick: ($) => C("patch", { events: M.value.filter((te, me) => Z !== me) })
         }, "移除事件", 8, aa)
       ]))), 128))
     ]));
   }
 }), ra = /* @__PURE__ */ dn(sa, [["__scopeId", "data-v-f5ce6dfe"]]), ua = /* @__PURE__ */ new Set(["rect", "circle", "ellipse", "line", "text"]);
-function te(a, c = 2) {
+function ee(a, c = 2) {
   const p = 10 ** c, v = Math.round(a * p) / p;
   return Object.is(v, -0) ? 0 : v;
 }
-function Re(a, c, p) {
+function Ge(a, c, p) {
   return !p || !Number.isFinite(c) || c <= 0 ? a : Math.round(a / c) * c;
 }
 function nl(a, c, p) {
   const v = a.getScreenCTM();
   return v ? new DOMPoint(c, p).matrixTransform(v.inverse()) : null;
 }
-function ft(a) {
+function vt(a) {
   const p = a.transform?.baseVal;
   if (!p || p.numberOfItems === 0) return new DOMMatrix();
   const v = p.consolidate();
@@ -550,7 +550,7 @@ function ft(a) {
 }
 function da(a) {
   const c = (p, v) => Math.abs(p - v) < 1e-5;
-  return c(a.a, 1) && c(a.b, 0) && c(a.c, 0) && c(a.d, 1) ? c(a.e, 0) && c(a.f, 0) ? "" : `translate(${te(a.e)} ${te(a.f)})` : `matrix(${[a.a, a.b, a.c, a.d, a.e, a.f].map((p) => te(p, 8)).join(" ")})`;
+  return c(a.a, 1) && c(a.b, 0) && c(a.c, 0) && c(a.d, 1) ? c(a.e, 0) && c(a.f, 0) ? "" : `translate(${ee(a.e)} ${ee(a.f)})` : `matrix(${[a.a, a.b, a.c, a.d, a.e, a.f].map((p) => ee(p, 8)).join(" ")})`;
 }
 function Tt(a, c) {
   const p = da(c);
@@ -558,7 +558,7 @@ function Tt(a, c) {
 }
 function ml(a, c) {
   const p = c.getScreenCTM(), v = a.getScreenCTM();
-  return !p || !v ? ft(a) : DOMMatrix.fromMatrix(p.inverse().multiply(v));
+  return !p || !v ? vt(a) : DOMMatrix.fromMatrix(p.inverse().multiply(v));
 }
 function Ut(a, c) {
   const p = a.parentElement;
@@ -663,15 +663,15 @@ function Sn(a, c, p, v, C, w) {
   if (Gn(a) && w) {
     const T = ol(p, v, a, c);
     if (a.localName === "rect" || a.localName === "text") {
-      a.setAttribute("x", String(te((w.x ?? 0) + T.dx))), a.setAttribute("y", String(te((w.y ?? 0) + T.dy)));
+      a.setAttribute("x", String(ee((w.x ?? 0) + T.dx))), a.setAttribute("y", String(ee((w.y ?? 0) + T.dy)));
       return;
     }
     if (a.localName === "circle" || a.localName === "ellipse") {
-      a.setAttribute("cx", String(te((w.cx ?? 0) + T.dx))), a.setAttribute("cy", String(te((w.cy ?? 0) + T.dy)));
+      a.setAttribute("cx", String(ee((w.cx ?? 0) + T.dx))), a.setAttribute("cy", String(ee((w.cy ?? 0) + T.dy)));
       return;
     }
     if (a.localName === "line") {
-      a.setAttribute("x1", String(te((w.x1 ?? 0) + T.dx))), a.setAttribute("y1", String(te((w.y1 ?? 0) + T.dy))), a.setAttribute("x2", String(te((w.x2 ?? 0) + T.dx))), a.setAttribute("y2", String(te((w.y2 ?? 0) + T.dy)));
+      a.setAttribute("x1", String(ee((w.x1 ?? 0) + T.dx))), a.setAttribute("y1", String(ee((w.y1 ?? 0) + T.dy))), a.setAttribute("x2", String(ee((w.x2 ?? 0) + T.dx))), a.setAttribute("y2", String(ee((w.y2 ?? 0) + T.dy)));
       return;
     }
   }
@@ -679,7 +679,7 @@ function Sn(a, c, p, v, C, w) {
   Tt(a, M);
 }
 function Pt(a, c, p, v) {
-  Sn(a, c, p, v, ft(a), kn(a));
+  Sn(a, c, p, v, vt(a), kn(a));
 }
 function il(a) {
   if (a.getAttribute("type") !== "svg-ext-pipe") return;
@@ -719,57 +719,57 @@ function il(a) {
   return v.length >= 2 ? v : void 0;
 }
 function bl(a, c, p, v, C, w, I, M) {
-  const T = Ut(a, c), O = T.multiply(p), A = T.inverse(), F = v.map((h) => {
-    const X = new DOMPoint(h.x, h.y).matrixTransform(O);
+  const T = Ut(a, c), O = T.multiply(p), A = T.inverse(), F = v.map((x) => {
+    const X = new DOMPoint(x.x, x.y).matrixTransform(O);
     return new DOMPoint(C + (X.x - C) * I, w + (X.y - w) * M).matrixTransform(A);
-  }), U = F[0], g = F.map((h, X) => X === 0 ? "M0 0" : `L${te(h.x - U.x)} ${te(h.y - U.y)}`).join(" ");
-  a.querySelectorAll("path").forEach((h) => h.setAttribute("d", g)), Tt(a, new DOMMatrix().translate(te(U.x), te(U.y)));
+  }), U = F[0], g = F.map((x, X) => X === 0 ? "M0 0" : `L${ee(x.x - U.x)} ${ee(x.y - U.y)}`).join(" ");
+  a.querySelectorAll("path").forEach((x) => x.setAttribute("d", g)), Tt(a, new DOMMatrix().translate(ee(U.x), ee(U.y)));
 }
 function gl(a, c, p, v, C, w, I) {
   let T = c.x, O = c.y, A = c.x + c.width, F = c.y + c.height;
-  const U = a.includes("w"), g = a.includes("e"), h = a.includes("n"), X = a.includes("s");
+  const U = a.includes("w"), g = a.includes("e"), x = a.includes("n"), X = a.includes("s");
   if (U) {
-    const ye = Re(c.x + p, w, C);
-    T = Math.min(ye, A - (c.width >= 4 ? 4 : 0));
+    const ge = Ge(c.x + p, w, C);
+    T = Math.min(ge, A - (c.width >= 4 ? 4 : 0));
   }
   if (g) {
-    const ye = Re(c.x + c.width + p, w, C);
-    A = Math.max(ye, T + (c.width >= 4 ? 4 : 0));
+    const ge = Ge(c.x + c.width + p, w, C);
+    A = Math.max(ge, T + (c.width >= 4 ? 4 : 0));
   }
-  if (h) {
-    const ye = Re(c.y + v, w, C);
-    O = Math.min(ye, F - (c.height >= 4 ? 4 : 0));
+  if (x) {
+    const ge = Ge(c.y + v, w, C);
+    O = Math.min(ge, F - (c.height >= 4 ? 4 : 0));
   }
   if (X) {
-    const ye = Re(c.y + c.height + v, w, C);
-    F = Math.max(ye, O + (c.height >= 4 ? 4 : 0));
+    const ge = Ge(c.y + c.height + v, w, C);
+    F = Math.max(ge, O + (c.height >= 4 ? 4 : 0));
   }
   let D = A - T, k = F - O, m = null;
   if (I && c.width > 0.5 && c.height > 0.5) {
-    const ye = D / c.width, L = k / c.height;
-    let Q = (U || g) && (h || X) ? Math.abs(ye - 1) >= Math.abs(L - 1) ? ye : L : U || g ? ye : L;
-    if (Q = Math.max(Q, 4 / c.width, 4 / c.height), m = Q, D = c.width * Q, k = c.height * Q, U)
+    const ge = D / c.width, H = k / c.height;
+    let ne = (U || g) && (x || X) ? Math.abs(ge - 1) >= Math.abs(H - 1) ? ge : H : U || g ? ge : H;
+    if (ne = Math.max(ne, 4 / c.width, 4 / c.height), m = ne, D = c.width * ne, k = c.height * ne, U)
       A = c.x + c.width, T = A - D;
     else if (g)
       T = c.x, A = T + D;
     else {
-      const be = c.x + c.width / 2;
-      T = be - D / 2, A = be + D / 2;
+      const ue = c.x + c.width / 2;
+      T = ue - D / 2, A = ue + D / 2;
     }
-    if (h)
+    if (x)
       F = c.y + c.height, O = F - k;
     else if (X)
       O = c.y, F = O + k;
     else {
-      const be = c.y + c.height / 2;
-      O = be - k / 2, F = be + k / 2;
+      const ue = c.y + c.height / 2;
+      O = ue - k / 2, F = ue + k / 2;
     }
   }
-  const Z = m ?? ((U || g) && c.width > 0.5 ? D / c.width : 1), $ = m ?? ((h || X) && c.height > 0.5 ? k / c.height : 1), ne = U ? c.x + c.width : g ? c.x : c.x + c.width / 2, fe = h ? c.y + c.height : X ? c.y : c.y + c.height / 2;
-  return { left: T, top: O, nw: D, nh: k, sx: Z, sy: $, ax: ne, ay: fe, movesE: g, movesS: X, minSize: 4 };
+  const Z = m ?? ((U || g) && c.width > 0.5 ? D / c.width : 1), $ = m ?? ((x || X) && c.height > 0.5 ? k / c.height : 1), te = U ? c.x + c.width : g ? c.x : c.x + c.width / 2, me = x ? c.y + c.height : X ? c.y : c.y + c.height / 2;
+  return { left: T, top: O, nw: D, nh: k, sx: Z, sy: $, ax: te, ay: me, movesE: g, movesS: X, minSize: 4 };
 }
 function al(a, c, p, v, C, w, I, M, T, O, A = !1, F, U = 0) {
-  const { left: g, top: h, nw: X, nh: D, sx: k, sy: m, ax: Z, ay: $, movesE: ne, movesS: fe, minSize: ye } = gl(
+  const { left: g, top: x, nw: X, nh: D, sx: k, sy: m, ax: Z, ay: $, movesE: te, movesS: me, minSize: ge } = gl(
     p,
     v,
     I,
@@ -779,12 +779,12 @@ function al(a, c, p, v, C, w, I, M, T, O, A = !1, F, U = 0) {
     A
   );
   if (U) {
-    const ke = v.x + v.width / 2, q = v.y + v.height / 2, Ce = new DOMMatrix().translate(ke, q).rotate(U).translate(-ke, -q), R = Ut(a, c), je = R.multiply(C), Ae = Ce.translate(Z, $).scale(k, m).translate(-Z, -$).multiply(Ce.inverse()).multiply(je);
+    const de = v.x + v.width / 2, q = v.y + v.height / 2, Me = new DOMMatrix().translate(de, q).rotate(U).translate(-de, -q), G = Ut(a, c), Ye = G.multiply(C), Ie = Me.translate(Z, $).scale(k, m).translate(-Z, -$).multiply(Me.inverse()).multiply(Ye);
     if (F) {
-      const tt = je.inverse().multiply(Ae), ut = F.map(($e) => tt.transformPoint($e)).map(($e, ue) => (ue ? "L" : "M") + te($e.x) + " " + te($e.y)).join(" ");
+      const et = Ye.inverse().multiply(Ie), ut = F.map(($e) => et.transformPoint($e)).map(($e, ce) => (ce ? "L" : "M") + ee($e.x) + " " + ee($e.y)).join(" ");
       a.querySelectorAll("path").forEach(($e) => $e.setAttribute("d", ut));
     } else
-      Tt(a, R.inverse().multiply(Ae));
+      Tt(a, G.inverse().multiply(Ie));
     return;
   }
   if (F) {
@@ -793,61 +793,61 @@ function al(a, c, p, v, C, w, I, M, T, O, A = !1, F, U = 0) {
   }
   if (Gn(a) && a.localName !== "text") {
     if (a.localName === "rect") {
-      a.setAttribute("x", String(te(g))), a.setAttribute("y", String(te(h))), a.setAttribute("width", String(te(Math.max(ye, X)))), a.setAttribute("height", String(te(Math.max(ye, D))));
+      a.setAttribute("x", String(ee(g))), a.setAttribute("y", String(ee(x))), a.setAttribute("width", String(ee(Math.max(ge, X)))), a.setAttribute("height", String(ee(Math.max(ge, D))));
       return;
     }
     if (a.localName === "circle") {
-      const ke = Math.max(2, Math.min(X, D) / 2);
-      a.setAttribute("cx", String(te(g + X / 2))), a.setAttribute("cy", String(te(h + D / 2))), a.setAttribute("r", String(te(ke)));
+      const de = Math.max(2, Math.min(X, D) / 2);
+      a.setAttribute("cx", String(ee(g + X / 2))), a.setAttribute("cy", String(ee(x + D / 2))), a.setAttribute("r", String(ee(de)));
       return;
     }
     if (a.localName === "ellipse") {
-      a.setAttribute("cx", String(te(g + X / 2))), a.setAttribute("cy", String(te(h + D / 2))), a.setAttribute("rx", String(te(Math.max(2, X / 2)))), a.setAttribute("ry", String(te(Math.max(2, D / 2))));
+      a.setAttribute("cx", String(ee(g + X / 2))), a.setAttribute("cy", String(ee(x + D / 2))), a.setAttribute("rx", String(ee(Math.max(2, X / 2)))), a.setAttribute("ry", String(ee(Math.max(2, D / 2))));
       return;
     }
     if (a.localName === "line") {
-      const ke = (Ce) => v.width > 0.5 ? g + (Ce - v.x) / v.width * X : g + (ne ? X : 0), q = (Ce) => v.height > 0.5 ? h + (Ce - v.y) / v.height * D : h + (fe ? D : 0);
-      a.setAttribute("x1", String(te(ke(w.x1 ?? v.x)))), a.setAttribute("y1", String(te(q(w.y1 ?? v.y)))), a.setAttribute("x2", String(te(ke(w.x2 ?? v.x + v.width)))), a.setAttribute("y2", String(te(q(w.y2 ?? v.y + v.height))));
+      const de = (Me) => v.width > 0.5 ? g + (Me - v.x) / v.width * X : g + (te ? X : 0), q = (Me) => v.height > 0.5 ? x + (Me - v.y) / v.height * D : x + (me ? D : 0);
+      a.setAttribute("x1", String(ee(de(w.x1 ?? v.x)))), a.setAttribute("y1", String(ee(q(w.y1 ?? v.y)))), a.setAttribute("x2", String(ee(de(w.x2 ?? v.x + v.width)))), a.setAttribute("y2", String(ee(q(w.y2 ?? v.y + v.height))));
       return;
     }
   }
-  const L = Ut(a, c).inverse(), Q = new DOMPoint(Z, $).matrixTransform(L), be = new DOMMatrix().translate(Q.x, Q.y).scale(k, m).translate(-Q.x, -Q.y).multiply(C);
-  Tt(a, be);
+  const H = Ut(a, c).inverse(), ne = new DOMPoint(Z, $).matrixTransform(H), ue = new DOMMatrix().translate(ne.x, ne.y).scale(k, m).translate(-ne.x, -ne.y).multiply(C);
+  Tt(a, ue);
 }
 function pa(a, c, p, v, C, w, I, M, T = !1) {
   const { sx: O, sy: A, ax: F, ay: U } = gl(p, v, C, w, I, M, T);
   for (const g of a) {
-    const { element: h, startBox: X, startMatrix: D, startAttrs: k, startPathPoints: m } = g;
+    const { element: x, startBox: X, startMatrix: D, startAttrs: k, startPathPoints: m } = g;
     if (m) {
-      bl(h, c, D, m, F, U, O, A);
+      bl(x, c, D, m, F, U, O, A);
       continue;
     }
-    if (Gn(h) && h.localName !== "text") {
-      const fe = F + (X.x - F) * O, ye = U + (X.y - U) * A, L = Math.max(2, X.width * O), Q = Math.max(2, X.height * A);
-      if (h.localName === "rect") {
-        h.setAttribute("x", String(te(fe))), h.setAttribute("y", String(te(ye))), h.setAttribute("width", String(te(L))), h.setAttribute("height", String(te(Q)));
+    if (Gn(x) && x.localName !== "text") {
+      const me = F + (X.x - F) * O, ge = U + (X.y - U) * A, H = Math.max(2, X.width * O), ne = Math.max(2, X.height * A);
+      if (x.localName === "rect") {
+        x.setAttribute("x", String(ee(me))), x.setAttribute("y", String(ee(ge))), x.setAttribute("width", String(ee(H))), x.setAttribute("height", String(ee(ne)));
         continue;
       }
-      if (h.localName === "circle") {
-        h.setAttribute("cx", String(te(fe + L / 2))), h.setAttribute("cy", String(te(ye + Q / 2))), h.setAttribute("r", String(te(Math.max(2, Math.min(L, Q) / 2))));
+      if (x.localName === "circle") {
+        x.setAttribute("cx", String(ee(me + H / 2))), x.setAttribute("cy", String(ee(ge + ne / 2))), x.setAttribute("r", String(ee(Math.max(2, Math.min(H, ne) / 2))));
         continue;
       }
-      if (h.localName === "ellipse") {
-        h.setAttribute("cx", String(te(fe + L / 2))), h.setAttribute("cy", String(te(ye + Q / 2))), h.setAttribute("rx", String(te(Math.max(2, L / 2)))), h.setAttribute("ry", String(te(Math.max(2, Q / 2))));
+      if (x.localName === "ellipse") {
+        x.setAttribute("cx", String(ee(me + H / 2))), x.setAttribute("cy", String(ee(ge + ne / 2))), x.setAttribute("rx", String(ee(Math.max(2, H / 2)))), x.setAttribute("ry", String(ee(Math.max(2, ne / 2))));
         continue;
       }
-      if (h.localName === "line") {
-        h.setAttribute("x1", String(te(F + ((k.x1 ?? X.x) - F) * O))), h.setAttribute("y1", String(te(U + ((k.y1 ?? X.y) - U) * A))), h.setAttribute("x2", String(te(F + ((k.x2 ?? X.x + X.width) - F) * O))), h.setAttribute("y2", String(te(U + ((k.y2 ?? X.y + X.height) - U) * A)));
+      if (x.localName === "line") {
+        x.setAttribute("x1", String(ee(F + ((k.x1 ?? X.x) - F) * O))), x.setAttribute("y1", String(ee(U + ((k.y1 ?? X.y) - U) * A))), x.setAttribute("x2", String(ee(F + ((k.x2 ?? X.x + X.width) - F) * O))), x.setAttribute("y2", String(ee(U + ((k.y2 ?? X.y + X.height) - U) * A)));
         continue;
       }
     }
-    const Z = Ut(h, c).inverse(), $ = new DOMPoint(F, U).matrixTransform(Z), ne = new DOMMatrix().translate($.x, $.y).scale(O, A).translate(-$.x, -$.y).multiply(D);
-    Tt(h, ne);
+    const Z = Ut(x, c).inverse(), $ = new DOMPoint(F, U).matrixTransform(Z), te = new DOMMatrix().translate($.x, $.y).scale(O, A).translate(-$.x, -$.y).multiply(D);
+    Tt(x, te);
   }
 }
 function sl(a) {
-  const c = ft(a);
-  let p = te(Math.atan2(c.b, c.a) * 180 / Math.PI, 1);
+  const c = vt(a);
+  let p = ee(Math.atan2(c.b, c.a) * 180 / Math.PI, 1);
   return p <= -180 && (p = 180), Object.is(p, -0) ? 0 : p;
 }
 function rl(a, c, p, v, C, w) {
@@ -885,13 +885,13 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       const n = Math.round(e * 10) / 10;
       return Object.is(n, -0) ? 0 : n;
     }
-    const h = B(1), X = B(!0), D = B(!1), k = B(20), m = B(0), Z = B(0), $ = B(0), ne = B(0), fe = re(() => $.value / 2 + m.value - F.value * h.value / 2), ye = re(() => ne.value / 2 + Z.value - U.value * h.value / 2), L = re(() => ({
-      ...ql(h.value, !0),
-      backgroundPosition: `${fe.value}px ${ye.value}px`
-    })), Q = B("select"), be = B(!1), ke = B(!1), q = B([]), Ce = B(!1), R = B(!1), je = B(!1), Ae = B(!1), tt = B(!1), rt = B([]), ut = B(0), $e = Be(null), ue = Be(null), Ct = Be([]), Xe = Be(null);
-    let Ke = !1, We = [], He = -1, he, xe, Me;
+    const x = B(1), X = B(!0), D = B(!1), k = B(20), m = B(0), Z = B(0), $ = B(0), te = B(0), me = re(() => $.value / 2 + m.value - F.value * x.value / 2), ge = re(() => te.value / 2 + Z.value - U.value * x.value / 2), H = re(() => ({
+      ...ql(x.value, !0),
+      backgroundPosition: `${me.value}px ${ge.value}px`
+    })), ne = B("select"), ue = B(!1), de = B(!1), q = B([]), Me = B(!1), G = B(!1), Ye = B(!1), Ie = B(!1), et = B(!1), rt = B([]), ut = B(0), $e = Be(null), ce = Be(null), Ct = Be([]), Xe = Be(null);
+    let Re = !1, We = [], je = -1, xe, we, Ce;
     const dt = Be([]);
-    let Ne, qe, pe, me;
+    let Ne, Ke, ye, be;
     const Fe = /* @__PURE__ */ new Map();
     let Mt = null, De = 0;
     function Qe(e) {
@@ -917,91 +917,91 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       return u != null && u !== "" && s.trim() && Number.isFinite(S) && Number.isInteger(y) && y >= 0 && y <= 20 && (s = S.toFixed(y)), f != null && f !== "" ? s + " " + String(f) : s;
     }
     function Mn(e, n, o, u) {
-      const f = Dt(e), s = n.fixed !== void 0 && n.fixed !== "", S = s ? hn(n.fixed, n.transform) : void 0, y = s ? o?.bitmask ? On(S, o.bitmask) : S : void 0, E = Number(y), _ = Array.isArray(o?.ranges) ? o.ranges.filter((z) => z && (z.min != null || z.max != null)) : [], J = _.filter((z) => Number.isFinite(E) && E >= Number(z.min ?? -1 / 0) && E <= Number(z.max ?? 1 / 0)).at(-1), N = o?.alarmField && Number(On(n.alarmFixed)), K = N ? at(o?.alarmColor) || "#dc2626" : at(J?.color), le = at(J?.stroke), Te = Cn(e.getAttribute("type") ?? void 0);
+      const f = Dt(e), s = n.fixed !== void 0 && n.fixed !== "", S = s ? hn(n.fixed, n.transform) : void 0, y = s ? o?.bitmask ? On(S, o.bitmask) : S : void 0, E = Number(y), Q = Array.isArray(o?.ranges) ? o.ranges.filter((z) => z && (z.min != null || z.max != null)) : [], J = Q.filter((z) => Number.isFinite(E) && E >= Number(z.min ?? -1 / 0) && E <= Number(z.max ?? 1 / 0)).at(-1), N = o?.alarmField && Number(On(n.alarmFixed)), j = N ? at(o?.alarmColor) || "#dc2626" : at(J?.color), le = at(J?.stroke), Te = Cn(e.getAttribute("type") ?? void 0);
       if (!Te && !s && !N) return null;
       if (Te) {
         const z = ao(e, Te.id);
         if (!z) return null;
-        const ae = Array.isArray(o?.ranges) ? o.ranges[0] : void 0, ve = o?.unit ?? ([1, "1", "output", "unit"].includes(ae?.type ?? "") ? ae?.text : void 0), Oe = o?.fractionDigits ?? ae?.fractionDigits, Ie = n.powerFixed !== void 0 && n.powerFixed !== "", Ee = {
+        const ae = Array.isArray(o?.ranges) ? o.ranges[0] : void 0, pe = o?.unit ?? ([1, "1", "output", "unit"].includes(ae?.type ?? "") ? ae?.text : void 0), Oe = o?.fractionDigits ?? ae?.fractionDigits, Ae = n.powerFixed !== void 0 && n.powerFixed !== "", Ee = {
           raw: y,
-          power: Ie ? hn(n.powerFixed, n.powerTransform) : void 0,
+          power: Ae ? hn(n.powerFixed, n.powerTransform) : void 0,
           alarm: n.alarmFixed ?? void 0,
           alarmColor: at(o?.alarmColor),
-          rangeColor: K,
+          rangeColor: j,
           title: n.title,
           min: n.min,
           max: n.max,
-          unit: ve != null && ve !== "" ? String(ve) : void 0,
+          unit: pe != null && pe !== "" ? String(pe) : void 0,
           digits: Oe,
-          color: K,
+          color: j,
           stroke: le
-        }, Ue = {
+        }, He = {
           el: e,
           signature: u,
           tbDriver: z,
           tbCtx: Ee,
           restoreDom: () => z.restoreDom(),
-          applyDom: () => z.update(Ue.tbCtx),
+          applyDom: () => z.update(He.tbCtx),
           dispose: () => z.dispose()
         };
-        return Ue;
+        return He;
       }
       if (f === "value" || f === "text" && n.sourceId && n.field) {
         const z = e.localName === "text" ? e : e.querySelector("text");
         if (!z) return null;
-        const ae = Array.from(z.childNodes), ve = z instanceof SVGElement ? z.style.getPropertyValue("fill") : "", Oe = At(y, o), Ie = () => {
-          z.textContent = Oe, z instanceof SVGElement && (z.style.fill = K || ve);
+        const ae = Array.from(z.childNodes), pe = z instanceof SVGElement ? z.style.getPropertyValue("fill") : "", Oe = At(y, o), Ae = () => {
+          z.textContent = Oe, z instanceof SVGElement && (z.style.fill = j || pe);
         }, Ee = () => {
-          z.replaceChildren(...ae), z instanceof SVGElement && (z.style.fill = ve);
+          z.replaceChildren(...ae), z instanceof SVGElement && (z.style.fill = pe);
         };
-        return { el: e, signature: u, restoreDom: Ee, applyDom: Ie, dispose: Ee };
+        return { el: e, signature: u, restoreDom: Ee, applyDom: Ae, dispose: Ee };
       }
       if (f === "progress") {
-        const z = e.querySelector('[id^="A-GXP_"]') ?? e.firstElementChild, ae = kt(e, "progress"), ve = e.querySelector('[id^="V-GXP_"]') ?? e.querySelector("text");
+        const z = e.querySelector('[id^="A-GXP_"]') ?? e.firstElementChild, ae = kt(e, "progress"), pe = e.querySelector('[id^="V-GXP_"]') ?? e.querySelector("text");
         if (!z || !ae) return null;
-        const Oe = ae.getAttribute("height") ?? "", Ie = ae.getAttribute("y") ?? "", Ee = ae instanceof SVGElement ? ae.style.getPropertyValue("fill") : "", Ue = ae instanceof SVGElement ? ae.style.getPropertyValue("stroke") : "", ze = ve?.textContent ?? "", Le = ve?.getAttribute("y") ?? "", jt = _.length ? Math.min(..._.map((Dn) => Number(Dn.min ?? 0))) : 0, Bt = _.length ? Math.max(..._.map((Dn) => Number(Dn.max ?? 100))) : 100, Nn = !Number.isFinite(E) || jt === Bt ? 0 : Math.max(0, Math.min(1, (E - jt) / (Bt - jt))), Qt = Number(z.getAttribute("height")) || 128, Je = Number(z.getAttribute("y")) || 0, Kn = Qt * Nn, Hn = Je + Qt - Kn, qn = J?.text ?? _[0]?.text, El = () => {
-          ae.setAttribute("height", String(Kn)), ae.setAttribute("y", String(Hn)), ae instanceof SVGElement && (ae.style.fill = K || Ee, ae.style.stroke = le || Ue), ve && (ve.textContent = Number.isFinite(E) ? String(E) + (qn ? " " + qn : "") : "—", ve.localName === "text" && ve.setAttribute("y", String(Math.max(Hn + 5, Je + 12))));
+        const Oe = ae.getAttribute("height") ?? "", Ae = ae.getAttribute("y") ?? "", Ee = ae instanceof SVGElement ? ae.style.getPropertyValue("fill") : "", He = ae instanceof SVGElement ? ae.style.getPropertyValue("stroke") : "", ze = pe?.textContent ?? "", Le = pe?.getAttribute("y") ?? "", jt = Q.length ? Math.min(...Q.map((Dn) => Number(Dn.min ?? 0))) : 0, Bt = Q.length ? Math.max(...Q.map((Dn) => Number(Dn.max ?? 100))) : 100, Nn = !Number.isFinite(E) || jt === Bt ? 0 : Math.max(0, Math.min(1, (E - jt) / (Bt - jt))), Qt = Number(z.getAttribute("height")) || 128, Je = Number(z.getAttribute("y")) || 0, Kn = Qt * Nn, Hn = Je + Qt - Kn, qn = J?.text ?? Q[0]?.text, El = () => {
+          ae.setAttribute("height", String(Kn)), ae.setAttribute("y", String(Hn)), ae instanceof SVGElement && (ae.style.fill = j || Ee, ae.style.stroke = le || He), pe && (pe.textContent = Number.isFinite(E) ? String(E) + (qn ? " " + qn : "") : "—", pe.localName === "text" && pe.setAttribute("y", String(Math.max(Hn + 5, Je + 12))));
         }, Un = () => {
-          ae.setAttribute("height", Oe), ae.setAttribute("y", Ie), ae instanceof SVGElement && (ae.style.fill = Ee, ae.style.stroke = Ue), ve && (ve.textContent = ze, ve.setAttribute("y", Le));
+          ae.setAttribute("height", Oe), ae.setAttribute("y", Ae), ae instanceof SVGElement && (ae.style.fill = Ee, ae.style.stroke = He), pe && (pe.textContent = ze, pe.setAttribute("y", Le));
         };
         return { el: e, signature: u, restoreDom: Un, applyDom: El, dispose: Un };
       }
       if (f === "bar") {
         const z = kt(e, "bar");
         if (!z) return null;
-        const ae = z.getAttribute("width") ?? "", ve = z instanceof SVGElement ? z.style.getPropertyValue("fill") : "", Oe = Number(e.firstElementChild?.getAttribute("width")) || 180, Ie = Math.max(0, Math.min(1, E / (n.max || 100))), Ee = String(Number.isFinite(Ie) ? Oe * Ie : 0), Ue = () => {
-          z.setAttribute("width", Ee), z instanceof SVGElement && (z.style.fill = K || ve);
+        const ae = z.getAttribute("width") ?? "", pe = z instanceof SVGElement ? z.style.getPropertyValue("fill") : "", Oe = Number(e.firstElementChild?.getAttribute("width")) || 180, Ae = Math.max(0, Math.min(1, E / (n.max || 100))), Ee = String(Number.isFinite(Ae) ? Oe * Ae : 0), He = () => {
+          z.setAttribute("width", Ee), z instanceof SVGElement && (z.style.fill = j || pe);
         }, ze = () => {
-          z.setAttribute("width", ae), z instanceof SVGElement && (z.style.fill = ve);
+          z.setAttribute("width", ae), z instanceof SVGElement && (z.style.fill = pe);
         };
-        return { el: e, signature: u, restoreDom: ze, applyDom: Ue, dispose: ze };
+        return { el: e, signature: u, restoreDom: ze, applyDom: He, dispose: ze };
       }
       if (f === "semaphore") {
         const z = kt(e, "semaphore");
         if (!(z instanceof SVGElement)) return null;
-        const ae = z.style.getPropertyValue("fill"), ve = z.style.getPropertyValue("stroke"), Oe = () => {
-          z.style.fill = K || ae, z.style.stroke = le || ve;
-        }, Ie = () => {
-          z.style.fill = ae, z.style.stroke = ve;
+        const ae = z.style.getPropertyValue("fill"), pe = z.style.getPropertyValue("stroke"), Oe = () => {
+          z.style.fill = j || ae, z.style.stroke = le || pe;
+        }, Ae = () => {
+          z.style.fill = ae, z.style.stroke = pe;
         };
-        return { el: e, signature: u, restoreDom: Ie, applyDom: Oe, dispose: Ie };
+        return { el: e, signature: u, restoreDom: Ae, applyDom: Oe, dispose: Ae };
       }
       if (["rect", "circle", "ellipse", "pump", "valve", "lamp"].includes(f)) {
         const z = kt(e, f);
         if (!(z instanceof SVGElement)) return null;
-        const ae = z.style.getPropertyValue("fill"), ve = z.style.getPropertyValue("stroke"), Oe = y === "true" ? 1 : y === "false" ? 0 : Number(y), Ie = K || (!Number.isFinite(Oe) || Oe < (n.threshold ?? 1) ? "#9baabd" : ae), Ee = () => {
-          z.style.fill = Ie, z.style.stroke = le || ve;
-        }, Ue = () => {
-          z.style.fill = ae, z.style.stroke = ve;
+        const ae = z.style.getPropertyValue("fill"), pe = z.style.getPropertyValue("stroke"), Oe = y === "true" ? 1 : y === "false" ? 0 : Number(y), Ae = j || (!Number.isFinite(Oe) || Oe < (n.threshold ?? 1) ? "#9baabd" : ae), Ee = () => {
+          z.style.fill = Ae, z.style.stroke = le || pe;
+        }, He = () => {
+          z.style.fill = ae, z.style.stroke = pe;
         };
-        return { el: e, signature: u, restoreDom: Ue, applyDom: Ee, dispose: Ue };
+        return { el: e, signature: u, restoreDom: He, applyDom: Ee, dispose: He };
       }
       if (f === "symbol") {
         const z = kt(e, f);
         if (!(z instanceof SVGElement)) return null;
-        const ae = (e.getAttribute("fill") ?? "").trim().toLowerCase(), ve = (e.getAttribute("stroke") ?? "").trim();
-        if (ae === "none" && !!ve) {
-          const Le = z.style.getPropertyValue("stroke"), jt = Array.from(e.querySelectorAll("path, rect, circle, ellipse, polygon, polyline, text")).filter((Je) => Je instanceof SVGElement && (Je.getAttribute("fill") ?? "").trim().toLowerCase() === ve.toLowerCase()).map((Je) => ({ node: Je, origFill: Je.style.getPropertyValue("fill") })), Bt = le || K, Nn = () => {
+        const ae = (e.getAttribute("fill") ?? "").trim().toLowerCase(), pe = (e.getAttribute("stroke") ?? "").trim();
+        if (ae === "none" && !!pe) {
+          const Le = z.style.getPropertyValue("stroke"), jt = Array.from(e.querySelectorAll("path, rect, circle, ellipse, polygon, polyline, text")).filter((Je) => Je instanceof SVGElement && (Je.getAttribute("fill") ?? "").trim().toLowerCase() === pe.toLowerCase()).map((Je) => ({ node: Je, origFill: Je.style.getPropertyValue("fill") })), Bt = le || j, Nn = () => {
             z.style.stroke = Bt || Le;
             for (const Je of jt) Je.node.style.fill = Bt || Je.origFill;
           }, Qt = () => {
@@ -1010,12 +1010,12 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           };
           return { el: e, signature: u, restoreDom: Qt, applyDom: Nn, dispose: Qt };
         }
-        const Ie = z.style.getPropertyValue("fill"), Ee = z.style.getPropertyValue("stroke"), Ue = () => {
-          z.style.fill = K || Ie, z.style.stroke = le || Ee;
+        const Ae = z.style.getPropertyValue("fill"), Ee = z.style.getPropertyValue("stroke"), He = () => {
+          z.style.fill = j || Ae, z.style.stroke = le || Ee;
         }, ze = () => {
-          z.style.fill = Ie, z.style.stroke = Ee;
+          z.style.fill = Ae, z.style.stroke = Ee;
         };
-        return { el: e, signature: u, restoreDom: ze, applyDom: Ue, dispose: ze };
+        return { el: e, signature: u, restoreDom: ze, applyDom: He, dispose: ze };
       }
       return null;
     }
@@ -1024,12 +1024,12 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       const o = /* @__PURE__ */ new Set([...Object.keys(e), ...Object.keys(n), ...Fe.keys()]), u = new Map(Array.from(A.value?.querySelectorAll("[id]") ?? [], (s) => [s.id, s]));
       let f = !1;
       for (const s of o) {
-        const S = u.get(s), y = e[s] ?? {}, E = n[s]?.property ?? y.rules, _ = y.fixed !== void 0 && y.fixed !== "", J = _ || y.powerFixed !== void 0 && y.powerFixed !== "" || y.alarmFixed !== void 0 && y.alarmFixed !== "" || y.title !== void 0 && y.title !== "", N = Fe.get(s);
+        const S = u.get(s), y = e[s] ?? {}, E = n[s]?.property ?? y.rules, Q = y.fixed !== void 0 && y.fixed !== "", J = Q || y.powerFixed !== void 0 && y.powerFixed !== "" || y.alarmFixed !== void 0 && y.alarmFixed !== "" || y.title !== void 0 && y.title !== "", N = Fe.get(s);
         if (!S || !J) {
           N && (N.dispose(), Fe.delete(s), q.value.includes(s) && (f = !0));
           continue;
         }
-        const K = JSON.stringify({
+        const j = JSON.stringify({
           fixed: y.fixed,
           powerFixed: y.powerFixed,
           alarmFixed: y.alarmFixed,
@@ -1050,10 +1050,10 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           ranges: E?.ranges
         });
         if (N && N.el === S) {
-          if (N.signature === K) continue;
+          if (N.signature === j) continue;
           if (N.tbDriver) {
-            const Te = _ ? hn(y.fixed, y.transform) : void 0, z = _ ? E?.bitmask ? On(Te, E.bitmask) : Te : void 0, ae = Number(z), Oe = (Array.isArray(E?.ranges) ? E.ranges.filter((Le) => Le && (Le.min != null || Le.max != null)) : []).filter((Le) => Number.isFinite(ae) && ae >= Number(Le.min ?? -1 / 0) && ae <= Number(Le.max ?? 1 / 0)).at(-1), Ie = Array.isArray(E?.ranges) ? E.ranges[0] : void 0, Ee = E?.unit ?? ([1, "1", "output", "unit"].includes(Ie?.type ?? "") ? Ie?.text : void 0), Ue = E?.fractionDigits ?? Ie?.fractionDigits, ze = y.powerFixed !== void 0 && y.powerFixed !== "";
-            N.signature = K, N.tbCtx = {
+            const Te = Q ? hn(y.fixed, y.transform) : void 0, z = Q ? E?.bitmask ? On(Te, E.bitmask) : Te : void 0, ae = Number(z), Oe = (Array.isArray(E?.ranges) ? E.ranges.filter((Le) => Le && (Le.min != null || Le.max != null)) : []).filter((Le) => Number.isFinite(ae) && ae >= Number(Le.min ?? -1 / 0) && ae <= Number(Le.max ?? 1 / 0)).at(-1), Ae = Array.isArray(E?.ranges) ? E.ranges[0] : void 0, Ee = E?.unit ?? ([1, "1", "output", "unit"].includes(Ae?.type ?? "") ? Ae?.text : void 0), He = E?.fractionDigits ?? Ae?.fractionDigits, ze = y.powerFixed !== void 0 && y.powerFixed !== "";
+            N.signature = j, N.tbCtx = {
               raw: z,
               power: ze ? hn(y.powerFixed, y.powerTransform) : void 0,
               alarm: y.alarmFixed ?? void 0,
@@ -1063,7 +1063,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
               min: y.min,
               max: y.max,
               unit: Ee != null && Ee !== "" ? String(Ee) : void 0,
-              digits: Ue,
+              digits: He,
               color: at(Oe?.color),
               stroke: at(Oe?.stroke)
             }, N.tbDriver.update(N.tbCtx), q.value.includes(s) && (f = !0);
@@ -1071,12 +1071,12 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           }
           N.dispose(), Fe.delete(s);
         } else N && (N.dispose(), Fe.delete(s));
-        const le = Mn(S, y, E, K);
+        const le = Mn(S, y, E, j);
         le && (le.applyDom(), Fe.set(s, le), q.value.includes(s) && (f = !0));
       }
-      f && !Ne && !pe && !me && ce();
+      f && !Ne && !ye && !be && fe();
     }
-    function mt(e) {
+    function pt(e) {
       const n = A.value;
       if (!n || !e) return null;
       for (const o of n.querySelectorAll("[id]"))
@@ -1084,9 +1084,9 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       return null;
     }
     function V() {
-      return q.value.map((e) => mt(e)).filter((e) => !!e);
+      return q.value.map((e) => pt(e)).filter((e) => !!e);
     }
-    function yt() {
+    function mt() {
       const e = V();
       return e.length === 1 ? e[0] : null;
     }
@@ -1109,25 +1109,25 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         if ((o.getAttribute("type") ?? "").startsWith("svg-ext-") && o !== e) return !1;
       return lo(e);
     }
-    function ce() {
+    function fe() {
       const e = A.value, n = V();
       if (!e || !n.length) {
-        ue.value = null, Ct.value = [], Ce.value = !1, R.value = !1, je.value = !1;
+        ce.value = null, Ct.value = [], Me.value = !1, G.value = !1, Ye.value = !1;
         return;
       }
-      if (Ce.value = n.every(se), R.value = n.some(ie), je.value = n.every(ie), n.length === 1) {
-        Ct.value = [], ue.value = va(n[0], e, h.value);
+      if (Me.value = n.every(se), G.value = n.some(ie), Ye.value = n.every(ie), n.length === 1) {
+        Ct.value = [], ce.value = va(n[0], e, x.value);
         return;
       }
-      const o = fa(n, e, h.value);
-      ue.value = o?.overlay ?? null, Ct.value = o?.members ?? [];
+      const o = fa(n, e, x.value);
+      ce.value = o?.overlay ?? null, Ct.value = o?.members ?? [];
     }
     function Et(e, n) {
       return n === "lamp" ? e.firstElementChild : n === "pipe" ? null : kt(e, n);
     }
     function cn(e) {
       return Qe(() => {
-        const n = Dt(e), o = kt(e, n), u = Et(e, n), f = u && getComputedStyle(u), s = f?.stroke.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/), S = s ? "#" + s.slice(1).map((_) => Number(_).toString(16).padStart(2, "0")).join("") : void 0, y = A.value, E = y ? rn(e, y)?.box : null;
+        const n = Dt(e), o = kt(e, n), u = Et(e, n), f = u && getComputedStyle(u), s = f?.stroke.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/), S = s ? "#" + s.slice(1).map((Q) => Number(Q).toString(16).padStart(2, "0")).join("") : void 0, y = A.value, E = y ? rn(e, y)?.box : null;
         return {
           id: e.id,
           ids: [e.id],
@@ -1151,18 +1151,18 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         };
       });
     }
-    function bt() {
+    function yt() {
       const e = V();
       if (!e.length) {
-        we.onSelection?.(null);
+        ke.onSelection?.(null);
         return;
       }
       if (e.length === 1) {
-        we.onSelection?.(cn(e[0]));
+        ke.onSelection?.(cn(e[0]));
         return;
       }
       const n = A.value, o = n ? sn(e, n) : null;
-      we.onSelection?.({
+      ke.onSelection?.({
         id: "",
         ids: e.map((u) => u.id),
         count: e.length,
@@ -1175,7 +1175,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         height: o ? g(o.union.height) : void 0
       });
     }
-    function nt() {
+    function tt() {
       const e = F.value, n = U.value, o = A.value?.getBBox();
       return o ? so(o, e, n) : { x: 0, y: 0, width: e, height: n };
     }
@@ -1183,8 +1183,8 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       const n = A.value;
       return n ? Qe(() => {
         const o = n.cloneNode(!0);
-        if (o.querySelector("[data-editor-bounds]")?.remove(), he && o.querySelector("#" + CSS.escape(he.element.id))?.remove(), o.id === "svgcontent" && o.removeAttribute("id"), o.removeAttribute("x"), o.removeAttribute("y"), e) {
-          const { x: u, y: f, width: s, height: S } = nt();
+        if (o.querySelector("[data-editor-bounds]")?.remove(), xe && o.querySelector("#" + CSS.escape(xe.element.id))?.remove(), o.id === "svgcontent" && o.removeAttribute("id"), o.removeAttribute("x"), o.removeAttribute("y"), e) {
+          const { x: u, y: f, width: s, height: S } = tt();
           (u || f || s !== F.value || S !== U.value) && (o.setAttribute("viewBox", [u, f, s, S].join(" ")), o.setAttribute("data-auto-viewbox", "true"));
         }
         return o.setAttribute("width", String(F.value)), o.setAttribute("height", String(U.value)), C.serializeToString(o);
@@ -1206,51 +1206,51 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       f.setAttribute("data-editor-bounds", "1"), f.setAttribute("x", "0"), f.setAttribute("y", "0"), f.setAttribute("width", String(F.value)), f.setAttribute("height", String(U.value)), f.setAttribute("fill", "none"), f.setAttribute("stroke", "none"), f.setAttribute("pointer-events", "all"), n.replaceChildren(f, ...Array.from(u.childNodes, (s) => document.importNode(s, !0))), ct();
     }
     function Ft() {
-      Ae.value = He > 0, tt.value = He < We.length - 1;
+      Ie.value = je > 0, et.value = je < We.length - 1;
     }
     function fn() {
-      if (Ke) return;
-      const e = Xt(), n = We[He];
-      n && n.svg === e || (We = We.slice(0, He + 1), We.push({ svg: e, selectedIds: [...q.value] }), We.length > Ra && We.shift(), He = We.length - 1, Ft());
+      if (Re) return;
+      const e = Xt(), n = We[je];
+      n && n.svg === e || (We = We.slice(0, je + 1), We.push({ svg: e, selectedIds: [...q.value] }), We.length > Ra && We.shift(), je = We.length - 1, Ft());
     }
     function Vt(e) {
       if (!(e < 0 || e >= We.length)) {
-        Ke = !0;
+        Re = !0;
         try {
           const n = We[e];
-          He = e, vn(n.svg), q.value = n.selectedIds.filter((o) => !!mt(o)), Mt && Ot(Mt.controls, Mt.items), ce();
+          je = e, vn(n.svg), q.value = n.selectedIds.filter((o) => !!pt(o)), Mt && Ot(Mt.controls, Mt.items), fe();
         } finally {
-          Ke = !1;
+          Re = !1;
         }
-        Ft(), we.onChange?.(), bt();
+        Ft(), ke.onChange?.(), yt();
       }
     }
     function oe() {
-      Ke || (fn(), we.onChange?.(), bt());
+      Re || (fn(), ke.onChange?.(), yt());
     }
     function Ve(e) {
       const n = [...new Set(e.map((o) => o.id).filter(Boolean))];
       if (n.length === q.value.length && n.every((o, u) => o === q.value[u])) {
-        ce();
+        fe();
         return;
       }
-      q.value = n, ce(), bt();
+      q.value = n, fe(), yt();
     }
     function ot(e) {
-      he?.element.remove(), he = void 0, qe = void 0, be.value = !1, Q.value = e, En(e), we.onTool?.(e);
+      xe?.element.remove(), xe = void 0, Ke = void 0, ue.value = !1, ne.value = e, En(e), ke.onTool?.(e);
     }
-    function gt(e) {
-      X.value = !1, we.onAutoFit?.(!1);
+    function bt(e) {
+      X.value = !1, ke.onAutoFit?.(!1);
       const n = Math.round(Math.max(0.025, Math.min(32, e)) * 1e3) / 1e3;
-      h.value !== n && (h.value = n, ce(), we.onZoom?.(n));
+      x.value !== n && (x.value = n, fe(), ke.onZoom?.(n));
     }
     function zt() {
-      X.value = !0, we.onAutoFit?.(!0);
+      X.value = !0, ke.onAutoFit?.(!0);
       const e = T.value;
       if (!e || !e.clientWidth || !e.clientHeight) return;
-      $.value = e.clientWidth, ne.value = e.clientHeight;
-      const n = nt(), o = oo(e.clientWidth, e.clientHeight, n.width, n.height);
-      m.value = ((F.value - n.width) / 2 - n.x) * o, Z.value = ((U.value - n.height) / 2 - n.y) * o, h.value !== o && (h.value = o), ce(), we.onZoom?.(h.value);
+      $.value = e.clientWidth, te.value = e.clientHeight;
+      const n = tt(), o = oo(e.clientWidth, e.clientHeight, n.width, n.height);
+      m.value = ((F.value - n.width) / 2 - n.x) * o, Z.value = ((U.value - n.height) / 2 - n.y) * o, x.value !== o && (x.value = o), fe(), ke.onZoom?.(x.value);
     }
     let It;
     function Zt(e) {
@@ -1259,7 +1259,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
     }
     ul(() => {
       window.addEventListener("pointerdown", Zt, !0), !(!T.value || typeof ResizeObserver > "u") && (It = new ResizeObserver(([e]) => {
-        $.value = e.contentRect.width, ne.value = e.contentRect.height, X.value && zt();
+        $.value = e.contentRect.width, te.value = e.contentRect.height, X.value && zt();
       }), It.observe(T.value));
     }), dl(() => {
       Yt(), window.removeEventListener("pointerdown", Zt, !0), It?.disconnect(), It = void 0;
@@ -1272,8 +1272,8 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       if (!f || !s) return;
       const y = v.parseFromString(n, "image/svg+xml").documentElement;
       if (y.localName !== "svg" || y.querySelector("parsererror")) return;
-      const [E, _, J, N] = s.viewBox, le = Math.round(72 / Math.max(J, N, 1) * 1e4) / 1e4, Te = { id: st("wrp_") }, z = [];
-      Math.abs(le - 1) > 1e-4 && z.push(`scale(${le})`), (E !== 0 || _ !== 0) && z.push(`translate(${-E} ${-_})`), z.length && (Te.transform = z.join(" "));
+      const [E, Q, J, N] = s.viewBox, le = Math.round(72 / Math.max(J, N, 1) * 1e4) / 1e4, Te = { id: st("wrp_") }, z = [];
+      Math.abs(le - 1) > 1e-4 && z.push(`scale(${le})`), (E !== 0 || Q !== 0) && z.push(`translate(${-E} ${-Q})`), z.length && (Te.transform = z.join(" "));
       const ae = Pe("g", Te);
       if (s.sourceKey === "custom")
         for (const ze of ["style", "color", "opacity", "fill-rule", "fill-opacity", "stroke-opacity", "stroke-dasharray", "font-size", "font-family"]) {
@@ -1282,18 +1282,18 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         }
       for (const ze of Array.from(y.children))
         ae.append(document.importNode(ze, !0));
-      const ve = {
+      const pe = {
         id: st("OSY_"),
         type: "svg-ext-open-" + s.id
       };
       for (const ze of ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"]) {
         const Le = y.getAttribute(ze);
-        Le && (ve[ze] = Le);
+        Le && (pe[ze] = Le);
       }
-      const Oe = Pe("g", ve);
+      const Oe = Pe("g", pe);
       Oe.append(ae);
-      const Ie = G(Oe).element, Ee = u ? Re(o.x - J * le / 2, k.value, D.value) : Math.round(o.x), Ue = u ? Re(o.y - N * le / 2, k.value, D.value) : Math.round(o.y);
-      Ie.setAttribute("transform", `translate(${Math.round(Ee)} ${Math.round(Ue)})`), ct().append(Ie), it(Ie);
+      const Ae = L(Oe).element, Ee = u ? Ge(o.x - J * le / 2, k.value, D.value) : Math.round(o.x), He = u ? Ge(o.y - N * le / 2, k.value, D.value) : Math.round(o.y);
+      Ae.setAttribute("transform", `translate(${Math.round(Ee)} ${Math.round(He)})`), ct().append(Ae), it(Ae);
     }
     function pn(e, n, o) {
       const u = uo(e);
@@ -1342,9 +1342,9 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           stroke: "#2459ca",
           "stroke-width": 2
         };
-        e === "rect" ? (N.x = Math.round(Re(s.x - 60, k.value, D.value)), N.y = Math.round(Re(s.y - 35, k.value, D.value)), N.width = 120, N.height = 70) : e === "circle" ? (N.cx = Math.round(s.x), N.cy = Math.round(s.y), N.r = 32) : e === "ellipse" ? (N.cx = Math.round(s.x), N.cy = Math.round(s.y), N.rx = 48, N.ry = 28) : (N.x1 = Math.round(Re(s.x - 50, k.value, D.value)), N.y1 = Math.round(s.y), N.x2 = Math.round(Number(N.x1) + 100), N.y2 = Math.round(s.y));
-        const K = Pe(e, N);
-        S.append(K), it(K);
+        e === "rect" ? (N.x = Math.round(Ge(s.x - 60, k.value, D.value)), N.y = Math.round(Ge(s.y - 35, k.value, D.value)), N.width = 120, N.height = 70) : e === "circle" ? (N.cx = Math.round(s.x), N.cy = Math.round(s.y), N.r = 32) : e === "ellipse" ? (N.cx = Math.round(s.x), N.cy = Math.round(s.y), N.rx = 48, N.ry = 28) : (N.x1 = Math.round(Ge(s.x - 50, k.value, D.value)), N.y1 = Math.round(s.y), N.x2 = Math.round(Number(N.x1) + 100), N.y2 = Math.round(s.y));
+        const j = Pe(e, N);
+        S.append(j), it(j);
         return;
       }
       if (e === "text" || e === "value") {
@@ -1358,57 +1358,57 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       }
       const y = mn(e, s.x, s.y);
       S.append(y), e === "route" && y.querySelectorAll("path").forEach((N) => N.setAttribute("d", "M0 0 H100 V60"));
-      const E = y.getBBox(), _ = Re(s.x - E.x - E.width / 2, k.value, D.value), J = Re(s.y - E.y - E.height / 2, k.value, D.value);
-      y.setAttribute("transform", `translate(${Math.round(_)} ${Math.round(J)})`), it(y);
+      const E = y.getBBox(), Q = Ge(s.x - E.x - E.width / 2, k.value, D.value), J = Ge(s.y - E.y - E.height / 2, k.value, D.value);
+      y.setAttribute("transform", `translate(${Math.round(Q)} ${Math.round(J)})`), it(y);
     }
-    const we = {
+    const ke = {
       load(e, n, o) {
-        Ke = !0;
+        Re = !0;
         try {
-          he?.element.remove(), he = void 0, xe = void 0, Me = void 0, Xe.value = null, Ne = void 0, dt.value = [], pe = void 0, me = void 0, qe = void 0, be.value = !1, F.value = n, U.value = o, vn(e), q.value = [], ue.value = null, Ct.value = [], Ce.value = !1, ot("select");
+          xe?.element.remove(), xe = void 0, we = void 0, Ce = void 0, Xe.value = null, Ne = void 0, dt.value = [], ye = void 0, be = void 0, Ke = void 0, ue.value = !1, F.value = n, U.value = o, vn(e), q.value = [], ce.value = null, Ct.value = [], Me.value = !1, ot("select");
           const u = Xt();
-          return We = [{ svg: u, selectedIds: [] }], He = 0, Ft(), t(), zt(), wn(() => {
+          return We = [{ svg: u, selectedIds: [] }], je = 0, Ft(), t(), zt(), wn(() => {
             X.value && zt();
-          }), bt(), u;
+          }), yt(), u;
         } finally {
-          Ke = !1;
+          Re = !1;
         }
       },
       snapshot: () => Xt(!0),
       tool: ot,
       select(e) {
-        const n = mt(e);
+        const n = pt(e);
         n && Ve([n]);
       },
       setText(e) {
-        const n = yt();
+        const n = mt();
         !n || !se(n) || ie(n) || Qe(() => {
           const o = Dt(n) === "button" ? n.querySelector("text") : n;
-          o?.localName === "text" && !o.children.length && (o.textContent = e, ce(), oe());
+          o?.localName === "text" && !o.children.length && (o.textContent = e, fe(), oe());
         });
       },
       setFill(e) {
-        const n = yt();
+        const n = mt();
         !n || !se(n) || ie(n) || !at(e) || Qe(() => {
           const o = kt(n, Dt(n));
           o && (o.setAttribute("fill", e), oe());
         });
       },
       setPipe(e) {
-        const n = yt();
+        const n = mt();
         n && se(n) && !ie(n) && Dt(n) === "pipe" && Qe(() => {
-          po(n, e), ce(), oe();
+          po(n, e), fe(), oe();
         });
       },
       style(e, n) {
-        const o = yt();
+        const o = mt();
         !o || !se(o) || ie(o) || (e === "stroke" ? !at(n) : !["stroke-width", "opacity", "font-size"].includes(e) || !Number.isFinite(+n) || +n < 0 || +n > (e === "opacity" ? 1 : 500)) || Qe(() => {
           const u = e === "opacity" ? o : e === "font-size" ? o.querySelector("text") ?? o : Et(o, Dt(o));
-          u && (u instanceof SVGElement && u.style.getPropertyValue(e) ? u.style.setProperty(e, n) : u.setAttribute(e, n), ce(), oe());
+          u && (u instanceof SVGElement && u.style.getPropertyValue(e) ? u.style.setProperty(e, n) : u.setAttribute(e, n), fe(), oe());
         });
       },
       setGeometry(e) {
-        const n = A.value, o = yt();
+        const n = A.value, o = mt();
         if (!n || !o || !se(o) || ie(o)) return;
         let u = !1;
         Qe(() => {
@@ -1427,16 +1427,16 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             if (!y) continue;
             const E = Math.max(4, S) - y.box[s];
             if (Math.abs(E) <= 1e-4) continue;
-            const _ = s === "width";
+            const Q = s === "width";
             al(
               o,
               n,
-              _ ? "e" : "s",
+              Q ? "e" : "s",
               y.box,
-              ft(o),
+              vt(o),
               kn(o),
-              _ ? E : 0,
-              _ ? 0 : E,
+              Q ? E : 0,
+              Q ? 0 : E,
               !1,
               1,
               o.localName === "circle",
@@ -1454,11 +1454,11 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                 s.x + s.width / 2,
                 s.y + s.height / 2,
                 S,
-                ft(o)
+                vt(o)
               ), u = !0);
             }
           }
-        }), u && (ce(), oe());
+        }), u && (fe(), oe());
       },
       align(e) {
         const n = A.value, o = V();
@@ -1467,12 +1467,12 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         Qe(() => {
           const f = o.map((N) => ({ el: N, box: Ht(N, n) })).filter((N) => N.box !== null);
           if (f.length < 2) return;
-          const s = Math.min(...f.map((N) => N.box.x)), S = Math.min(...f.map((N) => N.box.y)), y = Math.max(...f.map((N) => N.box.x + N.box.width)), E = Math.max(...f.map((N) => N.box.y + N.box.height)), _ = (s + y) / 2, J = (S + E) / 2;
-          for (const { el: N, box: K } of f) {
+          const s = Math.min(...f.map((N) => N.box.x)), S = Math.min(...f.map((N) => N.box.y)), y = Math.max(...f.map((N) => N.box.x + N.box.width)), E = Math.max(...f.map((N) => N.box.y + N.box.height)), Q = (s + y) / 2, J = (S + E) / 2;
+          for (const { el: N, box: j } of f) {
             let le = 0, Te = 0;
-            e === "left" ? le = s - K.x : e === "center-x" ? le = _ - (K.x + K.width / 2) : e === "right" ? le = y - (K.x + K.width) : e === "top" ? Te = S - K.y : e === "center-y" ? Te = J - (K.y + K.height / 2) : e === "bottom" && (Te = E - (K.y + K.height)), (Math.abs(le) > 1e-3 || Math.abs(Te) > 1e-3) && (Pt(N, n, le, Te), u = !0);
+            e === "left" ? le = s - j.x : e === "center-x" ? le = Q - (j.x + j.width / 2) : e === "right" ? le = y - (j.x + j.width) : e === "top" ? Te = S - j.y : e === "center-y" ? Te = J - (j.y + j.height / 2) : e === "bottom" && (Te = E - (j.y + j.height)), (Math.abs(le) > 1e-3 || Math.abs(Te) > 1e-3) && (Pt(N, n, le, Te), u = !0);
           }
-        }), u && (ce(), oe());
+        }), u && (fe(), oe());
       },
       distribute(e) {
         const n = A.value, o = V();
@@ -1482,21 +1482,21 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           const f = o.map((s) => ({ el: s, box: Ht(s, n) })).filter((s) => s.box !== null);
           if (!(f.length < 3))
             if (e === "horizontal") {
-              const s = [...f].sort((K, le) => K.box.x - le.box.x || K.box.width - le.box.width), S = s[0].box, y = s[s.length - 1].box, E = y.x + y.width - S.x, _ = s.reduce((K, le) => K + le.box.width, 0), J = (E - _) / (s.length - 1);
+              const s = [...f].sort((j, le) => j.box.x - le.box.x || j.box.width - le.box.width), S = s[0].box, y = s[s.length - 1].box, E = y.x + y.width - S.x, Q = s.reduce((j, le) => j + le.box.width, 0), J = (E - Q) / (s.length - 1);
               let N = S.x + S.width + J;
-              for (let K = 1; K < s.length - 1; K++) {
-                const le = s[K], Te = N - le.box.x;
+              for (let j = 1; j < s.length - 1; j++) {
+                const le = s[j], Te = N - le.box.x;
                 Math.abs(Te) > 1e-3 && (Pt(le.el, n, Te, 0), u = !0), N += le.box.width + J;
               }
             } else {
-              const s = [...f].sort((K, le) => K.box.y - le.box.y || K.box.height - le.box.height), S = s[0].box, y = s[s.length - 1].box, E = y.y + y.height - S.y, _ = s.reduce((K, le) => K + le.box.height, 0), J = (E - _) / (s.length - 1);
+              const s = [...f].sort((j, le) => j.box.y - le.box.y || j.box.height - le.box.height), S = s[0].box, y = s[s.length - 1].box, E = y.y + y.height - S.y, Q = s.reduce((j, le) => j + le.box.height, 0), J = (E - Q) / (s.length - 1);
               let N = S.y + S.height + J;
-              for (let K = 1; K < s.length - 1; K++) {
-                const le = s[K], Te = N - le.box.y;
+              for (let j = 1; j < s.length - 1; j++) {
+                const le = s[j], Te = N - le.box.y;
                 Math.abs(Te) > 1e-3 && (Pt(le.el, n, 0, Te), u = !0), N += le.box.height + J;
               }
             }
-        }), u && (ce(), oe());
+        }), u && (fe(), oe());
       },
       groupSelected() {
         const e = V();
@@ -1506,7 +1506,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         ), o = Pe("g", { id: st("GRP_"), type: "svg-ext-group" }), u = n[n.length - 1];
         u.parentElement ? u.after(o) : ct().append(o);
         for (const f of n) o.append(f);
-        q.value = [o.id], ce(), oe();
+        q.value = [o.id], fe(), oe();
       },
       ungroupSelected() {
         const e = V().filter(
@@ -1515,14 +1515,14 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         if (!e.length) return;
         const n = [];
         for (const o of e) {
-          const u = o.parentElement ?? ct(), f = ft(o), s = Math.abs(f.a - 1) < 1e-5 && Math.abs(f.b) < 1e-5 && Math.abs(f.c) < 1e-5 && Math.abs(f.d - 1) < 1e-5 && Math.abs(f.e) < 1e-5 && Math.abs(f.f) < 1e-5, S = Array.from(o.children).filter(
+          const u = o.parentElement ?? ct(), f = vt(o), s = Math.abs(f.a - 1) < 1e-5 && Math.abs(f.b) < 1e-5 && Math.abs(f.c) < 1e-5 && Math.abs(f.d - 1) < 1e-5 && Math.abs(f.e) < 1e-5 && Math.abs(f.f) < 1e-5, S = Array.from(o.children).filter(
             (y) => y instanceof SVGElement && y.localName !== "title"
           );
           for (const y of S)
-            s || Tt(y, f.multiply(ft(y))), u.insertBefore(y, o), n.push(y);
+            s || Tt(y, f.multiply(vt(y))), u.insertBefore(y, o), n.push(y);
           o.remove();
         }
-        n.length && (q.value = n.map((o) => o.id), ce(), oe());
+        n.length && (q.value = n.map((o) => o.id), fe(), oe());
       },
       elements() {
         const e = A.value;
@@ -1535,21 +1535,21 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         }))) : [];
       },
       reorderLayer(e, n) {
-        const o = mt(e);
+        const o = pt(e);
         !o || !se(o) || ie(o) || (Ve([o]), i(n));
       },
       moveLayer(e, n, o) {
         if (!e || !n || e === n) return;
-        const u = mt(e), f = mt(n);
+        const u = pt(e), f = pt(n);
         if (!u || !f || !se(u) || !se(f) || ie(u) || u.contains(f) || !f.parentElement) return;
         const s = u.parentElement, S = u.nextElementSibling;
-        o === "above" ? f.after(u) : f.before(u), (u.parentElement !== s || u.nextElementSibling !== S) && (Ve([u]), ce(), oe());
+        o === "above" ? f.after(u) : f.before(u), (u.parentElement !== s || u.nextElementSibling !== S) && (Ve([u]), fe(), oe());
       },
       move(e, n) {
         const o = A.value, u = V();
         if (!(!o || !u.length || !u.every(se) || u.some(ie))) {
           for (const f of u) Pt(f, o, e, n);
-          ce(), oe();
+          fe(), oe();
         }
       },
       remove() {
@@ -1557,29 +1557,29 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         if (!(!e.length || !e.every(se) || e.some(ie))) {
           for (const n of e)
             Fe.get(n.id)?.dispose(), Fe.delete(n.id), n.remove();
-          q.value = [], ce(), oe();
+          q.value = [], fe(), oe();
         }
       },
       undo() {
-        He > 0 && Vt(He - 1);
+        je > 0 && Vt(je - 1);
       },
       redo() {
-        He < We.length - 1 && Vt(He + 1);
+        je < We.length - 1 && Vt(je + 1);
       },
-      setZoom: gt,
+      setZoom: bt,
       fitToViewport: zt,
       setGridSnap: $t,
       insertAt: yn,
       syncPreviews: Ot
     };
-    c(we);
-    function _e(e) {
+    c(ke);
+    function nt(e) {
       return A.value ? nl(A.value, e.clientX, e.clientY) : null;
     }
     function Jt(e) {
       return new DOMPoint(
-        Re(e.x, k.value, D.value),
-        Re(e.y, k.value, D.value)
+        Ge(e.x, k.value, D.value),
+        Ge(e.y, k.value, D.value)
       );
     }
     function Pe(e, n) {
@@ -1589,18 +1589,18 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       return o;
     }
     function it(e) {
-      ot("select"), q.value = [e.id], ce(), oe();
+      ot("select"), q.value = [e.id], fe(), oe();
     }
     function Gt(e) {
-      if (!he) return;
-      const n = he.points[0], u = (e ? [...he.points, e] : he.points).map((f, s) => (s ? "L" : "M") + Math.round(f.x - n.x) + " " + Math.round(f.y - n.y)).join(" ");
-      he.element.querySelectorAll("path").forEach((f) => f.setAttribute("d", u));
+      if (!xe) return;
+      const n = xe.points[0], u = (e ? [...xe.points, e] : xe.points).map((f, s) => (s ? "L" : "M") + Math.round(f.x - n.x) + " " + Math.round(f.y - n.y)).join(" ");
+      xe.element.querySelectorAll("path").forEach((f) => f.setAttribute("d", u));
     }
     function bn() {
-      if (!he || he.points.length < 2) return;
+      if (!xe || xe.points.length < 2) return;
       Gt();
-      const e = he.element;
-      he = void 0, it(e);
+      const e = xe.element;
+      xe = void 0, it(e);
     }
     function gn(e) {
       const n = A.value;
@@ -1616,8 +1616,8 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       } catch {
       }
     }
-    function x(e) {
-      he && (e.preventDefault(), e.stopImmediatePropagation(), bn());
+    function h(e) {
+      xe && (e.preventDefault(), e.stopImmediatePropagation(), bn());
     }
     function t() {
       $e.value = null;
@@ -1634,32 +1634,32 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       }
       let u = !1;
       for (const [f, s] of o) {
-        const S = (J) => J.localName !== "title" && !J.hasAttribute("data-editor-bounds"), y = Array.from(f.children).filter(S), E = new Set(s), _ = y.filter((J) => E.has(J));
-        if (_.length) {
+        const S = (J) => J.localName !== "title" && !J.hasAttribute("data-editor-bounds"), y = Array.from(f.children).filter(S), E = new Set(s), Q = y.filter((J) => E.has(J));
+        if (Q.length) {
           if (e === "front") {
-            const J = _;
-            if (y.slice(-J.length).every((K, le) => K === J[le])) continue;
-            for (const K of _) f.append(K);
+            const J = Q;
+            if (y.slice(-J.length).every((j, le) => j === J[le])) continue;
+            for (const j of Q) f.append(j);
             u = !0;
           } else if (e === "back") {
-            const J = y.slice(0, _.length).every((K, le) => K === _[le]), N = y.find((K) => !E.has(K));
+            const J = y.slice(0, Q.length).every((j, le) => j === Q[le]), N = y.find((j) => !E.has(j));
             if (!N || J) continue;
-            for (const K of _)
-              f.insertBefore(K, N);
+            for (const j of Q)
+              f.insertBefore(j, N);
             u = !0;
           } else if (e === "forward")
-            for (let J = _.length - 1; J >= 0; J--) {
-              const N = _[J], K = N.nextElementSibling;
-              K && !E.has(K) && (K.after(N), u = !0);
+            for (let J = Q.length - 1; J >= 0; J--) {
+              const N = Q[J], j = N.nextElementSibling;
+              j && !E.has(j) && (j.after(N), u = !0);
             }
           else if (e === "backward")
-            for (const J of _) {
+            for (const J of Q) {
               const N = J.previousElementSibling;
               N && S(N) && !E.has(N) && (f.insertBefore(J, N), u = !0);
             }
         }
       }
-      u && (ce(), oe());
+      u && (fe(), oe());
     }
     function P() {
       const e = V();
@@ -1667,31 +1667,31 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       const n = e.every(ie);
       for (const o of e)
         n ? o.removeAttribute("data-locked") : o.setAttribute("data-locked", "1");
-      ce(), oe();
+      fe(), oe();
     }
-    function G(e) {
+    function L(e) {
       const n = e.cloneNode(!0);
       n.removeAttribute("data-locked");
       const o = /* @__PURE__ */ new Map(), u = [], f = [n, ...Array.from(n.querySelectorAll("[id]"))];
       for (const s of f) {
         const S = s.getAttribute("id");
         if (!S) continue;
-        const y = S.lastIndexOf("_"), E = y >= 0 ? S.slice(0, y + 1) : "svg_", _ = st(E);
-        o.set(S, _), s.setAttribute("id", _), u.push({ fromId: S, toId: _ });
+        const y = S.lastIndexOf("_"), E = y >= 0 ? S.slice(0, y + 1) : "svg_", Q = st(E);
+        o.set(S, Q), s.setAttribute("id", Q), u.push({ fromId: S, toId: Q });
       }
       if (o.size) {
         const s = [...o.entries()].sort((y, E) => E[0].length - y[0].length), S = [n, ...Array.from(n.querySelectorAll("*"))];
         for (const y of S)
-          for (const { name: E, value: _, namespaceURI: J } of Array.from(y.attributes)) {
-            let N = _;
-            for (const [K, le] of s)
-              N.includes(`#${K}`) && (N = N.split(`#${K}`).join(`#${le}`));
-            N !== _ && y.setAttributeNS(J, E, N);
+          for (const { name: E, value: Q, namespaceURI: J } of Array.from(y.attributes)) {
+            let N = Q;
+            for (const [j, le] of s)
+              N.includes(`#${j}`) && (N = N.split(`#${j}`).join(`#${le}`));
+            N !== Q && y.setAttributeNS(J, E, N);
           }
       }
       return { element: n, pairs: u };
     }
-    function ge() {
+    function he() {
       const e = V();
       !e.length || !e.every(se) || (Qe(() => {
         rt.value = e.map((n) => {
@@ -1702,7 +1702,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
     }
     function Ze() {
       const e = V();
-      !e.length || !e.every(se) || e.some(ie) || (ge(), we.remove());
+      !e.length || !e.every(se) || e.some(ie) || (he(), ke.remove());
     }
     function wt(e) {
       const n = A.value;
@@ -1711,14 +1711,14 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       for (const s of rt.value) {
         const y = v.parseFromString(`<svg xmlns="${Kt}">${s.svg}</svg>`, "image/svg+xml").documentElement.firstElementChild;
         if (!y) continue;
-        const E = document.importNode(y, !0), _ = G(E);
-        o.append(_.element), u.push(_.element), f.push(..._.pairs);
+        const E = document.importNode(y, !0), Q = L(E);
+        o.append(Q.element), u.push(Q.element), f.push(...Q.pairs);
       }
       if (u.length) {
         if (e) {
           const s = sn(u, n);
           if (s) {
-            const S = Re(e.x, k.value, D.value) - s.union.x, y = Re(e.y, k.value, D.value) - s.union.y;
+            const S = Ge(e.x, k.value, D.value) - s.union.x, y = Ge(e.y, k.value, D.value) - s.union.y;
             for (const E of u) Pt(E, n, S, y);
           }
         } else {
@@ -1726,15 +1726,15 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           const s = 20 * ut.value;
           for (const S of u) Pt(S, n, s, s);
         }
-        we.onClone?.(f), ot("select"), q.value = u.map((s) => s.id), ce(), oe();
+        ke.onClone?.(f), ot("select"), q.value = u.map((s) => s.id), fe(), oe();
       }
     }
     function An(e) {
-      if (t(), he) return;
+      if (t(), xe) return;
       O.value?.focus({ preventScroll: !0 });
-      const n = _e(e), o = gn(e.target);
+      const n = nt(e), o = gn(e.target);
       let u = null;
-      o ? q.value.includes(o.id) || (ot("select"), Ve([o])) : n && ue.value && q.value.length && ll(ue.value, n) || (Ve([]), u = n);
+      o ? q.value.includes(o.id) || (ot("select"), Ve([o])) : n && ce.value && q.value.length && ll(ce.value, n) || (Ve([]), u = n);
       const f = 210, s = 444, S = Math.max(8, Math.min(window.innerWidth - f - 8, e.clientX)), y = Math.max(8, Math.min(window.innerHeight - s - 8, e.clientY));
       $e.value = { x: S, y, blankPoint: u };
     }
@@ -1745,51 +1745,51 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
     function lt(e) {
       t(), e();
     }
-    const $n = re(() => q.value.length > 0 && Ce.value), Rt = re(() => $n.value && !R.value), hl = re(() => {
+    const $n = re(() => q.value.length > 0 && Me.value), Rt = re(() => $n.value && !G.value), hl = re(() => {
       const e = V();
       return e.length >= 2 && e.every(se) && !e.some(ie);
     }), xl = re(() => V().some((n) => n.getAttribute("type") === "svg-ext-group" && se(n) && !ie(n)));
     function wl(e) {
-      if (t(), Q.value === "pan" || e.button !== 0 || xe || Me || Ne || pe || me) return;
-      const n = _e(e);
+      if (t(), ne.value === "pan" || e.button !== 0 || we || Ce || Ne || ye || be) return;
+      const n = nt(e);
       if (!n) return;
-      if (Q.value === "select") {
+      if (ne.value === "select") {
         O.value?.focus({ preventScroll: !0 });
         let s = gn(e.target);
-        if (!s && ue.value && q.value.length) {
-          const J = ue.value;
+        if (!s && ce.value && q.value.length) {
+          const J = ce.value;
           ll(J, n) && (s = V()[0] ?? null);
         }
         if (!s) {
-          e.preventDefault(), Me = { pointerId: e.pointerId, start: n, additive: e.shiftKey }, Xe.value = { x: n.x, y: n.y, width: 0, height: 0 }, O.value?.setPointerCapture(e.pointerId);
+          e.preventDefault(), Ce = { pointerId: e.pointerId, start: n, additive: e.shiftKey }, Xe.value = { x: n.x, y: n.y, width: 0, height: 0 }, O.value?.setPointerCapture(e.pointerId);
           return;
         }
         if (e.shiftKey) {
           const J = q.value.includes(s.id), N = V();
-          Ve(J ? N.filter((K) => K.id !== s.id) : [...N, s]);
+          Ve(J ? N.filter((j) => j.id !== s.id) : [...N, s]);
           return;
         }
-        q.value.includes(s.id) ? ue.value || ce() : Ve([s]);
+        q.value.includes(s.id) ? ce.value || fe() : Ve([s]);
         const S = V();
         if (!S.length || !S.every(se) || S.some(ie) || !A.value) return;
         const y = sn(S, A.value);
         if (!y) return;
         e.preventDefault();
-        const E = A.value, _ = [];
+        const E = A.value, Q = [];
         if (p.smartGuides)
           for (const J of E.querySelectorAll("[id]")) {
-            if (!se(J) || S.some((K) => K.contains(J) || J.contains(K)) || !J.getClientRects().length || getComputedStyle(J).visibility !== "visible") continue;
+            if (!se(J) || S.some((j) => j.contains(J) || J.contains(j)) || !J.getClientRects().length || getComputedStyle(J).visibility !== "visible") continue;
             const N = Ht(J, E);
-            N && _.push(N);
+            N && Q.push(N);
           }
         Ne = {
-          peers: _,
+          peers: Q,
           pointerId: e.pointerId,
           start: n,
           startBox: y.union,
           items: S.map((J) => ({
             element: J,
-            startMatrix: ft(J),
+            startMatrix: vt(J),
             startAttrs: kn(J)
           })),
           moved: !1
@@ -1798,70 +1798,70 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       }
       e.preventDefault(), O.value?.focus({ preventScroll: !0 });
       const o = Jt(n);
-      if (he) {
-        const s = he.points[he.points.length - 1];
-        Math.hypot(s.x - o.x, s.y - o.y) > 1 && he.points.push(o), Gt();
+      if (xe) {
+        const s = xe.points[xe.points.length - 1];
+        Math.hypot(s.x - o.x, s.y - o.y) > 1 && xe.points.push(o), Gt();
         return;
       }
       const u = ct();
-      if (Q.value === "rect" || Q.value === "circle" || Q.value === "ellipse" || Q.value === "line") {
+      if (ne.value === "rect" || ne.value === "circle" || ne.value === "ellipse" || ne.value === "line") {
         Ve([]);
-        const s = Pe(Q.value, {
+        const s = Pe(ne.value, {
           id: st("svg_"),
           fill: "#dce8ff",
           stroke: "#2459ca",
           "stroke-width": 2
         });
-        u.append(s), xe = { pointerId: e.pointerId, start: o, shape: s }, O.value?.setPointerCapture(e.pointerId);
+        u.append(s), we = { pointerId: e.pointerId, start: o, shape: s }, O.value?.setPointerCapture(e.pointerId);
         return;
       }
-      if (Q.value.startsWith("open:")) {
-        pn(Q.value.slice(5), o, !1);
+      if (ne.value.startsWith("open:")) {
+        pn(ne.value.slice(5), o, !1);
         return;
       }
-      if (Q.value !== "value" && Q.value !== "text") {
-        const s = mn(Q.value, o.x, o.y);
-        if (u.append(s), Q.value === "route") {
-          Ve([]), he = { element: s, points: [o] }, Gt();
+      if (ne.value !== "value" && ne.value !== "text") {
+        const s = mn(ne.value, o.x, o.y);
+        if (u.append(s), ne.value === "route") {
+          Ve([]), xe = { element: s, points: [o] }, Gt();
           return;
         }
         it(s);
         return;
       }
-      const f = Nt(Q.value === "value", o.x, o.y);
+      const f = Nt(ne.value === "value", o.x, o.y);
       u.append(f), it(f);
     }
     function Rn(e) {
-      if (!xe) return;
-      const n = _e(e);
+      if (!we) return;
+      const n = nt(e);
       if (!n) return;
-      const { start: o, shape: u } = xe, { x: f, y: s } = n, S = Re(f, k.value, D.value), y = Re(s, k.value, D.value), E = u.localName === "rect" ? { x: Math.min(o.x, S), y: Math.min(o.y, y), width: Math.abs(S - o.x), height: Math.abs(y - o.y) } : u.localName === "line" ? { x1: o.x, y1: o.y, x2: S, y2: y } : u.localName === "ellipse" ? { cx: o.x, cy: o.y, rx: Math.abs(S - o.x), ry: Math.abs(y - o.y) } : { cx: o.x, cy: o.y, r: Math.hypot(S - o.x, y - o.y) };
-      for (const [_, J] of Object.entries(E))
-        u.setAttribute(_, String(Math.round(J)));
+      const { start: o, shape: u } = we, { x: f, y: s } = n, S = Ge(f, k.value, D.value), y = Ge(s, k.value, D.value), E = u.localName === "rect" ? { x: Math.min(o.x, S), y: Math.min(o.y, y), width: Math.abs(S - o.x), height: Math.abs(y - o.y) } : u.localName === "line" ? { x1: o.x, y1: o.y, x2: S, y2: y } : u.localName === "ellipse" ? { cx: o.x, cy: o.y, rx: Math.abs(S - o.x), ry: Math.abs(y - o.y) } : { cx: o.x, cy: o.y, r: Math.hypot(S - o.x, y - o.y) };
+      for (const [Q, J] of Object.entries(E))
+        u.setAttribute(Q, String(Math.round(J)));
     }
     function kl(e) {
-      if (he) {
-        const n = _e(e);
+      if (xe) {
+        const n = nt(e);
         n && Gt(Jt(n));
         return;
       }
-      if (xe && xe.pointerId === e.pointerId) {
+      if (we && we.pointerId === e.pointerId) {
         Rn(e);
         return;
       }
-      if (Me && Me.pointerId === e.pointerId) {
-        const n = _e(e);
+      if (Ce && Ce.pointerId === e.pointerId) {
+        const n = nt(e);
         if (!n) return;
         Xe.value = {
-          x: Math.min(Me.start.x, n.x),
-          y: Math.min(Me.start.y, n.y),
-          width: Math.abs(n.x - Me.start.x),
-          height: Math.abs(n.y - Me.start.y)
+          x: Math.min(Ce.start.x, n.x),
+          y: Math.min(Ce.start.y, n.y),
+          width: Math.abs(n.x - Ce.start.x),
+          height: Math.abs(n.y - Ce.start.y)
         };
         return;
       }
       if (Ne && Ne.pointerId === e.pointerId && A.value) {
-        const n = _e(e);
+        const n = nt(e);
         if (!n) return;
         let o = n.x - Ne.start.x, u = n.y - Ne.start.y;
         if (!Ne.moved && Math.hypot(o, u) < 0.5) return;
@@ -1871,27 +1871,27 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           Ne.peers,
           F.value,
           U.value,
-          h.value,
+          x.value,
           D.value,
           p.smartGuides && !e.altKey
         );
         o = s.x - f.x, u = s.y - f.y, dt.value = s.guides;
         for (const S of Ne.items)
           Sn(S.element, A.value, o, u, S.startMatrix, S.startAttrs);
-        ce();
+        fe();
         return;
       }
-      if (pe && pe.pointerId === e.pointerId && A.value) {
-        const n = _e(e);
+      if (ye && ye.pointerId === e.pointerId && A.value) {
+        const n = nt(e);
         if (!n) return;
-        const o = n.x - pe.start.x, u = n.y - pe.start.y;
-        if (!pe.moved && Math.hypot(o, u) < 0.5) return;
-        if (pe.moved = !0, pe.items.length === 1) {
-          const f = pe.items[0], s = new DOMMatrix().rotate(-pe.angle).transformPoint(new DOMPoint(o, u));
+        const o = n.x - ye.start.x, u = n.y - ye.start.y;
+        if (!ye.moved && Math.hypot(o, u) < 0.5) return;
+        if (ye.moved = !0, ye.items.length === 1) {
+          const f = ye.items[0], s = new DOMMatrix().rotate(-ye.angle).transformPoint(new DOMPoint(o, u));
           al(
             f.element,
             A.value,
-            pe.handle,
+            ye.handle,
             f.startBox,
             f.startMatrix,
             f.startAttrs,
@@ -1901,39 +1901,39 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             k.value,
             e.shiftKey,
             f.startPathPoints,
-            pe.angle
+            ye.angle
           );
         } else
           pa(
-            pe.items,
+            ye.items,
             A.value,
-            pe.handle,
-            pe.groupBox,
+            ye.handle,
+            ye.groupBox,
             o,
             u,
             D.value,
             k.value,
             e.shiftKey
           );
-        ce();
+        fe();
         return;
       }
-      if (me && me.pointerId === e.pointerId && A.value) {
-        const n = _e(e);
+      if (be && be.pointerId === e.pointerId && A.value) {
+        const n = nt(e);
         if (!n) return;
-        let u = Math.atan2(n.y - me.cy, n.x - me.cx) * 180 / Math.PI - me.startAngle;
-        if (e.shiftKey && (u = Math.round(u / 15) * 15), !me.moved && Math.abs(u) < 0.2) return;
-        me.moved = !0;
-        for (const f of me.items)
-          rl(f.element, A.value, me.cx, me.cy, u, f.startMatrix);
-        ce();
+        let u = Math.atan2(n.y - be.cy, n.x - be.cx) * 180 / Math.PI - be.startAngle;
+        if (e.shiftKey && (u = Math.round(u / 15) * 15), !be.moved && Math.abs(u) < 0.2) return;
+        be.moved = !0;
+        for (const f of be.items)
+          rl(f.element, A.value, be.cx, be.cy, u, f.startMatrix);
+        fe();
       }
     }
     function Sl(e) {
-      if (Me && Me.pointerId === e.pointerId) {
+      if (Ce && Ce.pointerId === e.pointerId) {
         xt(e.pointerId);
-        const n = Xe.value, o = Me.additive;
-        Me = void 0, Xe.value = null;
+        const n = Xe.value, o = Ce.additive;
+        Ce = void 0, Xe.value = null;
         const u = A.value;
         if (n && u && (n.width > 3 || n.height > 3)) {
           const f = [...u.querySelectorAll("[id]")].filter((s) => {
@@ -1945,10 +1945,10 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         } else o || Ve([]);
         return;
       }
-      if (xe && xe.pointerId === e.pointerId) {
+      if (we && we.pointerId === e.pointerId) {
         xt(e.pointerId), Rn(e);
-        const { shape: n } = xe;
-        xe = void 0;
+        const { shape: n } = we;
+        we = void 0;
         const o = n.getBBox();
         n.localName === "line" ? !o.width && !o.height && n.setAttribute("x2", String(o.x + 100)) : n.localName === "ellipse" && (!o.width || !o.height) ? (n.setAttribute("rx", "48"), n.setAttribute("ry", "28")) : (o.width < 1 || o.height < 1) && (n.localName === "rect" ? (n.setAttribute("width", "120"), n.setAttribute("height", "70")) : n.setAttribute("r", "32")), it(n);
         return;
@@ -1959,112 +1959,112 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         Ne = void 0, dt.value = [], n && oe();
         return;
       }
-      if (pe && pe.pointerId === e.pointerId) {
+      if (ye && ye.pointerId === e.pointerId) {
         xt(e.pointerId);
-        const n = pe.moved;
-        pe = void 0, n && oe();
+        const n = ye.moved;
+        ye = void 0, n && oe();
         return;
       }
-      if (me && me.pointerId === e.pointerId) {
+      if (be && be.pointerId === e.pointerId) {
         xt(e.pointerId);
-        const n = me.moved;
-        me = void 0, n && oe();
+        const n = be.moved;
+        be = void 0, n && oe();
       }
     }
     function Cl(e) {
-      if (xt(e.pointerId), Me && Me.pointerId === e.pointerId && (Me = void 0, Xe.value = null), xe && xe.pointerId === e.pointerId && (xe.shape.remove(), xe = void 0), Ne && Ne.pointerId === e.pointerId && A.value) {
+      if (xt(e.pointerId), Ce && Ce.pointerId === e.pointerId && (Ce = void 0, Xe.value = null), we && we.pointerId === e.pointerId && (we.shape.remove(), we = void 0), Ne && Ne.pointerId === e.pointerId && A.value) {
         for (const n of Ne.items)
           Sn(n.element, A.value, 0, 0, n.startMatrix, n.startAttrs);
-        Ne = void 0, dt.value = [], ce();
+        Ne = void 0, dt.value = [], fe();
       }
-      if (pe && pe.pointerId === e.pointerId && A.value) {
-        for (const n of pe.items)
+      if (ye && ye.pointerId === e.pointerId && A.value) {
+        for (const n of ye.items)
           Sn(n.element, A.value, 0, 0, n.startMatrix, n.startAttrs);
-        pe = void 0, ce();
+        ye = void 0, fe();
       }
-      me && me.pointerId === e.pointerId && (me = void 0, ce());
+      be && be.pointerId === e.pointerId && (be = void 0, fe());
     }
     function Ml(e, n) {
       const o = V(), u = A.value;
       if (e.button !== 0 || !o.length || !u || !o.every(se) || o.some(ie)) return;
-      const f = _e(e), s = sn(o, u);
+      const f = nt(e), s = sn(o, u);
       if (!f || !s) return;
       const S = [];
       for (const y of o) {
         const E = Ht(y, u);
         E && S.push({
           element: y,
-          startBox: o.length === 1 && ue.value ? ue.value.box : E,
-          startMatrix: ft(y),
+          startBox: o.length === 1 && ce.value ? ce.value.box : E,
+          startMatrix: vt(y),
           startAttrs: kn(y),
           startPathPoints: il(y)
         });
       }
-      S.length && (e.preventDefault(), O.value?.focus({ preventScroll: !0 }), pe = {
+      S.length && (e.preventDefault(), O.value?.focus({ preventScroll: !0 }), ye = {
         pointerId: e.pointerId,
         handle: n,
         start: f,
-        angle: ue.value?.angle ?? 0,
+        angle: ce.value?.angle ?? 0,
         groupBox: s.union,
         items: S,
         moved: !1
       }, O.value?.setPointerCapture(e.pointerId));
     }
     function Al(e) {
-      const n = V(), o = ue.value;
+      const n = V(), o = ce.value;
       if (e.button !== 0 || !n.length || !o || !n.every(se) || n.some(ie)) return;
-      const u = _e(e);
-      u && (e.preventDefault(), O.value?.focus({ preventScroll: !0 }), me = {
+      const u = nt(e);
+      u && (e.preventDefault(), O.value?.focus({ preventScroll: !0 }), be = {
         pointerId: e.pointerId,
         cx: o.cx,
         cy: o.cy,
         startAngle: Math.atan2(u.y - o.cy, u.x - o.cx) * 180 / Math.PI,
-        items: n.map((f) => ({ element: f, startMatrix: ft(f) })),
+        items: n.map((f) => ({ element: f, startMatrix: vt(f) })),
         moved: !1
       }, O.value?.setPointerCapture(e.pointerId));
     }
     function Il(e) {
-      const n = e.button === 1, o = Q.value === "pan" && e.button === 0;
+      const n = e.button === 1, o = ne.value === "pan" && e.button === 0;
       if (!n && !o) return;
       const u = T.value;
-      u && (t(), e.preventDefault(), O.value?.focus({ preventScroll: !0 }), X.value = !1, we.onAutoFit?.(!1), qe = {
+      u && (t(), e.preventDefault(), O.value?.focus({ preventScroll: !0 }), X.value = !1, ke.onAutoFit?.(!1), Ke = {
         pointerId: e.pointerId,
         startX: e.clientX,
         startY: e.clientY,
         startPanX: m.value,
         startPanY: Z.value
-      }, be.value = !0, u.setPointerCapture(e.pointerId));
+      }, ue.value = !0, u.setPointerCapture(e.pointerId));
     }
     function $l(e) {
-      !qe || qe.pointerId !== e.pointerId || !T.value || (m.value = qe.startPanX + (e.clientX - qe.startX), Z.value = qe.startPanY + (e.clientY - qe.startY));
+      !Ke || Ke.pointerId !== e.pointerId || !T.value || (m.value = Ke.startPanX + (e.clientX - Ke.startX), Z.value = Ke.startPanY + (e.clientY - Ke.startY));
     }
     function jn(e) {
-      !qe || qe.pointerId !== e.pointerId || (T.value?.hasPointerCapture(e.pointerId) && T.value.releasePointerCapture(e.pointerId), qe = void 0, be.value = !1);
+      !Ke || Ke.pointerId !== e.pointerId || (T.value?.hasPointerCapture(e.pointerId) && T.value.releasePointerCapture(e.pointerId), Ke = void 0, ue.value = !1);
     }
     function Nl(e) {
       const n = e.dataTransfer?.types;
-      !n || n.includes("application/x-fuxa-layer") || !n.includes("application/x-fuxa-tool") && !n.includes("text/plain") || (e.preventDefault(), e.dataTransfer && (e.dataTransfer.dropEffect = "copy"), ke.value = !0);
+      !n || n.includes("application/x-fuxa-layer") || !n.includes("application/x-fuxa-tool") && !n.includes("text/plain") || (e.preventDefault(), e.dataTransfer && (e.dataTransfer.dropEffect = "copy"), de.value = !0);
     }
     function Dl(e) {
-      e.currentTarget instanceof Node && e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget) || (ke.value = !1);
+      e.currentTarget instanceof Node && e.relatedTarget instanceof Node && e.currentTarget.contains(e.relatedTarget) || (de.value = !1);
     }
     function Pl(e) {
       if (e.dataTransfer?.types?.includes("application/x-fuxa-layer")) return;
-      e.preventDefault(), ke.value = !1;
+      e.preventDefault(), de.value = !1;
       const o = e.dataTransfer?.getData("application/x-fuxa-tool") || e.dataTransfer?.getData("text/plain");
       !o || o === "select" || yn(o, e.clientX, e.clientY);
     }
     function Tl(e) {
       if (t(), e.deltaY === 0) return;
       e.preventDefault();
-      const n = Math.exp(-e.deltaY * 18e-4), o = Math.round(Math.max(0.025, Math.min(32, h.value * n)) * 1e3) / 1e3, u = O.value?.getBoundingClientRect();
-      if (!u || o === h.value) return;
-      const f = o / h.value;
-      m.value = Jn(m.value, e.clientX - u.left - u.width / 2, f), Z.value = Jn(Z.value, e.clientY - u.top - u.height / 2, f), gt(o);
+      const n = Math.exp(-e.deltaY * 18e-4), o = Math.round(Math.max(0.025, Math.min(32, x.value * n)) * 1e3) / 1e3, u = O.value?.getBoundingClientRect();
+      if (!u || o === x.value) return;
+      const f = o / x.value;
+      m.value = Jn(m.value, e.clientX - u.left - u.width / 2, f), Z.value = Jn(Z.value, e.clientY - u.top - u.height / 2, f), bt(o);
     }
     function Ol(e) {
       const n = e.key.toLowerCase();
-      if (he && n === "enter") {
+      if (xe && n === "enter") {
         e.preventDefault(), bn();
         return;
       }
@@ -2075,15 +2075,15 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         return;
       }
       if ((e.metaKey || e.ctrlKey) && (n === "z" || n === "y")) {
-        e.preventDefault(), n === "y" || e.shiftKey ? we.redo() : we.undo();
+        e.preventDefault(), n === "y" || e.shiftKey ? ke.redo() : ke.undo();
         return;
       }
       if ((e.metaKey || e.ctrlKey) && n === "g") {
-        e.preventDefault(), e.shiftKey ? we.ungroupSelected() : we.groupSelected();
+        e.preventDefault(), e.shiftKey ? ke.ungroupSelected() : ke.groupSelected();
         return;
       }
       if ((e.metaKey || e.ctrlKey) && n === "c") {
-        e.preventDefault(), ge();
+        e.preventDefault(), he();
         return;
       }
       if ((e.metaKey || e.ctrlKey) && n === "x") {
@@ -2095,11 +2095,11 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         return;
       }
       if ((e.metaKey || e.ctrlKey) && (n === "=" || n === "+" || n === "-" || n === "0")) {
-        e.preventDefault(), gt(n === "0" ? 1 : n === "-" ? h.value - 0.25 : h.value + 0.25);
+        e.preventDefault(), bt(n === "0" ? 1 : n === "-" ? x.value - 0.25 : x.value + 0.25);
         return;
       }
       if (n === "delete" || n === "backspace")
-        e.preventDefault(), we.remove();
+        e.preventDefault(), ke.remove();
       else if (n === "escape") {
         if ($e.value) {
           t();
@@ -2109,14 +2109,14 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       } else if (n in M) {
         e.preventDefault();
         const o = D.value ? k.value : e.shiftKey ? 10 : 1, [u, f] = M[n];
-        we.move(u * o, f * o);
+        ke.move(u * o, f * o);
       }
     }
     return (e, n) => (r(), d("div", {
       ref_key: "viewport",
       ref: T,
       tabindex: "-1",
-      class: St(["editor-viewport", { "is-pan-mode": Q.value === "pan", "is-panning": be.value }]),
+      class: St(["editor-viewport", { "is-pan-mode": ne.value === "pan", "is-panning": ue.value }]),
       onWheel: Tl,
       onKeydown: Ol,
       onMousedown: n[15] || (n[15] = (o) => o.button === 1 && o.preventDefault()),
@@ -2131,8 +2131,8 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           ref: O,
           id: "svgcanvas",
           tabindex: "-1",
-          "data-tool": Q.value,
-          "data-drag-over": ke.value || void 0,
+          "data-tool": ne.value,
+          "data-drag-over": de.value || void 0,
           onDragover: Nl,
           onDragleave: Dl,
           onDrop: Pl,
@@ -2140,22 +2140,22 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           onPointermove: kl,
           onPointerup: Sl,
           onPointercancel: Cl,
-          onDblclick: x,
-          onContextmenu: pt(An, ["prevent"])
+          onDblclick: h,
+          onContextmenu: ft(An, ["prevent"])
         }, [
           a.showGrid ? (r(), d("div", {
             key: 0,
             class: "aw-editor-grid",
-            style: on(L.value)
-          }, null, 4)) : j("", !0),
-          (r(!0), d(Y, null, de(dt.value, (o) => (r(), d("div", {
+            style: on(H.value)
+          }, null, 4)) : R("", !0),
+          (r(!0), d(Y, null, ve(dt.value, (o) => (r(), d("div", {
             key: o.axis,
             class: St(["aw-alignment-guide", o.axis]),
-            style: on(o.axis === "x" ? { left: `${fe.value + o.position * h.value}px` } : { top: `${ye.value + o.position * h.value}px` })
+            style: on(o.axis === "x" ? { left: `${me.value + o.position * x.value}px` } : { top: `${ge.value + o.position * x.value}px` })
           }, null, 6))), 128)),
           (r(), d("svg", ba, [
             l("g", {
-              transform: `translate(${fe.value} ${ye.value}) scale(${h.value})`
+              transform: `translate(${me.value} ${ge.value}) scale(${x.value})`
             }, [
               (r(), d("svg", {
                 ref_key: "svgContent",
@@ -2167,12 +2167,12 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                 width: F.value,
                 height: U.value
               }, null, 8, ha)),
-              ue.value ? (r(), d("g", {
+              ce.value ? (r(), d("g", {
                 key: 0,
                 id: "selectorParentGroup",
-                transform: `rotate(${ue.value.angle} ${ue.value.cx} ${ue.value.cy})`
+                transform: `rotate(${ce.value.angle} ${ce.value.cx} ${ce.value.cy})`
               }, [
-                (r(!0), d(Y, null, de(Ct.value, (o, u) => (r(), d("rect", {
+                (r(!0), d(Y, null, ve(Ct.value, (o, u) => (r(), d("rect", {
                   key: u,
                   class: "multi-member-box",
                   x: o.x,
@@ -2182,57 +2182,57 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                   fill: "none",
                   stroke: "#0f6cbd",
                   "stroke-opacity": "0.45",
-                  "stroke-width": 1 / h.value,
+                  "stroke-width": 1 / x.value,
                   "pointer-events": "none"
                 }, null, 8, wa))), 128)),
                 l("rect", {
                   id: "selectedBox0",
-                  x: ue.value.x,
-                  y: ue.value.y,
-                  width: ue.value.width,
-                  height: ue.value.height,
+                  x: ce.value.x,
+                  y: ce.value.y,
+                  width: ce.value.width,
+                  height: ce.value.height,
                   fill: "none",
-                  stroke: R.value ? "#f59e0b" : "#0f6cbd",
-                  "stroke-width": 1.25 / h.value,
-                  "stroke-dasharray": `${4 / h.value} ${3 / h.value}`,
+                  stroke: G.value ? "#f59e0b" : "#0f6cbd",
+                  "stroke-width": 1.25 / x.value,
+                  "stroke-dasharray": `${4 / x.value} ${3 / x.value}`,
                   "pointer-events": "none"
                 }, null, 8, ka),
-                Ce.value && !R.value ? (r(), d(Y, { key: 0 }, [
+                Me.value && !G.value ? (r(), d(Y, { key: 0 }, [
                   l("line", {
-                    x1: ue.value.rotateLine[0],
-                    y1: ue.value.rotateLine[1],
-                    x2: ue.value.rotateLine[2],
-                    y2: ue.value.rotateLine[3],
+                    x1: ce.value.rotateLine[0],
+                    y1: ce.value.rotateLine[1],
+                    x2: ce.value.rotateLine[2],
+                    y2: ce.value.rotateLine[3],
                     stroke: "#0f6cbd",
-                    "stroke-width": 1 / h.value,
+                    "stroke-width": 1 / x.value,
                     "pointer-events": "none"
                   }, null, 8, Sa),
                   l("circle", {
                     id: "selectorGrip_rotate",
-                    cx: ue.value.rotateHandle[0],
-                    cy: ue.value.rotateHandle[1],
-                    r: 4.5 / h.value,
+                    cx: ce.value.rotateHandle[0],
+                    cy: ce.value.rotateHandle[1],
+                    r: 4.5 / x.value,
                     fill: "#ffffff",
                     stroke: "#0f6cbd",
-                    "stroke-width": 1.5 / h.value,
+                    "stroke-width": 1.5 / x.value,
                     style: { cursor: "grab" },
-                    onPointerdown: n[0] || (n[0] = pt((o) => Al(o), ["stop"]))
+                    onPointerdown: n[0] || (n[0] = ft((o) => Al(o), ["stop"]))
                   }, null, 40, Ca),
-                  (r(), d(Y, null, de(w, (o, u) => l("rect", {
+                  (r(), d(Y, null, ve(w, (o, u) => l("rect", {
                     key: o,
                     id: `selectorGrip_resize_${o}`,
-                    x: ue.value.grips[o][0] - 3.5 / h.value,
-                    y: ue.value.grips[o][1] - 3.5 / h.value,
-                    width: 7 / h.value,
-                    height: 7 / h.value,
+                    x: ce.value.grips[o][0] - 3.5 / x.value,
+                    y: ce.value.grips[o][1] - 3.5 / x.value,
+                    width: 7 / x.value,
+                    height: 7 / x.value,
                     fill: "#ffffff",
                     stroke: "#0f6cbd",
-                    "stroke-width": 1.25 / h.value,
-                    style: on({ cursor: I[w[(u + Math.round(ue.value.angle / 45) + 8) % 8]] }),
-                    onPointerdown: pt((f) => Ml(f, o), ["stop"])
+                    "stroke-width": 1.25 / x.value,
+                    style: on({ cursor: I[w[(u + Math.round(ce.value.angle / 45) + 8) % 8]] }),
+                    onPointerdown: ft((f) => Ml(f, o), ["stop"])
                   }, null, 44, Ma)), 64))
-                ], 64)) : j("", !0)
-              ], 8, xa)) : j("", !0),
+                ], 64)) : R("", !0)
+              ], 8, xa)) : R("", !0),
               Xe.value ? (r(), d("rect", {
                 key: 1,
                 id: "marqueeBox",
@@ -2242,24 +2242,24 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                 height: Xe.value.height,
                 fill: "rgba(15, 108, 189, 0.12)",
                 stroke: "#0f6cbd",
-                "stroke-width": 1 / h.value,
-                "stroke-dasharray": `${4 / h.value} ${3 / h.value}`,
+                "stroke-width": 1 / x.value,
+                "stroke-dasharray": `${4 / x.value} ${3 / x.value}`,
                 "pointer-events": "none"
-              }, null, 8, Aa)) : j("", !0)
+              }, null, 8, Aa)) : R("", !0)
             ], 8, ga)
           ]))
         ], 40, ya)
       ]),
-      (r(), vt(Fl, { to: "body" }, [
+      (r(), ht(Fl, { to: "body" }, [
         $e.value ? (r(), d("div", {
           key: 0,
           class: "canvas-context-menu",
           role: "menu",
           "aria-label": "画布右键菜单",
           style: on({ left: $e.value.x + "px", top: $e.value.y + "px" }),
-          onPointerdown: n[13] || (n[13] = pt(() => {
+          onPointerdown: n[13] || (n[13] = ft(() => {
           }, ["stop"])),
-          onContextmenu: n[14] || (n[14] = pt(() => {
+          onContextmenu: n[14] || (n[14] = ft(() => {
           }, ["prevent", "stop"]))
         }, [
           l("button", {
@@ -2304,7 +2304,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             disabled: !$n.value,
             onClick: n[5] || (n[5] = (o) => lt(P))
           }, [
-            l("span", null, H(je.value ? "解锁" : "锁定"), 1)
+            l("span", null, K(Ye.value ? "解锁" : "锁定"), 1)
           ], 8, Pa),
           n[29] || (n[29] = l("div", {
             class: "context-menu-divider",
@@ -2314,7 +2314,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             type: "button",
             role: "menuitem",
             disabled: !hl.value,
-            onClick: n[6] || (n[6] = (o) => lt(() => we.groupSelected()))
+            onClick: n[6] || (n[6] = (o) => lt(() => ke.groupSelected()))
           }, [...n[20] || (n[20] = [
             l("span", null, "组合", -1),
             l("kbd", null, "Ctrl + G", -1)
@@ -2323,7 +2323,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             type: "button",
             role: "menuitem",
             disabled: !xl.value,
-            onClick: n[7] || (n[7] = (o) => lt(() => we.ungroupSelected()))
+            onClick: n[7] || (n[7] = (o) => lt(() => ke.ungroupSelected()))
           }, [...n[21] || (n[21] = [
             l("span", null, "解组", -1),
             l("kbd", null, "Shift + Ctrl + G", -1)
@@ -2336,7 +2336,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             type: "button",
             role: "menuitem",
             disabled: !Rt.value,
-            onClick: n[8] || (n[8] = (o) => lt(() => we.remove()))
+            onClick: n[8] || (n[8] = (o) => lt(() => ke.remove()))
           }, [...n[22] || (n[22] = [
             l("span", null, "删除", -1)
           ])], 8, Ea),
@@ -2347,8 +2347,8 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           l("button", {
             type: "button",
             role: "menuitem",
-            disabled: !Ae.value,
-            onClick: n[9] || (n[9] = (o) => lt(() => we.undo()))
+            disabled: !Ie.value,
+            onClick: n[9] || (n[9] = (o) => lt(() => ke.undo()))
           }, [...n[23] || (n[23] = [
             l("span", null, "撤销", -1),
             l("kbd", null, "Ctrl + Z", -1)
@@ -2356,8 +2356,8 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           l("button", {
             type: "button",
             role: "menuitem",
-            disabled: !tt.value,
-            onClick: n[10] || (n[10] = (o) => lt(() => we.redo()))
+            disabled: !et.value,
+            onClick: n[10] || (n[10] = (o) => lt(() => ke.redo()))
           }, [...n[24] || (n[24] = [
             l("span", null, "重做", -1),
             l("kbd", null, "Shift + Z", -1)
@@ -2379,7 +2379,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             type: "button",
             role: "menuitem",
             disabled: !$n.value,
-            onClick: n[12] || (n[12] = (o) => lt(ge))
+            onClick: n[12] || (n[12] = (o) => lt(he))
           }, [...n[26] || (n[26] = [
             l("span", null, "复制", -1),
             l("kbd", null, "Ctrl + C", -1)
@@ -2393,7 +2393,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             l("span", null, "粘贴", -1),
             l("kbd", null, "Ctrl + V", -1)
           ])], 8, Ga)
-        ], 36)) : j("", !0)
+        ], 36)) : R("", !0)
       ]))
     ], 34));
   }
@@ -2665,107 +2665,104 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           "stroke-linejoin": "round",
           "stroke-dasharray": "5 5"
         }, null, -1)
-      ])])) : j("", !0)
+      ])])) : R("", !0)
     ]));
   }
-}), as = /* @__PURE__ */ dn(is, [["__scopeId", "data-v-01043d73"]]), ss = { class: "workbench" }, rs = { class: "workbench-header" }, us = { class: "editor-title" }, ds = { class: "title-field-group" }, cs = {
-  key: 1,
-  class: "fallback-title"
-}, vs = { class: "heading-actions" }, fs = {
+}), as = /* @__PURE__ */ dn(is, [["__scopeId", "data-v-01043d73"]]), ss = { class: "workbench" }, rs = { class: "workbench-header" }, us = { class: "editor-title" }, ds = { class: "heading-actions" }, cs = {
   key: 0,
   class: "workbench-alert"
-}, ps = {
+}, vs = {
   key: 1,
   class: "workspace-grid"
-}, ms = {
+}, fs = {
   class: "workspace-side view-sidebar",
   "aria-label": "控件与图层"
-}, ys = {
+}, ps = {
   class: "sidebar-tabs",
   role: "tablist",
   "aria-label": "左侧面板切换"
-}, bs = ["aria-selected"], gs = ["aria-selected"], hs = { class: "tab-count" }, xs = { class: "tab-pane library-pane" }, ws = { class: "library-head" }, ks = { class: "side-heading" }, Ss = { class: "custom-import" }, Cs = { class: "search-box" }, Ms = ["open"], As = { class: "control-library" }, Is = ["disabled", "draggable", "aria-pressed", "onDragstart", "onClick"], $s = ["open"], Ns = ["onClick"], Ds = { class: "control-library" }, Ps = ["disabled", "draggable", "aria-label", "title", "aria-pressed", "onPointerenter", "onDragstart", "onClick"], Ts = ["src"], Os = {
+}, ms = ["aria-selected"], ys = ["aria-selected"], bs = { class: "tab-count" }, gs = { class: "tab-pane library-pane" }, hs = { class: "library-head" }, xs = { class: "side-heading" }, ws = { class: "custom-import" }, ks = { class: "search-box" }, Ss = ["open"], Cs = { class: "control-library" }, Ms = ["disabled", "draggable", "aria-pressed", "onDragstart", "onClick"], As = ["open"], Is = ["onClick"], $s = { class: "control-library" }, Ns = ["disabled", "draggable", "aria-label", "title", "aria-pressed", "onPointerenter", "onDragstart", "onClick"], Ds = ["src"], Ps = {
   key: 0,
   style: { color: "#c62828" }
-}, Es = ["open"], Fs = ["onClick"], Vs = { class: "control-library" }, zs = ["disabled", "draggable", "aria-label", "title", "aria-pressed", "onDragstart", "onClick"], Ls = ["src"], Gs = {
+}, Ts = ["open"], Os = ["onClick"], Es = { class: "control-library" }, Fs = ["disabled", "draggable", "aria-label", "title", "aria-pressed", "onDragstart", "onClick"], Vs = ["src"], zs = {
   key: 1,
   class: "empty-search-hint"
-}, Rs = { class: "tab-pane" }, js = { class: "side-heading sticky-heading" }, Ks = { key: 0 }, Hs = {
+}, Ls = { class: "tab-pane" }, Gs = { class: "side-heading sticky-heading" }, Rs = { key: 0 }, js = {
   key: 0,
   class: "layer-list"
-}, qs = ["draggable", "onDragstart", "onDragover", "onDrop"], Us = ["aria-pressed", "onClick"], Ys = { class: "layer-actions" }, Ws = ["disabled", "onClick"], Xs = ["disabled", "onClick"], Zs = {
+}, Ks = ["draggable", "onDragstart", "onDragover", "onDrop"], Hs = ["aria-pressed", "onClick"], qs = { class: "layer-actions" }, Us = ["disabled", "onClick"], Ys = ["disabled", "onClick"], Ws = {
   key: 1,
   class: "tab-empty-state"
-}, Js = { class: "draw-workspace" }, Bs = {
+}, Xs = { class: "draw-workspace" }, Zs = {
   class: "drawing-toolbar",
   role: "toolbar",
   "aria-label": "绘图工具"
-}, Qs = ["disabled", "aria-pressed"], _s = ["disabled", "aria-pressed"], er = ["disabled"], tr = ["disabled"], nr = ["aria-pressed"], lr = ["aria-pressed"], or = ["disabled"], ir = ["disabled"], ar = ["disabled"], sr = ["disabled", "aria-pressed"], rr = { class: "drawing-status" }, ur = { class: "ready-indicator" }, dr = {
+}, Js = ["disabled", "aria-pressed"], Bs = ["disabled", "aria-pressed"], Qs = ["disabled"], _s = ["disabled"], er = ["aria-pressed"], tr = ["aria-pressed"], nr = ["disabled"], lr = ["disabled"], or = ["disabled"], ir = ["disabled", "aria-pressed"], ar = { class: "drawing-status" }, sr = { class: "ready-indicator" }, rr = {
   key: 0,
   class: "toolbar-hint"
-}, cr = {
+}, ur = {
   key: 1,
   class: "toolbar-hint"
-}, vr = {
+}, dr = {
   key: 2,
   class: "toolbar-hint"
-}, fr = {
+}, cr = {
   class: "workspace-side inspector",
   "aria-label": "画面属性"
-}, pr = {
+}, vr = {
   key: 0,
   class: "inspector-tabs",
   role: "tablist",
   "aria-label": "组件配置"
-}, mr = ["id", "aria-selected", "aria-controls", "tabindex", "onClick", "onKeydown"], yr = {
+}, fr = ["id", "aria-selected", "aria-controls", "tabindex", "onClick", "onKeydown"], pr = {
   key: 1,
   class: "side-heading"
-}, br = {
+}, mr = {
   id: "inspector-panel-0",
   role: "tabpanel",
   "aria-labelledby": "inspector-tab-0"
-}, gr = { class: "inspector-section" }, hr = { for: "control-name" }, xr = { for: "element-text" }, wr = { class: "format-options" }, kr = { class: "format-stack" }, Sr = { class: "color-line" }, Cr = ["value"], Mr = { key: 1 }, Ar = {
+}, yr = { class: "inspector-section" }, br = { for: "control-name" }, gr = { for: "element-text" }, hr = { class: "format-options" }, xr = { class: "format-stack" }, wr = { class: "color-line" }, kr = ["value"], Sr = { key: 1 }, Cr = {
   key: 0,
   class: "inspector-section"
-}, Ir = { class: "color-line" }, $r = ["value", "onInput"], Nr = ["value", "onChange"], Dr = ["value"], Pr = { class: "inspector-section" }, Tr = { class: "rule-range" }, Or = ["value", "disabled"], Er = ["value", "disabled"], Fr = ["value", "disabled"], Vr = ["value", "disabled"], zr = ["value", "disabled"], Lr = { class: "element-id" }, Gr = {
+}, Mr = { class: "color-line" }, Ar = ["value", "onInput"], Ir = ["value", "onChange"], $r = ["value"], Nr = { class: "inspector-section" }, Dr = { class: "rule-range" }, Pr = ["value", "disabled"], Tr = ["value", "disabled"], Or = ["value", "disabled"], Er = ["value", "disabled"], Fr = ["value", "disabled"], Vr = { class: "element-id" }, zr = {
   id: "inspector-panel-1",
   role: "tabpanel",
   "aria-labelledby": "inspector-tab-1"
-}, Rr = { class: "control-data inspector-section" }, jr = ["value", "disabled"], Kr = ["value"], Hr = ["value"], qr = {
+}, Lr = { class: "control-data inspector-section" }, Gr = ["value", "disabled"], Rr = ["value"], jr = ["value"], Kr = {
   key: 1,
   class: "format-options"
-}, Ur = { class: "format-stack" }, Yr = { class: "rule-range" }, Wr = ["value", "disabled"], Xr = ["value", "disabled"], Zr = ["value", "disabled"], Jr = ["value", "disabled"], Br = ["value"], Qr = ["value", "disabled"], _r = { value: "1" }, eu = { value: "0" }, tu = ["value", "disabled"], nu = ["value", "disabled"], lu = ["value"], ou = ["value"], iu = ["value", "disabled"], au = {
+}, Hr = { class: "format-stack" }, qr = { class: "rule-range" }, Ur = ["value", "disabled"], Yr = ["value", "disabled"], Wr = ["value", "disabled"], Xr = ["value", "disabled"], Zr = ["value"], Jr = ["value", "disabled"], Br = { value: "1" }, Qr = { value: "0" }, _r = ["value", "disabled"], eu = ["value", "disabled"], tu = ["value"], nu = ["value"], lu = ["value", "disabled"], ou = {
   key: 5,
   class: "rule-range"
-}, su = {
+}, iu = {
   key: 6,
   class: "rule-range"
-}, ru = {
+}, au = {
   key: 7,
   class: "inspector-hint"
-}, uu = {
+}, su = {
   key: 0,
   class: "inspector-section"
-}, du = { class: "rule-range" }, cu = { class: "format-stack" }, vu = ["for"], fu = {
+}, ru = { class: "rule-range" }, uu = { class: "format-stack" }, du = ["for"], cu = {
   id: "inspector-panel-2",
   role: "tabpanel",
   "aria-labelledby": "inspector-tab-2"
-}, pu = { class: "inspector-section" }, mu = { class: "inspector-section" }, yu = ["value"], bu = {
+}, vu = { class: "inspector-section" }, fu = { class: "inspector-section" }, pu = ["value"], mu = {
   key: 0,
   value: "navigate"
-}, gu = ["value"], hu = ["value"], xu = ["value"], wu = ["value"], ku = {
+}, yu = ["value"], bu = ["value"], gu = ["value"], hu = ["value"], xu = {
   key: 1,
   class: "inspector-section"
-}, Su = { class: "inspector-hint" }, Cu = { class: "action-grid-3" }, Mu = { class: "action-grid-2" }, Au = {
+}, wu = { class: "inspector-hint" }, ku = { class: "action-grid-3" }, Su = { class: "action-grid-2" }, Cu = {
   key: 2,
   class: "inspector-hint"
-}, Iu = {
+}, Mu = {
   key: 3,
   class: "inspector-hint"
-}, $u = {
+}, Au = {
   key: 4,
   class: "unsupported-note"
-}, Nu = /* @__PURE__ */ un({
+}, Iu = /* @__PURE__ */ un({
   __name: "EditorView",
   props: {
     viewId: {},
@@ -2774,17 +2771,17 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
     hostTheme: {},
     screenBg: {}
   },
-  emits: ["select-view", "saved", "dirty-change", "source-ids"],
+  emits: ["select-view", "saved", "apply", "dirty-change", "source-ids"],
   setup(a, { expose: c, emit: p }) {
     const v = a, C = p, w = mo(), I = B(), M = B(1), T = B(!0), O = B(!0), A = B(!0), F = re(() => {
-      const x = v.screenBg || v.hostTheme?.bg || "#06141f", t = v.hostTheme?.panel || "#0d2330", i = v.panelStyle, P = i?.bgOpacity ?? 65, G = i?.background !== !1 ? `color-mix(in srgb, ${t} ${P}%, ${x})` : x, ge = i?.accent || v.hostTheme?.accent || "#6ce5c0", Ze = i?.color || v.hostTheme?.text || "#d8eced", wt = i?.backgroundImage ? `url(${Wn(i.backgroundImage)})` : i?.texture === "image" ? `url(${Wn("/assets/city-panel-glass.png")})` : void 0, An = i?.texture === "grid" ? "aw-texture-grid" : i?.texture === "diagonal" ? "aw-texture-diagonal" : void 0, In = i?.skin ? `aw-skin-${i.skin}` : void 0;
+      const h = v.screenBg || v.hostTheme?.bg || "#06141f", t = v.hostTheme?.panel || "#0d2330", i = v.panelStyle, P = i?.bgOpacity ?? 65, L = i?.background !== !1 ? `color-mix(in srgb, ${t} ${P}%, ${h})` : h, he = i?.accent || v.hostTheme?.accent || "#6ce5c0", Ze = i?.color || v.hostTheme?.text || "#d8eced", wt = i?.backgroundImage ? `url(${Wn(i.backgroundImage)})` : i?.texture === "image" ? `url(${Wn("/assets/city-panel-glass.png")})` : void 0, An = i?.texture === "grid" ? "aw-texture-grid" : i?.texture === "diagonal" ? "aw-texture-diagonal" : void 0, In = i?.skin ? `aw-skin-${i.skin}` : void 0;
       return {
-        background: G,
+        background: L,
         backgroundImage: wt,
         textureClass: An,
         skinClass: In,
         cssVars: {
-          "--aw-accent": ge,
+          "--aw-accent": he,
           "--aw-text": Ze,
           "--aw-radius": `${i?.radius ?? 10}px`,
           color: Ze,
@@ -2793,36 +2790,36 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
           fontWeight: String(i?.fontWeight ?? 500)
         }
       };
-    }), U = Be(), g = Be(null), h = Be({}), X = Be({}), D = Be([]), k = re(() => [...D.value].reverse()), m = B(null), Z = B(null), $ = B("library"), ne = Be(), fe = Be();
-    ht(ne, () => {
-      fe.value = void 0;
+    }), U = Be(), g = Be(null), x = Be({}), X = Be({}), D = Be([]), k = re(() => [...D.value].reverse()), m = B(null), Z = B(null), $ = B("library"), te = Be(), me = Be();
+    gt(te, () => {
+      me.value = void 0;
     });
-    const ye = re(() => {
-      const x = fe.value ?? v.componentSize;
-      return x.width / x.height;
-    }), L = re(() => X.value[g.value?.id ?? ""] ?? {}), Q = re(() => ["rect", "circle", "ellipse", "pump", "valve", "lamp"].includes(g.value?.kind ?? "")), be = B(""), ke = B("select"), q = B(!1), Ce = B(!1), R = B(!1), je = B(""), Ae = B(""), tt = B(""), rt = B(""), ut = re(() => v.viewId || ""), $e = re(() => yo(w.current.value)), { catalog: ue, runtime: Ct } = Ll(), Xe = re(() => oi(X.value, h.value, Ct?.payloads ?? {}));
-    ht([X, h, D, q, ne], () => {
-      const x = q.value ? D.value.map(({ id: i }) => [X.value[i], h.value[i]]) : [], t = ne.value ? [...x, ne.value] : x;
+    const ge = re(() => {
+      const h = me.value ?? v.componentSize;
+      return h.width / h.height;
+    }), H = re(() => X.value[g.value?.id ?? ""] ?? {}), ne = re(() => ["rect", "circle", "ellipse", "pump", "valve", "lamp"].includes(g.value?.kind ?? "")), ue = B(""), de = B("select"), q = B(!1), Me = B(!1), G = B(!1), Ye = B(""), Ie = B(""), et = B(""), rt = B(""), ut = re(() => v.viewId || ""), $e = re(() => yo(w.current.value)), { catalog: ce, runtime: Ct } = Ll(), Xe = re(() => oi(X.value, x.value, Ct?.payloads ?? {}));
+    gt([X, x, D, q, te], () => {
+      const h = q.value ? D.value.map(({ id: i }) => [X.value[i], x.value[i]]) : [], t = te.value ? [...h, te.value] : h;
       C("source-ids", Gl({ nodes: [
         { type: "scada", props: { scadaProject: { hmi: { views: t } } } }
       ] }));
     }, { immediate: !0 });
-    const Ke = re(() => ue?.sources.value ?? []), We = re(() => w.current.value?.hmi.views.filter(Fn) ?? []), He = re(() => We.value.filter((x) => x.id !== U.value?.id)), he = re(() => Object.values(h.value).filter(bo).length), xe = re(() => {
-      const x = g.value?.id;
-      return tn(g.value?.type) ? x && (h.value[x]?.property?.variableId || L.value.tag) || "" : L.value.tag ?? "";
-    }), Me = re(() => tn(g.value?.type) ? h.value[g.value.id]?.property : L.value.rules), dt = re(() => ({ ...go, ...Me.value?.options })), Ne = { border: "外框", pipe: "管体", content: "流体" };
-    function qe(x, t) {
-      Nt({ options: { ...dt.value, [x]: t } });
+    const Re = re(() => ce?.sources.value ?? []), We = re(() => w.current.value?.hmi.views.filter(Fn) ?? []), je = re(() => We.value.filter((h) => h.id !== U.value?.id)), xe = re(() => Object.values(x.value).filter(bo).length), we = re(() => {
+      const h = g.value?.id;
+      return tn(g.value?.type) ? h && (x.value[h]?.property?.variableId || H.value.tag) || "" : H.value.tag ?? "";
+    }), Ce = re(() => tn(g.value?.type) ? x.value[g.value.id]?.property : H.value.rules), dt = re(() => ({ ...go, ...Ce.value?.options })), Ne = { border: "外框", pipe: "管体", content: "流体" };
+    function Ke(h, t) {
+      Nt({ options: { ...dt.value, [h]: t } });
     }
-    const pe = ["属性", "数据", "功能"], me = B("属性"), Fe = B();
-    ht(() => g.value?.id, () => {
-      me.value = "属性", Fe.value && (Fe.value.scrollTop = 0);
-    }), ht(me, () => {
+    const ye = ["属性", "数据", "功能"], be = B("属性"), Fe = B();
+    gt(() => g.value?.id, () => {
+      be.value = "属性", Fe.value && (Fe.value.scrollTop = 0);
+    }), gt(be, () => {
       Fe.value && (Fe.value.scrollTop = 0);
     });
-    function Mt(x, t) {
-      const i = (t + (x.key === "ArrowRight" ? 1 : -1) + pe.length) % pe.length;
-      me.value = pe[i], x.currentTarget.parentElement?.querySelectorAll("button")[i]?.focus();
+    function Mt(h, t) {
+      const i = (t + (h.key === "ArrowRight" ? 1 : -1) + ye.length) % ye.length;
+      be.value = ye[i], h.currentTarget.parentElement?.querySelectorAll("button")[i]?.focus();
     }
     const De = re(() => Cn(g.value?.type)), Qe = re(
       () => !!De.value && (De.value.hasAlarmBadges || ["sand-filter", "valve", "pump", "filter", "sensor", "heat-pump", "drain-pipe", "connector", "analog-meter"].includes(
@@ -2861,83 +2858,83 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
         default:
           return "";
       }
-    }), At = re(() => Me.value?.ranges?.[0]), Mn = [
+    }), At = re(() => Ce.value?.ranges?.[0]), Mn = [
       { key: "textId", label: "单位点位" },
       { key: "fractionDigitsId", label: "小数位点位" }
     ];
-    function Ot(x, t) {
-      const i = g.value && h.value[g.value.id];
+    function Ot(h, t) {
+      const i = g.value && x.value[g.value.id];
       if (!i) return;
-      if (x === "fractionDigits" && t && (!Number.isInteger(Number(t)) || Number(t) < 0 || Number(t) > 20)) {
-        Ae.value = "小数位须为 0 到 20 的整数。";
+      if (h === "fractionDigits" && t && (!Number.isInteger(Number(t)) || Number(t) < 0 || Number(t) > 20)) {
+        Ie.value = "小数位须为 0 到 20 的整数。";
         return;
       }
-      Ae.value = "";
-      const P = { ...i.property }, G = [...P.ranges ?? []];
-      G[0] = { type: 1, ...G[0], [x]: t ?? "" }, P.ranges = G, x === "text" && P.unit !== void 0 && (P.unit = t), x === "fractionDigits" && P.fractionDigits !== void 0 && (P.fractionDigits = t), h.value = { ...h.value, [i.id]: { ...i, property: P } }, Ce.value = !0;
+      Ie.value = "";
+      const P = { ...i.property }, L = [...P.ranges ?? []];
+      L[0] = { type: 1, ...L[0], [h]: t ?? "" }, P.ranges = L, h === "text" && P.unit !== void 0 && (P.unit = t), h === "fractionDigits" && P.fractionDigits !== void 0 && (P.fractionDigits = t), x.value = { ...x.value, [i.id]: { ...i, property: P } }, Me.value = !0;
     }
-    function mt(x, t) {
-      if (x === "fractionDigits" && t !== "" && (!Number.isInteger(Number(t)) || Number(t) < 0 || Number(t) > 20)) {
-        Ae.value = "小数位须为 0 到 20 的整数。";
+    function pt(h, t) {
+      if (h === "fractionDigits" && t !== "" && (!Number.isInteger(Number(t)) || Number(t) < 0 || Number(t) > 20)) {
+        Ie.value = "小数位须为 0 到 20 的整数。";
         return;
       }
-      Ae.value = "", Nt({ [x]: t });
+      Ie.value = "", Nt({ [h]: t });
     }
-    let V, yt = "", Wt = "", ct = /* @__PURE__ */ new Set();
-    const ie = B(""), se = B("tools"), ce = B();
-    function Et(x, t) {
+    let V, mt = "", Wt = "", ct = /* @__PURE__ */ new Set();
+    const ie = B(""), se = B("tools"), fe = B();
+    function Et(h, t) {
       if (ie.value.trim()) return;
       t.preventDefault();
-      const i = se.value === x ? "" : x;
+      const i = se.value === h ? "" : h;
       if (se.value = i, !i) return;
       const P = t.currentTarget;
       wn(() => {
-        const G = ce.value;
-        if (!G || !P) return;
-        const ge = G.getBoundingClientRect(), Ze = P.getBoundingClientRect();
-        (Ze.top < ge.top || Ze.bottom > ge.bottom) && (G.scrollTop += Ze.top - ge.top);
+        const L = fe.value;
+        if (!L || !P) return;
+        const he = L.getBoundingClientRect(), Ze = P.getBoundingClientRect();
+        (Ze.top < he.top || Ze.bottom > he.bottom) && (L.scrollTop += Ze.top - he.top);
       });
     }
-    const cn = B(), bt = B(!1), nt = B(!1);
+    const cn = B(), yt = B(!1), tt = B(!1);
     ul(() => {
       try {
         Ln();
       } catch {
-        Ae.value = "无法读取本地控件库，请检查浏览器存储。";
+        Ie.value = "无法读取本地控件库，请检查浏览器存储。";
       }
     });
-    async function Xt(x) {
-      const t = x.target, i = Array.from(t.files || []);
-      if (t.value = "", !(!i.length || bt.value)) {
-        bt.value = !0, Ae.value = je.value = "";
+    async function Xt(h) {
+      const t = h.target, i = Array.from(t.files || []);
+      if (t.value = "", !(!i.length || yt.value)) {
+        yt.value = !0, Ie.value = Ye.value = "";
         try {
           const P = await Xo(i);
-          ie.value = "", se.value = "open:自定义控件", nt.value = !1, je.value = "已导入 " + P + " 个控件，可拖入画布。", await wn(), ce.value?.scrollTo(0, 0);
+          ie.value = "", se.value = "open:自定义控件", tt.value = !1, Ye.value = "已导入 " + P + " 个控件，可拖入画布。", await wn(), fe.value?.scrollTo(0, 0);
         } catch (P) {
-          Ae.value = ln(P);
+          Ie.value = ln(P);
         } finally {
-          bt.value = !1;
+          yt.value = !1;
         }
       }
     }
-    function vn(x, t) {
+    function vn(h, t) {
       if (window.confirm("从本机控件库移除“" + t + "”？画布上的实例会保留。"))
         try {
-          ke.value === "open:" + x && V?.tool("select"), Zo(x), je.value = "已移除 " + t, Ae.value = "", an.value.length || (nt.value = !1);
+          de.value === "open:" + h && V?.tool("select"), Zo(h), Ye.value = "已移除 " + t, Ie.value = "", an.value.length || (tt.value = !1);
         } catch (i) {
-          Ae.value = ln(i);
+          Ie.value = ln(i);
         }
     }
     const Ft = re(() => {
-      const x = ie.value.trim().toLowerCase(), t = /* @__PURE__ */ new Map();
+      const h = ie.value.trim().toLowerCase(), t = /* @__PURE__ */ new Map();
       for (const i of [...an.value, ...Bn])
-        x && !(i.source + i.title + i.id).toLowerCase().includes(x) || (t.has(i.source) || t.set(i.source, []), t.get(i.source).push(i));
+        h && !(i.source + i.title + i.id).toLowerCase().includes(h) || (t.has(i.source) || t.set(i.source, []), t.get(i.source).push(i));
       return Array.from(t);
     }), fn = re(() => {
-      const x = /* @__PURE__ */ new Map();
+      const h = /* @__PURE__ */ new Map();
       for (const t of Qn)
-        (t.group + t.title + t.name).toLowerCase().includes(ie.value.trim().toLowerCase()) && (x.has(t.group) || x.set(t.group, []), x.get(t.group).push(t));
-      return Array.from(x);
+        (t.group + t.title + t.name).toLowerCase().includes(ie.value.trim().toLowerCase()) && (h.has(t.group) || h.set(t.group, []), h.get(t.group).push(t));
+      return Array.from(h);
     }), Vt = [
       { id: "rect", label: "矩形" },
       { id: "circle", label: "圆形" },
@@ -2955,314 +2952,291 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
       { id: "ellipse", label: "椭圆" },
       { id: "route", label: "折线管道" }
     ];
-    function oe(x) {
+    function oe(h) {
       const t = g.value?.id;
-      !t || R.value || (X.value = { ...X.value, [t]: { ...L.value, ...x } }, Ce.value = !0);
+      !t || G.value || (X.value = { ...X.value, [t]: { ...H.value, ...h } }, Me.value = !0);
     }
-    function Ve(x) {
-      const t = { ...L.value.transform, ...x };
+    function Ve(h) {
+      const t = { ...H.value.transform, ...h };
       t.scale === void 0 && delete t.scale, t.offset === void 0 && delete t.offset, (!t.valueMap || !Object.keys(t.valueMap).length) && delete t.valueMap, oe({ transform: Object.keys(t).length ? t : void 0 });
     }
-    function ot(x) {
-      return X.value[x.id]?.name || (xn(x.type) || nn[x.kind]) + " · " + (x.text || x.id.slice(-5));
+    function ot(h) {
+      return X.value[h.id]?.name || (xn(h.type) || nn[h.kind]) + " · " + (h.text || h.id.slice(-5));
     }
-    function gt() {
-      const x = V.snapshot(), t = tl(x), i = ([ge]) => t.has(ge) || !ct.has(ge) && !!(U.value?.items?.[ge] || U.value?.svgControls?.[ge]), P = Object.fromEntries(Object.entries(h.value).filter(i)), G = Object.fromEntries(Object.entries(X.value).filter(i));
+    function bt() {
+      const h = V.snapshot(), t = tl(h), i = ([he]) => t.has(he) || !ct.has(he) && !!(U.value?.items?.[he] || U.value?.svgControls?.[he]), P = Object.fromEntries(Object.entries(x.value).filter(i)), L = Object.fromEntries(Object.entries(X.value).filter(i));
       return {
         ...U.value,
-        name: be.value.trim() || "未命名画面",
-        svgcontent: So(yt, Wt, x),
+        name: ue.value.trim() || "未命名画面",
+        svgcontent: So(mt, Wt, h),
         items: P,
-        ...Object.keys(G).length || U.value?.svgControls ? { svgControls: G } : {}
+        ...Object.keys(L).length || U.value?.svgControls ? { svgControls: L } : {}
       };
     }
     function zt() {
       try {
-        ne.value = gt();
-      } catch (x) {
-        Ae.value = ln(x);
+        te.value = bt();
+      } catch (h) {
+        Ie.value = ln(h);
       }
     }
     function It() {
       V && (V.onChange = void 0, V.onSelection = void 0, V.onTool = void 0, V.onZoom = void 0, V.onAutoFit = void 0, V.onClone = void 0), V = void 0, q.value = !1;
     }
-    ht([A, O], () => V?.setGridSnap(A.value && O.value, 20));
-    function Zt(x) {
-      V?.setZoom(M.value + x);
+    gt([A, O], () => V?.setGridSnap(A.value && O.value, 20));
+    function Zt(h) {
+      V?.setZoom(M.value + h);
     }
-    function $t(x) {
-      !q.value || R.value || g.value?.locked || V?.setGeometry(x);
+    function $t(h) {
+      !q.value || G.value || g.value?.locked || V?.setGeometry(h);
     }
-    function Lt(x, t) {
-      if (!q.value || R.value) {
-        x.preventDefault();
+    function Lt(h, t) {
+      if (!q.value || G.value) {
+        h.preventDefault();
         return;
       }
-      En(t), x.dataTransfer?.setData("application/x-fuxa-tool", t), x.dataTransfer?.setData("text/plain", t), x.dataTransfer && (x.dataTransfer.effectAllowed = "copy");
+      En(t), h.dataTransfer?.setData("application/x-fuxa-tool", t), h.dataTransfer?.setData("text/plain", t), h.dataTransfer && (h.dataTransfer.effectAllowed = "copy");
     }
     function pn() {
-      if (It(), U.value = void 0, Ae.value = "", tt.value = "", je.value = "", Ce.value = !1, g.value = null, !w.current.value || xo) return;
-      const { width: x, height: t } = v.componentSize, i = ut.value ? w.current.value.hmi.views.find((P) => P.id === ut.value) : el("主组态画面", x, t);
+      if (It(), U.value = void 0, Ie.value = "", et.value = "", Ye.value = "", Me.value = !1, g.value = null, !w.current.value || xo) return;
+      const { width: h, height: t } = v.componentSize, i = ut.value ? w.current.value.hmi.views.find((P) => P.id === ut.value) : el("主组态画面", h, t);
       if (!i || !Fn(i)) {
-        Ae.value = "找不到可编辑的 SVG 画面。";
+        Ie.value = "找不到可编辑的 SVG 画面。";
         return;
       }
-      U.value = i, be.value = i.name, h.value = { ...i.items ?? {} }, X.value = { ...i.svgControls ?? {} }, D.value = [], wn(() => {
+      U.value = i, ue.value = i.name, x.value = { ...i.items ?? {} }, X.value = { ...i.svgControls ?? {} }, D.value = [], wn(() => {
         I.value && mn();
       });
     }
     function mn() {
       if (q.value || !U.value) return;
-      const x = U.value;
-      if (V = I.value, tt.value = "", !V) {
-        tt.value = "SVG 画布初始化失败。";
+      const h = U.value;
+      if (V = I.value, et.value = "", !V) {
+        et.value = "SVG 画布初始化失败。";
         return;
       }
       try {
         const { width: t, height: i } = v.componentSize;
-        yt = wo(x.svgcontent || el("", t, i).svgcontent, t, i), V.onTool = (P) => {
-          ke.value = P;
+        mt = wo(h.svgcontent || el("", t, i).svgcontent, t, i), V.onTool = (P) => {
+          de.value = P;
         }, V.onZoom = (P) => {
           M.value = P;
         }, V.onAutoFit = (P) => {
           T.value = P;
-        }, Wt = V.load(cl(yt), t, i), ct = tl(Wt), D.value = V.elements(), V.setGridSnap(A.value && O.value, 20), V.onSelection = (P) => {
-          g.value = P, rt.value = P?.text ?? "", P?.type && tn(P.type) && !h.value[P.id] && (h.value = {
-            ...h.value,
+        }, Wt = V.load(cl(mt), t, i), ct = tl(Wt), D.value = V.elements(), V.setGridSnap(A.value && O.value, 20), V.onSelection = (P) => {
+          g.value = P, rt.value = P?.text ?? "", P?.type && tn(P.type) && !x.value[P.id] && (x.value = {
+            ...x.value,
             [P.id]: ko(P.id, P.type, xn(P.type) || nn[P.kind])
           });
         }, V.onChange = () => {
-          D.value = V?.elements() ?? [], Ce.value = !0;
+          D.value = V?.elements() ?? [], Me.value = !0;
         }, V.onClone = (P) => {
-          const G = { ...h.value }, ge = { ...X.value };
+          const L = { ...x.value }, he = { ...X.value };
           for (const { fromId: Ze, toId: wt } of P)
-            G[Ze] && (G[wt] = { ...JSON.parse(JSON.stringify(G[Ze])), id: wt }), ge[Ze] && (ge[wt] = JSON.parse(JSON.stringify(ge[Ze])));
-          h.value = G, X.value = ge, Ce.value = !0;
-        }, ke.value = "select", q.value = !0;
+            L[Ze] && (L[wt] = { ...JSON.parse(JSON.stringify(L[Ze])), id: wt }), he[Ze] && (he[wt] = JSON.parse(JSON.stringify(he[Ze])));
+          x.value = L, X.value = he, Me.value = !0;
+        }, de.value = "select", q.value = !0;
       } catch (t) {
-        tt.value = ln(t);
+        et.value = ln(t);
       }
     }
-    function Nt(x) {
-      const t = g.value && h.value[g.value.id], i = { ...Me.value, ...x };
+    function Nt(h) {
+      const t = g.value && x.value[g.value.id], i = { ...Ce.value, ...h };
       if (!t || !tn(t.type)) return oe({ rules: i });
       Array.isArray(i.actions) && (i.actions = i.actions.map(
         (P) => P?.followControl ? { ...P, variableId: i.variableId, variableSrc: i.variableSrc } : P
-      )), x.options && g.value?.kind === "pipe" && V?.setPipe(x.options), h.value = { ...h.value, [t.id]: { ...t, property: i } }, Ce.value = !0;
+      )), h.options && g.value?.kind === "pipe" && V?.setPipe(h.options), x.value = { ...x.value, [t.id]: { ...t, property: i } }, Me.value = !0;
     }
-    function yn(x) {
-      const t = g.value && h.value[g.value.id];
-      t && (h.value = { ...h.value, [t.id]: { ...t, name: x } }), oe({ name: x });
+    function yn(h) {
+      const t = g.value && x.value[g.value.id];
+      t && (x.value = { ...x.value, [t.id]: { ...t, name: h } }), oe({ name: h });
     }
-    function we(x) {
-      if (!tn(g.value?.type)) return oe({ tag: x ?? "" });
-      L.value.tag && oe({ tag: "" }), Nt({ variableId: x || "", variableSrc: void 0 });
+    function ke(h) {
+      if (!tn(g.value?.type)) return oe({ tag: h ?? "" });
+      H.value.tag && oe({ tag: "" }), Nt({ variableId: h || "", variableSrc: void 0 });
     }
-    async function _e() {
-      if (!U.value || !V || !q.value || R.value) return;
-      if (!be.value.trim()) {
-        Ae.value = "请输入画面名称。";
-        return;
-      }
-      Ae.value = "", je.value = "", R.value = !0;
-      try {
-        const t = gt();
-        await w.saveView(t), Ce.value = !1, ut.value || C("select-view", t.id), C("saved"), je.value = w.imported.value ? "已保存到导入预览。" : "画面已保存并同步到大屏。";
-      } catch (t) {
-        Ae.value = ln(t);
-      } finally {
-        R.value = !1;
+    async function nt() {
+      if (!(!U.value || !V || !q.value || G.value)) {
+        ue.value.trim() || (ue.value = U.value.name || "主组态画面"), Ie.value = "", Ye.value = "", G.value = !0;
+        try {
+          const h = bt();
+          await w.saveView(h), Me.value = !1, ut.value || C("select-view", h.id), C("apply");
+        } catch (h) {
+          Ie.value = ln(h);
+        } finally {
+          G.value = !1;
+        }
       }
     }
     async function Jt() {
       if (!U.value || !V || !q.value) return U.value ?? null;
-      be.value.trim() || (be.value = U.value.name || "主组态画面");
-      const x = gt();
-      return await w.saveView(x), U.value = x, Ce.value = !1, x;
+      ue.value.trim() || (ue.value = U.value.name || "主组态画面");
+      const h = bt();
+      return await w.saveView(h), U.value = h, Me.value = !1, h;
     }
-    c({ commitCurrentView: Jt, isDirty: Ce });
-    function Pe(x) {
-      return x.target.value;
+    c({ commitCurrentView: Jt, isDirty: Me });
+    function Pe(h) {
+      return h.target.value;
     }
-    function it(x, t) {
-      !q.value || R.value || V?.reorderLayer(x, t === "up" ? "forward" : "backward");
+    function it(h, t) {
+      !q.value || G.value || V?.reorderLayer(h, t === "up" ? "forward" : "backward");
     }
-    function Gt(x, t, i) {
-      if (!q.value || R.value || i) {
-        x.preventDefault();
+    function Gt(h, t, i) {
+      if (!q.value || G.value || i) {
+        h.preventDefault();
         return;
       }
-      m.value = t, Z.value = null, x.dataTransfer?.setData("application/x-fuxa-layer", t), x.dataTransfer && (x.dataTransfer.effectAllowed = "move");
+      m.value = t, Z.value = null, h.dataTransfer?.setData("application/x-fuxa-layer", t), h.dataTransfer && (h.dataTransfer.effectAllowed = "move");
     }
-    function bn(x, t) {
-      const i = m.value || (x.dataTransfer?.types.includes("application/x-fuxa-layer") ? "__drag__" : null);
+    function bn(h, t) {
+      const i = m.value || (h.dataTransfer?.types.includes("application/x-fuxa-layer") ? "__drag__" : null);
       if (!i || i === t) return;
-      x.preventDefault(), x.dataTransfer && (x.dataTransfer.dropEffect = "move");
-      const P = x.currentTarget;
+      h.preventDefault(), h.dataTransfer && (h.dataTransfer.dropEffect = "move");
+      const P = h.currentTarget;
       if (!P) return;
-      const G = P.getBoundingClientRect(), ge = x.clientY - G.top < G.height / 2 ? "above" : "below";
-      Z.value = { id: t, pos: ge };
+      const L = P.getBoundingClientRect(), he = h.clientY - L.top < L.height / 2 ? "above" : "below";
+      Z.value = { id: t, pos: he };
     }
-    function gn(x, t) {
-      const i = m.value || x.dataTransfer?.getData("application/x-fuxa-layer") || "", P = Z.value?.id === t ? Z.value.pos : "above";
-      m.value = null, Z.value = null, !(!i || i === t || !q.value || R.value) && (x.preventDefault(), V?.moveLayer(i, t, P));
+    function gn(h, t) {
+      const i = m.value || h.dataTransfer?.getData("application/x-fuxa-layer") || "", P = Z.value?.id === t ? Z.value.pos : "above";
+      m.value = null, Z.value = null, !(!i || i === t || !q.value || G.value) && (h.preventDefault(), V?.moveLayer(i, t, P));
     }
     function xt() {
       m.value = null, Z.value = null;
     }
-    return ht(Ce, (x) => {
-      x && (je.value = ""), C("dirty-change", x);
-    }), ht([ut, () => !!w.current.value], pn, { immediate: !0 }), ht(
-      [q, Xe, h, D],
+    return gt(Me, (h) => {
+      h && (Ye.value = ""), C("dirty-change", h);
+    }), gt([ut, () => !!w.current.value], pn, { immediate: !0 }), gt(
+      [q, Xe, x, D],
       () => {
-        q.value && V?.syncPreviews(Xe.value, h.value);
+        q.value && V?.syncPreviews(Xe.value, x.value);
       },
       { flush: "post" }
     ), dl(() => {
       It();
-    }), (x, t) => (r(), d("section", ss, [
+    }), (h, t) => (r(), d("section", ss, [
       l("header", rs, [
         l("div", us, [
-          l("div", ds, [
-            t[68] || (t[68] = l("label", {
-              class: "context-label",
-              for: "view-name"
-            }, "SVG 画面", -1)),
-            U.value ? (r(), vt(b(Ge), {
-              key: 0,
-              id: "view-name",
-              value: be.value,
-              "onUpdate:value": [
-                t[0] || (t[0] = (i) => be.value = i),
-                t[1] || (t[1] = (i) => Ce.value = !0)
-              ],
-              size: "small",
-              class: "view-name-input",
-              disabled: R.value,
-              placeholder: "输入画面名称",
-              onPressEnter: _e
-            }, null, 8, ["value", "disabled"])) : (r(), d("h1", cs, "编辑画面"))
-          ]),
           W(b(Xn), {
             color: b(w).imported.value ? "orange" : "blue",
             class: "status-pill"
           }, {
             default: Se(() => [
-              ee(H(b(w).imported.value ? "导入预览" : "本地组态"), 1)
+              _(K(b(w).imported.value ? "导入预览" : "本地组态"), 1)
             ]),
             _: 1
           }, 8, ["color"]),
-          Ce.value ? (r(), vt(b(Xn), {
+          Me.value ? (r(), ht(b(Xn), {
             key: 0,
             color: "warning",
             class: "status-pill"
           }, {
-            default: Se(() => [...t[69] || (t[69] = [
-              ee("未保存", -1)
+            default: Se(() => [...t[66] || (t[66] = [
+              _("未保存", -1)
             ])]),
             _: 1
-          })) : j("", !0)
+          })) : R("", !0)
         ]),
-        l("div", vs, [
-          W(b(et), {
+        l("div", ds, [
+          W(b(_e), {
             size: "small",
-            disabled: !q.value || R.value,
+            disabled: !q.value || G.value,
             onClick: zt
           }, {
             icon: Se(() => [
               W(b(Io), { "aria-hidden": "true" })
             ]),
             default: Se(() => [
-              t[70] || (t[70] = ee(" 预览 ", -1))
+              t[67] || (t[67] = _(" 预览 ", -1))
             ]),
             _: 1
           }, 8, ["disabled"]),
-          W(b(et), {
+          W(b(_e), {
             size: "small",
             type: "primary",
             disabled: !q.value,
-            loading: R.value,
-            onClick: _e
+            loading: G.value,
+            onClick: nt
           }, {
             icon: Se(() => [
               W(b($o), { "aria-hidden": "true" })
             ]),
             default: Se(() => [
-              t[71] || (t[71] = ee(" 保存画面 ", -1))
+              t[68] || (t[68] = _(" 应用并返回 ", -1))
             ]),
             _: 1
           }, 8, ["disabled", "loading"])
         ])
       ]),
-      Ae.value || tt.value || je.value ? (r(), d("div", fs, [
+      Ie.value || et.value || Ye.value ? (r(), d("div", cs, [
         W(b(Yl), {
-          message: Ae.value || tt.value || je.value,
-          type: Ae.value || tt.value ? "error" : "success",
+          message: Ie.value || et.value || Ye.value,
+          type: Ie.value || et.value ? "error" : "success",
           "show-icon": ""
         }, null, 8, ["message", "type"])
-      ])) : j("", !0),
+      ])) : R("", !0),
       W(b(Wl), {
-        open: !!ne.value,
+        open: !!te.value,
         "wrap-class-name": "preview-dialog aw-scada-scope",
         title: "画面预览",
-        width: fe.value ? fe.value.width + 2 : `min(92vw, 1440px, calc((94dvh - 64px) * ${ye.value} + 2px))`,
+        width: me.value ? me.value.width + 2 : `min(92vw, 1440px, calc((94dvh - 64px) * ${ge.value} + 2px))`,
         footer: null,
         "z-index": 1350,
         centered: "",
         "destroy-on-close": "",
-        onCancel: t[4] || (t[4] = (i) => ne.value = void 0)
+        onCancel: t[2] || (t[2] = (i) => te.value = void 0)
       }, {
         default: Se(() => [
-          ne.value ? (r(), d("div", {
+          te.value ? (r(), d("div", {
             key: 0,
             class: St(["preview-stage-wrap", [F.value.textureClass, F.value.skinClass]]),
             style: on({
               background: F.value.background,
               backgroundImage: F.value.backgroundImage,
               backgroundSize: F.value.backgroundImage ? "100% 100%" : void 0,
-              "--preview-ratio": ye.value,
+              "--preview-ratio": ge.value,
               ...F.value.cssVars
             })
           }, [
             W(ho, {
-              view: ne.value,
+              view: te.value,
               "fit-content": "",
-              onFrame: t[2] || (t[2] = (i) => fe.value = i),
+              onFrame: t[0] || (t[0] = (i) => me.value = i),
               project: b(w).current.value,
-              onNavigate: t[3] || (t[3] = (i) => ne.value = We.value.find((P) => P.id === i))
+              onNavigate: t[1] || (t[1] = (i) => te.value = We.value.find((P) => P.id === i))
             }, null, 8, ["view", "project"])
-          ], 6)) : j("", !0)
+          ], 6)) : R("", !0)
         ]),
         _: 1
       }, 8, ["open", "width"]),
-      U.value ? (r(), d("div", ps, [
-        l("aside", ms, [
-          l("div", ys, [
+      U.value ? (r(), d("div", vs, [
+        l("aside", fs, [
+          l("div", ps, [
             l("button", {
               type: "button",
               role: "tab",
               class: St(["sidebar-tab", { active: $.value === "library" }]),
               "aria-selected": $.value === "library",
-              onClick: t[5] || (t[5] = (i) => $.value = "library")
-            }, " 控件库 ", 10, bs),
+              onClick: t[3] || (t[3] = (i) => $.value = "library")
+            }, " 控件库 ", 10, ms),
             l("button", {
               type: "button",
               role: "tab",
               class: St(["sidebar-tab", { active: $.value === "layers" }]),
               "aria-selected": $.value === "layers",
-              onClick: t[6] || (t[6] = (i) => $.value = "layers")
+              onClick: t[4] || (t[4] = (i) => $.value = "layers")
             }, [
-              t[72] || (t[72] = ee(" 图层 ", -1)),
-              l("span", hs, H(D.value.length), 1)
-            ], 10, gs)
+              t[69] || (t[69] = _(" 图层 ", -1)),
+              l("span", bs, K(D.value.length), 1)
+            ], 10, ys)
           ]),
-          _t(l("div", xs, [
-            l("div", ws, [
-              l("div", ks, [
-                t[73] || (t[73] = l("h2", null, "控件库", -1)),
-                l("small", null, "SVG · " + H(b(Qn).length + b(Bn).length + b(an).length), 1)
+          _t(l("div", gs, [
+            l("div", hs, [
+              l("div", xs, [
+                t[70] || (t[70] = l("h2", null, "控件库", -1)),
+                l("small", null, "SVG · " + K(b(Qn).length + b(Bn).length + b(an).length), 1)
               ]),
-              l("div", Ss, [
+              l("div", ws, [
                 l("input", {
                   ref_key: "importInput",
                   ref: cn,
@@ -3273,34 +3247,34 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                   "aria-label": "选择控件文件",
                   onChange: Xt
                 }, null, 544),
-                W(b(et), {
+                W(b(_e), {
                   size: "small",
-                  loading: bt.value,
-                  onClick: t[7] || (t[7] = (i) => cn.value?.click())
+                  loading: yt.value,
+                  onClick: t[5] || (t[5] = (i) => cn.value?.click())
                 }, {
-                  default: Se(() => [...t[74] || (t[74] = [
-                    ee("导入控件", -1)
+                  default: Se(() => [...t[71] || (t[71] = [
+                    _("导入控件", -1)
                   ])]),
                   _: 1
                 }, 8, ["loading"]),
-                b(an).length ? (r(), vt(b(et), {
+                b(an).length ? (r(), ht(b(_e), {
                   key: 0,
                   size: "small",
-                  onClick: t[8] || (t[8] = (i) => {
-                    nt.value = !nt.value, se.value = "open:自定义控件";
+                  onClick: t[6] || (t[6] = (i) => {
+                    tt.value = !tt.value, se.value = "open:自定义控件";
                   })
                 }, {
                   default: Se(() => [
-                    ee(H(nt.value ? "完成" : "管理"), 1)
+                    _(K(tt.value ? "完成" : "管理"), 1)
                   ]),
                   _: 1
-                })) : j("", !0),
-                t[75] || (t[75] = l("small", null, "SVG / JSON · 保存在本机浏览器", -1))
+                })) : R("", !0),
+                t[72] || (t[72] = l("small", null, "SVG / JSON · 保存在本机浏览器", -1))
               ]),
-              l("div", Cs, [
-                W(b(Ge), {
+              l("div", ks, [
+                W(b(qe), {
                   value: ie.value,
-                  "onUpdate:value": t[9] || (t[9] = (i) => ie.value = i),
+                  "onUpdate:value": t[7] || (t[7] = (i) => ie.value = i),
                   size: "small",
                   "aria-label": "搜索控件",
                   placeholder: "搜索名称或类型"
@@ -3314,7 +3288,7 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             ]),
             l("div", {
               ref_key: "libraryGroupsRef",
-              ref: ce,
+              ref: fe,
               class: "library-groups"
             }, [
               !ie.value || Vt.some((i) => i.label.includes(ie.value)) ? (r(), d("details", {
@@ -3323,110 +3297,110 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                 class: "shape-group"
               }, [
                 l("summary", {
-                  onClick: t[10] || (t[10] = (i) => Et("tools", i))
+                  onClick: t[8] || (t[8] = (i) => Et("tools", i))
                 }, "常用工具"),
-                l("div", As, [
-                  (r(!0), d(Y, null, de(Vt.filter((i) => i.label.includes(ie.value)), (i) => (r(), d("button", {
+                l("div", Cs, [
+                  (r(!0), d(Y, null, ve(Vt.filter((i) => i.label.includes(ie.value)), (i) => (r(), d("button", {
                     key: i.id,
                     class: "tool-button",
                     type: "button",
-                    disabled: !q.value || R.value,
-                    draggable: q.value && !R.value,
-                    "aria-pressed": ke.value === i.id,
+                    disabled: !q.value || G.value,
+                    draggable: q.value && !G.value,
+                    "aria-pressed": de.value === i.id,
                     onDragstart: (P) => Lt(P, i.id),
                     onClick: (P) => b(V)?.tool(i.id)
                   }, [
                     W(as, {
                       tool: i.id
                     }, null, 8, ["tool"]),
-                    l("span", null, H(i.label), 1)
-                  ], 40, Is))), 128))
+                    l("span", null, K(i.label), 1)
+                  ], 40, Ms))), 128))
                 ])
-              ], 8, Ms)) : j("", !0),
-              (r(!0), d(Y, null, de(Ft.value, ([i, P]) => (r(), d("details", {
+              ], 8, Ss)) : R("", !0),
+              (r(!0), d(Y, null, ve(Ft.value, ([i, P]) => (r(), d("details", {
                 key: i,
                 class: "open-symbol-group",
                 open: !!ie.value || se.value === "open:" + i
               }, [
                 l("summary", {
-                  onClick: (G) => Et("open:" + i, G)
+                  onClick: (L) => Et("open:" + i, L)
                 }, [
-                  ee(H(i) + " ", 1),
-                  l("small", null, H(P.length), 1)
-                ], 8, Ns),
-                l("div", Ds, [
-                  (r(!0), d(Y, null, de(P, (G) => (r(), d("button", {
-                    key: G.id,
+                  _(K(i) + " ", 1),
+                  l("small", null, K(P.length), 1)
+                ], 8, Is),
+                l("div", $s, [
+                  (r(!0), d(Y, null, ve(P, (L) => (r(), d("button", {
+                    key: L.id,
                     class: "tool-button",
                     type: "button",
-                    disabled: !q.value || R.value,
-                    draggable: q.value && !R.value && !(nt.value && G.sourceKey === "custom"),
-                    "aria-label": (nt.value && G.sourceKey === "custom" ? "移除" : "插入") + G.title,
-                    title: G.title + " · " + G.id,
-                    "aria-pressed": ke.value === "open:" + G.id,
-                    onPointerenter: (ge) => b(En)("open:" + G.id),
-                    onDragstart: (ge) => Lt(ge, `open:${G.id}`),
-                    onClick: (ge) => nt.value && G.sourceKey === "custom" ? vn(G.id, G.title) : b(V)?.tool(`open:${G.id}`)
+                    disabled: !q.value || G.value,
+                    draggable: q.value && !G.value && !(tt.value && L.sourceKey === "custom"),
+                    "aria-label": (tt.value && L.sourceKey === "custom" ? "移除" : "插入") + L.title,
+                    title: L.title + " · " + L.id,
+                    "aria-pressed": de.value === "open:" + L.id,
+                    onPointerenter: (he) => b(En)("open:" + L.id),
+                    onDragstart: (he) => Lt(he, `open:${L.id}`),
+                    onClick: (he) => tt.value && L.sourceKey === "custom" ? vn(L.id, L.title) : b(V)?.tool(`open:${L.id}`)
                   }, [
                     l("img", {
-                      src: b(_n)(G.ico),
+                      src: b(_n)(L.ico),
                       alt: "",
                       loading: "lazy",
                       draggable: "false"
-                    }, null, 8, Ts),
+                    }, null, 8, Ds),
                     l("span", null, [
-                      nt.value && G.sourceKey === "custom" ? (r(), d("b", Os, "移除 ")) : j("", !0),
-                      ee(H(G.title), 1)
+                      tt.value && L.sourceKey === "custom" ? (r(), d("b", Ps, "移除 ")) : R("", !0),
+                      _(K(L.title), 1)
                     ])
-                  ], 40, Ps))), 128))
+                  ], 40, Ns))), 128))
                 ])
-              ], 8, $s))), 128)),
-              (r(!0), d(Y, null, de(fn.value, ([i, P]) => (r(), d("details", {
+              ], 8, As))), 128)),
+              (r(!0), d(Y, null, ve(fn.value, ([i, P]) => (r(), d("details", {
                 key: i,
                 class: "shape-group",
                 open: !!ie.value || se.value === "shape:" + i
               }, [
                 l("summary", {
-                  onClick: (G) => Et("shape:" + i, G)
+                  onClick: (L) => Et("shape:" + i, L)
                 }, [
-                  ee(H(i) + " ", 1),
-                  l("small", null, H(P.length), 1)
-                ], 8, Fs),
-                l("div", Vs, [
-                  (r(!0), d(Y, null, de(P, (G) => (r(), d("button", {
-                    key: G.name,
+                  _(K(i) + " ", 1),
+                  l("small", null, K(P.length), 1)
+                ], 8, Os),
+                l("div", Es, [
+                  (r(!0), d(Y, null, ve(P, (L) => (r(), d("button", {
+                    key: L.name,
                     class: "tool-button",
                     type: "button",
-                    disabled: !q.value || R.value,
-                    draggable: q.value && !R.value,
-                    "aria-label": "插入" + G.title,
-                    title: G.title + " · " + G.name,
-                    "aria-pressed": ke.value === "library:" + G.name,
-                    onDragstart: (ge) => Lt(ge, `library:${G.name}`),
-                    onClick: (ge) => b(V)?.tool(`library:${G.name}`)
+                    disabled: !q.value || G.value,
+                    draggable: q.value && !G.value,
+                    "aria-label": "插入" + L.title,
+                    title: L.title + " · " + L.name,
+                    "aria-pressed": de.value === "library:" + L.name,
+                    onDragstart: (he) => Lt(he, `library:${L.name}`),
+                    onClick: (he) => b(V)?.tool(`library:${L.name}`)
                   }, [
                     l("img", {
-                      src: b(_n)("/legacy/shapes/" + G.ico),
+                      src: b(_n)("/legacy/shapes/" + L.ico),
                       alt: "",
                       loading: "lazy",
                       draggable: "false"
-                    }, null, 8, Ls),
-                    l("span", null, H(G.title), 1)
-                  ], 40, zs))), 128))
+                    }, null, 8, Vs),
+                    l("span", null, K(L.title), 1)
+                  ], 40, Fs))), 128))
                 ])
-              ], 8, Es))), 128)),
-              ie.value && !fn.value.length && !Ft.value.length && !Vt.some((i) => i.label.includes(ie.value)) ? (r(), d("p", Gs, " 没有匹配的图形 ")) : j("", !0)
+              ], 8, Ts))), 128)),
+              ie.value && !fn.value.length && !Ft.value.length && !Vt.some((i) => i.label.includes(ie.value)) ? (r(), d("p", zs, " 没有匹配的图形 ")) : R("", !0)
             ], 512)
           ], 512), [
             [en, $.value === "library"]
           ]),
-          _t(l("div", Rs, [
-            l("div", js, [
-              l("h2", null, "图层 · " + H(D.value.length), 1),
-              D.value.length ? (r(), d("small", Ks, "拖动或点击箭头调层级")) : j("", !0)
+          _t(l("div", Ls, [
+            l("div", Gs, [
+              l("h2", null, "图层 · " + K(D.value.length), 1),
+              D.value.length ? (r(), d("small", Rs, "拖动或点击箭头调层级")) : R("", !0)
             ]),
-            k.value.length ? (r(), d("div", Hs, [
-              (r(!0), d(Y, null, de(k.value, (i, P) => (r(), d("div", {
+            k.value.length ? (r(), d("div", js, [
+              (r(!0), d(Y, null, ve(k.value, (i, P) => (r(), d("div", {
                 key: i.id,
                 class: St(["layer-row", {
                   "is-selected": g.value?.ids ? g.value.ids.includes(i.id) : g.value?.id === i.id,
@@ -3434,17 +3408,17 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                   "drop-above": Z.value?.id === i.id && Z.value.pos === "above",
                   "drop-below": Z.value?.id === i.id && Z.value.pos === "below"
                 }]),
-                draggable: q.value && !R.value && !i.locked,
-                onDragstart: (G) => Gt(G, i.id, i.locked),
-                onDragover: (G) => bn(G, i.id),
-                onDrop: (G) => gn(G, i.id),
+                draggable: q.value && !G.value && !i.locked,
+                onDragstart: (L) => Gt(L, i.id, i.locked),
+                onDragover: (L) => bn(L, i.id),
+                onDrop: (L) => gn(L, i.id),
                 onDragend: xt
               }, [
                 l("button", {
                   type: "button",
                   class: "side-view layer-link",
                   "aria-pressed": g.value?.ids ? g.value.ids.includes(i.id) : g.value?.id === i.id,
-                  onClick: (G) => {
+                  onClick: (L) => {
                     b(V)?.tool("select"), b(V)?.select(i.id);
                   }
                 }, [
@@ -3452,39 +3426,39 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                     class: "layer-grip",
                     "aria-hidden": "true"
                   }),
-                  l("span", null, H(ot(i)), 1)
-                ], 8, Us),
-                l("div", Ys, [
+                  l("span", null, K(ot(i)), 1)
+                ], 8, Hs),
+                l("div", qs, [
                   l("button", {
                     type: "button",
                     class: "layer-move-btn",
                     "aria-label": "上移一层",
                     title: "上移一层",
-                    disabled: !q.value || R.value || P === 0 || i.locked,
-                    onClick: pt((G) => it(i.id, "up"), ["stop"])
+                    disabled: !q.value || G.value || P === 0 || i.locked,
+                    onClick: ft((L) => it(i.id, "up"), ["stop"])
                   }, [
                     W(b(Po), { "aria-hidden": "true" })
-                  ], 8, Ws),
+                  ], 8, Us),
                   l("button", {
                     type: "button",
                     class: "layer-move-btn",
                     "aria-label": "下移一层",
                     title: "下移一层",
-                    disabled: !q.value || R.value || P === k.value.length - 1 || i.locked,
-                    onClick: pt((G) => it(i.id, "down"), ["stop"])
+                    disabled: !q.value || G.value || P === k.value.length - 1 || i.locked,
+                    onClick: ft((L) => it(i.id, "down"), ["stop"])
                   }, [
                     W(b(To), { "aria-hidden": "true" })
-                  ], 8, Xs)
+                  ], 8, Ys)
                 ])
-              ], 42, qs))), 128))
-            ])) : (r(), d("div", Zs, [
-              t[77] || (t[77] = l("p", null, "当前画面暂无图层", -1)),
-              W(b(et), {
+              ], 42, Ks))), 128))
+            ])) : (r(), d("div", Ws, [
+              t[74] || (t[74] = l("p", null, "当前画面暂无图层", -1)),
+              W(b(_e), {
                 size: "small",
-                onClick: t[11] || (t[11] = (i) => $.value = "library")
+                onClick: t[9] || (t[9] = (i) => $.value = "library")
               }, {
-                default: Se(() => [...t[76] || (t[76] = [
-                  ee("前往控件库添加", -1)
+                default: Se(() => [...t[73] || (t[73] = [
+                  _("前往控件库添加", -1)
                 ])]),
                 _: 1
               })
@@ -3493,122 +3467,122 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             [en, $.value === "layers"]
           ])
         ]),
-        l("div", Js, [
-          l("div", Bs, [
+        l("div", Xs, [
+          l("div", Zs, [
             l("button", {
               class: "tool-button",
               type: "button",
-              disabled: !q.value || R.value,
+              disabled: !q.value || G.value,
               "aria-label": "选择",
               title: "选择",
-              "aria-pressed": ke.value === "select",
-              onClick: t[12] || (t[12] = (i) => b(V)?.tool("select"))
+              "aria-pressed": de.value === "select",
+              onClick: t[10] || (t[10] = (i) => b(V)?.tool("select"))
             }, [
               W(b(Oo), { "aria-hidden": "true" }),
-              t[78] || (t[78] = l("span", null, "选择", -1))
-            ], 8, Qs),
+              t[75] || (t[75] = l("span", null, "选择", -1))
+            ], 8, Js),
             l("button", {
               class: "tool-button",
               type: "button",
               "aria-label": "拖拽",
               title: "拖动画布",
-              disabled: !q.value || R.value,
-              "aria-pressed": ke.value === "pan",
-              onClick: t[13] || (t[13] = (i) => b(V)?.tool("pan"))
+              disabled: !q.value || G.value,
+              "aria-pressed": de.value === "pan",
+              onClick: t[11] || (t[11] = (i) => b(V)?.tool("pan"))
             }, [
               W(b(Eo), { "aria-hidden": "true" }),
-              t[79] || (t[79] = l("span", null, "拖拽", -1))
-            ], 8, _s),
-            t[81] || (t[81] = l("span", { class: "tool-divider" }, null, -1)),
+              t[76] || (t[76] = l("span", null, "拖拽", -1))
+            ], 8, Bs),
+            t[78] || (t[78] = l("span", { class: "tool-divider" }, null, -1)),
             l("button", {
               class: "tool-button icon-only",
               type: "button",
               "aria-label": "撤销",
               title: "撤销",
-              disabled: !q.value || R.value,
-              onClick: t[14] || (t[14] = (i) => b(V)?.undo())
+              disabled: !q.value || G.value,
+              onClick: t[12] || (t[12] = (i) => b(V)?.undo())
             }, [
               W(b(Fo), { "aria-hidden": "true" })
-            ], 8, er),
+            ], 8, Qs),
             l("button", {
               class: "tool-button icon-only",
               type: "button",
               "aria-label": "重做",
               title: "重做",
-              disabled: !q.value || R.value,
-              onClick: t[15] || (t[15] = (i) => b(V)?.redo())
+              disabled: !q.value || G.value,
+              onClick: t[13] || (t[13] = (i) => b(V)?.redo())
             }, [
               W(b(Vo), { "aria-hidden": "true" })
-            ], 8, tr),
-            t[82] || (t[82] = l("span", { class: "tool-divider" }, null, -1)),
+            ], 8, _s),
+            t[79] || (t[79] = l("span", { class: "tool-divider" }, null, -1)),
             l("button", {
               class: "tool-button icon-only",
               type: "button",
               title: "显示网格",
               "aria-label": "显示网格",
               "aria-pressed": O.value,
-              onClick: t[16] || (t[16] = (i) => O.value = !O.value)
+              onClick: t[14] || (t[14] = (i) => O.value = !O.value)
             }, [
               W(b(zo), { "aria-hidden": "true" })
-            ], 8, nr),
+            ], 8, er),
             l("button", {
               class: "tool-button icon-only",
               type: "button",
               title: "智能吸附 · 边缘、中心和可见网格（Alt 临时关闭）",
               "aria-label": "智能吸附",
               "aria-pressed": A.value,
-              onClick: t[17] || (t[17] = (i) => A.value = !A.value)
+              onClick: t[15] || (t[15] = (i) => A.value = !A.value)
             }, [
               W(b(Lo), { "aria-hidden": "true" })
-            ], 8, lr),
-            t[83] || (t[83] = l("span", { class: "tool-divider" }, null, -1)),
+            ], 8, tr),
+            t[80] || (t[80] = l("span", { class: "tool-divider" }, null, -1)),
             l("button", {
               class: "tool-button icon-only",
               type: "button",
               "aria-label": "缩小画布",
               title: "缩小画布",
-              disabled: !q.value || R.value || M.value <= 0.025,
-              onClick: t[18] || (t[18] = (i) => Zt(-0.25))
+              disabled: !q.value || G.value || M.value <= 0.025,
+              onClick: t[16] || (t[16] = (i) => Zt(-0.25))
             }, [
               W(b(Go), { "aria-hidden": "true" })
-            ], 8, or),
+            ], 8, nr),
             l("button", {
               class: "tool-button zoom-readout",
               type: "button",
               "aria-label": "重置缩放",
               title: "重置缩放 100%",
-              disabled: !q.value || R.value,
-              onClick: t[19] || (t[19] = (i) => b(V)?.setZoom(1))
-            }, H(Math.round(M.value * 100)) + "% ", 9, ir),
+              disabled: !q.value || G.value,
+              onClick: t[17] || (t[17] = (i) => b(V)?.setZoom(1))
+            }, K(Math.round(M.value * 100)) + "% ", 9, lr),
             l("button", {
               class: "tool-button icon-only",
               type: "button",
               "aria-label": "放大画布",
               title: "放大画布",
-              disabled: !q.value || R.value || M.value >= 32,
-              onClick: t[20] || (t[20] = (i) => Zt(0.25))
+              disabled: !q.value || G.value || M.value >= 32,
+              onClick: t[18] || (t[18] = (i) => Zt(0.25))
             }, [
               W(b(Ro), { "aria-hidden": "true" })
-            ], 8, ar),
+            ], 8, or),
             l("button", {
               class: "tool-button",
               type: "button",
               "aria-label": "适应窗口",
               title: "适应窗口大小",
-              disabled: !q.value || R.value,
+              disabled: !q.value || G.value,
               "aria-pressed": T.value,
-              onClick: t[21] || (t[21] = (i) => b(V)?.fitToViewport())
+              onClick: t[19] || (t[19] = (i) => b(V)?.fitToViewport())
             }, [
               W(b(jo), { "aria-hidden": "true" }),
-              t[80] || (t[80] = l("span", null, "适应窗口", -1))
-            ], 8, sr)
+              t[77] || (t[77] = l("span", null, "适应窗口", -1))
+            ], 8, ir)
           ]),
           W(b(Xl), {
-            spinning: R.value,
+            spinning: G.value,
             "wrapper-class-name": "draw-spin"
           }, {
             default: Se(() => [
-              (r(), vt(Ka, {
+              (r(), ht(Ka, {
                 "show-grid": O.value,
                 "smart-guides": A.value,
                 key: U.value.id,
@@ -3619,33 +3593,33 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             ]),
             _: 1
           }, 8, ["spinning"]),
-          l("footer", rr, [
-            l("span", ur, [
+          l("footer", ar, [
+            l("span", sr, [
               l("i", {
                 class: St({ active: q.value })
               }, null, 2),
-              ee(" " + H(q.value ? "画布就绪" : "正在载入画布"), 1)
+              _(" " + K(q.value ? "画布就绪" : "正在载入画布"), 1)
             ]),
-            ke.value === "route" ? (r(), d("span", dr, "单击添加折点，双击或回车完成，Esc 取消")) : ke.value === "pan" ? (r(), d("span", cr, "按住鼠标拖动画布平移，Esc 返回选择")) : ke.value !== "select" ? (r(), d("span", vr, "在画布上放置" + H(b(xn)(ke.value) || b(nn)[ke.value]), 1)) : j("", !0)
+            de.value === "route" ? (r(), d("span", rr, "单击添加折点，双击或回车完成，Esc 取消")) : de.value === "pan" ? (r(), d("span", ur, "按住鼠标拖动画布平移，Esc 返回选择")) : de.value !== "select" ? (r(), d("span", dr, "在画布上放置" + K(b(xn)(de.value) || b(nn)[de.value]), 1)) : R("", !0)
           ])
         ]),
-        l("aside", fr, [
-          g.value?.editable && g.value.id ? (r(), d("div", pr, [
-            (r(), d(Y, null, de(pe, (i, P) => l("button", {
+        l("aside", cr, [
+          g.value?.editable && g.value.id ? (r(), d("div", vr, [
+            (r(), d(Y, null, ve(ye, (i, P) => l("button", {
               id: "inspector-tab-" + P,
               key: i,
               type: "button",
               role: "tab",
-              "aria-selected": me.value === i,
+              "aria-selected": be.value === i,
               "aria-controls": "inspector-panel-" + P,
-              tabindex: me.value === i ? 0 : -1,
-              onClick: (G) => me.value = i,
+              tabindex: be.value === i ? 0 : -1,
+              onClick: (L) => be.value = i,
               onKeydown: [
-                Yn(pt((G) => Mt(G, P), ["prevent"]), ["left"]),
-                Yn(pt((G) => Mt(G, P), ["prevent"]), ["right"])
+                Yn(ft((L) => Mt(L, P), ["prevent"]), ["left"]),
+                Yn(ft((L) => Mt(L, P), ["prevent"]), ["right"])
               ]
-            }, H(i), 41, mr)), 64))
-          ])) : (r(), d("div", yr, [...t[84] || (t[84] = [
+            }, K(i), 41, fr)), 64))
+          ])) : (r(), d("div", pr, [...t[81] || (t[81] = [
             l("h2", null, "属性配置", -1)
           ])])),
           l("div", {
@@ -3654,139 +3628,139 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
             class: "inspector-body"
           }, [
             g.value?.editable && g.value.id ? (r(), d(Y, { key: 0 }, [
-              _t(l("div", br, [
-                l("div", gr, [
-                  l("label", hr, H(b(xn)(g.value.type) || b(nn)[g.value.kind]) + "名称", 1),
-                  W(b(Ge), {
+              _t(l("div", mr, [
+                l("div", yr, [
+                  l("label", br, K(b(xn)(g.value.type) || b(nn)[g.value.kind]) + "名称", 1),
+                  W(b(qe), {
                     id: "control-name",
-                    value: L.value.name ?? h.value[g.value.id]?.name,
+                    value: H.value.name ?? x.value[g.value.id]?.name,
                     placeholder: b(nn)[g.value.kind],
                     "onUpdate:value": yn
                   }, null, 8, ["value", "placeholder"]),
                   ["text", "button"].includes(g.value.kind) ? (r(), d(Y, { key: 0 }, [
-                    l("label", xr, H(g.value.kind === "button" ? "按钮文字" : "文本内容"), 1),
-                    W(b(Ge), {
+                    l("label", gr, K(g.value.kind === "button" ? "按钮文字" : "文本内容"), 1),
+                    W(b(qe), {
                       id: "element-text",
                       value: rt.value,
-                      "onUpdate:value": t[22] || (t[22] = (i) => rt.value = i),
-                      disabled: R.value,
-                      onChange: t[23] || (t[23] = (i) => b(V)?.setText(rt.value))
+                      "onUpdate:value": t[20] || (t[20] = (i) => rt.value = i),
+                      disabled: G.value,
+                      onChange: t[21] || (t[21] = (i) => b(V)?.setText(rt.value))
                     }, null, 8, ["value", "disabled"])
-                  ], 64)) : j("", !0),
-                  l("section", wr, [
-                    t[89] || (t[89] = l("h3", null, "外观", -1)),
-                    l("div", kr, [
+                  ], 64)) : R("", !0),
+                  l("section", hr, [
+                    t[86] || (t[86] = l("h3", null, "外观", -1)),
+                    l("div", xr, [
                       g.value.strokeWidth !== void 0 ? (r(), d(Y, { key: 0 }, [
-                        l("label", Sr, [
-                          t[85] || (t[85] = ee(" 描边颜色 ", -1)),
+                        l("label", wr, [
+                          t[82] || (t[82] = _(" 描边颜色 ", -1)),
                           l("input", {
                             type: "color",
                             value: g.value.stroke || "#254465",
-                            onChange: t[24] || (t[24] = (i) => b(V)?.style("stroke", Pe(i)))
-                          }, null, 40, Cr)
+                            onChange: t[22] || (t[22] = (i) => b(V)?.style("stroke", Pe(i)))
+                          }, null, 40, kr)
                         ]),
                         l("label", null, [
-                          t[86] || (t[86] = ee(" 描边宽度 ", -1)),
-                          W(b(Ge), {
+                          t[83] || (t[83] = _(" 描边宽度 ", -1)),
+                          W(b(qe), {
                             type: "number",
                             min: "0",
                             max: "500",
                             value: g.value.strokeWidth,
-                            onChange: t[25] || (t[25] = (i) => b(V)?.style("stroke-width", Pe(i)))
+                            onChange: t[23] || (t[23] = (i) => b(V)?.style("stroke-width", Pe(i)))
                           }, null, 8, ["value"])
                         ])
-                      ], 64)) : j("", !0),
+                      ], 64)) : R("", !0),
                       l("label", null, [
-                        t[87] || (t[87] = ee(" 不透明度 ", -1)),
-                        W(b(Ge), {
+                        t[84] || (t[84] = _(" 不透明度 ", -1)),
+                        W(b(qe), {
                           type: "number",
                           min: "0",
                           max: "1",
                           step: "0.1",
                           value: g.value.opacity,
-                          onChange: t[26] || (t[26] = (i) => b(V)?.style("opacity", Pe(i)))
+                          onChange: t[24] || (t[24] = (i) => b(V)?.style("opacity", Pe(i)))
                         }, null, 8, ["value"])
                       ]),
-                      ["text", "value", "button", "progress"].includes(g.value.kind) ? (r(), d("label", Mr, [
-                        t[88] || (t[88] = ee(" 字号 ", -1)),
-                        W(b(Ge), {
+                      ["text", "value", "button", "progress"].includes(g.value.kind) ? (r(), d("label", Sr, [
+                        t[85] || (t[85] = _(" 字号 ", -1)),
+                        W(b(qe), {
                           type: "number",
                           min: "1",
                           max: "500",
                           value: g.value.fontSize,
-                          onChange: t[27] || (t[27] = (i) => b(V)?.style("font-size", Pe(i)))
+                          onChange: t[25] || (t[25] = (i) => b(V)?.style("font-size", Pe(i)))
                         }, null, 8, ["value"])
-                      ])) : j("", !0)
+                      ])) : R("", !0)
                     ])
                   ])
                 ]),
-                g.value.kind === "pipe" ? (r(), d("div", Ar, [
-                  t[92] || (t[92] = l("h3", null, "管道样式", -1)),
-                  (r(), d(Y, null, de(Ne, (i, P) => l("div", {
+                g.value.kind === "pipe" ? (r(), d("div", Cr, [
+                  t[89] || (t[89] = l("h3", null, "管道样式", -1)),
+                  (r(), d(Y, null, ve(Ne, (i, P) => l("div", {
                     key: P,
                     class: "rule-range"
                   }, [
-                    l("label", Ir, [
-                      ee(H(i), 1),
+                    l("label", Mr, [
+                      _(K(i), 1),
                       l("input", {
                         type: "color",
                         value: dt.value[P],
-                        onInput: (G) => qe(P, Pe(G))
-                      }, null, 40, $r)
+                        onInput: (L) => Ke(P, Pe(L))
+                      }, null, 40, Ar)
                     ]),
                     l("label", null, [
-                      t[90] || (t[90] = ee("宽度", -1)),
+                      t[87] || (t[87] = _("宽度", -1)),
                       l("input", {
                         class: "native-input",
                         type: "number",
                         min: "1",
                         max: "500",
                         value: dt.value[P + "Width"],
-                        onChange: (G) => qe(P + "Width", +Pe(G))
-                      }, null, 40, Nr)
+                        onChange: (L) => Ke(P + "Width", +Pe(L))
+                      }, null, 40, Ir)
                     ])
                   ])), 64)),
                   l("label", null, [
-                    t[91] || (t[91] = ee("流体间距", -1)),
+                    t[88] || (t[88] = _("流体间距", -1)),
                     l("input", {
                       class: "native-input",
                       type: "number",
                       min: "1",
                       max: "500",
                       value: dt.value.contentSpace,
-                      onChange: t[28] || (t[28] = (i) => qe("contentSpace", +Pe(i)))
-                    }, null, 40, Dr)
+                      onChange: t[26] || (t[26] = (i) => Ke("contentSpace", +Pe(i)))
+                    }, null, 40, $r)
                   ])
-                ])) : j("", !0),
-                l("div", Pr, [
-                  t[97] || (t[97] = l("h3", null, "位置与尺寸", -1)),
-                  l("div", Tr, [
+                ])) : R("", !0),
+                l("div", Nr, [
+                  t[94] || (t[94] = l("h3", null, "位置与尺寸", -1)),
+                  l("div", Dr, [
                     l("div", null, [
-                      t[93] || (t[93] = l("label", { for: "geom-x" }, "X", -1)),
+                      t[90] || (t[90] = l("label", { for: "geom-x" }, "X", -1)),
                       l("input", {
                         id: "geom-x",
                         class: "native-input",
                         type: "number",
                         step: "any",
                         value: g.value.x ?? "",
-                        disabled: R.value || g.value.locked,
-                        onChange: t[29] || (t[29] = (i) => $t({ x: Number(Pe(i)) }))
-                      }, null, 40, Or)
+                        disabled: G.value || g.value.locked,
+                        onChange: t[27] || (t[27] = (i) => $t({ x: Number(Pe(i)) }))
+                      }, null, 40, Pr)
                     ]),
                     l("div", null, [
-                      t[94] || (t[94] = l("label", { for: "geom-y" }, "Y", -1)),
+                      t[91] || (t[91] = l("label", { for: "geom-y" }, "Y", -1)),
                       l("input", {
                         id: "geom-y",
                         class: "native-input",
                         type: "number",
                         step: "any",
                         value: g.value.y ?? "",
-                        disabled: R.value || g.value.locked,
-                        onChange: t[30] || (t[30] = (i) => $t({ y: Number(Pe(i)) }))
-                      }, null, 40, Er)
+                        disabled: G.value || g.value.locked,
+                        onChange: t[28] || (t[28] = (i) => $t({ y: Number(Pe(i)) }))
+                      }, null, 40, Tr)
                     ]),
                     l("div", null, [
-                      t[95] || (t[95] = l("label", { for: "geom-w" }, "宽度", -1)),
+                      t[92] || (t[92] = l("label", { for: "geom-w" }, "宽度", -1)),
                       l("input", {
                         id: "geom-w",
                         class: "native-input",
@@ -3794,12 +3768,12 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                         min: "4",
                         step: "any",
                         value: g.value.width ?? "",
-                        disabled: R.value || g.value.locked,
-                        onChange: t[31] || (t[31] = (i) => $t({ width: Number(Pe(i)) }))
-                      }, null, 40, Fr)
+                        disabled: G.value || g.value.locked,
+                        onChange: t[29] || (t[29] = (i) => $t({ width: Number(Pe(i)) }))
+                      }, null, 40, Or)
                     ]),
                     l("div", null, [
-                      t[96] || (t[96] = l("label", { for: "geom-h" }, "高度", -1)),
+                      t[93] || (t[93] = l("label", { for: "geom-h" }, "高度", -1)),
                       l("input", {
                         id: "geom-h",
                         class: "native-input",
@@ -3807,335 +3781,335 @@ const ma = { class: "editor-workarea" }, ya = ["data-tool", "data-drag-over"], b
                         min: "4",
                         step: "any",
                         value: g.value.height ?? "",
-                        disabled: R.value || g.value.locked,
-                        onChange: t[32] || (t[32] = (i) => $t({ height: Number(Pe(i)) }))
-                      }, null, 40, Vr)
+                        disabled: G.value || g.value.locked,
+                        onChange: t[30] || (t[30] = (i) => $t({ height: Number(Pe(i)) }))
+                      }, null, 40, Er)
                     ])
                   ]),
-                  t[98] || (t[98] = l("label", { for: "geom-angle" }, "旋转角度 (°)", -1)),
+                  t[95] || (t[95] = l("label", { for: "geom-angle" }, "旋转角度 (°)", -1)),
                   l("input", {
                     id: "geom-angle",
                     class: "native-input",
                     type: "number",
                     step: "any",
                     value: g.value.angle ?? 0,
-                    disabled: R.value || g.value.locked,
-                    onChange: t[33] || (t[33] = (i) => $t({ angle: Number(Pe(i)) }))
-                  }, null, 40, zr),
-                  l("code", Lr, H(g.value.id), 1)
+                    disabled: G.value || g.value.locked,
+                    onChange: t[31] || (t[31] = (i) => $t({ angle: Number(Pe(i)) }))
+                  }, null, 40, Fr),
+                  l("code", Vr, K(g.value.id), 1)
                 ])
               ], 512), [
-                [en, me.value === "属性"]
+                [en, be.value === "属性"]
               ]),
-              _t(l("div", Gr, [
-                l("div", Rr, [
-                  t[127] || (t[127] = l("h3", null, "数据绑定", -1)),
-                  $e.value.length || xe.value ? (r(), d(Y, { key: 0 }, [
-                    t[99] || (t[99] = l("label", { for: "tag-picker" }, "绑定点位", -1)),
+              _t(l("div", zr, [
+                l("div", Lr, [
+                  t[124] || (t[124] = l("h3", null, "数据绑定", -1)),
+                  $e.value.length || we.value ? (r(), d(Y, { key: 0 }, [
+                    t[96] || (t[96] = l("label", { for: "tag-picker" }, "绑定点位", -1)),
                     W(b(Zn), {
                       id: "tag-picker",
-                      value: xe.value || void 0,
+                      value: we.value || void 0,
                       "show-search": "",
                       "allow-clear": "",
                       placeholder: $e.value.length ? "固定值或选择点位" : "暂无点位，使用固定值",
-                      disabled: R.value,
-                      "onUpdate:value": t[34] || (t[34] = (i) => we(i != null ? String(i) : void 0))
+                      disabled: G.value,
+                      "onUpdate:value": t[32] || (t[32] = (i) => ke(i != null ? String(i) : void 0))
                     }, {
                       default: Se(() => [
-                        xe.value && !$e.value.some((i) => i.id === xe.value) ? (r(), vt(b(Pn), {
+                        we.value && !$e.value.some((i) => i.id === we.value) ? (r(), ht(b(Pn), {
                           key: 0,
-                          value: xe.value
+                          value: we.value
                         }, {
                           default: Se(() => [
-                            ee(H(xe.value), 1)
+                            _(K(we.value), 1)
                           ]),
                           _: 1
-                        }, 8, ["value"])) : j("", !0),
-                        (r(!0), d(Y, null, de($e.value, (i) => (r(), vt(b(Pn), {
+                        }, 8, ["value"])) : R("", !0),
+                        (r(!0), d(Y, null, ve($e.value, (i) => (r(), ht(b(Pn), {
                           key: i.id,
                           value: i.id
                         }, {
                           default: Se(() => [
-                            ee(H(i.device) + " / " + H(i.name), 1)
+                            _(K(i.device) + " / " + K(i.name), 1)
                           ]),
                           _: 2
                         }, 1032, ["value"]))), 128))
                       ]),
                       _: 1
                     }, 8, ["value", "placeholder", "disabled"])
-                  ], 64)) : j("", !0),
-                  !xe.value && g.value.kind !== "text" ? (r(), d(Y, { key: 1 }, [
-                    t[100] || (t[100] = l("label", { for: "fixed-value" }, "固定值", -1)),
-                    W(b(Ge), {
+                  ], 64)) : R("", !0),
+                  !we.value && g.value.kind !== "text" ? (r(), d(Y, { key: 1 }, [
+                    t[97] || (t[97] = l("label", { for: "fixed-value" }, "固定值", -1)),
+                    W(b(qe), {
                       id: "fixed-value",
-                      value: L.value.fixed ?? (L.value.field ? "" : g.value.kind === "bar" ? "60" : g.value.kind === "progress" ? "50" : ["pump", "valve", "lamp", "semaphore"].includes(g.value.kind) ? "1" : ""),
-                      placeholder: Q.value ? "留空保持原色" : "输入展示值",
-                      "onUpdate:value": t[35] || (t[35] = (i) => oe({ fixed: i }))
+                      value: H.value.fixed ?? (H.value.field ? "" : g.value.kind === "bar" ? "60" : g.value.kind === "progress" ? "50" : ["pump", "valve", "lamp", "semaphore"].includes(g.value.kind) ? "1" : ""),
+                      placeholder: ne.value ? "留空保持原色" : "输入展示值",
+                      "onUpdate:value": t[33] || (t[33] = (i) => oe({ fixed: i }))
                     }, null, 8, ["value", "placeholder"])
-                  ], 64)) : j("", !0),
-                  xe.value ? j("", !0) : (r(), d(Y, { key: 2 }, [
-                    Ke.value.length || L.value.sourceId ? (r(), d(Y, { key: 0 }, [
-                      t[102] || (t[102] = l("label", { for: "data-source" }, "数据来源", -1)),
+                  ], 64)) : R("", !0),
+                  we.value ? R("", !0) : (r(), d(Y, { key: 2 }, [
+                    Re.value.length || H.value.sourceId ? (r(), d(Y, { key: 0 }, [
+                      t[99] || (t[99] = l("label", { for: "data-source" }, "数据来源", -1)),
                       l("select", {
                         id: "data-source",
                         class: "native-select",
-                        value: L.value.sourceId ?? "",
-                        disabled: R.value,
-                        onChange: t[36] || (t[36] = (i) => oe({ sourceId: i.target.value || void 0 }))
+                        value: H.value.sourceId ?? "",
+                        disabled: G.value,
+                        onChange: t[34] || (t[34] = (i) => oe({ sourceId: i.target.value || void 0 }))
                       }, [
-                        t[101] || (t[101] = l("option", { value: "" }, "固定值 / 本地字段", -1)),
-                        L.value.sourceId && !Ke.value.some((i) => i.id === L.value.sourceId) ? (r(), d("option", {
+                        t[98] || (t[98] = l("option", { value: "" }, "固定值 / 本地字段", -1)),
+                        H.value.sourceId && !Re.value.some((i) => i.id === H.value.sourceId) ? (r(), d("option", {
                           key: 0,
-                          value: L.value.sourceId
-                        }, H(L.value.sourceId), 9, Kr)) : j("", !0),
-                        (r(!0), d(Y, null, de(Ke.value, (i) => (r(), d("option", {
+                          value: H.value.sourceId
+                        }, K(H.value.sourceId), 9, Rr)) : R("", !0),
+                        (r(!0), d(Y, null, ve(Re.value, (i) => (r(), d("option", {
                           key: i.id,
                           value: i.id
-                        }, H(i.name) + " (" + H(i.id) + ")", 9, Hr))), 128))
-                      ], 40, jr)
-                    ], 64)) : j("", !0),
-                    t[107] || (t[107] = l("label", { for: "field-name" }, "业务数据字段（可选）", -1)),
+                        }, K(i.name) + " (" + K(i.id) + ")", 9, jr))), 128))
+                      ], 40, Gr)
+                    ], 64)) : R("", !0),
+                    t[104] || (t[104] = l("label", { for: "field-name" }, "业务数据字段（可选）", -1)),
                     W(zn, {
                       id: "field-name",
                       label: "业务数据字段",
-                      value: L.value.field,
-                      source: L.value.sourceId,
-                      fields: Ke.value?.find((i) => i.id === L.value.sourceId)?.sampleFields,
-                      onChange: t[37] || (t[37] = (i) => oe({ field: i }))
+                      value: H.value.field,
+                      source: H.value.sourceId,
+                      fields: Re.value?.find((i) => i.id === H.value.sourceId)?.sampleFields,
+                      onChange: t[35] || (t[35] = (i) => oe({ field: i }))
                     }, null, 8, ["value", "source", "fields"]),
-                    g.value.kind !== "text" || L.value.field || L.value.sourceId ? (r(), d("section", qr, [
-                      t[106] || (t[106] = l("h3", null, "数据转换（换算 / 值映射）", -1)),
-                      l("div", Ur, [
-                        l("div", Yr, [
+                    g.value.kind !== "text" || H.value.field || H.value.sourceId ? (r(), d("section", Kr, [
+                      t[103] || (t[103] = l("h3", null, "数据转换（换算 / 值映射）", -1)),
+                      l("div", Hr, [
+                        l("div", qr, [
                           l("div", null, [
-                            t[103] || (t[103] = l("label", { for: "tb-scale" }, "倍率", -1)),
+                            t[100] || (t[100] = l("label", { for: "tb-scale" }, "倍率", -1)),
                             l("input", {
                               id: "tb-scale",
                               class: "native-input",
                               type: "number",
                               step: "any",
                               placeholder: "1",
-                              value: L.value.transform?.scale ?? "",
-                              disabled: R.value,
-                              onChange: t[38] || (t[38] = (i) => Ve({ scale: i.target.value === "" ? void 0 : Number(i.target.value) }))
-                            }, null, 40, Wr)
+                              value: H.value.transform?.scale ?? "",
+                              disabled: G.value,
+                              onChange: t[36] || (t[36] = (i) => Ve({ scale: i.target.value === "" ? void 0 : Number(i.target.value) }))
+                            }, null, 40, Ur)
                           ]),
                           l("div", null, [
-                            t[104] || (t[104] = l("label", { for: "tb-offset" }, "偏移", -1)),
+                            t[101] || (t[101] = l("label", { for: "tb-offset" }, "偏移", -1)),
                             l("input", {
                               id: "tb-offset",
                               class: "native-input",
                               type: "number",
                               step: "any",
                               placeholder: "0",
-                              value: L.value.transform?.offset ?? "",
-                              disabled: R.value,
-                              onChange: t[39] || (t[39] = (i) => Ve({ offset: i.target.value === "" ? void 0 : Number(i.target.value) }))
-                            }, null, 40, Xr)
+                              value: H.value.transform?.offset ?? "",
+                              disabled: G.value,
+                              onChange: t[37] || (t[37] = (i) => Ve({ offset: i.target.value === "" ? void 0 : Number(i.target.value) }))
+                            }, null, 40, Yr)
                           ])
                         ]),
-                        t[105] || (t[105] = l("label", { for: "tb-valuemap" }, "值映射（每行 原值=目标值）", -1)),
+                        t[102] || (t[102] = l("label", { for: "tb-valuemap" }, "值映射（每行 原值=目标值）", -1)),
                         l("textarea", {
                           id: "tb-valuemap",
                           class: "native-textarea",
                           rows: "2",
                           placeholder: `RUNNING=1
 STOPPED=0`,
-                          value: b(jl)(L.value.transform?.valueMap),
-                          disabled: R.value,
-                          onChange: t[40] || (t[40] = (i) => Ve({ valueMap: b(Rl)(i.target.value) }))
-                        }, null, 40, Zr)
+                          value: b(jl)(H.value.transform?.valueMap),
+                          disabled: G.value,
+                          onChange: t[38] || (t[38] = (i) => Ve({ valueMap: b(Rl)(i.target.value) }))
+                        }, null, 40, Wr)
                       ])
-                    ])) : j("", !0)
+                    ])) : R("", !0)
                   ], 64)),
-                  Q.value && (xe.value || L.value.fixed || L.value.field || ["pump", "valve", "lamp"].includes(g.value.kind)) ? (r(), d(Y, { key: 3 }, [
-                    t[108] || (t[108] = l("label", { for: "threshold" }, "亮起阈值（大于或等于）", -1)),
-                    W(b(Ge), {
+                  ne.value && (we.value || H.value.fixed || H.value.field || ["pump", "valve", "lamp"].includes(g.value.kind)) ? (r(), d(Y, { key: 3 }, [
+                    t[105] || (t[105] = l("label", { for: "threshold" }, "亮起阈值（大于或等于）", -1)),
+                    W(b(qe), {
                       id: "threshold",
                       type: "number",
-                      value: L.value.threshold ?? 1,
-                      "onUpdate:value": t[41] || (t[41] = (i) => oe({ threshold: Number(i) }))
+                      value: H.value.threshold ?? 1,
+                      "onUpdate:value": t[39] || (t[39] = (i) => oe({ threshold: Number(i) }))
                     }, null, 8, ["value"]),
-                    t[109] || (t[109] = l("p", { class: "inspector-hint" }, "达到阈值时使用填充色，低于阈值时显示灰色。", -1))
-                  ], 64)) : j("", !0),
+                    t[106] || (t[106] = l("p", { class: "inspector-hint" }, "达到阈值时使用填充色，低于阈值时显示灰色。", -1))
+                  ], 64)) : R("", !0),
                   g.value.kind === "bar" ? (r(), d(Y, { key: 4 }, [
-                    t[110] || (t[110] = l("label", { for: "bar-max" }, "最大值", -1)),
-                    W(b(Ge), {
+                    t[107] || (t[107] = l("label", { for: "bar-max" }, "最大值", -1)),
+                    W(b(qe), {
                       id: "bar-max",
                       type: "number",
                       min: "1",
-                      value: L.value.max ?? 100,
-                      onChange: t[42] || (t[42] = (i) => oe({ max: Math.max(1, Number(Pe(i)) || 100) }))
+                      value: H.value.max ?? 100,
+                      onChange: t[40] || (t[40] = (i) => oe({ max: Math.max(1, Number(Pe(i)) || 100) }))
                     }, null, 8, ["value"])
-                  ], 64)) : j("", !0),
+                  ], 64)) : R("", !0),
                   De.value ? (r(), d(Y, { key: 5 }, [
                     De.value.hasTitleText ? (r(), d(Y, { key: 0 }, [
-                      t[111] || (t[111] = l("label", { for: "tb-title" }, "面板标题", -1)),
-                      W(b(Ge), {
+                      t[108] || (t[108] = l("label", { for: "tb-title" }, "面板标题", -1)),
+                      W(b(qe), {
                         id: "tb-title",
-                        value: L.value.title ?? "",
+                        value: H.value.title ?? "",
                         placeholder: De.value.defaultTitle || "",
-                        disabled: R.value,
-                        "onUpdate:value": t[43] || (t[43] = (i) => oe({ title: i }))
+                        disabled: G.value,
+                        "onUpdate:value": t[41] || (t[41] = (i) => oe({ title: i }))
                       }, null, 8, ["value", "placeholder", "disabled"])
-                    ], 64)) : j("", !0),
-                    !xe.value && De.value.modes?.length ? (r(), d(Y, { key: 1 }, [
-                      t[113] || (t[113] = l("label", { for: "tb-mode" }, "当前模式", -1)),
+                    ], 64)) : R("", !0),
+                    !we.value && De.value.modes?.length ? (r(), d(Y, { key: 1 }, [
+                      t[110] || (t[110] = l("label", { for: "tb-mode" }, "当前模式", -1)),
                       l("select", {
                         id: "tb-mode",
                         class: "native-select",
-                        value: L.value.fixed ?? "",
-                        disabled: R.value,
-                        onChange: t[44] || (t[44] = (i) => oe({ fixed: i.target.value }))
+                        value: H.value.fixed ?? "",
+                        disabled: G.value,
+                        onChange: t[42] || (t[42] = (i) => oe({ fixed: i.target.value }))
                       }, [
-                        t[112] || (t[112] = l("option", { value: "" }, "默认 (Filter)", -1)),
-                        (r(!0), d(Y, null, de(De.value.modes, (i) => (r(), d("option", {
+                        t[109] || (t[109] = l("option", { value: "" }, "默认 (Filter)", -1)),
+                        (r(!0), d(Y, null, ve(De.value.modes, (i) => (r(), d("option", {
                           key: i.value,
                           value: i.value
-                        }, H(i.label), 9, Br))), 128))
-                      ], 40, Jr)
-                    ], 64)) : j("", !0),
-                    !xe.value && De.value.hasStateSwitch ? (r(), d(Y, { key: 2 }, [
-                      t[115] || (t[115] = l("label", { for: "tb-switch" }, "开关状态", -1)),
+                        }, K(i.label), 9, Zr))), 128))
+                      ], 40, Xr)
+                    ], 64)) : R("", !0),
+                    !we.value && De.value.hasStateSwitch ? (r(), d(Y, { key: 2 }, [
+                      t[112] || (t[112] = l("label", { for: "tb-switch" }, "开关状态", -1)),
                       l("select", {
                         id: "tb-switch",
                         class: "native-select",
-                        value: L.value.fixed ?? "",
-                        disabled: R.value,
-                        onChange: t[45] || (t[45] = (i) => oe({ fixed: i.target.value }))
+                        value: H.value.fixed ?? "",
+                        disabled: G.value,
+                        onChange: t[43] || (t[43] = (i) => oe({ fixed: i.target.value }))
                       }, [
-                        t[114] || (t[114] = l("option", { value: "" }, "默认状态", -1)),
-                        l("option", _r, H(De.value.stateLabels?.[0] || "开启"), 1),
-                        l("option", eu, H(De.value.stateLabels?.[1] || "关闭"), 1)
-                      ], 40, Qr)
-                    ], 64)) : j("", !0),
+                        t[111] || (t[111] = l("option", { value: "" }, "默认状态", -1)),
+                        l("option", Br, K(De.value.stateLabels?.[0] || "开启"), 1),
+                        l("option", Qr, K(De.value.stateLabels?.[1] || "关闭"), 1)
+                      ], 40, Jr)
+                    ], 64)) : R("", !0),
                     De.value.hasPowerSwitch ? (r(), d(Y, { key: 3 }, [
-                      t[119] || (t[119] = l("label", { for: "tb-power-fixed" }, "开关状态", -1)),
+                      t[116] || (t[116] = l("label", { for: "tb-power-fixed" }, "开关状态", -1)),
                       l("select", {
                         id: "tb-power-fixed",
                         class: "native-select",
-                        value: L.value.powerFixed ?? "",
-                        disabled: R.value,
-                        onChange: t[46] || (t[46] = (i) => oe({ powerFixed: i.target.value }))
-                      }, [...t[116] || (t[116] = [
+                        value: H.value.powerFixed ?? "",
+                        disabled: G.value,
+                        onChange: t[44] || (t[44] = (i) => oe({ powerFixed: i.target.value }))
+                      }, [...t[113] || (t[113] = [
                         l("option", { value: "" }, "默认状态", -1),
                         l("option", { value: "1" }, "运行 (开启)", -1),
                         l("option", { value: "0" }, "停止 (关闭)", -1)
-                      ])], 40, tu),
-                      Ke.value.length || L.value.powerSourceId ? (r(), d(Y, { key: 0 }, [
-                        t[118] || (t[118] = l("label", { for: "tb-power-source" }, "开关数据源", -1)),
+                      ])], 40, _r),
+                      Re.value.length || H.value.powerSourceId ? (r(), d(Y, { key: 0 }, [
+                        t[115] || (t[115] = l("label", { for: "tb-power-source" }, "开关数据源", -1)),
                         l("select", {
                           id: "tb-power-source",
                           class: "native-select",
-                          value: L.value.powerSourceId ?? "",
-                          disabled: R.value,
-                          onChange: t[47] || (t[47] = (i) => oe({ powerSourceId: i.target.value || void 0 }))
+                          value: H.value.powerSourceId ?? "",
+                          disabled: G.value,
+                          onChange: t[45] || (t[45] = (i) => oe({ powerSourceId: i.target.value || void 0 }))
                         }, [
-                          t[117] || (t[117] = l("option", { value: "" }, "固定值 / 本地字段", -1)),
-                          L.value.powerSourceId && !Ke.value.some((i) => i.id === L.value.powerSourceId) ? (r(), d("option", {
+                          t[114] || (t[114] = l("option", { value: "" }, "固定值 / 本地字段", -1)),
+                          H.value.powerSourceId && !Re.value.some((i) => i.id === H.value.powerSourceId) ? (r(), d("option", {
                             key: 0,
-                            value: L.value.powerSourceId
-                          }, H(L.value.powerSourceId), 9, lu)) : j("", !0),
-                          (r(!0), d(Y, null, de(Ke.value, (i) => (r(), d("option", {
+                            value: H.value.powerSourceId
+                          }, K(H.value.powerSourceId), 9, tu)) : R("", !0),
+                          (r(!0), d(Y, null, ve(Re.value, (i) => (r(), d("option", {
                             key: i.id,
                             value: i.id
-                          }, H(i.name) + " (" + H(i.id) + ")", 9, ou))), 128))
-                        ], 40, nu)
-                      ], 64)) : j("", !0),
-                      t[120] || (t[120] = l("label", { for: "tb-power-field" }, "开关业务字段（可选）", -1)),
+                          }, K(i.name) + " (" + K(i.id) + ")", 9, nu))), 128))
+                        ], 40, eu)
+                      ], 64)) : R("", !0),
+                      t[117] || (t[117] = l("label", { for: "tb-power-field" }, "开关业务字段（可选）", -1)),
                       W(zn, {
                         id: "tb-power-field",
                         label: "开关业务字段",
-                        value: L.value.powerField,
-                        source: L.value.powerSourceId,
-                        fields: Ke.value?.find((i) => i.id === L.value.powerSourceId)?.sampleFields,
-                        onChange: t[48] || (t[48] = (i) => oe({ powerField: i }))
+                        value: H.value.powerField,
+                        source: H.value.powerSourceId,
+                        fields: Re.value?.find((i) => i.id === H.value.powerSourceId)?.sampleFields,
+                        onChange: t[46] || (t[46] = (i) => oe({ powerField: i }))
                       }, null, 8, ["value", "source", "fields"])
-                    ], 64)) : j("", !0),
+                    ], 64)) : R("", !0),
                     Qe.value ? (r(), d(Y, { key: 4 }, [
-                      t[122] || (t[122] = l("label", { for: "tb-alarm-fixed" }, "告警标志状态", -1)),
+                      t[119] || (t[119] = l("label", { for: "tb-alarm-fixed" }, "告警标志状态", -1)),
                       l("select", {
                         id: "tb-alarm-fixed",
                         class: "native-select",
-                        value: L.value.alarmFixed ?? "",
-                        disabled: R.value,
-                        onChange: t[49] || (t[49] = (i) => oe({ alarmFixed: i.target.value }))
-                      }, [...t[121] || (t[121] = [
+                        value: H.value.alarmFixed ?? "",
+                        disabled: G.value,
+                        onChange: t[47] || (t[47] = (i) => oe({ alarmFixed: i.target.value }))
+                      }, [...t[118] || (t[118] = [
                         l("option", { value: "" }, "正常（无告警）", -1),
                         l("option", { value: "1" }, "严重告警（红标）", -1),
                         l("option", { value: "warning" }, "警告（黄标）", -1)
-                      ])], 40, iu)
-                    ], 64)) : j("", !0),
-                    De.value.hasLevel ? (r(), d("div", au, [
+                      ])], 40, lu)
+                    ], 64)) : R("", !0),
+                    De.value.hasLevel ? (r(), d("div", ou, [
                       l("div", null, [
-                        t[123] || (t[123] = l("label", { for: "tb-min" }, "量程下限", -1)),
-                        W(b(Ge), {
+                        t[120] || (t[120] = l("label", { for: "tb-min" }, "量程下限", -1)),
+                        W(b(qe), {
                           id: "tb-min",
                           type: "number",
-                          value: L.value.min ?? De.value.defaultMin ?? 0,
-                          disabled: R.value,
-                          "onUpdate:value": t[50] || (t[50] = (i) => oe({ min: i === "" ? void 0 : Number(i) }))
+                          value: H.value.min ?? De.value.defaultMin ?? 0,
+                          disabled: G.value,
+                          "onUpdate:value": t[48] || (t[48] = (i) => oe({ min: i === "" ? void 0 : Number(i) }))
                         }, null, 8, ["value", "disabled"])
                       ]),
                       l("div", null, [
-                        t[124] || (t[124] = l("label", { for: "tb-max" }, "量程上限", -1)),
-                        W(b(Ge), {
+                        t[121] || (t[121] = l("label", { for: "tb-max" }, "量程上限", -1)),
+                        W(b(qe), {
                           id: "tb-max",
                           type: "number",
-                          value: L.value.max ?? De.value.defaultMax ?? 100,
-                          disabled: R.value,
-                          "onUpdate:value": t[51] || (t[51] = (i) => oe({ max: i === "" ? void 0 : Number(i) }))
+                          value: H.value.max ?? De.value.defaultMax ?? 100,
+                          disabled: G.value,
+                          "onUpdate:value": t[49] || (t[49] = (i) => oe({ max: i === "" ? void 0 : Number(i) }))
                         }, null, 8, ["value", "disabled"])
                       ])
-                    ])) : j("", !0),
-                    De.value.hasValueText ? (r(), d("div", su, [
+                    ])) : R("", !0),
+                    De.value.hasValueText ? (r(), d("div", iu, [
                       l("div", null, [
-                        t[125] || (t[125] = l("label", { for: "tb-unit" }, "单位", -1)),
-                        W(b(Ge), {
+                        t[122] || (t[122] = l("label", { for: "tb-unit" }, "单位", -1)),
+                        W(b(qe), {
                           id: "tb-unit",
-                          value: Me.value?.unit ?? "",
+                          value: Ce.value?.unit ?? "",
                           placeholder: De.value.defaultUnit || "默认",
-                          disabled: R.value,
-                          "onUpdate:value": t[52] || (t[52] = (i) => mt("unit", i))
+                          disabled: G.value,
+                          "onUpdate:value": t[50] || (t[50] = (i) => pt("unit", i))
                         }, null, 8, ["value", "placeholder", "disabled"])
                       ]),
                       l("div", null, [
-                        t[126] || (t[126] = l("label", { for: "tb-digits" }, "小数位", -1)),
-                        W(b(Ge), {
+                        t[123] || (t[123] = l("label", { for: "tb-digits" }, "小数位", -1)),
+                        W(b(qe), {
                           id: "tb-digits",
                           type: "number",
                           min: "0",
                           max: "20",
-                          value: Me.value?.fractionDigits ?? "",
-                          disabled: R.value,
-                          "onUpdate:value": t[53] || (t[53] = (i) => mt("fractionDigits", i))
+                          value: Ce.value?.fractionDigits ?? "",
+                          disabled: G.value,
+                          "onUpdate:value": t[51] || (t[51] = (i) => pt("fractionDigits", i))
                         }, null, 8, ["value", "disabled"])
                       ])
-                    ])) : j("", !0),
-                    Yt.value ? (r(), d("p", ru, H(Yt.value), 1)) : j("", !0)
-                  ], 64)) : j("", !0)
+                    ])) : R("", !0),
+                    Yt.value ? (r(), d("p", au, K(Yt.value), 1)) : R("", !0)
+                  ], 64)) : R("", !0)
                 ]),
-                g.value.kind === "value" && (!At.value?.type || [1, "1", "output", "unit"].includes(At.value.type)) ? (r(), d("div", uu, [
-                  l("div", du, [
+                g.value.kind === "value" && (!At.value?.type || [1, "1", "output", "unit"].includes(At.value.type)) ? (r(), d("div", su, [
+                  l("div", ru, [
                     l("div", null, [
-                      t[128] || (t[128] = l("label", { for: "unit" }, "单位", -1)),
-                      W(b(Ge), {
+                      t[125] || (t[125] = l("label", { for: "unit" }, "单位", -1)),
+                      W(b(qe), {
                         id: "unit",
-                        value: Me.value?.unit ?? At.value?.text,
-                        disabled: R.value,
-                        "onUpdate:value": t[54] || (t[54] = (i) => Ot("text", i))
+                        value: Ce.value?.unit ?? At.value?.text,
+                        disabled: G.value,
+                        "onUpdate:value": t[52] || (t[52] = (i) => Ot("text", i))
                       }, null, 8, ["value", "disabled"])
                     ]),
                     l("div", null, [
-                      t[129] || (t[129] = l("label", { for: "digits" }, "小数位", -1)),
-                      W(b(Ge), {
+                      t[126] || (t[126] = l("label", { for: "digits" }, "小数位", -1)),
+                      W(b(qe), {
                         id: "digits",
                         type: "number",
                         min: "0",
                         max: "20",
-                        value: Me.value?.fractionDigits ?? At.value?.fractionDigits,
-                        disabled: R.value,
-                        "onUpdate:value": t[55] || (t[55] = (i) => Ot("fractionDigits", i))
+                        value: Ce.value?.fractionDigits ?? At.value?.fractionDigits,
+                        disabled: G.value,
+                        "onUpdate:value": t[53] || (t[53] = (i) => Ot("fractionDigits", i))
                       }, null, 8, ["value", "disabled"])
                     ])
                   ]),
@@ -4143,30 +4117,30 @@ STOPPED=0`,
                     key: g.value.id,
                     class: "format-options"
                   }, [
-                    t[130] || (t[130] = l("h3", null, "动态单位与小数位", -1)),
-                    l("div", cu, [
-                      (r(), d(Y, null, de(Mn, (i) => (r(), d(Y, {
+                    t[127] || (t[127] = l("h3", null, "动态单位与小数位", -1)),
+                    l("div", uu, [
+                      (r(), d(Y, null, ve(Mn, (i) => (r(), d(Y, {
                         key: i.key
                       }, [
                         l("label", {
                           for: i.key
-                        }, H(i.label), 9, vu),
+                        }, K(i.label), 9, du),
                         W(b(Zn), {
                           id: i.key,
                           "show-search": "",
                           "allow-clear": "",
                           placeholder: "使用固定设置",
                           value: At.value?.[i.key] || void 0,
-                          disabled: R.value,
+                          disabled: G.value,
                           "onUpdate:value": (P) => Ot(i.key, P != null ? String(P) : void 0)
                         }, {
                           default: Se(() => [
-                            (r(!0), d(Y, null, de($e.value, (P) => (r(), vt(b(Pn), {
+                            (r(!0), d(Y, null, ve($e.value, (P) => (r(), ht(b(Pn), {
                               key: P.id,
                               value: P.id
                             }, {
                               default: Se(() => [
-                                ee(H(P.device) + " / " + H(P.name), 1)
+                                _(K(P.device) + " / " + K(P.name), 1)
                               ]),
                               _: 2
                             }, 1032, ["value"]))), 128))
@@ -4175,180 +4149,180 @@ STOPPED=0`,
                         }, 8, ["id", "value", "disabled", "onUpdate:value"])
                       ], 64))), 64))
                     ])
-                  ])) : j("", !0)
-                ])) : j("", !0)
+                  ])) : R("", !0)
+                ])) : R("", !0)
               ], 512), [
-                [en, me.value === "数据"]
+                [en, be.value === "数据"]
               ]),
-              _t(l("div", fu, [
-                l("div", pu, [
-                  (r(), vt(ra, {
+              _t(l("div", cu, [
+                l("div", vu, [
+                  (r(), ht(ra, {
                     key: g.value.id,
                     kind: g.value.kind,
                     type: g.value.type,
-                    property: Me.value || {},
+                    property: Ce.value || {},
                     tags: $e.value,
-                    "data-sources": Ke.value,
-                    views: He.value,
+                    "data-sources": Re.value,
+                    views: je.value,
                     onPatch: Nt
                   }, null, 8, ["kind", "type", "property", "tags", "data-sources", "views"]))
                 ]),
-                l("div", mu, [
-                  t[140] || (t[140] = l("h3", null, "快捷交互", -1)),
-                  t[141] || (t[141] = l("label", { for: "click-action" }, "点击控件时", -1)),
+                l("div", fu, [
+                  t[137] || (t[137] = l("h3", null, "快捷交互", -1)),
+                  t[138] || (t[138] = l("label", { for: "click-action" }, "点击控件时", -1)),
                   l("select", {
                     id: "click-action",
                     class: "native-select",
-                    value: L.value.action || "none",
-                    onChange: t[56] || (t[56] = (i) => oe({ action: i.target.value }))
+                    value: H.value.action || "none",
+                    onChange: t[54] || (t[54] = (i) => oe({ action: i.target.value }))
                   }, [
-                    t[131] || (t[131] = l("option", { value: "none" }, "无操作", -1)),
-                    t[132] || (t[132] = l("option", { value: "message" }, "弹出提示", -1)),
-                    He.value.length ? (r(), d("option", bu, "切换画面")) : j("", !0),
-                    t[133] || (t[133] = l("option", { value: "toggle" }, "切换控件显隐", -1))
-                  ], 40, yu),
-                  L.value.action === "message" ? (r(), d(Y, { key: 0 }, [
-                    t[134] || (t[134] = l("label", { for: "click-message" }, "提示内容", -1)),
+                    t[128] || (t[128] = l("option", { value: "none" }, "无操作", -1)),
+                    t[129] || (t[129] = l("option", { value: "message" }, "弹出提示", -1)),
+                    je.value.length ? (r(), d("option", mu, "切换画面")) : R("", !0),
+                    t[130] || (t[130] = l("option", { value: "toggle" }, "切换控件显隐", -1))
+                  ], 40, pu),
+                  H.value.action === "message" ? (r(), d(Y, { key: 0 }, [
+                    t[131] || (t[131] = l("label", { for: "click-message" }, "提示内容", -1)),
                     W(b(Zl), {
                       id: "click-message",
-                      value: L.value.message,
+                      value: H.value.message,
                       rows: 2,
                       placeholder: "用 {value} 显示当前值",
-                      "onUpdate:value": t[57] || (t[57] = (i) => oe({ message: i }))
+                      "onUpdate:value": t[55] || (t[55] = (i) => oe({ message: i }))
                     }, null, 8, ["value"])
-                  ], 64)) : j("", !0),
-                  L.value.action === "navigate" && He.value.length ? (r(), d(Y, { key: 1 }, [
-                    t[136] || (t[136] = l("label", { for: "click-view" }, "目标画面", -1)),
+                  ], 64)) : R("", !0),
+                  H.value.action === "navigate" && je.value.length ? (r(), d(Y, { key: 1 }, [
+                    t[133] || (t[133] = l("label", { for: "click-view" }, "目标画面", -1)),
                     l("select", {
                       id: "click-view",
                       class: "native-select",
-                      value: L.value.destination ?? "",
-                      onChange: t[58] || (t[58] = (i) => oe({ destination: i.target.value }))
+                      value: H.value.destination ?? "",
+                      onChange: t[56] || (t[56] = (i) => oe({ destination: i.target.value }))
                     }, [
-                      t[135] || (t[135] = l("option", { value: "" }, "请选择画面", -1)),
-                      (r(!0), d(Y, null, de(He.value, (i) => (r(), d("option", {
+                      t[132] || (t[132] = l("option", { value: "" }, "请选择画面", -1)),
+                      (r(!0), d(Y, null, ve(je.value, (i) => (r(), d("option", {
                         key: i.id,
                         value: i.id
-                      }, H(i.name), 9, hu))), 128))
-                    ], 40, gu),
-                    t[137] || (t[137] = l("p", { class: "inspector-hint" }, "在预览或运行时点击该控件，即可切换到目标画面。", -1))
-                  ], 64)) : j("", !0),
-                  L.value.action === "toggle" ? (r(), d(Y, { key: 2 }, [
-                    t[139] || (t[139] = l("label", { for: "click-target" }, "目标控件", -1)),
+                      }, K(i.name), 9, bu))), 128))
+                    ], 40, yu),
+                    t[134] || (t[134] = l("p", { class: "inspector-hint" }, "在预览或运行时点击该控件，即可切换到目标画面。", -1))
+                  ], 64)) : R("", !0),
+                  H.value.action === "toggle" ? (r(), d(Y, { key: 2 }, [
+                    t[136] || (t[136] = l("label", { for: "click-target" }, "目标控件", -1)),
                     l("select", {
                       id: "click-target",
                       class: "native-select",
-                      value: L.value.target ?? "",
-                      onChange: t[59] || (t[59] = (i) => oe({ target: i.target.value }))
+                      value: H.value.target ?? "",
+                      onChange: t[57] || (t[57] = (i) => oe({ target: i.target.value }))
                     }, [
-                      t[138] || (t[138] = l("option", { value: "" }, "请选择控件", -1)),
-                      (r(!0), d(Y, null, de(D.value.filter((i) => i.id !== g.value?.id), (i) => (r(), d("option", {
+                      t[135] || (t[135] = l("option", { value: "" }, "请选择控件", -1)),
+                      (r(!0), d(Y, null, ve(D.value.filter((i) => i.id !== g.value?.id), (i) => (r(), d("option", {
                         key: i.id,
                         value: i.id
-                      }, H(ot(i)), 9, wu))), 128))
-                    ], 40, xu)
-                  ], 64)) : j("", !0)
+                      }, K(ot(i)), 9, hu))), 128))
+                    ], 40, gu)
+                  ], 64)) : R("", !0)
                 ])
               ], 512), [
-                [en, me.value === "功能"]
+                [en, be.value === "功能"]
               ])
-            ], 64)) : (g.value?.count ?? 0) > 1 ? (r(), d("div", ku, [
-              t[150] || (t[150] = l("h3", null, "多选操作", -1)),
-              l("p", Su, "已选中 " + H(g.value?.count) + " 个控件", 1),
-              t[151] || (t[151] = l("label", null, "对齐", -1)),
-              l("div", Cu, [
-                W(b(et), {
+            ], 64)) : (g.value?.count ?? 0) > 1 ? (r(), d("div", xu, [
+              t[147] || (t[147] = l("h3", null, "多选操作", -1)),
+              l("p", wu, "已选中 " + K(g.value?.count) + " 个控件", 1),
+              t[148] || (t[148] = l("label", null, "对齐", -1)),
+              l("div", ku, [
+                W(b(_e), {
                   size: "small",
-                  disabled: R.value || g.value?.locked,
-                  onClick: t[60] || (t[60] = (i) => b(V)?.align("left"))
+                  disabled: G.value || g.value?.locked,
+                  onClick: t[58] || (t[58] = (i) => b(V)?.align("left"))
+                }, {
+                  default: Se(() => [...t[139] || (t[139] = [
+                    _("左对齐", -1)
+                  ])]),
+                  _: 1
+                }, 8, ["disabled"]),
+                W(b(_e), {
+                  size: "small",
+                  disabled: G.value || g.value?.locked,
+                  onClick: t[59] || (t[59] = (i) => b(V)?.align("center-x"))
+                }, {
+                  default: Se(() => [...t[140] || (t[140] = [
+                    _("水平居中", -1)
+                  ])]),
+                  _: 1
+                }, 8, ["disabled"]),
+                W(b(_e), {
+                  size: "small",
+                  disabled: G.value || g.value?.locked,
+                  onClick: t[60] || (t[60] = (i) => b(V)?.align("right"))
+                }, {
+                  default: Se(() => [...t[141] || (t[141] = [
+                    _("右对齐", -1)
+                  ])]),
+                  _: 1
+                }, 8, ["disabled"]),
+                W(b(_e), {
+                  size: "small",
+                  disabled: G.value || g.value?.locked,
+                  onClick: t[61] || (t[61] = (i) => b(V)?.align("top"))
                 }, {
                   default: Se(() => [...t[142] || (t[142] = [
-                    ee("左对齐", -1)
+                    _("顶对齐", -1)
                   ])]),
                   _: 1
                 }, 8, ["disabled"]),
-                W(b(et), {
+                W(b(_e), {
                   size: "small",
-                  disabled: R.value || g.value?.locked,
-                  onClick: t[61] || (t[61] = (i) => b(V)?.align("center-x"))
+                  disabled: G.value || g.value?.locked,
+                  onClick: t[62] || (t[62] = (i) => b(V)?.align("center-y"))
                 }, {
                   default: Se(() => [...t[143] || (t[143] = [
-                    ee("水平居中", -1)
+                    _("垂直居中", -1)
                   ])]),
                   _: 1
                 }, 8, ["disabled"]),
-                W(b(et), {
+                W(b(_e), {
                   size: "small",
-                  disabled: R.value || g.value?.locked,
-                  onClick: t[62] || (t[62] = (i) => b(V)?.align("right"))
+                  disabled: G.value || g.value?.locked,
+                  onClick: t[63] || (t[63] = (i) => b(V)?.align("bottom"))
                 }, {
                   default: Se(() => [...t[144] || (t[144] = [
-                    ee("右对齐", -1)
-                  ])]),
-                  _: 1
-                }, 8, ["disabled"]),
-                W(b(et), {
-                  size: "small",
-                  disabled: R.value || g.value?.locked,
-                  onClick: t[63] || (t[63] = (i) => b(V)?.align("top"))
-                }, {
-                  default: Se(() => [...t[145] || (t[145] = [
-                    ee("顶对齐", -1)
-                  ])]),
-                  _: 1
-                }, 8, ["disabled"]),
-                W(b(et), {
-                  size: "small",
-                  disabled: R.value || g.value?.locked,
-                  onClick: t[64] || (t[64] = (i) => b(V)?.align("center-y"))
-                }, {
-                  default: Se(() => [...t[146] || (t[146] = [
-                    ee("垂直居中", -1)
-                  ])]),
-                  _: 1
-                }, 8, ["disabled"]),
-                W(b(et), {
-                  size: "small",
-                  disabled: R.value || g.value?.locked,
-                  onClick: t[65] || (t[65] = (i) => b(V)?.align("bottom"))
-                }, {
-                  default: Se(() => [...t[147] || (t[147] = [
-                    ee("底对齐", -1)
+                    _("底对齐", -1)
                   ])]),
                   _: 1
                 }, 8, ["disabled"])
               ]),
-              t[152] || (t[152] = l("label", null, "分布", -1)),
-              l("div", Mu, [
-                W(b(et), {
+              t[149] || (t[149] = l("label", null, "分布", -1)),
+              l("div", Su, [
+                W(b(_e), {
                   size: "small",
-                  disabled: R.value || g.value?.locked || (g.value?.count ?? 0) < 3,
-                  onClick: t[66] || (t[66] = (i) => b(V)?.distribute("horizontal"))
+                  disabled: G.value || g.value?.locked || (g.value?.count ?? 0) < 3,
+                  onClick: t[64] || (t[64] = (i) => b(V)?.distribute("horizontal"))
                 }, {
-                  default: Se(() => [...t[148] || (t[148] = [
-                    ee(" 水平等距 ", -1)
+                  default: Se(() => [...t[145] || (t[145] = [
+                    _(" 水平等距 ", -1)
                   ])]),
                   _: 1
                 }, 8, ["disabled"]),
-                W(b(et), {
+                W(b(_e), {
                   size: "small",
-                  disabled: R.value || g.value?.locked || (g.value?.count ?? 0) < 3,
-                  onClick: t[67] || (t[67] = (i) => b(V)?.distribute("vertical"))
+                  disabled: G.value || g.value?.locked || (g.value?.count ?? 0) < 3,
+                  onClick: t[65] || (t[65] = (i) => b(V)?.distribute("vertical"))
                 }, {
-                  default: Se(() => [...t[149] || (t[149] = [
-                    ee(" 垂直等距 ", -1)
+                  default: Se(() => [...t[146] || (t[146] = [
+                    _(" 垂直等距 ", -1)
                   ])]),
                   _: 1
                 }, 8, ["disabled"])
               ])
-            ])) : g.value ? (r(), d("p", Iu, "该旧控件暂不支持配置。")) : (r(), d("p", Au, "选择画布中的控件以配置属性。")),
-            he.value ? (r(), d("p", $u, "已保留 " + H(he.value) + " 个旧版控件的配置。", 1)) : j("", !0)
+            ])) : g.value ? (r(), d("p", Mu, "该旧控件暂不支持配置。")) : (r(), d("p", Cu, "选择画布中的控件以配置属性。")),
+            xe.value ? (r(), d("p", Au, "已保留 " + K(xe.value) + " 个旧版控件的配置。", 1)) : R("", !0)
           ], 512)
         ])
-      ])) : j("", !0)
+      ])) : R("", !0)
     ]));
   }
-}), Du = /* @__PURE__ */ dn(Nu, [["__scopeId", "data-v-31aab7a5"]]), Pu = { class: "asce-backdrop" }, Tu = { class: "asce-topbar" }, Ou = { class: "asce-brand" }, Eu = ["disabled"], Fu = { class: "asce-brand-icon" }, Vu = { class: "asce-body" }, Wu = {
+}), $u = /* @__PURE__ */ dn(Iu, [["__scopeId", "data-v-e290e3a5"]]), Nu = { class: "asce-backdrop" }, Du = { class: "asce-topbar" }, Pu = { class: "asce-brand" }, Tu = ["disabled"], Ou = { class: "asce-brand-icon" }, Eu = { class: "asce-body" }, Uu = {
   __name: "ScadaEditorModal",
   props: {
     node: Object,
@@ -4366,12 +4340,12 @@ STOPPED=0`,
       { usedIds: A, request: F.request, transformResponse: F.transformResponse }
     );
     Hl(U, { sources: O }), Ao(T);
-    const g = re(() => T.current.value.hmi.views.filter(Fn)), h = (() => {
-      const L = p.node?.props?.scadaViewId;
-      if (L && g.value.some((be) => be.id === L)) return L;
-      const Q = T.current.value.hmi.layout?.start;
-      return Q && g.value.some((be) => be.id === Q) ? Q : g.value[0]?.id || "";
-    })(), X = B(h), D = B(!1), k = B(null), m = B(null), Z = {
+    const g = re(() => T.current.value.hmi.views.filter(Fn)), x = (() => {
+      const ne = p.node?.props?.scadaViewId;
+      if (ne && g.value.some((de) => de.id === ne)) return ne;
+      const ue = T.current.value.hmi.layout?.start;
+      return ue && g.value.some((de) => de.id === ue) ? ue : g.value[0]?.id || "";
+    })(), X = B(x), D = B(!1), k = B(null), m = B(null), Z = {
       token: {
         colorPrimary: "#0f6cbd",
         borderRadius: 6
@@ -4380,27 +4354,30 @@ STOPPED=0`,
     function $() {
       return m.value || document.body;
     }
-    function ne() {
+    function te() {
       return {
         scadaProject: T.getSnapshot(),
         scadaViewId: X.value
       };
     }
-    function fe() {
-      v("save", ne());
+    function me() {
+      v("save", te());
     }
-    async function ye() {
+    function ge() {
+      D.value || v("apply", te());
+    }
+    async function H() {
       if (!D.value) {
         D.value = !0;
         try {
-          const L = await k.value?.commitCurrentView?.();
-          L?.id && (X.value = L.id), v("apply", ne());
+          const ne = await k.value?.commitCurrentView?.();
+          ne?.id && (X.value = ne.id), v("apply", te());
         } finally {
           D.value = !1;
         }
       }
     }
-    return (L, Q) => (r(), d("div", Pu, [
+    return (ne, ue) => (r(), d("div", Nu, [
       l("section", {
         ref_key: "modalRoot",
         ref: m,
@@ -4408,7 +4385,7 @@ STOPPED=0`,
         role: "dialog",
         "aria-modal": "true",
         "aria-label": "工业组态编辑器",
-        onKeydown: Q[2] || (Q[2] = pt(() => {
+        onKeydown: ue[2] || (ue[2] = ft(() => {
         }, ["stop"]))
       }, [
         W(b(Jl), {
@@ -4417,42 +4394,42 @@ STOPPED=0`,
           "get-popup-container": $
         }, {
           default: Se(() => [
-            l("header", Tu, [
-              l("div", Ou, [
+            l("header", Du, [
+              l("div", Pu, [
                 l("button", {
                   type: "button",
                   class: "asce-back-btn",
                   "aria-label": "保存并返回大屏",
                   title: "保存并返回大屏",
                   disabled: D.value,
-                  onClick: ye
+                  onClick: H
                 }, [
-                  (r(), vt(Vl(D.value ? b(Ko) : b(qo)), {
+                  (r(), ht(Vl(D.value ? b(Ko) : b(qo)), {
                     class: St({ spin: D.value }),
                     size: 18
                   }, null, 8, ["class"]))
-                ], 8, Eu),
-                l("span", Fu, [
+                ], 8, Tu),
+                l("span", Ou, [
                   W(b(Uo), {
                     size: 20,
                     "stroke-width": 1.6
                   })
                 ]),
                 l("div", null, [
-                  Q[4] || (Q[4] = l("strong", null, [
-                    ee("SCADA Studio "),
+                  ue[4] || (ue[4] = l("strong", null, [
+                    _("SCADA Studio "),
                     l("i", null, "SVG")
                   ], -1)),
                   l("small", null, [
-                    Q[3] || (Q[3] = ee("组态工作区", -1)),
+                    ue[3] || (ue[3] = _("组态工作区", -1)),
                     W(b(Ho), { size: 10 }),
-                    ee(H(a.node?.name || "工业组态"), 1)
+                    _(K(a.node?.name || "工业组态"), 1)
                   ])
                 ])
               ])
             ]),
-            l("div", Vu, [
-              W(Du, {
+            l("div", Eu, [
+              W($u, {
                 ref_key: "editorRef",
                 ref: k,
                 "view-id": X.value,
@@ -4460,9 +4437,10 @@ STOPPED=0`,
                 "panel-style": a.node.style,
                 "host-theme": a.theme,
                 "screen-bg": I.value,
-                onSelectView: Q[0] || (Q[0] = (be) => X.value = be),
-                onSourceIds: Q[1] || (Q[1] = (be) => A.value = be),
-                onSaved: fe
+                onSelectView: ue[0] || (ue[0] = (de) => X.value = de),
+                onSourceIds: ue[1] || (ue[1] = (de) => A.value = de),
+                onSaved: me,
+                onApply: ge
               }, null, 8, ["view-id", "component-size", "panel-style", "host-theme", "screen-bg"])
             ])
           ]),
@@ -4473,5 +4451,5 @@ STOPPED=0`,
   }
 };
 export {
-  Wu as default
+  Uu as default
 };

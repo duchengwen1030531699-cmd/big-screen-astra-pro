@@ -108,7 +108,7 @@ import { downloadBlob, makeZip } from '../studio/export.js';
 import CanvasEditor from './components/CanvasEditor.vue';
 import PropertyPanel from './components/PropertyPanel.vue';
 import DataSourcesPanel from './components/DataSourcesPanel.vue';
-import { collectSourceIds } from '../data/runtime.js';
+import { collectSourceIds, createSource } from '../data/runtime.js';
 import MiniPreview from './components/MiniPreview.vue';
 import TemplatePreview from './components/TemplatePreview.vue';
 import ScreenPlayer from './components/ScreenPlayer.vue';
@@ -512,6 +512,7 @@ const navItems = computed(() =>
     { id: 'assets', name: '素材', icon: Image, enabled: true },
     { id: 'projects', name: '项目', icon: FolderOpen, enabled: resolvedFeatures.value.projects },
     { id: 'history', name: '历史', icon: History, enabled: resolvedFeatures.value.snapshots },
+    { id: 'sources', name: '数据源', icon: Database, enabled: true },
   ].filter((item) => item.enabled)
 );
 const catalogList = computed(() => getCatalog(ctx.registry));
@@ -533,11 +534,90 @@ const dynamicDataCount = computed(
   () => (project.value.dataSources || []).filter(s => s.kind !== 'static').length
 );
 const usedSourceIds = computed(() => collectSourceIds(project.value));
+const sourceTypeNames = {
+  static: '静态 JSON',
+  http: 'HTTP',
+  websocket: 'WebSocket',
+  sql: 'SQL',
+  host: '宿主推送',
+};
+const activeSourceId = ref('');
+const pendingNewSource = ref(null);
+const sourceList = computed(() => {
+  const saved = project.value.dataSources || [];
+  return pendingNewSource.value ? [...saved, pendingNewSource.value] : saved;
+});
+const activeSourceDraft = computed(() => {
+  if (!activeSourceId.value) return null;
+  if (pendingNewSource.value?.id === activeSourceId.value) return pendingNewSource.value;
+  return (project.value.dataSources || []).find((s) => s.id === activeSourceId.value) || null;
+});
+const activeSourceIsNew = computed(
+  () => !!pendingNewSource.value && pendingNewSource.value.id === activeSourceId.value
+);
+const sourceDrawerOpen = computed(
+  () =>
+    nav.value === 'sources' &&
+    libraryOpen.value &&
+    !!activeSourceDraft.value &&
+    !props.readonly &&
+    !agentDraft.value
+);
+function closeSourceDrawer() {
+  activeSourceId.value = '';
+  pendingNewSource.value = null;
+}
+function selectSourceItem(id) {
+  if (pendingNewSource.value && pendingNewSource.value.id !== id) {
+    pendingNewSource.value = null;
+  }
+  activeSourceId.value = id;
+}
+function createSourceDraft() {
+  if (props.readonly || agentDraft.value) return;
+  if (!pendingNewSource.value) {
+    pendingNewSource.value = createSource('http', 'source_' + randomId());
+  }
+  activeSourceId.value = pendingNewSource.value.id;
+}
+async function openSourcesPanel() {
+  if (props.readonly || agentDraft.value) return;
+  await openNav('sources');
+  if (!(project.value.dataSources || []).length && !pendingNewSource.value) {
+    createSourceDraft();
+  }
+}
 async function saveSources(sources) {
   project.value.dataSources = sources;
   w.record('更新数据源');
   await w.save();
 }
+async function saveSingleSource(saved) {
+  const list = [...(project.value.dataSources || [])];
+  const idx = list.findIndex((s) => s.id === saved.id);
+  if (idx >= 0) list[idx] = saved;
+  else list.push(saved);
+  if (pendingNewSource.value?.id === saved.id) pendingNewSource.value = null;
+  activeSourceId.value = saved.id;
+  await saveSources(list);
+  w.notify('数据源已保存');
+}
+async function deleteSingleSource(id) {
+  if (pendingNewSource.value?.id === id) {
+    closeSourceDrawer();
+    return;
+  }
+  const list = (project.value.dataSources || []).filter((s) => s.id !== id);
+  closeSourceDrawer();
+  await saveSources(list);
+  w.notify('数据源已删除');
+}
+watch(
+  [() => nav.value, () => libraryOpen.value, () => project.value?.id],
+  ([nextNav, open]) => {
+    if (nextNav !== 'sources' || !open) closeSourceDrawer();
+  }
+);
 const currentTemplate = computed(() => templates.find((t) => t.id === project.value.templateId));
 const currentTheme = computed(() => themeById(project.value.theme));
 const objectCount = computed(() => project.value.nodes.length);
@@ -874,6 +954,7 @@ function keydown(e) {
   }
   if (e.key === 'Escape') {
     modal.value = null;
+    closeSourceDrawer();
     closePopups();
     renamingLayerId.value = '';
     renamingSnapshotId.value = '';
@@ -1117,6 +1198,7 @@ defineExpose({
           <button
             v-for="item in navItems"
             :key="item.id"
+            :disabled="item.id === 'sources' && (readonly || !!agentDraft)"
             :class="{ active: nav === item.id }"
             :aria-label="item.name"
             :aria-pressed="nav === item.id"
@@ -1125,15 +1207,6 @@ defineExpose({
             @click="openNav(item.id, true)"
           >
             <component :is="item.icon" :size="19" :stroke-width="1.6" /><span>{{ item.name }}</span>
-          </button>
-          <button
-            type="button"
-            :disabled="readonly || !!agentDraft"
-            :class="{ active: modal === 'sources' }"
-            aria-haspopup="dialog"
-            @click="modal = 'sources'"
-          >
-            <Database :size="19" :stroke-width="1.6" /><span>数据源</span>
           </button>
         </div>
         <div>
@@ -1172,10 +1245,19 @@ defineExpose({
                   ? templates.length
                   : nav === 'assets'
                     ? libraryAssets.length
-                    : ''
+                    : nav === 'sources'
+                      ? sourceList.length
+                      : ''
           }}</span><button v-if="nav === 'assets'" title="上传素材" @click="fileInput.click()">
             <Plus :size="16" /></button
           ><button v-if="nav === 'projects'" title="新建项目" @click="w.applyTemplate('blank')">
+            <Plus :size="16" /></button
+          ><button
+            v-if="nav === 'sources'"
+            title="新增数据源"
+            :disabled="readonly || !!agentDraft"
+            @click="createSourceDraft"
+          >
             <Plus :size="16" /></button
           ><button
             class="aw-library-collapse"
@@ -1561,7 +1643,52 @@ defineExpose({
           </div>
           <div class="aw-library-footer">恢复后仍可撤销。发布会自动保存云端版本。</div></template
         >
+        <template v-else-if="nav === 'sources'"
+          ><p class="aw-library-subtitle">项目内的组件和组态图元共用数据源。</p>
+          <button
+            type="button"
+            class="aw-primary aw-source-add-btn"
+            :disabled="readonly || !!agentDraft"
+            @click="createSourceDraft"
+          >
+            <Plus :size="14" />新增数据源
+          </button>
+          <div class="aw-source-list">
+            <button
+              v-for="s in sourceList"
+              :key="s.id"
+              type="button"
+              class="aw-source-item"
+              :class="{ active: activeSourceId === s.id }"
+              @click="selectSourceItem(s.id)"
+            >
+              <Database :size="15" />
+              <span class="aw-source-item-meta">
+                <strong>{{ s.name || s.id }}</strong>
+                <small>{{ sourceTypeNames[s.kind] || s.kind }} · {{ s.id }}</small>
+              </span>
+              <em v-if="pendingNewSource?.id === s.id" class="aw-source-unsaved">未保存</em>
+            </button>
+            <div v-if="!sourceList.length" class="aw-empty-state">
+              暂无项目数据源<br />点击上方「新增数据源」，即可供组件和组态图元共用。
+            </div>
+          </div>
+          <div class="aw-library-footer">点击列表项在右侧展开详情 · Esc 关闭</div></template
+        >
       </aside>
+      <Transition name="aw-source-drawer">
+        <div v-if="sourceDrawerOpen" class="aw-source-drawer-layer">
+          <DataSourcesPanel
+            :source="activeSourceDraft"
+            :is-new="activeSourceIsNew"
+            :variables="{ ...project.variables, projectId: project.id }"
+            :used-ids="usedSourceIds"
+            @save="saveSingleSource"
+            @delete="deleteSingleSource"
+            @close="closeSourceDrawer"
+          />
+        </div>
+      </Transition>
       <main class="aw-main">
         <div class="aw-document-bar">
           <div>
@@ -1943,7 +2070,7 @@ defineExpose({
         @header-edit="editHeader(selection)"
         @scene-edit="editScene(selection)"
         @scada-edit="editScada(selection)"
-        @open-sources="modal = 'sources'"
+        @open-sources="openSourcesPanel"
         @clear-bg="w.clearBackgroundImage"
         v-if="inspectorLoaded"
         v-show="inspectorOpen"
@@ -2033,15 +2160,6 @@ defineExpose({
       @apply="applyScene"
       @cancel="modal = null"
     />
-    <div v-if="modal === 'sources'" class="aw-modal-backdrop" role="dialog" aria-modal="true" aria-label="数据源管理" @click.self="modal = null">
-      <DataSourcesPanel
-        :sources="project.dataSources"
-        :variables="{ ...project.variables, projectId: project.id }"
-        :used-ids="usedSourceIds"
-        @close="modal = null"
-        @save="async (sources) => { await saveSources(sources); modal = null; }"
-      />
-    </div>
     <ScadaEditorModal
       v-if="modal === 'scada' && scadaEditingNode"
       :node="scadaEditingNode"

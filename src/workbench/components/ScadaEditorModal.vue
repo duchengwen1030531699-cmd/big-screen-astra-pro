@@ -81,6 +81,11 @@ function syncToHost() {
   emit('save', buildPayload());
 }
 
+function finishApply() {
+  if (applying.value) return;
+  emit('apply', buildPayload());
+}
+
 async function apply() {
   if (applying.value) return;
   applying.value = true;
@@ -150,6 +155,7 @@ async function apply() {
             @select-view="activeViewId = $event"
             @source-ids="usedIds = $event"
             @saved="syncToHost"
+            @apply="finishApply"
           />
         </div>
       </a-config-provider>

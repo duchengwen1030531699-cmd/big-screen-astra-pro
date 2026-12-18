@@ -1,16 +1,16 @@
 <script setup>
-import { computed, ref } from 'vue';
-import { Database, Plus, Trash2, Play, Save, X } from 'lucide-vue-next';
+import { ref, watch } from 'vue';
+import { Database, Play, Save, Trash2, X } from 'lucide-vue-next';
 import { createSource, sourceKinds, testSource } from '../../data/runtime.js';
 import { useAstraContext } from '../../sdk/context.js';
-import { randomId } from '../../utils/browser.js';
 
 const props = defineProps({
-  sources: { type: Array, default: () => [] },
+  source: { type: Object, required: true },
+  isNew: { type: Boolean, default: false },
   variables: { type: Object, default: () => ({}) },
   usedIds: { type: Array, default: () => [] },
 });
-const emit = defineEmits(['save', 'close']);
+const emit = defineEmits(['save', 'delete', 'close']);
 const ctx = useAstraContext();
 const names = {
   static: '静态 JSON',
@@ -19,41 +19,34 @@ const names = {
   sql: 'SQL',
   host: '宿主推送',
 };
-const toDraft = (s) => ({
-  ...createSource(s.kind, s.id),
-  ...JSON.parse(JSON.stringify(s)),
-  valueText: JSON.stringify(s.value ?? [], null, 2),
-  headersText: JSON.stringify(s.headers || {}, null, 2),
-  paramsText: JSON.stringify(s.params || [], null, 2),
-});
-const drafts = ref(props.sources.map(toDraft));
-const selected = ref(drafts.value[0]?.id || '');
-const current = computed(() => drafts.value.find((s) => s.id === selected.value));
-const error = ref(''),
-  result = ref(null),
-  testing = ref(false);
-function add() {
-  const s = toDraft(createSource('http', 'source_' + randomId()));
-  drafts.value.push(s);
-  selected.value = s.id;
-  error.value = '';
-  result.value = null;
-}
-if (!drafts.value.length) add();
 
-function remove() {
-  if (!current.value) return;
-  if (props.usedIds.includes(current.value.id)) {
-    error.value = '此数据源正在使用，请先解除组件和图元的绑定。';
-    return;
-  }
-  drafts.value = drafts.value.filter((s) => s.id !== selected.value);
-  selected.value = drafts.value[0]?.id || '';
-  error.value = '';
-  result.value = null;
-}
-function serialize(draft) {
-  const { valueText, headersText, paramsText, ...s } = draft;
+const toDraft = (s) => ({
+  ...createSource(s?.kind || 'http', s?.id),
+  ...JSON.parse(JSON.stringify(s || {})),
+  valueText: JSON.stringify(s?.value ?? [], null, 2),
+  headersText: JSON.stringify(s?.headers || {}, null, 2),
+  paramsText: JSON.stringify(s?.params || [], null, 2),
+});
+
+const draft = ref(toDraft(props.source));
+const error = ref('');
+const result = ref(null);
+const testing = ref(false);
+
+watch(
+  () => props.source,
+  (src) => {
+    if (!src) return;
+    draft.value = toDraft(src);
+    error.value = '';
+    result.value = null;
+    testing.value = false;
+  },
+  { immediate: true }
+);
+
+function serialize(item) {
+  const { valueText, headersText, paramsText, ...s } = item;
   if (!s.name.trim()) throw Error('请输入数据源名称');
   s.name = s.name.trim();
   if (s.kind === 'static') {
@@ -91,7 +84,6 @@ function serialize(draft) {
   }
   s.interval = Math.max(0, Number(s.interval) || 0);
   s.timeout = Math.max(500, Number(s.timeout) || 10000);
-  // Keep only settings used by this source type.
   const base = {
     id: s.id,
     name: s.name,
@@ -114,68 +106,77 @@ function serialize(draft) {
     timeout: s.timeout,
   };
 }
+
 function save() {
   error.value = '';
   try {
-    emit('save', drafts.value.map(serialize));
+    const serialized = serialize(draft.value);
+    emit('save', serialized);
+    result.value = '数据源已保存';
   } catch (e) {
     error.value = e.message;
   }
 }
+
+function remove() {
+  if (!draft.value) return;
+  if (!props.isNew && props.usedIds.includes(draft.value.id)) {
+    error.value = '此数据源正在使用，请先解除组件和图元的绑定。';
+    return;
+  }
+  emit('delete', draft.value.id);
+}
+
 async function test() {
-  if (!current.value || testing.value) return;
+  if (!draft.value || testing.value) return;
   error.value = '';
   result.value = null;
   testing.value = true;
-  const draft = current.value;
+  const current = draft.value;
   try {
-    const source = serialize(draft);
+    const source = serialize(current);
     const response = await testSource(source, props.variables, {
       request: ctx.request,
       transformResponse: ctx.transformResponse,
     });
-    draft.sampleFields = response.fields;
-    if (current.value === draft)
+    current.sampleFields = response.fields;
+    if (draft.value === current)
       result.value = '连接成功，识别到 ' + response.fields.length + ' 个字段';
   } catch (e) {
-    if (current.value === draft) error.value = e.message;
+    if (draft.value === current) error.value = e.message;
   } finally {
     testing.value = false;
   }
 }
-function select(id) {
-  selected.value = id;
-  error.value = '';
-  result.value = null;
-}
 </script>
 
 <template>
-  <section class="source-panel" aria-label="统一数据源管理">
+  <aside class="source-drawer" aria-label="数据源详情">
     <header>
-      <div><strong>数据源管理</strong><small>项目内的组件和组态图元共用数据源</small></div>
-      <button type="button" @click="emit('close')"><X :size="16" /> 关闭</button>
+      <div class="drawer-title">
+        <span class="drawer-badge"><Database :size="15" /></span>
+        <div>
+          <strong>{{ isNew ? '新增数据源' : draft.name || '数据源详情' }}</strong>
+          <small>{{ names[draft.kind] || draft.kind }} · {{ draft.id }}</small>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="close-btn"
+        aria-label="关闭数据源详情"
+        title="关闭详情抽屉"
+        @click="emit('close')"
+      >
+        <X :size="16" />
+      </button>
     </header>
-    <div class="source-layout">
-      <aside>
-        <button type="button" class="primary" @click="add"><Plus :size="15" /> 新增数据源</button>
-        <button
-          v-for="s in drafts"
-          :key="s.id"
-          type="button"
-          :class="{ selected: s.id === selected }"
-          @click="select(s.id)"
-        >
-          <Database :size="15" /><span
-            >{{ s.name }}<small>{{ names[s.kind] }}</small></span
-          >
-        </button>
-      </aside>
-      <article v-if="current" :key="current.id">
-        <label>名称<input v-model="current.name" maxlength="80" /></label>
+
+    <div class="source-drawer-body">
+      <div class="field-row">
+        <label>名称<input v-model="draft.name" maxlength="80" placeholder="例如：设备监测接口" /></label>
         <label
           >类型<select
-            v-model="current.kind"
+            v-model="draft.kind"
             @change="
               error = '';
               result = null;
@@ -184,95 +185,114 @@ function select(id) {
             <option v-for="kind in sourceKinds" :key="kind" :value="kind">{{ names[kind] }}</option>
           </select></label
         >
-        <label>数据源 ID<input :value="current.id" readonly /></label>
-        <label v-if="current.kind === 'static'"
-          >静态 JSON<textarea v-model="current.valueText" rows="8" spellcheck="false" />
+      </div>
+
+      <label>数据源 ID<input :value="draft.id" readonly /></label>
+
+      <label v-if="draft.kind === 'static'"
+        >静态 JSON<textarea v-model="draft.valueText" rows="8" spellcheck="false" />
+      </label>
+
+      <template v-if="['http', 'websocket'].includes(draft.kind)">
+        <label
+          >{{ draft.kind === 'http' ? '接口地址' : 'WebSocket 地址'
+          }}<input v-model="draft.url" placeholder="https://api.example.com/metrics"
+        /></label>
+      </template>
+
+      <template v-if="draft.kind === 'http'">
+        <label
+          >请求方法<select v-model="draft.method">
+            <option>GET</option>
+            <option>POST</option>
+          </select></label
+        >
+        <label
+          >请求头 JSON<textarea v-model="draft.headersText" rows="3" spellcheck="false" />
         </label>
-        <template v-if="['http', 'websocket'].includes(current.kind)">
-          <label
-            >{{ current.kind === 'http' ? '接口地址' : 'WebSocket 地址'
-            }}<input v-model="current.url" placeholder="https://api.example.com/metrics"
-          /></label>
-        </template>
-        <template v-if="current.kind === 'http'">
-          <label
-            >请求方法<select v-model="current.method">
-              <option>GET</option>
-              <option>POST</option>
-            </select></label
-          >
-          <label
-            >请求头 JSON<textarea v-model="current.headersText" rows="3" spellcheck="false" />
-          </label>
-          <label v-if="current.method === 'POST'"
-            >请求体<textarea v-model="current.body" rows="3" spellcheck="false" />
-          </label>
-        </template>
-        <template v-if="current.kind === 'sql'">
-          <label>SQL 查询<textarea v-model="current.sql" rows="4" spellcheck="false" /></label>
-          <label>参数 JSON 数组<textarea v-model="current.paramsText" rows="2" /></label>
-          <small>需要可用的 SQL 查询后端。</small>
-        </template>
-        <label v-if="!['static', 'host'].includes(current.kind) && current.kind !== 'websocket'"
-          >轮询间隔（毫秒，0 为仅请求一次）<input
-            v-model.number="current.interval"
+        <label v-if="draft.method === 'POST'"
+          >请求体<textarea v-model="draft.body" rows="3" spellcheck="false" />
+        </label>
+      </template>
+
+      <template v-if="draft.kind === 'sql'">
+        <label>SQL 查询<textarea v-model="draft.sql" rows="4" spellcheck="false" /></label>
+        <label>参数 JSON 数组<textarea v-model="draft.paramsText" rows="2" /></label>
+        <small class="hint">需要可用的 SQL 查询后端。</small>
+      </template>
+
+      <div
+        v-if="!['static', 'host'].includes(draft.kind)"
+        class="field-row"
+      >
+        <label v-if="draft.kind !== 'websocket'"
+          >轮询间隔（ms，0 仅请求一次）<input
+            v-model.number="draft.interval"
             type="number"
             min="0"
         /></label>
-        <label v-if="!['static', 'host'].includes(current.kind)"
-          >超时（毫秒）<input v-model.number="current.timeout" type="number" min="500"
-        /></label>
         <label
-          >数据根路径（可选）<input v-model="current.path" placeholder="例如 data.devices"
+          >超时（ms）<input v-model.number="draft.timeout" type="number" min="500"
         /></label>
-        <small v-if="current.kind === 'host'"
-          >播放器通过 setSourceData(id, payload) 推送数据。</small
-        >
-        <small v-else-if="current.kind === 'http'" v-pre
-          >地址和请求内容可使用 {{ 变量名 }}。请勿在项目中保存密钥。</small
-        >
-        <div v-if="current.sampleFields?.length" class="fields">
-          <strong>识别字段</strong><code v-for="f in current.sampleFields" :key="f">{{ f }}</code>
-        </div>
-      </article>
-      <article v-else class="empty">
-        <Database :size="32" /><strong>暂无项目数据源</strong>
-        <p>点击「新增数据源」，即可供组件和组态图元共用。</p>
-      </article>
-    </div>
-    <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <p v-if="result" class="result" role="status">{{ result }}</p>
-    <footer>
-      <div v-if="current" class="actions">
-        <button v-if="current.kind !== 'host'" type="button" :disabled="testing" @click="test">
-          <Play :size="14" /> {{ testing ? '测试中' : '测试并识别字段' }}
-        </button>
-        <button type="button" class="remove" @click="remove"><Trash2 :size="14" /> 删除</button>
       </div>
 
+      <label
+        >数据根路径（可选）<input v-model="draft.path" placeholder="例如 data.devices"
+      /></label>
+
+      <small v-if="draft.kind === 'host'" class="hint"
+        >播放器通过 setSourceData(id, payload) 推送数据。</small
+      >
+      <small v-else-if="draft.kind === 'http'" class="hint" v-pre
+        >地址和请求内容可使用 {{ 变量名 }}。请勿在项目中保存密钥。</small
+      >
+
+      <div v-if="draft.sampleFields?.length" class="fields">
+        <strong>识别字段</strong>
+        <div class="field-chips">
+          <code v-for="f in draft.sampleFields" :key="f">{{ f }}</code>
+        </div>
+      </div>
+
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <p v-if="result" class="result" role="status">{{ result }}</p>
+    </div>
+
+    <footer>
+      <div class="actions">
+        <button v-if="draft.kind !== 'host'" type="button" :disabled="testing" @click="test">
+          <Play :size="14" /> {{ testing ? '测试中' : '测试连接' }}
+        </button>
+        <button type="button" class="remove" @click="remove">
+          <Trash2 :size="14" /> {{ isNew ? '取消新增' : '删除' }}
+        </button>
+      </div>
       <button type="button" class="primary" :disabled="testing" @click="save">
         <Save :size="15" /> 保存数据源
       </button>
     </footer>
-  </section>
+  </aside>
 </template>
 
 <style scoped>
-.source-panel {
-  color: var(--ui-text);
-  background: var(--ui-surface);
-  width: min(860px, 92vw);
-  height: min(690px, 86dvh);
-  max-height: 100%;
+.source-drawer {
+  color: var(--ui-text, #0f172a);
+  background: var(--ui-surface, #ffffff);
+  width: min(460px, calc(100vw - var(--rail-width, 64px) - var(--library-width, 245px) - 24px));
+  min-width: 320px;
   max-width: 100%;
-  box-shadow: var(--ui-shadow);
+  height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--ui-line);
-  border-radius: 12px;
+  border-right: 1px solid var(--ui-line, #d4dce6);
+  box-shadow: 12px 0 32px rgba(15, 23, 42, 0.12);
   overflow: hidden;
   font:
-    14px/1.45 system-ui,
+    13px/1.45 Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Microsoft YaHei',
     sans-serif;
 }
 header,
@@ -280,220 +300,218 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
-  background: var(--ui-surface);
+  padding: 14px 18px;
+  background: var(--ui-surface, #ffffff);
+  flex-shrink: 0;
+}
+header {
+  border-bottom: 1px solid var(--ui-line, #d4dce6);
+  gap: 10px;
+}
+.drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.drawer-title > div {
+  min-width: 0;
+}
+.drawer-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--ui-soft, #e6f2fc);
+  color: var(--ui-accent, #0f6cbd);
+  flex-shrink: 0;
 }
 header strong {
   display: block;
-  font-size: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-text, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-small {
+header small {
   display: block;
-  color: var(--ui-muted);
-  font-size: 12px;
+  color: var(--ui-muted, #64748b);
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.source-layout {
-  display: grid;
-  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+.close-btn {
+  padding: 6px !important;
+  border-color: transparent !important;
+  color: var(--ui-muted, #64748b) !important;
+  flex-shrink: 0;
+}
+.close-btn:hover {
+  background: var(--ui-hover, #e5ecf4) !important;
+  color: var(--ui-text, #0f172a) !important;
+}
+.source-drawer-body {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
-}
-aside,
-article {
-  overflow: auto;
-  padding: 16px;
-}
-aside {
-  border-right: 1px solid var(--ui-line);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-article {
+  overflow-y: auto;
+  padding: 16px 18px;
   display: grid;
   align-content: start;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 label {
   display: grid;
   gap: 5px;
-  font-size: 13px;
-  color: var(--ui-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ui-text-secondary, #334155);
+  min-width: 0;
 }
 input,
 textarea,
 select {
   box-sizing: border-box;
   width: 100%;
-  background: var(--ui-surface-2);
-  border: 1px solid var(--ui-line-strong);
-  border-radius: 5px;
-  padding: 8px 10px;
-  color: var(--ui-text);
+  min-width: 0;
+  background: var(--ui-surface-2, #f7f9fc);
+  border: 1px solid var(--ui-line-strong, #b4c2d4);
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: var(--ui-text, #0f172a);
   font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--ui-accent, #0f6cbd);
+  background: var(--ui-surface, #ffffff);
 }
 textarea {
   font-family: ui-monospace, monospace;
   resize: vertical;
 }
-.source-panel button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--ui-line-strong);
-  background: var(--ui-surface);
-  color: inherit;
-  border-radius: 6px;
-  padding: 8px 11px;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
+input[readonly] {
+  color: var(--ui-muted, #64748b);
+  font: 12px ui-monospace, monospace;
+  background: var(--ui-surface-muted, #eef2f7);
 }
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.source-panel button.selected,
-.source-panel button:hover:not(:disabled) {
-  border-color: var(--ui-accent);
-}
-.source-panel button.primary {
-  background: var(--ui-accent);
-  border-color: var(--ui-accent);
-  color: white;
-}
-.actions,
-.fields {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.fields code {
+.hint {
+  display: block;
+  color: var(--ui-muted, #64748b);
   font-size: 11px;
-  background: var(--ui-surface-muted);
-  padding: 3px 5px;
-  border-radius: 4px;
+  line-height: 1.5;
 }
-.error,
-.result {
-  padding: 0 20px;
-  margin: 6px 0;
+.fields {
+  display: grid;
+  gap: 6px;
 }
-.error {
-  color: var(--ui-danger);
+.fields strong {
+  font-size: 12px;
+  color: var(--ui-text-secondary, #334155);
 }
-.result {
-  color: #16704b;
-}
-footer {
-  justify-content: flex-end;
-  gap: 10px;
+.field-chips {
+  display: flex;
   flex-wrap: wrap;
-  border-top: 1px solid var(--ui-line);
+  gap: 6px;
 }
-header {
-  border-bottom: 1px solid var(--ui-line);
-}
-aside {
-  background: var(--ui-surface-2);
-  padding: 12px;
-}
-aside button {
-  flex-shrink: 0;
-}
-aside button span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-aside button svg {
-  flex: none;
-}
-.source-panel button.selected {
-  background: var(--ui-soft);
-  color: var(--ui-accent);
-}
-.source-panel button.primary {
-  justify-content: center;
-}
-.source-panel button.primary:hover:not(:disabled) {
-  background: var(--ui-accent-hover);
-}
-.source-panel button.remove {
-  color: var(--ui-danger);
-}
-.source-panel button.remove:hover:not(:disabled) {
-  background: var(--ui-danger-soft);
-  border-color: var(--ui-danger);
-}
-.actions {
-  margin-right: auto;
-}
-article,
-label {
-  grid-template-columns: minmax(0, 1fr);
-}
-article {
-  padding: 20px;
-  overflow-wrap: anywhere;
-}
-article.empty {
-  align-content: center;
-  justify-items: center;
-  color: var(--ui-muted);
-  text-align: center;
-}
-article.empty strong {
-  font-size: 16px;
-  color: var(--ui-text);
-}
-article.empty p {
-  margin: 0;
-}
-.source-panel :is(input, textarea, select) {
-  min-width: 0;
-  font-size: 13px;
-}
-.source-panel input[readonly] {
-  color: var(--ui-muted);
-  font: 12px monospace;
-}
-.fields code {
+.field-chips code {
+  font-size: 11px;
+  background: var(--ui-surface-muted, #eef2f7);
+  color: var(--ui-text-secondary, #334155);
+  padding: 2px 6px;
+  border-radius: 4px;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 .error,
 .result {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
   overflow-wrap: anywhere;
-  max-height: 70px;
-  overflow: auto;
 }
-@media (min-width: 820px) {
-  article:not(.empty) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
-  }
-  article > * {
-    grid-column: 1/-1;
-  }
-  article > label:nth-child(-n + 2),
-  article > label:has(input[type='number']) {
-    grid-column: auto;
-  }
+.error {
+  color: var(--ui-danger, #c62828);
+  background: var(--ui-danger-soft, #fdecec);
 }
-@media (max-width: 600px) {
-  .source-layout {
+.result {
+  color: #0f766e;
+  background: #ecfdf5;
+}
+footer {
+  border-top: 1px solid var(--ui-line, #d4dce6);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-right: auto;
+  flex-wrap: wrap;
+}
+.source-drawer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--ui-line-strong, #b4c2d4);
+  background: var(--ui-surface, #ffffff);
+  color: var(--ui-text-secondary, #334155);
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.source-drawer button:hover:not(:disabled) {
+  border-color: var(--ui-accent, #0f6cbd);
+  color: var(--ui-accent, #0f6cbd);
+}
+.source-drawer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.source-drawer button.primary {
+  background: var(--ui-accent, #0f6cbd);
+  border-color: var(--ui-accent, #0f6cbd);
+  color: #ffffff;
+}
+.source-drawer button.primary:hover:not(:disabled) {
+  background: var(--ui-accent-hover, #0b5698);
+  border-color: var(--ui-accent-hover, #0b5698);
+  color: #ffffff;
+}
+.source-drawer button.remove {
+  color: var(--ui-danger, #c62828);
+}
+.source-drawer button.remove:hover:not(:disabled) {
+  background: var(--ui-danger-soft, #fdecec);
+  border-color: var(--ui-danger, #c62828);
+  color: var(--ui-danger, #c62828);
+}
+@media (max-width: 520px) {
+  .source-drawer {
+    width: 100%;
+    min-width: 0;
+  }
+  .field-row {
     grid-template-columns: minmax(0, 1fr);
-    overflow: auto;
-  }
-  aside {
-    max-height: 130px;
-  }
-  article {
-    overflow: visible;
   }
 }
 </style>

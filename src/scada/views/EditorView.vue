@@ -16,12 +16,12 @@ import {
 import {
   ArrowDownOutlined,
   ArrowUpOutlined,
+  CheckOutlined,
   DragOutlined,
   EyeOutlined,
   FullscreenOutlined,
   HolderOutlined,
   RedoOutlined,
-  SaveOutlined,
   SearchOutlined,
   SelectOutlined,
   TableOutlined,
@@ -65,6 +65,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   'select-view': [id: string]
   'saved': []
+  'apply': []
   'dirty-change': [dirty: boolean]
   'source-ids': [ids: string[]]
 }>()
@@ -548,11 +549,7 @@ function updateBinding(id: string | undefined) {
 
 async function save() {
   if (!draft.value || !canvas || !ready.value || saving.value) return
-  const title = name.value.trim()
-  if (!title) {
-    error.value = '请输入画面名称。'
-    return
-  }
+  if (!name.value.trim()) name.value = draft.value.name || '主组态画面'
   error.value = ''
   message.value = ''
   saving.value = true
@@ -563,8 +560,7 @@ async function save() {
     if (!currentId.value) {
       emit('select-view', view.id)
     }
-    emit('saved')
-    message.value = project.imported.value ? '已保存到导入预览。' : '画面已保存并同步到大屏。'
+    emit('apply')
   } catch (issue) {
     error.value = errorMessage(issue)
   } finally {
@@ -652,21 +648,6 @@ onUnmounted(() => {
   <section class="workbench">
     <header class="workbench-header">
       <div class="editor-title">
-        <div class="title-field-group">
-          <label class="context-label" for="view-name">SVG 画面</label>
-          <a-input
-            v-if="draft"
-            id="view-name"
-            v-model:value="name"
-            size="small"
-            class="view-name-input"
-            :disabled="saving"
-            placeholder="输入画面名称"
-            @update:value="dirty = true"
-            @pressEnter="save"
-          />
-          <h1 v-else class="fallback-title">编辑画面</h1>
-        </div>
         <a-tag :color="project.imported.value ? 'orange' : 'blue'" class="status-pill">
           {{ project.imported.value ? '导入预览' : '本地组态' }}
         </a-tag>
@@ -679,8 +660,8 @@ onUnmounted(() => {
           预览
         </a-button>
         <a-button size="small" type="primary" :disabled="!ready" :loading="saving" @click="save">
-          <template #icon><SaveOutlined aria-hidden="true" /></template>
-          保存画面
+          <template #icon><CheckOutlined aria-hidden="true" /></template>
+          应用并返回
         </a-button>
       </div>
     </header>
